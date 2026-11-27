@@ -8,5 +8,14 @@
 | **Three.js Skills** — github.com/CloudAI-X/threejs-skills (skill files for Claude Code) | Helps Claude build and animate 3D scenes for the web | **Nice-to-have, later.** Could make a 3D intro/logo sting (spinning chips, dice) for videos or the app splash. Not needed for v1 tutorials. |
 | **Awesome Claude Video Skills** — github.com/zhuyansen/awesome-claude-video-skills (curated list) | A security-rated list of video skills/toolkits for Claude Code (HyperFrames, Remotion, motion…) | **Use as our menu.** Check the security rating before installing anything from it; prefer well-known, widely used tools (HyperFrames, Remotion). |
 | **Motion Skills** — github.com/iart-ai/motion-skills (56 open-source skills) | Teaches Claude motion graphics: kinetic typography, animated text and graphics | **Strong fit for tutorials.** Kinetic text is exactly the no-face explainer style (big words, numbers popping in). Pair with HyperFrames for rendering. |
+| **Ghost Editor** — github.com/kurbaitaev/ghost-editor (small project, 75 stars) | Turns a talking-head take into a reel: face-safe captions, motion scenes, copies a reference edit style | **Very relevant for Pre-Club Stories** (her talking-head reels). Small/new project: review the code carefully before use; test on one clip first. |
+| **Claude Shorts** — github.com/AgriciDaniel/claude-shorts (Claude Code skill, uses Remotion) | Turns long videos into vertical clips with animated captions | **Good for the 8-hour poker stream** → highlight clips. Remotion has its own license terms for companies; fine to evaluate. |
 
 Content team: read this before writing content/video-tools.md.
+
+## Suggested stack (team's first pass)
+1. **Her talking-head reels (Pre-Club Stories):** try Ghost Editor or plain ffmpeg (cut pauses, vertical crop, burned-in captions) → final polish in CapCut if needed.
+2. **Long streams → clips:** Claude Shorts. Use yt-dlp only to pull HER OWN stream.
+3. **No-face tutorials for the app:** HyperFrames + Motion Skills (kinetic text).
+4. **Later:** Three.js intro sting; MotionClone when we have GPU budget.
+Always: review any new tool's code before running it, prefer well-known projects, no tools that need logins/keys/paid plans without Nebula's OK.
