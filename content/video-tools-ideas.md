@@ -12,9 +12,11 @@
 | **Claude Shorts** — github.com/AgriciDaniel/claude-shorts (Claude Code skill, uses Remotion) | Turns long videos into vertical clips with animated captions | **Good for the 8-hour poker stream** → highlight clips. Remotion has its own license terms for companies; fine to evaluate. |
 
 Content team: read this before writing content/video-tools.md.
+| **Whisper** — github.com/openai/whisper (open source, 112k stars) | Turns speech into timed text (transcripts/subtitles) | **Core tool.** Transcribe her takes so Claude can find stumbles/pauses to cut and make captions. Runs locally, no key. |
+| **FFmpeg Skill** — github.com/kajisho5/ffmpeg-skill (5.2k stars, MCP server) | 42 FFmpeg tools for Claude: cut, caption, crop, export | **Core tool.** The everyday editor for her reels (cut, 9:16 crop, burned-in captions, export). Review before installing. |
 
 ## Suggested stack (team's first pass)
-1. **Her talking-head reels (Pre-Club Stories):** try Ghost Editor or plain ffmpeg (cut pauses, vertical crop, burned-in captions) → final polish in CapCut if needed.
+1. **Her talking-head reels (Pre-Club Stories):** Whisper (transcript) → FFmpeg Skill (cut stumbles/pauses, 9:16 crop, burned-in captions); Ghost Editor as an alternative → final polish in CapCut if needed.
 2. **Long streams → clips:** Claude Shorts. Use yt-dlp only to pull HER OWN stream.
 3. **No-face tutorials for the app:** HyperFrames + Motion Skills (kinetic text).
 4. **Later:** Three.js intro sting; MotionClone when we have GPU budget.
