@@ -378,6 +378,50 @@ test('21+ check shows first, "No" keeps the app closed, "Yes" opens it', { skip 
   await context.close();
 });
 
+const FOOTER = 'Not a sportsbook. No bets, no money. For educational and entertainment use only — not betting advice. 21+. Gambling problem? Call 1-800-GAMBLER.';
+
+test('Disclaimer: full text on the 21+ screen above Yes/No, question stays the heading', { skip }, async () => {
+  const { page, context, errors } = await openPage({ keepAgeGate: true });
+  const gate = page.locator('#age-gate');
+  assert.equal(await gate.locator('h1').innerText(), 'Are you 21 or older?');
+  const txt = await gate.locator('#disclaimer-text').innerText();
+  assert.match(txt, /^For the Streets – Betting Lab is not a sports betting app or sportsbook\./);
+  assert.match(txt, /Gambling problem\? Call or text 1-800-GAMBLER\.$/);
+  const order = await page.evaluate(() => !!(document.getElementById('disclaimer-text').compareDocumentPosition(document.getElementById('age-yes')) & Node.DOCUMENT_POSITION_FOLLOWING));
+  assert.ok(order, 'disclaimer comes before the Yes/No buttons');
+  assert.ok(await page.locator('#age-yes').isVisible());
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Disclaimer: one footer line on every screen; the Disclaimer button opens the full text and data credits', { skip }, async () => {
+  const { page, context, errors } = await openPage({ stayHome: true });
+  assert.equal(await page.locator('.rg-footer').count(), 1);
+  const screens = [['learn', 'games'], ['learn', 'props'], ['calculators', 'calc'], ['calculators', 'practice'], ['glossary', null], ['progress', 'results'], ['progress', 'backtest']];
+  for (const [tab, seg] of screens) {
+    await page.click('.tab[data-tab="' + tab + '"]');
+    if (seg && await page.locator('.seg[data-tab="' + seg + '"]').count()) await page.click('.seg[data-tab="' + seg + '"]');
+    assert.ok(await page.locator('.rg-footer').isVisible(), 'footer visible on ' + tab + '/' + seg);
+    assert.equal((await page.locator('.rg-footer p').innerText()).trim(), FOOTER);
+  }
+  const btn = page.locator('#btn-disclaimer');
+  assert.ok((await btn.boundingBox()).height >= 44);
+  await btn.click();
+  const sheet = page.locator('#sheet');
+  assert.ok(await sheet.isVisible());
+  assert.equal(await sheet.locator('#sheet-title').innerText(), 'Disclaimer');
+  const body = await sheet.innerText();
+  assert.match(body, /not a sports betting app or sportsbook/);
+  assert.match(body, /aren't affiliated with or endorsed by any sportsbook, team or league/);
+  assert.match(body, /Stats, schedules and game lines: nflverse \(CC BY 4\.0\), https:\/\/github\.com\/nflverse\. Player prop prices: EndzoneAPI\. Weather: Open-Meteo\. Live scores on the public site: ESPN\./);
+  const links = await sheet.locator('a[href^="https://"]').evaluateAll((as) => as.map((a) => a.href));
+  assert.ok(links.includes('https://github.com/nflverse'));
+  await page.click('#sheet-close');
+  assert.ok(await page.locator('#sheet-backdrop').isHidden());
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('Games, Results and Backtest tabs show real data (weather blocked offline is handled)', { skip }, async () => {
   const { page, context, errors } = await openPage();
   await page.click('.seg[data-tab="games"]');

@@ -227,6 +227,11 @@ test('browser (public site): no news.json → News stays hidden', { skip: playwr
     await page.waitForTimeout(100);
     assert.equal(await page.locator('.seg[data-tab="news"]').isVisible(), false);
     assert.ok(await page.locator('#screen-games').isVisible());
+    // Same disclaimer footer and sheet on the public site.
+    assert.match(await page.locator('.rg-footer p').innerText(), /^Not a sportsbook\. No bets, no money\. For educational and entertainment use only — not betting advice\. 21\+\. Gambling problem\? Call 1-800-GAMBLER\.$/);
+    await page.click('#btn-disclaimer');
+    assert.equal(await page.locator('#sheet-title').innerText(), 'Disclaimer');
+    assert.match(await page.locator('#sheet').innerText(), /Live scores on the public site: ESPN\./);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); server.close(); }
 });

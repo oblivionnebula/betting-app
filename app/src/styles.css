@@ -285,8 +285,14 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent-primary); ou
 .range-need { position: absolute; top: -5px; width: 2px; height: 18px; background: var(--text-primary); }
 .rg-footer { margin: 36px 0 0; padding-top: 14px; border-top: 1px solid var(--border-subtle); font-size: 13px; color: var(--text-secondary); }
 .rg-footer a { color: var(--text-primary); }
+.link-btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin: 2px 0 0; background: none; border: 0;
+  color: var(--accent-link); font: 600 13px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.disclaimer-text { line-height: 1.5; }
+.disclaimer-text p { margin: 0 0 8px; }
+.disclaimer-text a { color: var(--accent-link); word-break: break-word; }
+.age-box .disclaimer-text { margin: 12px 0 0; font-size: 12.5px; }
 .age-gate { position: fixed; inset: 0; z-index: 100; background: var(--bg-canvas); display: flex; align-items: center; justify-content: center; padding: 24px; }
-.age-box { max-width: 420px; width: 100%; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 24px; }
+.age-box { max-width: 420px; width: 100%; max-height: calc(100vh - 48px); overflow-y: auto; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 24px; }
 .age-box .brand { padding: 0 0 8px; }
 .age-actions { display: flex; gap: 10px; margin: 16px 0 8px; flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

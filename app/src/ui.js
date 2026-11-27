@@ -166,6 +166,7 @@
     if (view.type === 'term') body = BL.render.renderHelpEntry(view.key);
     else if (view.type === 'help') body = helpPanelHtml();
     else if (view.type === 'calc') body = calcHtml();
+    else if (view.type === 'disclaimer') body = disclaimerHtml();
     $('#sheet-back').hidden = sheet.history.length < 2;
     $('#sheet-body').innerHTML = body;
     if (view.type === 'calc') updateCalc();
@@ -186,6 +187,18 @@
       '<div id="ask-answer" aria-live="polite"></div>' +
       '<button type="button" class="btn btn-secondary full" data-open-calc>Open the % odds calculator</button>' +
       '<h3 class="eyebrow">Words</h3>' + BL.render.renderWordsList();
+  }
+
+  // Full disclaimer: same text as the 21+ screen (#disclaimer-text), plus data credits.
+  function disclaimerHtml() {
+    return '<h2 class="sheet-title" id="sheet-title">Disclaimer</h2>' +
+      '<div class="disclaimer-text small">' + $('#disclaimer-text').innerHTML + '</div>' +
+      '<h3 class="eyebrow">Data</h3>' +
+      '<p class="disclaimer-text small">Stats, schedules and game lines: nflverse (CC BY 4.0), ' +
+      '<a href="https://github.com/nflverse" target="_blank" rel="noopener">https://github.com/nflverse</a>. ' +
+      'Player prop prices: EndzoneAPI. ' +
+      'Weather: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. ' +
+      'Live scores on the public site: <a href="https://www.espn.com" target="_blank" rel="noopener">ESPN</a>.</p>';
   }
 
   function answerAsk(q) {
@@ -286,6 +299,7 @@
     if (t.id === 'btn-import') return importPasted();
     if (t.id === 'fab-help') return openSheet({ type: 'help' }, t);
     if (t.id === 'fab-calc') return openSheet({ type: 'calc' }, t);
+    if (t.id === 'btn-disclaimer') return openSheet({ type: 'disclaimer' }, t);
     if (t.id === 'sheet-close') return closeSheet();
     if (t.id === 'sheet-back') { sheet.history.pop(); renderSheet(); $('#sheet').focus(); return; }
     if (t.id === 'tip-ok') { $('#first-tip').hidden = true; try { localStorage.setItem('fts-tip-dismissed', '1'); } catch (err) { /* file:// may block storage */ } }

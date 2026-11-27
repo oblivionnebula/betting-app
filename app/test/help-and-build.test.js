@@ -61,7 +61,8 @@ test('app/index.html is self-contained (works offline from a download)', () => {
   assert.equal(fetches.length, 3);
   assert.match(html, /var NEWS_URL = '\.\/news\.json';/);
   assert.match(html, /window\.BL_DEMO = /);
-  assert.doesNotMatch(html, /endzone/i);
+  // The only mention allowed is the data credit in the Disclaimer sheet (no address, no key).
+  assert.doesNotMatch(html.replace('Player prop prices: EndzoneAPI. ', ''), /endzone/i);
 });
 
 test('app/index.html loads nothing from the internet', () => {
@@ -75,6 +76,8 @@ test('app/index.html loads nothing from the internet', () => {
   // and ESPN's free public scoreboard (no key). news.json is same-site (a relative address).
   [html, buildHtml({ public: true }), buildHtml({ public: true, prices: true })].forEach((h) => {
     const urls = h.match(/https?:\/\/[^\s"'<>)]+/gi) || [];
-    urls.forEach((u) => assert.match(u, /^(https:\/\/api\.open-meteo\.com\/|https:\/\/site\.api\.espn\.com\/apis\/site\/v2\/sports\/football\/nfl\/scoreboard$)/, 'unexpected address: ' + u));
+    urls.forEach((u) => assert.match(u, /^(https:\/\/api\.open-meteo\.com\/|https:\/\/site\.api\.espn\.com\/apis\/site\/v2\/sports\/football\/nfl\/scoreboard$|https:\/\/github\.com\/nflverse$|https:\/\/open-meteo\.com$|https:\/\/www\.espn\.com$)/, 'unexpected address: ' + u));
+    // Data-credit links (Disclaimer sheet) are tap-to-open links only, never loaded by the app.
+    assert.doesNotMatch(h, /fetch\([^)]*(github\.com|https:\/\/open-meteo\.com|www\.espn\.com)/);
   });
 });
