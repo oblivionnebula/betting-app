@@ -22,9 +22,11 @@ Branch: `design/2026-11-27` (built on top of PR #1's branch). Keep ALL existing 
 
 ## Status
 - [x] styles.css rewritten with the tokens (all old class names kept)
-- [ ] fonts bundled by build.js
-- [ ] template: 4-tab nav with SVG icons, segments, Calculators + Glossary sections
-- [ ] ui.js: tab→group mapping, slider calculator, glossary list, tap → sheet, formula in sheet
-- [ ] glossary.js: `formula` on break-even, payout, juice/vig, combined-odds, hit-rate
-- [ ] tests updated + new tests (nav, slider, glossary); all pass
-- [ ] DESIGN.md v3 + DECISIONS.md entry; screenshots in reports/; PR opened; private preview republished (artifact slug 87167a6b-5e75-48b7-9211-6e783c6d92f5)
+- [x] fonts bundled by build.js
+- [x] template: 4-tab nav with SVG icons, segments, Calculators + Glossary sections
+- [x] ui.js: tab→group mapping, slider calculator, glossary list, tap → sheet, formula in sheet
+- [x] glossary.js: `formula` on break-even, payout, juice/vig, combined-odds, hit-rate
+- [x] tests updated + new tests (nav, slider, glossary); all pass
+- [x] DESIGN.md v3 + DECISIONS.md entry; screenshots in reports/; PR opened; private preview republished (artifact slug 87167a6b-5e75-48b7-9211-6e783c6d92f5)
+
+**Done in the 3:30am session** (69 tests pass). Extra Manager decision: the ? and % buttons moved from the bottom-right to the top-right corner of a sticky header, because at the bottom they covered odds and percentages. Still on every screen. Easy to move back if Nebula prefers.

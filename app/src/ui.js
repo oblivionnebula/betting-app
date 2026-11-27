@@ -41,14 +41,87 @@
     setImportMessage('Snapshot loaded.', false);
   }
 
-  // ---------- Tabs ----------
+  // ---------- Tabs: 4 groups, some with sub-tabs (segments) ----------
+  // Old screen names (games, props, practice, results, backtest) still work as targets.
+  var GROUPS = { learn: ['games', 'props'], calculators: null, glossary: null, progress: ['results', 'backtest'] };
+  var lastSeg = { learn: 'games', progress: 'results' };
+  function groupOf(name) {
+    if (GROUPS.hasOwnProperty(name)) return name;
+    var sec = document.getElementById('screen-' + name);
+    return sec ? sec.getAttribute('data-group') : 'learn';
+  }
   function selectTab(name) {
+    var group = groupOf(name);
+    var segs = GROUPS[group];
+    var seg = segs ? (segs.indexOf(name) >= 0 ? name : lastSeg[group]) : null;
+    if (seg) lastSeg[group] = seg;
     document.querySelectorAll('.tab').forEach(function (t) {
-      var on = t.getAttribute('data-tab') === name;
-      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+      if (t.getAttribute('data-tab') === group) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
     });
-    document.querySelectorAll('.screen').forEach(function (s) { s.hidden = s.id !== 'screen-' + name; });
+    document.querySelectorAll('.seg').forEach(function (t) {
+      if (t.getAttribute('data-tab') === seg) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.group-head').forEach(function (h) { h.hidden = h.getAttribute('data-group') !== group; });
+    document.querySelectorAll('.screen').forEach(function (sc) {
+      sc.hidden = sc.getAttribute('data-group') !== group || (seg !== null && sc.id !== 'screen-' + seg);
+    });
+    // The demo-data banner belongs to the Props screen only; everything else uses real data.
+    $('#status').hidden = seg !== 'props';
     window.scrollTo(0, 0);
+  }
+
+  // ---------- Calculators tab: odds and stake sliders ----------
+  var SLIDER_ODDS = [];
+  (function () { var o; for (o = -300; o <= -105; o += 5) SLIDER_ODDS.push(o); for (o = 100; o <= 300; o += 5) SLIDER_ODDS.push(o); })();
+  var CHEAT = [-200, -150, -120, -115, -110, 100, 120, 150, 200];
+
+  function fill(input) {
+    var pct = (input.value - input.min) / (input.max - input.min) * 100;
+    input.style.setProperty('--fill', pct + '%');
+  }
+  function updateSliders() {
+    var oi = $('#sl-odds'), si = $('#sl-stake');
+    if (!oi) return;
+    var odds = SLIDER_ODDS[+oi.value], stake = +si.value;
+    var r = BL.odds.calculate(String(odds), String(stake));
+    var o = BL.odds.formatOdds(odds), st = '$' + stake;
+    $('#ro-odds').textContent = o; $('#sl-odds-v').textContent = o; oi.setAttribute('aria-valuetext', o);
+    $('#sl-stake-v').textContent = st; si.setAttribute('aria-valuetext', st);
+    $('#ro-be').textContent = BL.odds.formatPct(r.breakEven);
+    $('#ro-pay').textContent = BL.odds.formatMoney(r.total);
+    $('#sl-sentence').textContent = r.sentence;
+    fill(oi); fill(si);
+    document.querySelectorAll('#be-table tr[data-odds]').forEach(function (tr) { tr.classList.toggle('on', +tr.getAttribute('data-odds') === odds); });
+  }
+  function initSliders() {
+    var oi = $('#sl-odds');
+    if (!oi) return;
+    oi.max = SLIDER_ODDS.length - 1; oi.value = SLIDER_ODDS.indexOf(-110);
+    $('#ro-odds-l').innerHTML = BL.render.term('odds', 'Odds');
+    $('#ro-be-l').innerHTML = BL.render.term('break-even', 'Must win');
+    $('#ro-pay-l').innerHTML = BL.render.term('payout', 'Payout');
+    $('#be-table').innerHTML = '<thead><tr><th>' + BL.render.term('odds', 'Odds') + '</th><th>' + BL.render.term('break-even', 'Must win') + '</th><th>Profit on $100</th></tr></thead><tbody>' +
+      CHEAT.map(function (x) {
+        return '<tr data-odds="' + x + '"><td class="num">' + BL.odds.formatOdds(x) + '</td><td class="num be">' + BL.odds.formatPct(BL.odds.breakEven(x)) +
+          '</td><td class="num">' + BL.odds.formatMoney(BL.odds.profit(x, 100)) + '</td></tr>';
+      }).join('') + '</tbody>';
+    updateSliders();
+  }
+
+  // ---------- Glossary tab ----------
+  function renderGlossary(query) {
+    var q = String(query || '').toLowerCase().trim();
+    var keys = Object.keys(BL.glossary.TERMS).sort(function (a, b) { return BL.glossary.TERMS[a].term.localeCompare(BL.glossary.TERMS[b].term); });
+    var shown = keys.filter(function (k) {
+      if (!q) return true;
+      var t = BL.glossary.TERMS[k];
+      return (t.term + ' ' + (t.aliases || []).join(' ') + ' ' + t.short).toLowerCase().indexOf(q) >= 0;
+    });
+    $('#gloss-list').innerHTML = shown.map(function (k) {
+      var t = BL.glossary.TERMS[k];
+      return '<li><button type="button" class="gloss-item" data-open-term="' + k + '"><b>' + BL.render.esc(t.term) + '</b><span>' + BL.render.esc(t.short) + '</span></button></li>';
+    }).join('');
+    $('#gloss-empty').hidden = shown.length > 0;
   }
 
   // ---------- Copy takeaway ----------
@@ -180,7 +253,6 @@
     if (t.matches('.term, .q')) {
       var key = t.getAttribute('data-term');
       // On touch, the first tap shows the short tooltip; tapping again (or "Tap for more") opens the sheet.
-      if (t.matches('.term') && lastPointer === 'touch' && e.detail !== 0 && tip.key !== key) { showTip(t); return; }
       hideTip();
       if ($('#sheet-backdrop').hidden) openSheet({ type: 'term', key: key }, t);
       else { sheet.history.push({ type: 'term', key: key }); renderSheet(); }
@@ -188,14 +260,14 @@
     }
     if (t.matches('[data-open-term]')) {
       var k = t.getAttribute('data-open-term');
-      var anchor = tip.anchor;
+      var anchor = t.matches('.gloss-item, .word') ? t : tip.anchor;
       hideTip();
       if ($('#sheet-backdrop').hidden) openSheet({ type: 'term', key: k }, anchor);
       else { sheet.history.push({ type: 'term', key: k }); renderSheet(); $('#sheet').focus(); }
       return;
     }
     if (t.matches('[data-open-calc]')) { sheet.history.push({ type: 'calc' }); renderSheet(); return; }
-    if (t.matches('.tab')) return selectTab(t.getAttribute('data-tab'));
+    if (t.matches('.tab, .seg')) return selectTab(t.getAttribute('data-tab'));
     if (t.matches('.expand')) {
       var open = t.getAttribute('aria-expanded') === 'true';
       t.setAttribute('aria-expanded', String(!open));
@@ -245,7 +317,11 @@
       if (e.target.matches('.term') && lastPointer !== 'touch') showTip(e.target);
       else if (!e.target.closest('#tooltip')) hideTip();
     });
-    document.addEventListener('input', function (e) { if (e.target.id === 'calc-odds' || e.target.id === 'calc-stake') updateCalc(); });
+    document.addEventListener('input', function (e) {
+      if (e.target.id === 'calc-odds' || e.target.id === 'calc-stake') updateCalc();
+      else if (e.target.id === 'sl-odds' || e.target.id === 'sl-stake') updateSliders();
+      else if (e.target.id === 'gloss-search') renderGlossary(e.target.value);
+    });
     document.addEventListener('submit', function (e) {
       if (e.target.id === 'ask-form') { e.preventDefault(); answerAsk($('#ask-input').value); }
     });
@@ -256,6 +332,9 @@
     $('#first-tip').hidden = dismissed;
     loadDemo();
     setImportMessage('', false);
+    initSliders();
+    renderGlossary('');
+    selectTab('learn');
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

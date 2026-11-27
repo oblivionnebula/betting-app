@@ -290,3 +290,14 @@ input[type="range"]:focus-visible { outline: 2px solid var(--accent-primary); ou
 .age-box .brand { padding: 0 0 8px; }
 .age-actions { display: flex; gap: 10px; margin: 16px 0 8px; flex-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.group-head { padding-top: 4px; }
+.group-head h1 { margin-bottom: 4px; }
+.screen-title { font-size: 20px; margin: 20px 0 6px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#gloss-search { margin-top: 12px; }
+/* ? and % live in the top-right corner of a sticky header so they never cover numbers. */
+.topbar { position: sticky; top: 0; z-index: 15; background: rgba(11, 14, 20, 0.96); }
+.brand { min-height: 60px; display: flex; align-items: center; padding-right: 120px; }
+.fabs { top: 8px; bottom: auto; right: max(12px, calc((100vw - 560px) / 2 + 12px)); flex-direction: row; gap: 8px; z-index: 30; }
+.fab { width: 44px; height: 44px; font-size: 16px; }
+body.sheet-open .fabs { visibility: hidden; }

@@ -202,6 +202,7 @@
     if (t.table) h += '<ul class="plain num">' + t.table.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
     if (t.example) h += '<p class="small">Example: ' + esc(t.example) + '</p>';
     h += '<h3 class="eyebrow">On this screen</h3><p>' + esc(t.screen) + '</p>';
+    if (t.formula) h += '<p class="formula-label">The math</p><code class="formula">' + esc(t.formula) + '</code>';
     h += '<p class="rule">' + esc(t.rule) + '</p>';
     h += '<p class="small muted">Video explainer coming soon</p>';
     return h;

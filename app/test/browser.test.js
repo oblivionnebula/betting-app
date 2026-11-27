@@ -33,6 +33,8 @@ async function openPage(opts) {
   await page.goto(FILE_URL);
   // Answer the 21+ check so the older tests can reach the app.
   if (!(opts && opts.keepAgeGate) && await page.locator('#age-gate').isVisible()) await page.click('#age-yes');
+  // The app opens on Learn > Games; most older tests are about the Props screen.
+  if (!(opts && opts.keepAgeGate) && !(opts && opts.stayHome)) await page.click('.seg[data-tab="props"]');
   return { page, context, errors, blocked };
 }
 
@@ -259,7 +261,7 @@ test('T6: add legs from cards and by hand, push, remove, clear; same-game warnin
   await page.click('#card-demo-m1 .add-leg');
   assert.match(await page.textContent('#card-demo-m1 .parlay-msg'), /Already in your parlay/);
   await page.click('#card-demo-m3 .add-leg');
-  await page.click('.tab[data-tab="practice"]');
+  await page.click('.tab[data-tab="calculators"]');
   assert.equal(await page.locator('#screen-practice').isVisible(), true);
   assert.match(await page.textContent('#practice-title'), /Parlay calculator — practice only, no real bets/);
   assert.equal(await page.locator('.leg').count(), 2);
@@ -319,7 +321,7 @@ for (const width of [360, 390]) {
   test('T6: Practice tab at ' + width + 'px: no horizontal scroll, 44px targets', { skip }, async () => {
     const { page, context } = await openPage({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
     for (const id of ['demo-m1', 'demo-m3', 'demo-m2']) await page.click('#card-' + id + ' .add-leg');
-    await page.click('.tab[data-tab="practice"]');
+    await page.click('.tab[data-tab="calculators"]');
     await page.click('#example-toggle');
     const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert.ok(sw[0] <= sw[1], 'scrollWidth ' + sw[0] + ' > ' + sw[1]);
@@ -343,7 +345,7 @@ test('T6: keyboard: add from a card, open Practice, add a leg, remove it, toggle
   }
   assert.ok(await tabTo('.add-leg'));
   await page.keyboard.press('Enter');
-  assert.ok(await tabTo('.tab[data-tab="practice"]'));
+  assert.ok(await tabTo('.tab[data-tab="calculators"]'));
   await page.keyboard.press('Enter');
   assert.equal(await page.locator('.leg').count(), 1);
   assert.ok(await tabTo('#leg-label'));
@@ -378,13 +380,100 @@ test('21+ check shows first, "No" keeps the app closed, "Yes" opens it', { skip 
 
 test('Games, Results and Backtest tabs show real data (weather blocked offline is handled)', { skip }, async () => {
   const { page, context, errors } = await openPage();
-  await page.click('[data-tab="games"]');
+  await page.click('.seg[data-tab="games"]');
   assert.ok(await page.locator('#games-list .game-card').count() > 5);
   await page.waitForTimeout(300);
-  await page.click('[data-tab="results"]');
+  await page.click('.tab[data-tab="progress"]');
   assert.match(await page.textContent('#results-list'), /Waiting for the final/);
-  await page.click('[data-tab="backtest"]');
+  await page.click('.seg[data-tab="backtest"]');
   assert.match(await page.textContent('#backtest-list'), /Median Gap/);
   assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Design v3: 4 tabs with icons and labels; segments switch Games/Props and Results/Backtest', { skip }, async () => {
+  const { page, context, errors } = await openPage({ stayHome: true });
+  const tabs = await page.$$eval('.tab', (els) => els.map((e) => ({ t: e.textContent.trim(), svg: !!e.querySelector('svg'), h: e.getBoundingClientRect().height })));
+  assert.deepEqual(tabs.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress']);
+  assert.ok(tabs.every((x) => x.svg && x.h >= 44));
+  assert.ok(await page.locator('#screen-games').isVisible(), 'opens on Learn > Games');
+  const active = await page.$eval('.tab[aria-current="page"]', (e) => getComputedStyle(e).color);
+  assert.equal(active, 'rgb(59, 130, 246)');
+  await page.click('.seg[data-tab="props"]');
+  assert.ok(await page.locator('#screen-props').isVisible());
+  assert.ok(await page.locator('#screen-games').isHidden());
+  await page.click('.tab[data-tab="progress"]');
+  assert.ok(await page.locator('#screen-results').isVisible());
+  await page.click('.seg[data-tab="backtest"]');
+  assert.ok(await page.locator('#screen-backtest').isVisible());
+  await page.click('.tab[data-tab="learn"]');
+  assert.ok(await page.locator('#screen-props').isVisible(), 'remembers the last sub-tab');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Design v3: sliders show odds, break-even and payout side by side in mono', { skip }, async () => {
+  const { page, context, errors } = await openPage({ stayHome: true });
+  await page.click('.tab[data-tab="calculators"]');
+  assert.equal(await page.textContent('#ro-odds'), '−110');
+  assert.equal(await page.textContent('#ro-be'), '52.4%');
+  assert.equal(await page.textContent('#ro-pay'), '$190.91');
+  // Move to +120: break-even 45.5%, $100 pays $220.
+  await page.$eval('#sl-odds', (el) => { el.value = '44'; el.dispatchEvent(new Event('input', { bubbles: true })); });
+  assert.equal(await page.textContent('#ro-odds'), '+120');
+  assert.equal(await page.textContent('#ro-be'), '45.5%');
+  assert.equal(await page.textContent('#ro-pay'), '$220.00');
+  assert.equal(await page.locator('#be-table tr.on').count(), 1);
+  const fam = await page.$eval('#ro-be', (e) => getComputedStyle(e).fontFamily);
+  assert.match(fam, /JetBrains Mono/);
+  const tnum = await page.$eval('#ro-be', (e) => getComputedStyle(e).fontVariantNumeric);
+  assert.match(tnum, /tabular-nums/);
+  // Keyboard works on the slider.
+  await page.focus('#sl-stake'); await page.keyboard.press('ArrowRight');
+  assert.equal(await page.textContent('#sl-stake-v'), '$105');
+  assert.ok(await page.locator('#screen-practice').isVisible(), 'parlay builder is on the same tab');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Design v3: Glossary lists every word, search filters, tap opens the sheet with the math', { skip }, async () => {
+  const { page, context, errors } = await openPage({ stayHome: true });
+  await page.click('.tab[data-tab="glossary"]');
+  const n = await page.locator('.gloss-item').count();
+  assert.ok(n >= 30, 'all words listed: ' + n);
+  await page.fill('#gloss-search', 'vig');
+  assert.equal(await page.locator('.gloss-item').count(), 1);
+  await page.click('.gloss-item');
+  assert.ok(await page.locator('#sheet-backdrop').isVisible());
+  assert.match(await page.textContent('#sheet-title'), /Juice/);
+  assert.match(await page.textContent('#sheet .formula'), /52\.4%/);
+  await page.keyboard.press('Escape');
+  await page.fill('#gloss-search', 'zzzz');
+  assert.ok(await page.locator('#gloss-empty').isVisible());
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Design v3: fonts are bundled and used (headings Jakarta, body Inter, numbers JetBrains Mono)', { skip }, async () => {
+  const { page, context } = await openPage({ stayHome: true });
+  await page.evaluate(() => document.fonts.ready);
+  const f = await page.evaluate(() => ({
+    h: getComputedStyle(document.querySelector('.group-head h1')).fontFamily,
+    body: getComputedStyle(document.body).fontFamily,
+    jakarta: document.fonts.check('700 20px "Plus Jakarta Sans"'),
+    inter: document.fonts.check('400 16px Inter'),
+    mono: document.fonts.check('600 16px "JetBrains Mono"'),
+    bg: getComputedStyle(document.body).backgroundColor,
+  }));
+  assert.match(f.h, /Plus Jakarta Sans/); assert.match(f.body, /^Inter|"Inter"/);
+  assert.ok(f.jakarta && f.inter && f.mono, JSON.stringify(f));
+  assert.equal(f.bg, 'rgb(11, 14, 20)');
+  await context.close();
+});
+
+test('Design v3: tapping an underlined word on a phone opens the bottom sheet', { skip }, async () => {
+  const { page, context } = await openPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
+  await page.locator('#screen-props .term').first().tap();
+  assert.ok(await page.locator('#sheet-backdrop').isVisible());
   await context.close();
 });

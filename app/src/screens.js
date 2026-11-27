@@ -13,10 +13,6 @@
       $('backtest-list').innerHTML = window.BL.results.renderBacktests(data);
       window.BL.games.startWeather(data, document);
     }
-    // The demo-data banner belongs to the Props tab only; the other tabs use real data.
-    Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (t) {
-      t.addEventListener('click', function () { $('status').hidden = !(t.getAttribute('data-tab') === 'props' || t.getAttribute('data-tab') === 'practice'); });
-    });
     var gate = $('age-gate');
     if (remember('bl-age-ok') !== 'yes') {
       gate.hidden = false; document.body.classList.add('sheet-open'); $('age-yes').focus();

@@ -29,3 +29,7 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 - Added a 21+ check on first open and a footer: "21+ only. Educational… Gambling problem? Call 1-800-GAMBLER."
 - Demo-data banner shows only on Props/Practice; the other tabs use real data.
 - Publishing: shared as a **private** preview link only. Making it public is Nebula's call (see report: 21+, state rules, data rights, BetMGM name).
+
+## 2026-11-27 ~3:30am — Design v3 "Sharp Fintech Dark" (Nebula's spec)
+- New colors, fonts (Plus Jakarta Sans / Inter / JetBrains Mono, bundled so the app still works offline) and a 4-tab nav: Learn, Calculators, Glossary, Progress.
+- Manager decisions while Nebula slept (please confirm): Learn = Games | Props; Calculators = odds/stake sliders + break-even cheat sheet + parlay builder; Progress = Results | Backtest; ? and % moved to the top-right header so they don't cover numbers.

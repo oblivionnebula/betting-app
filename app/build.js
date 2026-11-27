@@ -19,6 +19,17 @@ function read(file) { return fs.readFileSync(file, 'utf8'); }
 // Keeps "</script>" or "<!--" inside data from ending the inline script early.
 function safeInline(s) { return s.replace(/</g, '\\u003c'); }
 
+// Bundled fonts (SIL Open Font License, see fonts/OFL.txt): inlined so the app needs no internet.
+const FONTS = [
+  ['Inter', 400, 'inter-latin-400-normal.woff2'], ['Inter', 500, 'inter-latin-500-normal.woff2'], ['Inter', 600, 'inter-latin-600-normal.woff2'],
+  ['JetBrains Mono', 500, 'jetbrains-mono-latin-500-normal.woff2'], ['JetBrains Mono', 600, 'jetbrains-mono-latin-600-normal.woff2'], ['JetBrains Mono', 700, 'jetbrains-mono-latin-700-normal.woff2'],
+  ['Plus Jakarta Sans', 600, 'plus-jakarta-sans-latin-600-normal.woff2'], ['Plus Jakarta Sans', 700, 'plus-jakarta-sans-latin-700-normal.woff2'], ['Plus Jakarta Sans', 800, 'plus-jakarta-sans-latin-800-normal.woff2'],
+];
+function fontFaces() {
+  return FONTS.map(([family, weight, file]) => "@font-face{font-family:'" + family + "';font-style:normal;font-weight:" + weight +
+    ";font-display:swap;src:url(data:font/woff2;base64," + fs.readFileSync(path.join(__dirname, 'fonts', file)).toString('base64') + ") format('woff2');}").join('\n');
+}
+
 function buildHtml() {
   const demo = JSON.parse(read(DEMO)); // fails loudly if the sample is broken JSON
   const data = JSON.parse(read(DATA)); // real games/results/backtests (scripts/build_app_data.py)
@@ -30,7 +41,7 @@ function buildHtml() {
     parts.push('// ---- ' + name + ' ----\n' + code.trim());
   });
   return read(path.join(SRC, 'index.template.html'))
-    .replace('/*@@STYLES@@*/', () => read(path.join(SRC, 'styles.css')).trim())
+    .replace('/*@@STYLES@@*/', () => fontFaces() + '\n' + read(path.join(SRC, 'styles.css')).trim())
     .replace('/*@@SCRIPTS@@*/', () => parts.join('\n\n'));
 }
 
