@@ -15,24 +15,18 @@ SCORING (v1, 2026-11-27) — for the side the evidence points to (Over or Under)
 GRADES: A 85+ (CAPPED AT B while the rule is unproven), B 72-84, C 60-71, D 45-59, below 45 or no lean = PASS.
 Our tested record for picks the rule would bet (v3 backtest): 21-19 (52.5%), 40 bets — not proven."""
 import sys,csv,gzip,json,statistics as st
-snap,gid=sys.argv[1],sys.argv[2]
 games={r['game_id']:r for r in csv.DictReader(open('data/nflverse/games.csv'))}
-gm=games[gid]; date=gm['gameday']
 stats=[r for r in csv.DictReader(gzip.open('data/nflverse/stats_player_week_2026.csv.gz','rt')) if r['season_type']=='REG']
 def be(o): o=float(o); return -o/(-o+100) if o<0 else 100/(o+100)
-props=[p for p in json.load(open(snap))['props'] if p['market']=='player_reception_yds' and p['line'] is not None]
-out=[]
-for name in sorted({p['player_name'] for p in props}):
-    rows=[p for p in props if p['player_name']==name]
-    mgm=[p for p in rows if p['bookmaker']=='betmgm']
-    src=mgm[0] if mgm else sorted(rows,key=lambda p:p['line'])[len(rows)//2]
-    book='BetMGM' if mgm else f"{src['bookmaker']} (no BetMGM price)"
+def grade(name, line, over_odds, under_odds, gid, book='BetMGM', captured=None):
+    gm=games[gid]; date=gm['gameday']
+    src=dict(line=line,over_odds=over_odds,under_odds=under_odds,captured_at=captured)
     hist=sorted([r for r in stats if r['player_display_name']==name and games.get(r['game_id'],{}).get('gameday','9')<date], key=lambda r:games[r['game_id']]['gameday'])
     yds=[float(r['receiving_yards'] or 0) for r in hist][-8:]; tg=[float(r['targets'] or 0) for r in hist]
     team=hist[-1]['team'] if hist else None
     rec=dict(player=name,team=team,line=src['line'],book=book,captured=src['captured_at'])
     if len(yds)<4:
-        rec.update(grade='PASS',score=None,side=None,why=[f"Only {len(yds)} earlier games — not enough history to judge."],watch=[]); out.append(rec); continue
+        rec.update(grade='PASS',score=None,side=None,why=[f"Only {len(yds)} earlier games — not enough history to judge."],watch=[]); return rec
     typ=st.median(yds); gap=(typ-src['line'])/src['line']; side='OVER' if gap>0 else 'UNDER'
     last3=sum(tg[-3:])/3; earlier=sum(tg[:-3])/max(len(tg)-3,1) if len(tg)>3 else last3
     sp=float(gm['spread_line'] or 0); fav_by= sp if team==gm['home_team'] else -sp; total=float(gm['total_line'] or 0)
@@ -40,7 +34,7 @@ for name in sorted({p['player_name'] for p in props}):
     odds=src['over_odds'] if side=='OVER' else src['under_odds']
     why=[]; watch=[]; s=0
     if abs(gap)<0.15 or abs(typ-src['line'])<8:
-        rec.update(grade='PASS',score=None,side=None,typical=typ,why=[f"His typical game ({typ:.0f} yds) is within 15% of the line ({src['line']}) — no clear lean (needs 15% and 8+ yards)."],watch=[]); out.append(rec); continue
+        rec.update(grade='PASS',score=None,side=None,typical=typ,why=[f"His typical game ({typ:.0f} yds) is within 15% of the line ({src['line']}) — no clear lean (needs 15% and 8+ yards)."],watch=[]); return rec
     s+=min(40,25+ (abs(gap)-0.15)/0.20*15)
     why.append(f"Typical game {typ:.0f} yds vs line {src['line']} ({gap:+.0%}) over his last {len(yds)} games.")
     agree = (last3>=earlier) if side=='OVER' else (last3<=earlier)
@@ -68,10 +62,19 @@ for name in sorted({p['player_name'] for p in props}):
     if grade=='A': grade='B'; watch.append("Capped at B: the rule is still unproven (needs 100+ tested bets at 54%+ before any A).")
     rec.update(side=side,odds=odds,breakeven=round(b,3),typical=typ,gap=round(gap,3),score=s,grade=grade,why=why,watch=watch,
                tested_record="Rule-tested picks: 21-19 (52.5%) in 40 bets — promising, not proven")
-    out.append(rec)
-order={'A':0,'B':1,'C':2,'D':3,'PASS':4}; out.sort(key=lambda r:(order[r['grade']],-(r['score'] or 0)))
-json.dump(dict(game=gid,generated='2026-11-27',scoring='scripts/grade_props.py v1',picks=out),open(f"data/snapshots/{gid}-graded-receiving.json",'w'),indent=1)
-for r in out:
-    print(f"\n[{r['grade']}{'' if r['score'] is None else ' '+str(r['score'])}] {r['player']} ({r['team']}) {r['side'] or ''} {r['line']} {r.get('odds','')} — {r['book']}")
-    for w in r['why']: print('   +',w)
-    for w in r['watch']: print('   !',w)
+    return rec
+
+if __name__=='__main__':
+    snap,gid=sys.argv[1],sys.argv[2]
+    props=[p for p in json.load(open(snap))['props'] if p['market']=='player_reception_yds' and p['line'] is not None]
+    out=[]
+    for name in sorted({p['player_name'] for p in props}):
+        rows=[p for p in props if p['player_name']==name]
+        mgm=[p for p in rows if p['bookmaker']=='betmgm']
+        src=mgm[0] if mgm else sorted(rows,key=lambda p:p['line'])[len(rows)//2]
+        book='BetMGM' if mgm else f"{src['bookmaker']} (no BetMGM price)"
+        out.append(grade(name,src['line'],src['over_odds'],src['under_odds'],gid,book,src['captured_at']))
+    order={'A':0,'B':1,'C':2,'D':3,'PASS':4}; out.sort(key=lambda r:(order[r['grade']],-(r['score'] or 0)))
+    json.dump(dict(game=gid,generated='2026-11-27',scoring='scripts/grade_props.py v1',picks=out),open(f"data/snapshots/{gid}-graded-receiving.json",'w'),indent=1)
+    for r in out:
+        print(f"[{r['grade']}{'' if r['score'] is None else ' '+str(r['score'])}] {r['player']} ({r['team']}) {r['side'] or ''} {r['line']} {r.get('odds','')} — {r['book']}")
