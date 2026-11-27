@@ -36,7 +36,11 @@ Goal: looks like a carefully made sports-desk app, not an AI demo. No gradients,
 This is betting for people who know NOTHING about betting. Assume the reader doesn't know what "stake", "odds", "line", "unit" or "hit" means.
 
 - **Two help buttons on every screen**, bottom-right above the tab bar: `?` (glossary: search any word; each term opens to an everyday story, what it means in the app, and a one-line rule) and `%` (odds calculator). Every calculator field has its own `?`.
-- **Keep the real betting words** (Over 62.5, RB1, push, parlay…) so people learn the language, but **put a small `?` right next to every term, number and label**. Tapping it opens the glossary at that exact word. (Nebula, 2026-11-27 — supersedes the earlier "no jargon" idea.)
+- **Keep the real betting words** (Over 62.5, RB1, push, parlay…) so people learn the language. **Do NOT put ? icons everywhere** (Nebula, 2026-11-27 — too busy).
+- **Underlined words instead:** every betting term, number and label gets a dotted underline. **Hover** (desktop) or **tap/focus** (phone, keyboard) shows a small tooltip with a one-sentence meaning, e.g. "RB1 — The team's main running back." + "Tap for more". Tapping opens the help panel at that word. Must be a real `<button>` so keyboard users can reach it.
+- **Visible `?` only in two places:** next to **Break-even** and **Pass** (the app's two signature ideas).
+- **Corner help stays on every screen:** round `?` (Ask · Words · % calculator) and `%`.
+- **First-time tip** at the top of Best Props: "New to betting? Hover over or tap any underlined word to see what it means, or tap the ? in the corner to ask anything." with a "Got it" button that hides it.
 - **Ask box** in the help panel: people type "what is RB1?" or "what does over 62.5 mean?" and get the everyday story / in the app / one-line rule answer. v1 matches the question to the glossary (no AI service, no cost). A real AI helper is a later task (T13).
 - Plain sentences: if a sentence needs betting knowledge to understand, rewrite it or put a `?` on the word.
 - Starter glossary terms: Over/Under, Half-point line (.5), RB1/WR1/QB1, QB, RB, WR, TE, Rushing yards, Passing yards, Receptions, Worth a look, Demo data, Snapshot, Stake, Odds, Minus odds, Plus odds, Break-even, Payout, Moneyline, Spread, Total (over/under), Prop, Line, Push, Hit/miss, Hit rate, Unit, Parlay, Leg, Pass, Sportsbook, Juice (vig), Bankroll, Backtest.
