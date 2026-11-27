@@ -95,3 +95,11 @@ Use the existing team roles and repo house rules. Have the manager scope the wor
 Keep code on a review branch or draft PR under the repo’s existing workflow. Do not merge into main, deploy, publish the repo, place bets, use real money, spend EndzoneAPI credits, handle passwords, or access unrelated connected apps. Keep working with demo data if access or credentials are unavailable.
 
 At the end of the run, give me a concise update with the review link, what I can try, the tests that passed or failed, what was deferred, and any decision that genuinely needs me. Update the blueprint and job board now, then start the first ticket.
+## 8. Additions from Nebula (2026-11-27)
+
+- **Game lines board, BetMGM-style.** For each game show the moneyline, spread, and over/under at a glance, the way a sportsbook app does.
+- **"?" help everywhere.** Every number, term, and bet type gets a little question mark. Tapping it explains the idea like I'm 5: a short everyday example, what it means on this screen, and a one-line rule.
+- **Explainer videos (later).** Eventually each "?" can link to a short video for people who learn better by watching.
+- **Data to pull for each game and player:** weather, the last 5 games (including how they did against the over/under), season statistics, probabilities, and percentages.
+- **Parlay finder.** Suggest parlays that give the best payout for the amount risked, while being honest about risk: show the combined break-even, how correlated legs affect it, and that every leg must hit.
+- **Backtesting with real props.** Start backtesting football props against real historical lines. Scope is football first, eventually covering every prop and bet type.

@@ -1,28 +1,33 @@
 # Task Board
 
-Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab blueprint).
+Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab blueprint, incl. §8 additions).
 
 ## Waiting on Nebula
 - [ ] **Prototype baseline** — `betting-lab-v14.html` is not in the repo. If Nebula attaches it, preserve an untouched copy under `prototype/` and inspect it before changing the interface. Until then, build from BRIEF.md. (See DECISIONS.md.)
-- [ ] **EndzoneAPI connection check** — only when Nebula explicitly asks: exactly one `list_teams` call with `division: "AFC West"`, report the result or exact error, stop. No other EndzoneAPI calls until then.
+- [ ] **EndzoneAPI connection check** — only when Nebula explicitly asks: exactly one `list_teams` call with `division: "AFC West"`, report the result or exact error, stop. No other EndzoneAPI calls until then. Real-data backtesting (T5) and live data depend on this.
+- [ ] **First prop to backtest** — "every prop" can't be afforded at once on ~500 credits/month. Nebula to pick the first market (e.g. QB passing yards, RB rushing yards, WR receptions, game totals).
 
 ## Ready
 1. [ ] **T1 — First demo slice (BRIEF §7):** load a snapshot → see Best Props → inspect price & evidence → copy a takeaway. Simplest web stack with a working preview and tests; mobile-first; keyboard-usable. Includes:
-   - JSON snapshot schema (metadata, games, markets, evidence, analysis) documented with a working sample file
+   - JSON snapshot schema (metadata, games, markets, evidence, analysis) documented with a working sample file — design the schema so later tasks can add weather, game lines, and last-5 over/under results without breaking it
    - Demo scenarios: (a) well-supported candidate, (b) stale/missing price → **Pass**, (c) whole-number line with a historical push
    - Validated JSON paste/import; invalid import shows a specific error and keeps the last valid dashboard state
    - Break-even math tests: -110 ≈ 52.38%, +120 ≈ 45.45%; push handling explained
    - Checks: alternate book never labeled BetMGM; demo never labeled live; no projection → no made-up edge; historical hit rate never shown as win probability
+   - **"?" help bubbles** (BRIEF §8) on the Best Props card terms: line, American odds, break-even, push, Pass. Format: everyday example → what it means here → one-line rule. Build it as a reusable component every later screen uses.
    - Narrow mobile viewport + keyboard checks
    - Document the freshness (stale) rule for Nebula's review
    - Stack suggestion (planner may refine): a static site with no build step (plain HTML/CSS/JS) so Nebula can try it by downloading `index.html` from GitHub and opening it in her browser — no Terminal. Logic in plain JS modules tested with Node's built-in test runner (`node --test`).
 
 ## Backlog (after T1, in order)
-2. [ ] **T2 — Matchup & player screens** (BRIEF §6): verified kickoff, last five completed games, season context, opponent, usage; passing, RBs, QB rushing; "why this stat matters" per market.
-3. [ ] **T3 — Learn & practice** (BRIEF §6): spreads, moneylines, totals, props, American odds, break-even, pushes, line movement (line vs price moves); practice slip; four-leg educational parlay showing correlation and all-legs risk. Simulated only.
-4. [ ] **T4 — Backtesting** (BRIEF §6): explicit market, threshold, timeframe, sample size, missing games, pushes, method; only data available before the decision; uncertainty shown; reproducible.
-5. [ ] **T5 — Live research pilot** (BRIEF §6): only after Nebula verifies EndzoneAPI sign-in — one game, one market; confirm BetMGM coverage, freshness, credit cost, data rights; recommend connector-to-JSON vs server-side.
-6. [ ] **T6 — Game-day snapshots** (BRIEF §2): day-before and game-day research snapshots, after T5 decides the data path.
+2. [ ] **T2 — Game lines board (BRIEF §8):** BetMGM-style list of games with moneyline, spread, and over/under; tap a game to open its matchup. "?" on each bet type. Demo data until live data is verified.
+3. [ ] **T3 — Matchup & player screens** (BRIEF §6, §8): verified kickoff, **weather**, last five completed games **including results vs the over/under**, season stats, opponent, usage; passing, RBs, QB rushing; "why this stat matters" per market; percentages and probabilities clearly labeled (historical rate ≠ win probability).
+4. [ ] **T4 — Learn & practice** (BRIEF §6): spreads, moneylines, totals, props, American odds, break-even, pushes, line movement (line vs price moves); practice slip. Simulated only.
+5. [ ] **T5 — Backtesting** (BRIEF §6, §8): start with the one prop market Nebula picks; explicit threshold, timeframe, sample size, missing games, pushes, method; only data available before the decision; uncertainty shown; reproducible. Build and test on demo/fixture data first; real historical lines only after the EndzoneAPI check and with a credit estimate approved by Nebula. Then expand market by market toward "every prop".
+6. [ ] **T6 — Parlay finder** (BRIEF §4, §6, §8): combine candidate legs; show total payout per $ risked, combined break-even, all-legs-must-hit risk, and correlation warnings. Rank by value against price and evidence, not payout alone (the biggest payout is usually the least likely). Educational; never places bets. Includes the four-leg educational example.
+7. [ ] **T7 — Live research pilot** (BRIEF §6): only after Nebula verifies EndzoneAPI sign-in — one game, one market; confirm BetMGM coverage, weather, freshness, credit cost, data rights; recommend connector-to-JSON vs server-side.
+8. [ ] **T8 — Game-day snapshots** (BRIEF §2): day-before and game-day research snapshots, after T7 decides the data path.
+9. [ ] **T9 — Explainer videos** (BRIEF §8): let each "?" link to a short video. Later; needs Nebula's videos or a plan for making them.
 
 ## In progress
 
@@ -30,3 +35,4 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 
 ## Done
 - [x] Blueprint added to `BRIEF.md` (2026-11-27)
+- [x] Nebula's additions added as BRIEF §8 (2026-11-27)
