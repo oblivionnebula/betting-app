@@ -1,0 +1,549 @@
+{
+ "schema_version": "0.1",
+ "status": "imported",
+ "source": "EndzoneAPI get_schedule (days=14)",
+ "generated_at": "2026-11-27T10:12:00Z",
+ "notes": "REAL schedule and CONSENSUS lines (not BetMGM). Player props not pulled yet (10 credits/game; needs Nebula's approval). Verify spread sign convention against EndzoneAPI docs before displaying spreads: spread_line here is copied exactly as returned. Weather (temp/wind) was not yet posted. Consensus prices are not current BetMGM prices \u2014 label them 'Consensus' in the UI.",
+ "games": [
+  {
+   "id": "2026_12_DEN_PIT",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-11-27T20:00:00Z",
+   "away": "DEN",
+   "home": "PIT",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -4.5,
+    "total": 37.5,
+    "away_moneyline": -248,
+    "home_moneyline": 205
+   },
+   "starting_qbs": {
+    "away": "Bo Nix",
+    "home": "Mason Rudolph"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_12_BAL_HOU",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "BAL",
+   "home": "HOU",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 6.5,
+    "total": 47.5,
+    "away_moneyline": 267,
+    "home_moneyline": -332
+   },
+   "starting_qbs": {
+    "away": "Jacoby Brissett",
+    "home": "C.J. Stroud"
+   },
+   "roof": null
+  },
+  {
+   "id": "2026_12_TEN_JAX",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "TEN",
+   "home": "JAX",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 14.5,
+    "total": 49.5,
+    "away_moneyline": 770,
+    "home_moneyline": -1260
+   },
+   "starting_qbs": {
+    "away": "Cam Ward",
+    "home": "Trevor Lawrence"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_12_NO_CIN",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "NO",
+   "home": "CIN",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 10,
+    "total": 49.5,
+    "away_moneyline": 423,
+    "home_moneyline": -562
+   },
+   "starting_qbs": {
+    "away": "Tyler Shough",
+    "home": "Joe Burrow"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_12_NYG_IND",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "NYG",
+   "home": "IND",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -6,
+    "total": 41.5,
+    "away_moneyline": -287,
+    "home_moneyline": 236
+   },
+   "starting_qbs": {
+    "away": "J.J. McCarthy",
+    "home": "Anthony Richardson"
+   },
+   "roof": null
+  },
+  {
+   "id": "2026_12_NYJ_MIA",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "NYJ",
+   "home": "MIA",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -5.5,
+    "total": 39.5,
+    "away_moneyline": -246,
+    "home_moneyline": 204
+   },
+   "starting_qbs": {
+    "away": "Geno Smith",
+    "home": "Kyle McCord"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_12_ATL_MIN",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "ATL",
+   "home": "MIN",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 7,
+    "total": 41.5,
+    "away_moneyline": 253,
+    "home_moneyline": -311
+   },
+   "starting_qbs": {
+    "away": "Michael Penix Jr.",
+    "home": "Kirk Cousins"
+   },
+   "roof": "dome"
+  },
+  {
+   "id": "2026_12_NE_LAC",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-11-29T21:05:00Z",
+   "away": "NE",
+   "home": "LAC",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -2.5,
+    "total": 35.5,
+    "away_moneyline": -137,
+    "home_moneyline": 115
+   },
+   "starting_qbs": {
+    "away": "Drake Maye",
+    "home": "Justin Herbert"
+   },
+   "roof": "dome"
+  },
+  {
+   "id": "2026_12_WAS_ARI",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-11-29T21:25:00Z",
+   "away": "WAS",
+   "home": "ARI",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -6.5,
+    "total": 41.5,
+    "away_moneyline": -350,
+    "home_moneyline": 281
+   },
+   "starting_qbs": {
+    "away": "Jayden Daniels",
+    "home": "Gardner Minshew"
+   },
+   "roof": null
+  },
+  {
+   "id": "2026_12_SEA_SF",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-11-29T21:25:00Z",
+   "away": "SEA",
+   "home": "SF",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 3,
+    "total": 43.5,
+    "away_moneyline": 129,
+    "home_moneyline": -152
+   },
+   "starting_qbs": {
+    "away": "Sam Darnold",
+    "home": "Brock Purdy"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_12_LV_CLE",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-11-30T01:20:00Z",
+   "away": "LV",
+   "home": "CLE",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 4.5,
+    "total": 40.5,
+    "away_moneyline": 201,
+    "home_moneyline": -244
+   },
+   "starting_qbs": {
+    "away": "Fernando Mendoza",
+    "home": "Deshaun Watson"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_12_CAR_TB",
+   "season": 2026,
+   "week": 12,
+   "kickoff": "2026-12-01T01:15:00Z",
+   "away": "CAR",
+   "home": "TB",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 3,
+    "total": 43.5,
+    "away_moneyline": 132,
+    "home_moneyline": -157
+   },
+   "starting_qbs": {
+    "away": "Bryce Young",
+    "home": "Baker Mayfield"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_13_KC_LA",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-04T01:15:00Z",
+   "away": "KC",
+   "home": "LA",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 1.5,
+    "total": 44.5,
+    "away_moneyline": -108,
+    "home_moneyline": -109
+   },
+   "starting_qbs": {
+    "away": "Patrick Mahomes",
+    "home": "Matthew Stafford"
+   },
+   "roof": "dome"
+  },
+  {
+   "id": "2026_13_WAS_TEN",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "WAS",
+   "home": "TEN",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -4.5,
+    "total": 47.5,
+    "away_moneyline": -230,
+    "home_moneyline": 191
+   },
+   "starting_qbs": {
+    "away": "Jayden Daniels",
+    "home": "Cam Ward"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_13_JAX_CHI",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "JAX",
+   "home": "CHI",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 3,
+    "total": 49.5,
+    "away_moneyline": 130,
+    "home_moneyline": -154
+   },
+   "starting_qbs": {
+    "away": "Trevor Lawrence",
+    "home": "Caleb Williams"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_13_CIN_CLE",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "CIN",
+   "home": "CLE",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -6,
+    "total": 46.5,
+    "away_moneyline": -258,
+    "home_moneyline": 212
+   },
+   "starting_qbs": {
+    "away": "Joe Burrow",
+    "home": "Deshaun Watson"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_13_GB_NO",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "GB",
+   "home": "NO",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -4.5,
+    "total": 46.5,
+    "away_moneyline": -227,
+    "home_moneyline": 189
+   },
+   "starting_qbs": {
+    "away": "Jordan Love",
+    "home": "Tyler Shough"
+   },
+   "roof": "dome"
+  },
+  {
+   "id": "2026_13_SF_NYG",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "SF",
+   "home": "NYG",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -6.5,
+    "total": 47.5,
+    "away_moneyline": -295,
+    "home_moneyline": 241
+   },
+   "starting_qbs": {
+    "away": "Brock Purdy",
+    "home": "J.J. McCarthy"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_13_LAC_TB",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "LAC",
+   "home": "TB",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 5.5,
+    "total": 40.5,
+    "away_moneyline": 209,
+    "home_moneyline": -253
+   },
+   "starting_qbs": {
+    "away": "Justin Herbert",
+    "home": "Baker Mayfield"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_13_DET_ATL",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-06T18:00:00Z",
+   "away": "DET",
+   "home": "ATL",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -3.5,
+    "total": 49.5,
+    "away_moneyline": -191,
+    "home_moneyline": 160
+   },
+   "starting_qbs": {
+    "away": "Jared Goff",
+    "home": "Michael Penix Jr."
+   },
+   "roof": null
+  },
+  {
+   "id": "2026_13_PHI_ARI",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-06T21:05:00Z",
+   "away": "PHI",
+   "home": "ARI",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -3,
+    "total": 37.5,
+    "away_moneyline": -167,
+    "home_moneyline": 141
+   },
+   "starting_qbs": {
+    "away": "Joe Milton III",
+    "home": "Gardner Minshew"
+   },
+   "roof": null
+  },
+  {
+   "id": "2026_13_MIA_DEN",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-06T21:05:00Z",
+   "away": "MIA",
+   "home": "DEN",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 14.5,
+    "total": 39.5,
+    "away_moneyline": 710,
+    "home_moneyline": -1120
+   },
+   "starting_qbs": {
+    "away": "Kyle McCord",
+    "home": "Bo Nix"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_13_CAR_MIN",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-06T21:25:00Z",
+   "away": "CAR",
+   "home": "MIN",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 5.5,
+    "total": 43.5,
+    "away_moneyline": 201,
+    "home_moneyline": -243
+   },
+   "starting_qbs": {
+    "away": "Bryce Young",
+    "home": "Kirk Cousins"
+   },
+   "roof": "dome"
+  },
+  {
+   "id": "2026_13_BUF_NE",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-06T21:25:00Z",
+   "away": "BUF",
+   "home": "NE",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -12.5,
+    "total": 44.5,
+    "away_moneyline": -790,
+    "home_moneyline": 557
+   },
+   "starting_qbs": {
+    "away": "Josh Allen",
+    "home": "Drake Maye"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_13_HOU_PIT",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-07T01:20:00Z",
+   "away": "HOU",
+   "home": "PIT",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": -4.5,
+    "total": 41.5,
+    "away_moneyline": -224,
+    "home_moneyline": 186
+   },
+   "starting_qbs": {
+    "away": "C.J. Stroud",
+    "home": "Mason Rudolph"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_13_DAL_SEA",
+   "season": 2026,
+   "week": 13,
+   "kickoff": "2026-12-08T01:15:00Z",
+   "away": "DAL",
+   "home": "SEA",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": 6,
+    "total": 51.5,
+    "away_moneyline": 223,
+    "home_moneyline": -272
+   },
+   "starting_qbs": {
+    "away": "Dak Prescott",
+    "home": "Sam Darnold"
+   },
+   "roof": "outdoors"
+  },
+  {
+   "id": "2026_14_MIN_NE",
+   "season": 2026,
+   "week": 14,
+   "kickoff": "2026-12-11T01:15:00Z",
+   "away": "MIN",
+   "home": "NE",
+   "consensus": {
+    "spread_line_home_perspective_note": "EndzoneAPI spread_line as returned",
+    "spread_line": null,
+    "total": null,
+    "away_moneyline": null,
+    "home_moneyline": null
+   },
+   "starting_qbs": {
+    "away": null,
+    "home": null
+   },
+   "roof": "outdoors"
+  }
+ ]
+}
