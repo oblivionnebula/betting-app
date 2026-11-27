@@ -52,7 +52,7 @@ lastweek = sorted([game(r) for r in rows if r['result'] != ''], key=lambda g: g[
 
 graded = json.load(open('data/snapshots/2026_12_DEN_PIT-graded-receiving.json'))
 forward = [dict(player=p['player'], team=p['team'], side=p['side'], line=p['line'], odds=p.get('odds'), grade=p['grade'], score=p.get('score'),
-                why=p['why'], watch=p['watch'], game='Denver Broncos @ Pittsburgh Steelers', market='Receiving yards', status='waiting')
+                why=p['why'], watch=[w.replace('Outdoor game — check wind/rain before kickoff.', 'Outdoor game: the live forecast is on the Games tab and updates automatically.') for w in p['watch']], game='Denver Broncos @ Pittsburgh Steelers', market='Receiving yards', status='waiting')
            for p in graded['picks'] if p['grade'] != 'PASS']
 lookback = [
     dict(player='Matthew Golden', team='Green Bay Packers', game='Packers @ Rams (Wed)', side='OVER', line=74.5, odds=-115, grade='B', score=79, actual=39, result='Lost', note='Targets were up, but he caught only 39 yards.'),
