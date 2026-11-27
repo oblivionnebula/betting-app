@@ -11,3 +11,6 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 | 2026-11-27 | **EndzoneAPI: zero calls** by any agent. The only allowed call is one `list_teams` (`division: "AFC West"`) when Nebula explicitly asks to verify the connection — report result/error and stop. Working budget assumption: 500 credits/month. Never store keys, tokens, or credential URLs anywhere. |
 | 2026-11-27 | The automated research task from ChatGPT stays in ChatGPT. Start with manual JSON import; automated refresh decided after the data source is verified (T5). |
 | 2026-11-27 | Nebula's side stays in Claude and GitHub's web interface only — no Terminal, commands, or installs on her Mac. Every report must give her a way to try the app without running anything. |
+| 2026-11-27 | **EndzoneAPI connection verified** by Claude at Nebula's request: one `list_teams` (AFC West) call succeeded (DEN, KC, LV, LAC). Agents still make **no** EndzoneAPI calls until Nebula approves a credit estimate for a specific task. |
+| 2026-11-27 | Backtesting order: 1) RB rushing yards, 2) QB passing yards, 3) WR receptions, 4) game totals (over/under). |
+| 2026-11-27 | Look & feel: concept v1 in `DESIGN.md` — must not look AI-generated; easy to navigate. |
