@@ -8,6 +8,13 @@
 - ? and % live top-right in the sticky header (every screen).
 - Green = win / why it hits. Rose = miss / why it misses / vig and warnings.
 
+## Learning moments (Nebula, 2026-11-27)
+
+- Every teaching moment uses the `.learn` box so people know "this is learning": first-time tip, the help/glossary sheet's story · on this screen · rule, break-even and Pass explainers, the honest parlay line in the slip, "News is for learning", the "What's a prop?" box and every prop breakdown, and short teaching notes.
+- Look: off-white background `#F7F4EC`, dark text `#1A1D24`, label "🧠 Learning moment" (or "🧠 What this means") in `#2B4C9B`, 1px `#E6E0D2` border, 16px radius, 16px padding, Inter 15px/1.5, numbers JetBrains Mono. Underlined words inside it: `#2B4C9B` with a dotted underline. All pass WCAG AA (checked in app/test/learn.test.js).
+- 🧠 is the one approved emoji in the app (exception to "no emoji"). Use it only on learning moments.
+- Prop breakdowns follow Nebula's format: In plain English · The price (risk/win in $100 and $10, plus the break-even %) · Why .5? (first card only) · One-line rule. Generated from the card's real data, never invented.
+
 ---
 
 # Look & feel (concept v1, 2026-11-27)

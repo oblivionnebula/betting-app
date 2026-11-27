@@ -115,7 +115,7 @@
     h += '<div class="field"><label for="slip-stake">' + (m === 'parlay' ? 'Stake' : 'Stake on each bet') + ' ($1–$1,000, pretend money)</label>' +
       '<input id="slip-stake" type="text" inputmode="decimal" autocomplete="off" value="' + esc(store.stake) + '"></div>';
     h += '<div id="slip-out" aria-live="polite">' + slipOutHtml() + '</div>';
-    h += '<p class="warn" role="note">' + esc(S.HONEST) + '</p>';
+    h += BL.render.learnBox('<p>' + esc(S.HONEST) + '</p>', 'What this means', 'slip-honest');
     h += '<div class="slip-actions"><button type="button" id="slip-make" class="btn btn-primary">Make my ticket</button>' +
       '<button type="button" id="slip-clear" class="btn btn-secondary">Clear</button></div>' +
       '<p id="slip-msg" class="import-msg" role="status" aria-live="polite"></p>';
@@ -226,9 +226,30 @@
       : 'Downloads are blocked here. Press and hold to save the picture below (or right-click it, then Save image).') + '</p>' +
       '<img class="tk-img" alt="Picture of practice ticket ' + esc(t.no) + '" src="' + dataUrl + '">';
   }
+  function pngBlob(dataUrl) {
+    var bin = atob(dataUrl.split(',')[1]), bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: 'image/png' });
+  }
+  // Inside the Claude link, the page can ask Claude to save the file (the viewer confirms). null = not available here.
+  function claudeSave(dataUrl, t) {
+    var cl = window.claude;
+    if (!cl || typeof cl.use !== 'function') return null;
+    return Promise.resolve().then(function () { return cl.use('downloads'); }).then(function (dl) {
+      if (!dl || typeof dl.save !== 'function') throw { code: 'unavailable' };
+      return dl.save({ filename: t.no + '.png', data: pngBlob(dataUrl) });
+    });
+  }
   function saveImage(t) {
     var c = document.createElement('canvas'), dataUrl;
     try { drawTicket(c, t); dataUrl = c.toDataURL('image/png'); } catch (e) { $('#tk-msg').textContent = 'Couldn\'t make the picture in this browser. Try Copy as text.'; return; }
+    var viaClaude = claudeSave(dataUrl, t);
+    if (viaClaude) {
+      viaClaude.then(function () {
+        $('#tk-image-box').innerHTML = '<p class="small">Saved ' + esc(t.no) + '.png.</p>';
+      }, function () { showPicture(dataUrl, t, false); }); // declined, blocked or unavailable: press-and-hold picture
+      return;
+    }
     if (inFrame() || !c.toBlob || !window.URL || !URL.createObjectURL) return showPicture(dataUrl, t, false);
     c.toBlob(function (blob) {
       if (!blob) return showPicture(dataUrl, t, false);

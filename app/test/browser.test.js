@@ -34,7 +34,11 @@ async function openPage(opts) {
   // Answer the 21+ check so the older tests can reach the app.
   if (!(opts && opts.keepAgeGate) && await page.locator('#age-gate').isVisible()) await page.click('#age-yes');
   // The app opens on Learn > Games; most older tests are about the Props screen.
-  if (!(opts && opts.keepAgeGate) && !(opts && opts.stayHome)) await page.click('.seg[data-tab="props"]');
+  if (!(opts && opts.keepAgeGate) && !(opts && opts.stayHome)) {
+    await page.click('.seg[data-tab="props"]');
+    // Props now opens on real props; the older tests are about the made-up demo, so load it (unless asked not to).
+    if (!(opts && opts.realProps)) await page.click('#btn-demo');
+  }
   return { page, context, errors, blocked };
 }
 

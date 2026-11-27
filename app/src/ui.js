@@ -11,6 +11,9 @@
   function show(snapshot, builtInDemo) {
     state.snapshot = snapshot;
     state.builtInDemo = builtInDemo;
+    $('#real-props').hidden = true;
+    $('#real-props').innerHTML = '';
+    $('#btn-real').hidden = !(window.BL_DATA && window.BL_DATA.realProps);
     var cards = BL.cards.buildCards(snapshot, new Date(), { builtInDemo: builtInDemo });
     $('#status').innerHTML = BL.render.renderStatus(snapshot, { builtInDemo: builtInDemo });
     $('#cards').innerHTML = BL.render.renderCards(cards, snapshot);
@@ -21,6 +24,16 @@
     if (!r.ok) { showImportErrors(r.errors); return; } // only if the built-in demo was broken
     show(r.snapshot, true);
     setImportMessage('Demo loaded.', false);
+  }
+
+  // Default Props view: real props from the saved snapshot (window.BL_DATA.realProps), each with a learning box.
+  function showReal() {
+    state.snapshot = null;
+    $('#status').innerHTML = '';
+    $('#cards').innerHTML = '';
+    $('#real-props').innerHTML = BL.propsReal.renderRealProps(window.BL_DATA.realProps);
+    $('#real-props').hidden = false;
+    $('#btn-real').hidden = true;
   }
 
   function setImportMessage(text, isError) {
@@ -295,6 +308,7 @@
     }
     if (t.matches('.copy')) return copyFrom(t);
     if (t.id === 'btn-demo') return loadDemo();
+    if (t.id === 'btn-real') { showReal(); setImportMessage('', false); return; }
     if (t.id === 'btn-paste') {
       var box = $('#import-box'); box.hidden = !box.hidden;
       t.setAttribute('aria-expanded', String(!box.hidden));
@@ -355,7 +369,8 @@
       note.className = 'honest public-note';
       note.textContent = 'Prices aren\'t shown on the public version.';
       $('#cards').parentNode.insertBefore(note, $('#cards'));
-    } else loadDemo();
+    } else if (window.BL_DATA && window.BL_DATA.realProps) showReal();
+    else loadDemo();
     setImportMessage('', false);
     initSliders();
     renderGlossary('');

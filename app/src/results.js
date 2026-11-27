@@ -43,14 +43,14 @@
     h += '<h2 class="eyebrow">Game lines: last week</h2><article class="card"><p>Our first game-line model on last week\'s games: ' +
       term('spread', 'spread') + ' <strong class="num">' + esc(g.spread) + '</strong>, ' + term('total', 'total') + ' <strong class="num">' + esc(g.total) + '</strong>, ' +
       term('moneyline', 'moneyline') + ' <strong class="num">' + esc(g.moneyline) + '</strong>. Down <span class="num">$' + Math.abs(g.pnl) + '</span> at $100 a bet.</p>' +
-      '<p class="small">Lesson: the line already knows about injuries and starting quarterbacks. A simple model that disagrees with it is usually wrong. See Backtest.</p></article>';
+      render.learnBox('<p>Lesson: the line already knows about injuries and starting quarterbacks. A simple model that disagrees with it is usually wrong. See Backtest.</p>') + '</article>';
     return h;
   }
 
   function renderBacktests(data) {
     var h = '<p class="lede">Every rule we\'ve tested, including the ones that failed. A rule is only "proven" after ' +
       '<strong>55%+ over 200+ bets it has never seen</strong>.</p>';
-    h += '<p class="small">How to read it: ' + term('hit-rate', 'Win %') + ' has to beat ' + term('break-even', 'what the price needs') + '. ' + term('backtest', 'What is a backtest?') + '</p>';
+    h += render.learnBox('<p>How to read it: ' + term('hit-rate', 'Win %') + ' has to beat ' + term('break-even', 'what the price needs') + '. ' + term('backtest', 'What is a backtest?') + '</p>', 'What this means');
     data.backtests.forEach(function (b, i) {
       var n = b.won + b.lost, p = n ? b.won / n : 0, se = Math.sqrt(p * (1 - p) / n);
       var lo = Math.max(0, p - 1.96 * se), hi = Math.min(1, p + 1.96 * se);

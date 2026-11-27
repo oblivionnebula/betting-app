@@ -1,5 +1,5 @@
-"""Builds app/samples/app-data.json for the Games, Results and Backtest screens.
-Free sources only: nflverse games.csv, data/stadiums.json, saved graded picks and backtest results.
+"""Builds app/samples/app-data.json for the Games, Props (real), Results and Backtest screens.
+Free sources only: nflverse games.csv, data/stadiums.json, saved graded picks, saved prop snapshot and backtest results.
 Usage: python3 scripts/build_app_data.py [YYYY-MM-DD as-of date, default today]"""
 import csv, json, sys, datetime
 asof = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
@@ -54,6 +54,22 @@ graded = json.load(open('data/snapshots/2026_12_DEN_PIT-graded-receiving.json'))
 forward = [dict(player=p['player'], team=p['team'], side=p['side'], line=p['line'], odds=p.get('odds'), grade=p['grade'], score=p.get('score'),
                 why=p['why'], watch=[w.replace('Outdoor game — check wind/rain before kickoff.', 'Outdoor game: the live forecast is on the Games tab and updates automatically.') for w in p['watch']], game='Denver Broncos @ Pittsburgh Steelers', market='Receiving yards', status='waiting')
            for p in graded['picks'] if p['grade'] != 'PASS']
+# Learn > Props: a few easy real props from the saved snapshot (BetMGM rows only). Grade/why/watch only where
+# the grader scored that exact prop (it only grades receiving yards); everything else is a learning example.
+REAL_PROPS = [('Bo Nix', 'player_pass_yds'), ('Jonah Coleman', 'player_rush_yds'), ('Jaylen Waddle', 'player_reception_yds'),
+              ('Darnell Washington', 'player_reception_yds'), ('Courtland Sutton', 'player_receptions'), ('DK Metcalf', 'player_anytime_td')]
+snap = json.load(open('data/snapshots/2026-11-27-DEN_PIT-props.json'))
+def real_prop(name, market):
+    r = next(p for p in snap['props'] if p['player_name'] == name and p['market'] == market and p['bookmaker'] == 'betmgm')
+    g = next((p for p in graded['picks'] if market == 'player_reception_yds' and p['player'] == name and p['line'] == r['line'] and p['grade'] != 'PASS'), None)
+    out = dict(player=name, market=market, line=r['line'], over=r['over_odds'], under=r['under_odds'], book='BetMGM', captured=r['captured_at'])
+    if g:
+        out['graded'] = dict(side=g['side'], grade=g['grade'], score=g.get('score'), why=g['why'], tested=g.get('tested_record'),
+                             watch=[w.replace('Outdoor game — check wind/rain before kickoff.', 'Outdoor game: the live forecast is on the Games tab and updates automatically.') for w in g['watch']])
+    return out
+props_cards = [real_prop(n, m) for n, m in REAL_PROPS]
+real_props = dict(game='Broncos @ Steelers', day='Fri Nov 27', kickoff=snap['props'][0]['scheduled_start'],
+                  captured=max(p['captured'] for p in props_cards), props=props_cards)
 lookback = [
     dict(player='Matthew Golden', team='Green Bay Packers', game='Packers @ Rams (Wed)', side='OVER', line=74.5, odds=-115, grade='B', score=79, actual=39, result='Lost', note='Targets were up, but he caught only 39 yards.'),
     dict(player='Amon-Ra St. Brown', team='Detroit Lions', game='Bears @ Lions (Thu)', side='UNDER', line=86.5, odds=-115, grade='C', score=68, actual=146, result='Lost', note='The game became a 39–35 shootout. The line did move our way (86.5 → 82.5).'),
@@ -87,6 +103,6 @@ lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has ne
                  'Keep logging v3 picks every week until it reaches 200 bets.'])
 out = dict(asof=asof, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek,
            results=dict(forward=forward, lookback=lookback, gamelines_lastweek=dict(spread='3–5', total='3–4', moneyline='4–5', pnl=-498)),
-           backtests=backtests, lab=lab)
+           backtests=backtests, lab=lab, realProps=real_props)
 json.dump(out, open('app/samples/app-data.json', 'w'), indent=1)
-print('upcoming', len(upcoming), '| last week', len(lastweek), '| forward picks', len(forward))
+print('upcoming', len(upcoming), '| last week', len(lastweek), '| forward picks', len(forward), '| real props', len(props_cards))

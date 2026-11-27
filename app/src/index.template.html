@@ -43,12 +43,14 @@
   <section class="screen" id="screen-props" data-group="learn" aria-labelledby="props-title" hidden>
     <h2 class="screen-title" id="props-title">Best Props</h2>
 
-    <div id="first-tip" class="tip-card" hidden>
+    <div id="first-tip" class="learn" role="note" hidden>
+      <p class="learn-label">🧠 Learning moment</p>
       <p>New to betting? Hover over or tap any underlined word to see what it means, or tap the ? in the corner to ask anything.</p>
       <button type="button" id="tip-ok" class="btn btn-secondary">Got it</button>
     </div>
 
     <div class="data-actions">
+      <button type="button" id="btn-real" class="btn btn-secondary" hidden>Real props</button>
       <button type="button" id="btn-demo" class="btn btn-secondary">Load demo</button>
       <button type="button" id="btn-paste" class="btn btn-secondary" aria-expanded="false" aria-controls="import-box">Paste JSON</button>
     </div>
@@ -59,6 +61,7 @@
     </div>
     <p id="import-msg" class="import-msg" role="status" aria-live="polite"></p>
 
+    <div id="real-props" hidden></div>
     <div id="cards"></div>
     <p class="footnote">Educational research only. No bets are placed here.</p>
   </section>
@@ -82,7 +85,7 @@
     </div>
     <h3 class="eyebrow">Break-even cheat sheet</h3>
     <div class="card"><table class="be-table" id="be-table"></table>
-      <p class="small">Minus odds = favorite: you risk more to win $100. Plus odds = underdog: $100 wins more. The bigger the minus, the more often you must win.</p></div>
+      <div class="learn" role="note"><p class="learn-label">🧠 What this means</p><p>Minus odds = favorite: you risk more to win $100. Plus odds = underdog: $100 wins more. The bigger the minus, the more often you must win.</p></div></div>
   </section>
 
   <section class="screen" id="screen-practice" data-group="calculators" aria-labelledby="practice-title" hidden>

@@ -43,6 +43,11 @@
       ' ' + term('break-even', odds.formatPct(be), 'num be');
   }
 
+  // A learning moment (DESIGN.md, Nebula 2026-11-27): off-white box, 🧠 label. bodyHtml must already be escaped.
+  function learnBox(bodyHtml, label, cls) {
+    return '<div class="learn' + (cls ? ' ' + cls : '') + '" role="note"><p class="learn-label">\uD83E\uDDE0 ' + esc(label || 'Learning moment') + '</p>' + bodyHtml + '</div>';
+  }
+
   // Data-status bar shown at the top of every screen.
   // opts.builtInDemo: the bundled demo (frozen clock). Pasted data always uses the device clock.
   function renderStatus(snapshot, opts) {
@@ -128,12 +133,11 @@
     } else {
       h += '<p class="be-line"><span>' + term('break-even', 'Break-even') + '</span>' + helpQ('break-even') +
         ' <span class="num be-big">' + odds.formatPct(c.breakEven) + '</span></p>';
-      h += '<p>This is a price threshold. At <span class="num">' + odds.formatOdds(mk.american_odds) + '</span> the bet has to hit more than <span class="num">' +
-        odds.formatPct(c.breakEven) + '</span> of the time just to come out even. ';
-      h += c.outcomes.push
-        ? 'A push gives the stake back, so pushes count as neither a hit nor a miss.'
-        : 'This line can\'t push, so every game is a hit or a miss.';
-      h += '</p>';
+      h += learnBox('<p>This is a price threshold. At <span class="num">' + odds.formatOdds(mk.american_odds) + '</span> the bet has to hit more than <span class="num">' +
+        odds.formatPct(c.breakEven) + '</span> of the time just to come out even. ' +
+        (c.outcomes.push
+          ? 'A push gives the stake back, so pushes count as neither a hit nor a miss.'
+          : 'This line can\'t push, so every game is a hit or a miss.') + '</p>', 'What this means');
     }
     if (!c.isBetMGM) h += '<p class="warn">' + esc(sportsbook.MISSING_BETMGM) + ' This price is from ' + esc(c.bookLabel) + '.</p>';
     if (!c.price.fresh) h += '<p class="warn">' + esc(c.price.reason) + '.</p>';
@@ -200,12 +204,13 @@
     var t = glossary.TERMS[key];
     var h = '<h2 class="sheet-title" id="sheet-title">' + esc(t.term) + '</h2>';
     h += '<p class="lede">' + esc(t.short) + '</p>';
-    h += '<h3 class="eyebrow">The everyday story</h3><p>' + esc(t.story) + '</p>';
-    if (t.table) h += '<ul class="plain num">' + t.table.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
-    if (t.example) h += '<p class="small">Example: ' + esc(t.example) + '</p>';
-    h += '<h3 class="eyebrow">On this screen</h3><p>' + esc(t.screen) + '</p>';
+    var b = '<h3 class="eyebrow">The everyday story</h3><p>' + esc(t.story) + '</p>';
+    if (t.table) b += '<ul class="plain num">' + t.table.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    if (t.example) b += '<p class="small">Example: ' + esc(t.example) + '</p>';
+    b += '<h3 class="eyebrow">On this screen</h3><p>' + esc(t.screen) + '</p>';
+    b += '<p class="rule">' + esc(t.rule) + '</p>';
+    h += learnBox(b);
     if (t.formula) h += '<p class="formula-label">The math</p><code class="formula">' + esc(t.formula) + '</code>';
-    h += '<p class="rule">' + esc(t.rule) + '</p>';
     h += '<p class="small muted">Video explainer coming soon</p>';
     return h;
   }
@@ -217,7 +222,7 @@
   }
 
   return {
-    esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen,
+    esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen, learnBox: learnBox, priceHtml: priceHtml,
     renderStatus: renderStatus, renderCard: renderCard, renderCards: renderCards, renderDetail: renderDetail,
     renderHelpEntry: renderHelpEntry, renderWordsList: renderWordsList
   };

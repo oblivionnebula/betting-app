@@ -462,3 +462,23 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .chip.st-lost { background: var(--status-loss-soft); color: var(--status-loss); }
 .chip.st-push, .chip.st-pending, .chip.st-partial { background: var(--bg-elevated); color: var(--text-secondary); }
 .chip { white-space: nowrap; }
+
+/* Learning moments (Nebula, 2026-11-27): off-white box + 🧠 label on every teaching moment. Light box on the dark app on purpose. */
+.learn { --learn-bg: #F7F4EC; --learn-text: #1A1D24; --learn-accent: #2B4C9B; --learn-border: #E6E0D2;
+  background: var(--learn-bg); color: var(--learn-text); border: 1px solid var(--learn-border); border-radius: 16px; padding: 16px; margin: 12px 0;
+  font: 400 15px/1.5 var(--font-body); }
+.learn p, .learn li, .learn .small, .learn .muted, .learn h3 { color: var(--learn-text); }
+.learn p { margin: 0 0 8px; } .learn p:last-child { margin-bottom: 0; }
+.learn b, .learn strong { font-weight: 600; }
+.learn .learn-label, .learn .eyebrow { font: 600 13px/1.4 var(--font-body); letter-spacing: 0; text-transform: none; color: var(--learn-accent); margin: 0 0 6px; }
+.learn .eyebrow { margin-top: 10px; }
+.learn-title { font: 700 17px/1.3 var(--font-heading); letter-spacing: -0.02em; }
+.learn .num, .learn .be { font-family: var(--font-mono); font-variant-numeric: tabular-nums; color: var(--learn-text); }
+.learn .term { color: var(--learn-accent); border-bottom: 1.5px dotted var(--learn-accent); }
+.learn .term:hover { color: var(--learn-text); border-bottom-color: var(--learn-text); }
+.learn .rule { border-left-color: var(--learn-accent); margin: 10px 0 0; }
+.learn .btn-secondary { margin-top: 4px; }
+.prop-real .card-top { flex-wrap: wrap; gap: 6px 8px; }
+.prop-real .chip { white-space: normal; }
+.side-price { display: inline-flex; align-items: baseline; gap: 6px; }
+.real-head { font-weight: 600; margin: 8px 0 2px; }

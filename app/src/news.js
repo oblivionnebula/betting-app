@@ -120,7 +120,9 @@
     var shown = sortStories(filterStories(stories, state.filter));
     if (!stories.length) body.appendChild(el(doc, 'p', 'muted news-empty', 'No news loaded yet. Claude refreshes this during the day.'));
     shown.forEach(function (s) { body.appendChild(storyCard(doc, s, now)); });
-    var honest = el(doc, 'div', 'honest news-honest');
+    var honest = el(doc, 'div', 'learn news-honest');
+    honest.setAttribute('role', 'note');
+    honest.appendChild(el(doc, 'p', 'learn-label', '\uD83E\uDDE0 Learning moment'));
     var p = el(doc, 'p');
     p.innerHTML = 'News is for learning. It\'s already in the ' + view.term('line', 'betting lines') + ' by the time you read it.'; // fixed text, no db values
     honest.appendChild(p);
