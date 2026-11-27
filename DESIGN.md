@@ -1,3 +1,15 @@
+# DESIGN.md — v3 "Sharp Fintech Dark" (Nebula, 2026-11-27). Replaces the v2 black palette below where they differ.
+
+- Tokens: --bg-canvas #0B0E14 · --bg-surface #141923 · --bg-elevated #1C2331 · --border-subtle #232B3A · --text-primary #F3F5F8 · --text-secondary #94A3B8 · --text-muted #64748B · --accent-primary #3B82F6 (soft .14) · --status-win #10B981 (soft .12) · --status-loss #F43F5E (soft .12). Vocab words #93C5FD with a 1.5px dotted accent underline.
+- Type: Plus Jakarta Sans (headings, -0.02em) · Inter (body, 1.5) · JetBrains Mono + tabular-nums for every odds, %, $, stat and formula. Fonts bundled in app/fonts (SIL OFL), inlined by build.js.
+- Hairline 1px borders, no heavy shadows. Cards: 16px radius, 18px padding.
+- Navigation: 4 tabs with icons: Learn (Games | Props) · Calculators (sliders, break-even cheat sheet, parlay builder) · Glossary · Progress (Results | Backtest). Active #3B82F6, inactive #94A3B8.
+- Tapping a word opens the bottom sheet: definition, everyday story, on-screen meaning, the math in mono, one-line rule.
+- ? and % live top-right in the sticky header (every screen).
+- Green = win / why it hits. Rose = miss / why it misses / vig and warnings.
+
+---
+
 # Look & feel (concept v1, 2026-11-27)
 
 Design canvas (Nebula's, private): https://claude.ai/artifact/RizPmv3Pm2qJMaokywsg3t

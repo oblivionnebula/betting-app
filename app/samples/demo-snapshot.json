@@ -1,0 +1,157 @@
+{
+  "metadata": {
+    "schema_version": "1.0",
+    "status": "demo",
+    "generated_at": "2026-12-06T09:00:00-05:00",
+    "source": "Made-up demo data (example only)",
+    "notes": "DEMO: every player, team, stat and price here is invented for practice. Not real, not current."
+  },
+  "games": [
+    {
+      "id": "demo_2026_14_RIV_LAK",
+      "season": 2026,
+      "week": 14,
+      "away": "RIV",
+      "home": "LAK",
+      "away_name": "Riverton Comets (example team)",
+      "home_name": "Lakeshore Owls (example team)",
+      "kickoff": "2026-12-06T13:00:00-05:00",
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "demo_2026_14_HBR_SPR",
+      "season": 2026,
+      "week": 14,
+      "away": "HBR",
+      "home": "SPR",
+      "away_name": "Harbor City Gulls (example team)",
+      "home_name": "Springvale Elks (example team)",
+      "kickoff": "2026-12-06T16:25:00-05:00",
+      "timezone": "America/New_York"
+    }
+  ],
+  "markets": [
+    {
+      "id": "demo-m1",
+      "game_id": "demo_2026_14_RIV_LAK",
+      "player_id": "demo-wr-vale",
+      "player_name": "Jordan Vale (Example WR)",
+      "prop_type": "receiving_yards",
+      "side": "over",
+      "line": 62.5,
+      "american_odds": -115,
+      "sportsbook": "betmgm",
+      "snapshot_type": "current",
+      "captured_at": "2026-12-06T08:45:00-05:00",
+      "source_ref": "Demo example price"
+    },
+    {
+      "id": "demo-m1-other",
+      "game_id": "demo_2026_14_RIV_LAK",
+      "player_id": "demo-wr-vale",
+      "player_name": "Jordan Vale (Example WR)",
+      "prop_type": "receiving_yards",
+      "side": "over",
+      "line": 62.5,
+      "american_odds": -105,
+      "sportsbook": "Other book",
+      "snapshot_type": "current",
+      "captured_at": "2026-12-06T08:40:00-05:00",
+      "source_ref": "Demo example price"
+    },
+    {
+      "id": "demo-m2",
+      "game_id": "demo_2026_14_HBR_SPR",
+      "player_id": "demo-rb-hale",
+      "player_name": "Marcus Hale (Example RB)",
+      "prop_type": "rushing_yards",
+      "side": "over",
+      "line": 74.5,
+      "american_odds": -110,
+      "sportsbook": "betmgm",
+      "snapshot_type": "current",
+      "captured_at": "2026-12-05T15:00:00-05:00",
+      "source_ref": "Demo example price"
+    },
+    {
+      "id": "demo-m2-other",
+      "game_id": "demo_2026_14_HBR_SPR",
+      "player_id": "demo-rb-hale",
+      "player_name": "Marcus Hale (Example RB)",
+      "prop_type": "rushing_yards",
+      "side": "over",
+      "line": 74.5,
+      "american_odds": -120,
+      "sportsbook": "Other book",
+      "snapshot_type": "current",
+      "captured_at": "2026-12-06T08:30:00-05:00",
+      "source_ref": "Demo example price"
+    },
+    {
+      "id": "demo-m3",
+      "game_id": "demo_2026_14_RIV_LAK",
+      "player_id": "demo-te-banks",
+      "player_name": "Theo Banks (Example TE)",
+      "prop_type": "receptions",
+      "side": "over",
+      "line": 5,
+      "american_odds": 105,
+      "sportsbook": "betmgm",
+      "snapshot_type": "current",
+      "captured_at": "2026-12-06T08:50:00-05:00",
+      "source_ref": "Demo example price"
+    }
+  ],
+  "evidence": [
+    { "player_id": "demo-wr-vale", "game_date": "2026-11-29", "opponent": "SPR", "stat_type": "receiving_yards", "value": 71, "unit": "yards", "role_note": "Starter, 9 targets", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-wr-vale", "game_date": "2026-11-22", "opponent": "HBR", "stat_type": "receiving_yards", "value": 88, "unit": "yards", "role_note": "Starter, 10 targets", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-wr-vale", "game_date": "2026-11-15", "opponent": "MTN", "stat_type": "receiving_yards", "value": 45, "unit": "yards", "role_note": "Starter, 6 targets, tough cornerback matchup", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-wr-vale", "game_date": "2026-11-08", "opponent": "BAY", "stat_type": "receiving_yards", "value": 64, "unit": "yards", "role_note": "Starter, 8 targets", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-wr-vale", "game_date": "2026-11-01", "opponent": "LAK", "stat_type": "receiving_yards", "value": 12, "unit": "yards", "role_note": "Left early (hamstring), 14 snaps", "comparable_role": false, "source": "Demo example stats" },
+    { "player_id": "demo-wr-vale", "game_date": "2026-10-25", "opponent": "PIN", "stat_type": "receiving_yards", "value": 79, "unit": "yards", "role_note": "Starter, 9 targets", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-wr-vale", "game_date": "2026-10-18", "opponent": "MTN", "stat_type": "receiving_yards", "value": 58, "unit": "yards", "role_note": "Starter, 7 targets", "comparable_role": true, "source": "Demo example stats" },
+
+    { "player_id": "demo-rb-hale", "game_date": "2026-11-29", "opponent": "RIV", "stat_type": "rushing_yards", "value": 81, "unit": "yards", "role_note": "RB1, 18 carries", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-rb-hale", "game_date": "2026-11-22", "opponent": "BAY", "stat_type": "rushing_yards", "value": 66, "unit": "yards", "role_note": "RB1, 16 carries", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-rb-hale", "game_date": "2026-11-15", "opponent": "PIN", "stat_type": "rushing_yards", "value": 102, "unit": "yards", "role_note": "RB1, 21 carries", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-rb-hale", "game_date": "2026-11-08", "opponent": "LAK", "stat_type": "rushing_yards", "value": 77, "unit": "yards", "role_note": "RB1, 17 carries", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-rb-hale", "game_date": "2026-11-01", "opponent": "MTN", "stat_type": "rushing_yards", "value": 59, "unit": "yards", "role_note": "RB1, 14 carries, team trailed most of the game", "comparable_role": true, "source": "Demo example stats" },
+
+    { "player_id": "demo-te-banks", "game_date": "2026-11-29", "opponent": "HBR", "stat_type": "receptions", "value": 6, "unit": "catches", "role_note": "Starting TE, 8 targets", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-te-banks", "game_date": "2026-11-22", "opponent": "PIN", "stat_type": "receptions", "value": 5, "unit": "catches", "role_note": "Starting TE, 7 targets", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-te-banks", "game_date": "2026-11-15", "opponent": "BAY", "stat_type": "receptions", "value": 7, "unit": "catches", "role_note": "Starting TE, 9 targets", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-te-banks", "game_date": "2026-11-08", "opponent": "MTN", "stat_type": "receptions", "value": 0, "unit": "catches", "role_note": "Played the full game but only 2 targets", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-te-banks", "game_date": "2026-11-01", "opponent": "SPR", "stat_type": "receptions", "value": 6, "unit": "catches", "role_note": "Starting TE, 8 targets", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-te-banks", "game_date": "2026-10-25", "opponent": "RIV", "stat_type": "receptions", "value": 8, "unit": "catches", "role_note": "Starting TE, 10 targets", "comparable_role": true, "source": "Demo example stats" },
+    { "player_id": "demo-te-banks", "game_date": "2026-10-18", "opponent": "HBR", "stat_type": "receptions", "value": null, "unit": "catches", "role_note": "Stat missing from the demo source", "comparable_role": null, "source": "Demo example stats" }
+  ],
+  "analysis": [
+    {
+      "market_id": "demo-m2",
+      "rationale": "He is the clear RB1 and has topped 74.5 rushing yards in 3 of his last 5 games.",
+      "counterargument": "When his team falls behind they stop running; he had only 59 yards in the last game they trailed.",
+      "projection": null,
+      "takeaway": "I'm passing on Marcus Hale over 74.5 rushing yards for now. The BetMGM price I have is from yesterday, and I don't judge a bet on an old price."
+    },
+    {
+      "market_id": "demo-m1",
+      "rationale": "He has cleared 62.5 receiving yards in 4 of his last 6 full games, on steady 7 to 10 targets.",
+      "counterargument": "LAK has a top cornerback (assumption: he shadows Vale), and Vale's one game against a shutdown corner ended at 45 yards.",
+      "projection": {
+        "probability": 0.58,
+        "by": "Demo model (example only)",
+        "method": "Example method: average targets times yards per target, adjusted for opponent",
+        "inputs": ["Last 6 full games (targets, yards)", "Opponent pass defense rank (example)", "Expected game script: close game (assumption)"],
+        "uncertainty": "Wide: could be anywhere from about 50% to 66%. Small sample and made-up numbers."
+      },
+      "takeaway": "Jordan Vale over 62.5 receiving yards at -115 needs to hit about 53.5% of the time to break even. He's cleared it in 4 of his last 6 full games, but a tough cornerback is the real risk, so I'm watching it, not promising it."
+    },
+    {
+      "market_id": "demo-m3",
+      "rationale": "He has caught 6 or more passes in 4 of his last 6 games as the starting tight end.",
+      "counterargument": "He had 0 catches on just 2 targets against MTN, so a game plan that ignores him is a real possibility.",
+      "projection": null,
+      "takeaway": "Theo Banks over 5 catches at +105: exactly 5 is a push and I get my money back. He's had 6 or more in 4 of his last 6, but with no projection yet, this is a closer look, not a call."
+    }
+  ]
+}
