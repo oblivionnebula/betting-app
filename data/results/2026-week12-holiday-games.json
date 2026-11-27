@@ -1,0 +1,52 @@
+{
+  "schema_version": "0.1",
+  "status": "imported",
+  "source": "Web research (ESPN, Yahoo Sports, Bleacher Report, Sky Sports, team sites), gathered 2026-11-27 ~2:25am PT. Free; no EndzoneAPI credits.",
+  "notes": "Final scores verified across multiple outlets. Player stats are partial (box-score pages were incomplete); fill gaps from an official box score before grading props. Pre-game prop LINES are not included — those come from EndzoneAPI.",
+  "games": [
+    {"id":"2026_12_GB_LA","date":"2026-11-25","away":"GB","home":"LA","final":{"away":13,"home":26},
+     "players":[
+      {"name":"Jordan Love","team":"GB","pass":{"cmp":17,"att":29,"yds":198,"td":1,"int":2}},
+      {"name":"Christian Watson","team":"GB","rec":{"rec":4,"tgt":4,"yds":65,"td":1}},
+      {"name":"Matthew Golden","team":"GB","rec":{"rec":1,"tgt":5,"yds":39,"td":0}},
+      {"name":"Tucker Kraft","team":"GB","rec":{"rec":3,"tgt":5,"yds":24,"td":0}},
+      {"name":"Chris Brooks","team":"GB","rec":{"rec":4,"tgt":5,"yds":22,"td":0},"rush":{"car":1,"yds":4,"td":0}},
+      {"name":"Kaleb Johnson","team":"GB","rush":{"car":8,"yds":13,"td":0},"rec":{"rec":1,"tgt":2,"yds":19,"td":0}},
+      {"name":"Matthew Stafford","team":"LA","pass":{"cmp":16,"att":23,"yds":140,"td":0,"int":1}},
+      {"name":"Blake Corum","team":"LA","rush":{"car":32,"yds":184,"td":1},"rec":{"rec":2,"tgt":3,"yds":21,"td":0}},
+      {"name":"Kyren Williams","team":"LA","rush":{"car":12,"yds":46,"td":1},"rec":{"rec":4,"tgt":5,"yds":19,"td":0}},
+      {"name":"Konata Mumpfield","team":"LA","rec":{"rec":4,"tgt":5,"yds":69,"td":0}},
+      {"name":"Tyler Higbee","team":"LA","rec":{"rec":1,"tgt":3,"yds":14,"td":0}}
+     ],
+     "team":{"GB_rush_yds":55,"LA_rush_yds":241}},
+    {"id":"2026_12_CHI_DET","date":"2026-11-26","away":"CHI","home":"DET","final":{"away":39,"home":35},
+     "players":[
+      {"name":"Caleb Williams","team":"CHI","pass":{"cmp":30,"att":44,"yds":345,"td":2}},
+      {"name":"D'Andre Swift","team":"CHI","rush":{"car":9,"yds":65,"td":1},"rec":{"rec":7,"yds":97}},
+      {"name":"Rome Odunze","team":"CHI","rec":{"rec":6,"tgt":9,"yds":87,"td":2}},
+      {"name":"Jared Goff","team":"DET","pass":{"cmp":25,"att":36,"yds":313,"td":1,"int":1}},
+      {"name":"Jahmyr Gibbs","team":"DET","rush":{"car":21,"yds":205,"td":3}},
+      {"name":"Amon-Ra St. Brown","team":"DET","rec":{"rec":7,"yds":146}},
+      {"name":"Jameson Williams","team":"DET","rec":{"rec":6,"tgt":9,"yds":68,"td":0}}
+     ],
+     "team":{"CHI_total_yds":458,"DET_total_yds":549}},
+    {"id":"2026_12_PHI_DAL","date":"2026-11-26","away":"PHI","home":"DAL","final":{"away":39,"home":38},
+     "players":[
+      {"name":"Joe Milton","team":"PHI","pass":{"cmp":21,"att":31,"yds":331,"td":3,"int":1},"rush":{"yds":15,"td":1}},
+      {"name":"DeVonta Smith","team":"PHI","rec":{"rec":11,"tgt":14,"yds":200,"td":2}}
+     ]},
+    {"id":"2026_12_KC_BUF","date":"2026-11-26","away":"KC","home":"BUF","final":{"away":10,"home":13},
+     "conditions":"rainy, windy, chilly",
+     "players":[
+      {"name":"Josh Allen","team":"BUF","pass":{"cmp":10,"att":21,"yds":81,"td":0,"int":2}},
+      {"name":"James Cook","team":"BUF","rush":{"car":32,"yds":117,"td":1}},
+      {"name":"Khalil Shakir","team":"BUF","rec":{"rec":3,"tgt":6,"yds":33,"td":0}},
+      {"name":"DJ Moore","team":"BUF","rec":{"rec":2,"tgt":6,"yds":15,"td":0}},
+      {"name":"Dalton Kincaid","team":"BUF","rec":{"rec":2,"tgt":2,"yds":13,"td":0}},
+      {"name":"Patrick Mahomes","team":"KC","pass":{"cmp":16,"att":29,"yds":174,"td":0,"int":0},"rush":{"car":3,"yds":2,"td":0}},
+      {"name":"Emmett Johnson","team":"KC","rush":{"car":17,"yds":72,"td":1},"rec":{"rec":4,"tgt":4,"yds":24,"td":0}},
+      {"name":"Travis Kelce","team":"KC","rec":{"rec":4,"tgt":7,"yds":71,"td":0}},
+      {"name":"Noah Gray","team":"KC","rec":{"rec":3,"tgt":3,"yds":23,"td":0}}
+     ]}
+  ]
+}
