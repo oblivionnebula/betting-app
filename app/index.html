@@ -403,6 +403,83 @@ body.sheet-open .fabs { visibility: hidden; }
 .news-empty { margin: 16px 0; }
 .news-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin: 0 0 2px; background: none; border: 0;
   color: var(--accent-link); font: 600 13px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Practice slip: "+" on game lines, the Slip pill, the slip sheet (slip-ui.js). Simulated only. */
+.bet-price { display: inline-flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; justify-content: flex-end; }
+.slip-add { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid #33405A; background: var(--bg-elevated);
+  color: var(--text-primary); font: 600 22px/1 var(--font-mono); cursor: pointer; padding: 0; }
+.slip-add:hover { border-color: var(--accent-primary); }
+.slip-add.is-in { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+/* A solid band just above the tab bar (like the tab bar itself), so the pill never sits on top of numbers. */
+.slip-dock { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); z-index: 19;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(11, 14, 20, 0.96);
+  border-top: 1px solid var(--border-subtle); }
+.slip-pill { min-height: 44px; min-width: 120px; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--accent-primary);
+  background: var(--accent-primary); color: #fff; font: 700 15px var(--font-body); cursor: pointer; }
+.slip-pill:hover { background: #2F74E8; }
+.slip-toast { max-width: 528px; margin: 0; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle); font-size: 14px; color: var(--text-primary); overflow-wrap: anywhere; }
+.slip-toast.error { color: #FDA4AF; border-color: rgba(244, 63, 94, 0.4); }
+.slip-toast:empty { display: none; }
+body.has-slip main { padding-bottom: calc(var(--tabbar-h) + 150px); }
+body.sheet-open .slip-dock { visibility: hidden; }
+.slip-legs { margin: 8px 0; }
+.slip-leg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.slip-leg-row .price { margin: 0; }
+.mode-btn { flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--text-secondary);
+  font: 600 14px var(--font-body); cursor: pointer; }
+.mode-btn[aria-pressed="true"] { background: var(--bg-elevated); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--accent-primary); }
+.mode-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+#slip-stake { font-family: var(--font-mono); }
+#slip-out { overflow-wrap: anywhere; }
+.slip-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.slip-singles { list-style: none; padding: 0; margin: 8px 0; }
+.slip-singles li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
+.slip-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; }
+.slip-actions .btn { flex: 1 1 auto; }
+
+/* Practice ticket: the app's own look (surface, hairline, blue accent, mono numbers) with a PRACTICE watermark. */
+.ticket { position: relative; overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+  padding: 18px; margin: 8px 0 12px; }
+.ticket-wm { position: absolute; left: 50%; top: 50%; width: 160%; transform: translate(-50%, -50%) rotate(-24deg); text-align: center;
+  font: 800 clamp(22px, 7vw, 34px)/1.1 var(--font-heading); letter-spacing: 0.02em; color: rgba(244, 63, 94, 0.2); pointer-events: none; white-space: nowrap; }
+.ticket-brand { font: 700 12px var(--font-heading); letter-spacing: 0.08em; color: var(--accent-primary); margin: 0 0 4px; }
+.ticket-kind { font: 800 24px/1.1 var(--font-heading); letter-spacing: -0.01em; margin: 0 0 6px; }
+.ticket-meta { font-size: 13px; color: var(--text-secondary); }
+.ticket-type { font: 700 16px var(--font-heading); margin: 10px 0 4px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+.ticket-legs { list-style: none; padding: 0; margin: 0; }
+.ticket-legs li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+.tl-label { font-weight: 600; overflow-wrap: anywhere; }
+.ticket-legs .small { grid-column: 1; }
+.tl-odds { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; }
+.ticket-sum { margin: 10px 0; display: grid; gap: 6px; }
+.ticket-sum div, .tk-sum div { display: flex; justify-content: space-between; gap: 12px; }
+.ticket-sum dt, .tk-sum dt { color: var(--text-secondary); font-size: 14px; }
+.ticket-sum dd, .tk-sum dd { margin: 0; text-align: right; font-weight: 600; }
+.ticket-foot { font-size: 12px; color: var(--text-secondary); margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+.tk-img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); margin: 8px 0; -webkit-touch-callout: default; }
+.tk-text { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; background: var(--bg-canvas); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); padding: 12px; font: 13px/1.5 var(--font-mono); }
+
+/* Progress → Tickets */
+.tally-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.tally-grid div { background: var(--bg-elevated); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; }
+.tally-grid div:last-child { grid-column: 1 / -1; }
+.tally-grid dt { font-size: 12px; color: var(--text-secondary); }
+.tally-grid dd { margin: 4px 0 0; font: 600 18px var(--font-mono); font-variant-numeric: tabular-nums; }
+.tally .bar { margin: 6px 0 8px; }
+.tk-legs { list-style: none; padding: 0; margin: 8px 0; }
+.tk-legs li { padding: 10px 0; border-top: 1px solid var(--border-subtle); }
+.tk-leg-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tk-leg-label { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.tk-grade-row, .tk-confirm { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; align-items: center; }
+.tk-confirm p { width: 100%; margin: 0; }
+.tk-grade[aria-pressed="true"] { border-color: var(--accent-primary); background: var(--accent-primary-soft); }
+.tk-sum { margin: 8px 0; display: grid; gap: 4px; }
+.chip.st-won { background: var(--status-win-soft); color: var(--status-win); }
+.chip.st-lost { background: var(--status-loss-soft); color: var(--status-loss); }
+.chip.st-push, .chip.st-pending, .chip.st-partial { background: var(--bg-elevated); color: var(--text-secondary); }
+.chip { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -432,7 +509,7 @@ body.sheet-open .fabs { visibility: hidden; }
   <div class="group-head" data-group="glossary" hidden><h1>Glossary</h1><p class="lede">Every betting word in plain English. Tap one for the full story.</p></div>
   <div class="group-head" data-group="lab" hidden><h1>Lab</h1><p class="lede">Just for you: every backtest, by season, and how close we are to the goal.</p></div>
   <div class="group-head" data-group="progress" hidden><h1>Progress</h1><p class="lede">Our honest track record: every pick and every test, wins and losses.</p>
-    <div class="seg-row" role="group" aria-label="Progress"><button type="button" class="seg" data-tab="results">Results</button><button type="button" class="seg" data-tab="backtest">Backtest</button></div></div>
+    <div class="seg-row" role="group" aria-label="Progress"><button type="button" class="seg" data-tab="results">Results</button><button type="button" class="seg" data-tab="backtest">Backtest</button><button type="button" class="seg" data-tab="tickets">Tickets</button></div></div>
   <div id="status" class="status-wrap"></div>
 
   <section class="screen" id="screen-props" data-group="learn" aria-labelledby="props-title" hidden>
@@ -517,6 +594,8 @@ body.sheet-open .fabs { visibility: hidden; }
   </section>
   <section class="screen" id="screen-results" data-group="progress" aria-labelledby="results-title" hidden><h2 class="screen-title" id="results-title">Results</h2><div id="results-list"></div></section>
   <section class="screen" id="screen-backtest" data-group="progress" aria-labelledby="backtest-title" hidden><h2 class="screen-title" id="backtest-title">Backtest</h2><div id="backtest-list"></div></section>
+  <section class="screen" id="screen-tickets" data-group="progress" aria-labelledby="tickets-title" hidden><h2 class="screen-title" id="tickets-title">My practice tickets</h2>
+    <p class="small">Pretend money only. Nothing here is a real bet.</p><div id="tickets-body"></div></section>
   <section class="screen" id="screen-lab" data-group="lab" aria-labelledby="lab-title" hidden><h2 class="screen-title visually-hidden" id="lab-title">Backtest lab</h2><div id="lab-body"></div></section>
   <footer class="rg-footer"><p>Not a sportsbook. No bets, no money. For educational and entertainment use only — not betting advice. 21+. Gambling problem? Call <a href="tel:18004264537">1-800-GAMBLER</a>.</p>
     <button type="button" id="btn-disclaimer" class="link-btn">Disclaimer</button></footer>
@@ -525,6 +604,11 @@ body.sheet-open .fabs { visibility: hidden; }
 <div class="fabs">
   <button type="button" id="fab-help" class="fab" aria-label="Help: ask a question or look up a word">?</button>
   <button type="button" id="fab-calc" class="fab" aria-label="Odds calculator">%</button>
+</div>
+
+<div class="slip-dock" id="slip-dock" hidden>
+  <p id="slip-toast" class="slip-toast" role="status" aria-live="polite"></p>
+  <button type="button" id="slip-pill" class="slip-pill" aria-haspopup="dialog" hidden>Slip · <span class="num" id="slip-count">0</span></button>
 </div>
 
 <nav class="tabbar" aria-label="Main">
@@ -1426,6 +1510,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     var label = mk.player_name + ' ' + sideWord(mk.side) + ' ' + mk.line + ' ' + c.prop.label.toLowerCase();
     return '<div class="parlay-row"><button type="button" class="btn btn-secondary add-leg" data-market="' + esc(mk.id) + '"' +
       ' data-label="' + esc(label) + '" data-odds="' + mk.american_odds + '" data-game="' + esc(c.game.away + ' @ ' + c.game.home) + '"' +
+      ' data-side="' + esc(mk.side) + '" data-conflict="' + esc([mk.game_id, mk.player_id, mk.prop_type, mk.line].join('|')) + '"' +
+      ' data-kickoff="' + esc(c.game.kickoff || '') + '"' +
       ' data-note="' + esc(c.verdict === 'pass' ? 'This card is a Pass: ' + c.passReason + '.' : '') + '">Add to parlay</button>' +
       '<span class="parlay-msg" role="status" aria-live="polite"></span></div>';
   }
@@ -1665,7 +1751,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   // legs: [{ id, label, odds, game, result, note }]
   function renderLegs(legs) {
     if (!legs.length) {
-      return '<p class="empty">No legs yet. Add one below, or tap "Add to parlay" on a Best Props card.</p>';
+      return '<p class="empty">No legs yet. Add one below, tap + next to a line on Learn → Games, or tap "Add to parlay" on a Best Props card.</p>';
     }
     return '<ol class="legs">' + legs.map(function (l, i) {
       var pushed = l.result === 'push';
@@ -1745,6 +1831,306 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   };
 });
 
+// ---- slip.js ----
+// Practice slip and practice tickets: pure logic (no DOM), so tests can check every number.
+// Practice only: nothing here places a bet, touches money, or talks to a sportsbook.
+// Parlay math comes from parlay.js (not duplicated here).
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'), require('./parlay.js'));
+  else {
+    root.BL = root.BL || {};
+    root.BL.slip = factory(root.BL.odds, root.BL.parlay);
+    root.BL.slipStore = root.BL.slip.createSlip(); // the one slip shared by Games, Props and the parlay calculator
+  }
+})(this, function (odds, parlay) {
+  'use strict';
+
+  var STORE_KEY = 'fts.tickets.v1';
+  var MIN_STAKE = 1, MAX_STAKE = 1000, DEFAULT_STAKE = '10';
+  var WEEK_BUDGET = { low: 50, high: 100 };
+  var DUPLICATE = 'Already in your parlay slip.';
+  var CONFLICT = 'Those two can\'t both win.';
+  var TOO_MANY = 'A parlay here can have at most ' + parlay.MAX_LEGS + ' legs.';
+  var STAKE_ERROR = 'Stake needs to be between $1 and $1,000 (pretend money), like 10.';
+  var HONEST = 'Every extra leg stacks the house edge — parlays usually cost more over time.';
+  var WATERMARK = 'PRACTICE — NOT A REAL BET';
+  var BRAND = 'FOR THE STREETS · BETTING LAB';
+  var FOOTER = 'Not a sportsbook. No bets, no money. 21+ · 1-800-GAMBLER';
+  var AUTO = { spread: true, total: true, moneyline: true }; // graded from the final score
+  var RESULTS = { won: true, lost: true, push: true };
+
+  function fmtLine(n) { return n === 0 ? 'PK' : (n > 0 ? '+' : '−') + Math.abs(n); }
+  function gameLabel(g) { return g.away + ' @ ' + g.home; }
+  function pad(n, w) { n = String(n); while (n.length < w) n = '0' + n; return n; }
+
+  // ---- Legs ----
+  // One line from a Games card. market: spread | total | moneyline; side: AWAY | HOME | OVER | UNDER.
+  // Returns null when that line has no valid price.
+  function lineLeg(g, market, side) {
+    if (!g || !g.id) return null;
+    var o, line = null, team = null, label;
+    var isHome = side === 'HOME';
+    if (market === 'spread' || market === 'moneyline') {
+      if (side !== 'AWAY' && side !== 'HOME') return null;
+      team = isHome ? g.home : g.away;
+      if (market === 'spread') {
+        if (typeof g.spread !== 'number') return null;
+        line = isHome ? -g.spread : g.spread;
+        if (line === 0) line = 0; // no "-0"
+        o = isHome ? g.homeSpreadOdds : g.awaySpreadOdds;
+        label = team + ' ' + fmtLine(line);
+      } else {
+        o = isHome ? g.homeML : g.awayML;
+        label = team + ' ML';
+      }
+    } else if (market === 'total') {
+      if (side !== 'OVER' && side !== 'UNDER') return null;
+      if (typeof g.total !== 'number') return null;
+      line = g.total;
+      o = side === 'OVER' ? g.overOdds : g.underOdds;
+      label = (side === 'OVER' ? 'Over ' : 'Under ') + line;
+    } else return null;
+    if (!odds.isValidAmericanOdds(o)) return null;
+    return {
+      key: g.id + '|' + market + '|' + side, conflictKey: g.id + '|' + market,
+      label: label, market: market, odds: o, line: line, team: team, side: side,
+      gameId: g.id, game: gameLabel(g), kickoff: g.kickoff || null
+    };
+  }
+
+  // A prop (Best Props "Add to parlay") or a leg typed in by hand. The user grades these.
+  function propLeg(p) {
+    var o = typeof p.odds === 'number' ? p.odds : odds.parseAmericanOdds(p.odds);
+    if (!odds.isValidAmericanOdds(o)) return null;
+    return {
+      key: p.key || null, conflictKey: p.conflictKey || null,
+      label: String(p.label || 'Leg'), market: 'prop', odds: o, line: typeof p.line === 'number' ? p.line : null,
+      team: null, side: p.side || null, gameId: null, game: p.game || null, kickoff: p.kickoff || null, note: p.note || null
+    };
+  }
+
+  // Null if the leg can join the slip, otherwise a friendly message.
+  function checkAdd(legs, leg) {
+    if (legs.length >= parlay.MAX_LEGS) return TOO_MANY;
+    for (var i = 0; i < legs.length; i++) {
+      var l = legs[i];
+      if (leg.key && l.key === leg.key) return DUPLICATE;
+      if (leg.conflictKey && l.conflictKey === leg.conflictKey && l.side !== leg.side) return CONFLICT;
+    }
+    return null;
+  }
+
+  // ---- The slip (shared state; the browser keeps one in BL.slipStore) ----
+  function createSlip() {
+    var s = { legs: [], mode: 'parlay', stake: DEFAULT_STAKE, nextId: 1 };
+    var listeners = [];
+    function changed() { listeners.slice().forEach(function (fn) { try { fn(s); } catch (e) { /* keep going */ } }); }
+    s.onChange = function (fn) { listeners.push(fn); };
+    s.add = function (leg) {
+      if (!leg) return 'That line has no price, so it can\'t be added.';
+      var err = checkAdd(s.legs, leg);
+      if (err) return err;
+      leg.id = 'leg' + s.nextId++;
+      leg.result = 'pending';
+      s.legs.push(leg);
+      changed();
+      return null;
+    };
+    s.indexOf = function (id) { for (var i = 0; i < s.legs.length; i++) if (s.legs[i].id === id) return i; return -1; };
+    s.has = function (key) { return s.legs.some(function (l) { return l.key === key; }); };
+    s.remove = function (id) { var i = s.indexOf(id); if (i >= 0) { s.legs.splice(i, 1); changed(); } return i; };
+    s.togglePush = function (id) { var i = s.indexOf(id); if (i < 0) return; s.legs[i].result = s.legs[i].result === 'push' ? 'pending' : 'push'; changed(); };
+    s.clear = function () { s.legs = []; changed(); };
+    s.setMode = function (m) { s.mode = m === 'singles' ? 'singles' : 'parlay'; changed(); };
+    s.setStake = function (t) { s.stake = String(t); };
+    return s;
+  }
+
+  // ---- Slip math ----
+  function parseSlipStake(text) {
+    var n = odds.parseStake(text);
+    return n === null || n < MIN_STAKE || n > MAX_STAKE ? null : n;
+  }
+
+  // Parlay: combined odds, break-even, payout. Singles: the stake on EACH leg, profit per leg and in total.
+  // Results (a "push" marked in the calculator) are ignored: a ticket starts with every leg pending.
+  function slipResult(legs, mode, stakeText) {
+    if (!legs || !legs.length) return { ok: false, error: 'Add a leg first: tap + next to any line on Learn → Games.' };
+    var stake = parseSlipStake(stakeText);
+    if (stake === null) return { ok: false, error: STAKE_ERROR };
+    if (mode === 'parlay') {
+      if (legs.length < parlay.MIN_LEGS) return { ok: false, error: 'A parlay needs at least 2 legs. Add another, or switch to Single bets.' };
+      var r = parlay.calculateParlay(legs.map(function (l) { return { odds: l.odds, game: l.game }; }), String(stake));
+      if (!r.ok) return r;
+      return { ok: true, mode: 'parlay', stake: stake, totalStake: stake, american: r.american, breakEven: r.breakEven,
+        profit: r.profit, total: r.total, sameGame: r.sameGame };
+    }
+    var per = legs.map(function (l) {
+      var p = odds.profit(l.odds, stake);
+      return { profit: p, total: stake + p, breakEven: odds.breakEven(l.odds) };
+    });
+    var profit = per.reduce(function (a, x) { return a + x.profit; }, 0);
+    return { ok: true, mode: 'singles', stake: stake, totalStake: stake * legs.length, per: per, profit: profit,
+      total: stake * legs.length + profit, sameGame: [] };
+  }
+
+  // ---- Tickets ----
+  // FTS-2026-11-27-0042 (local date, 4 random digits).
+  function ticketNumber(date, rand) {
+    var d = date || new Date(), r = rand || Math.random;
+    return 'FTS-' + d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2) + '-' + pad(Math.floor(r() * 10000) % 10000, 4);
+  }
+
+  // taken: list of ticket numbers already used (to avoid a repeat).
+  function makeTicket(legs, mode, stakeText, now, rand, taken) {
+    var r = slipResult(legs, mode, stakeText);
+    if (!r.ok) return r;
+    now = now || new Date();
+    var no = ticketNumber(now, rand), tries = 0;
+    while (taken && taken.indexOf(no) >= 0 && tries++ < 50) no = ticketNumber(now, rand);
+    return { ok: true, ticket: {
+      v: 1, no: no, createdAt: now.toISOString(), type: r.mode, stake: r.stake,
+      american: r.mode === 'parlay' ? r.american : null, breakEven: r.mode === 'parlay' ? r.breakEven : null, payout: r.total,
+      legs: legs.map(function (l) {
+        return { label: l.label, market: l.market, odds: l.odds, line: l.line === undefined ? null : l.line, team: l.team || null, side: l.side || null,
+          gameId: l.gameId || null, game: l.game || null, kickoff: l.kickoff || null, result: 'pending' };
+      })
+    } };
+  }
+
+  function ticketStake(t) { return t.type === 'parlay' ? t.stake : t.stake * t.legs.length; }
+
+  // final: { away, home } points. 'won' | 'lost' | 'push', or null when there's no final score.
+  function gradeLeg(leg, final) {
+    if (!final || typeof final.away !== 'number' || typeof final.home !== 'number' || !AUTO[leg.market]) return null;
+    var mine = leg.side === 'HOME' ? final.home : final.away, theirs = leg.side === 'HOME' ? final.away : final.home, d;
+    if (leg.market === 'spread') d = mine - theirs + leg.line;
+    else if (leg.market === 'moneyline') d = mine - theirs;
+    else d = leg.side === 'OVER' ? final.away + final.home - leg.line : leg.line - (final.away + final.home);
+    return d > 0 ? 'won' : d < 0 ? 'lost' : 'push';
+  }
+
+  // finalFor(gameId) -> { away, home } or null. Auto-graded from the final score; props use the user's Won/Lost/Push.
+  function legResult(leg, finalFor) {
+    var g = AUTO[leg.market] && leg.gameId && finalFor ? gradeLeg(leg, finalFor(leg.gameId)) : null;
+    if (g) return g;
+    return RESULTS[leg.result] ? leg.result : 'pending';
+  }
+
+  // status: pending | partial | won | lost | push. returned: money back (null until settled). american: odds after pushes drop out.
+  function gradeTicket(t, finalFor) {
+    var results = t.legs.map(function (l) { return legResult(l, finalFor); });
+    var staked = ticketStake(t);
+    var anyGraded = results.some(function (r) { return r !== 'pending'; });
+    var out = { results: results, staked: staked, returned: null, american: t.american, status: 'pending' };
+    if (t.type === 'parlay') {
+      if (results.indexOf('lost') >= 0) { out.status = 'lost'; out.returned = 0; return out; }
+      if (results.indexOf('pending') >= 0) { out.status = anyGraded ? 'partial' : 'pending'; return out; }
+      var won = t.legs.filter(function (l, i) { return results[i] === 'won'; });
+      if (!won.length) { out.status = 'push'; out.returned = t.stake; out.american = null; return out; }
+      var dec = won.reduce(function (a, l) { return a * parlay.toDecimal(l.odds); }, 1);
+      out.status = 'won'; out.returned = t.stake * dec; out.american = won.length > 1 ? parlay.toAmerican(dec) : won[0].odds;
+      return out;
+    }
+    if (results.indexOf('pending') >= 0) { out.status = anyGraded ? 'partial' : 'pending'; return out; }
+    out.returned = t.legs.reduce(function (a, l, i) {
+      return a + (results[i] === 'won' ? t.stake + odds.profit(l.odds, t.stake) : results[i] === 'push' ? t.stake : 0);
+    }, 0);
+    var net = Math.round((out.returned - staked) * 100);
+    out.status = net > 0 ? 'won' : net < 0 ? 'lost' : 'push';
+    return out;
+  }
+
+  // Monday 00:00 (local) of the week that holds `now`.
+  function weekStart(now) {
+    var d = new Date(now.getTime());
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() - (d.getDay() + 6) % 7);
+    return d;
+  }
+
+  // Season tally, all pretend money. Staked / returned / net count settled tickets only.
+  function tally(tickets, finalFor, now) {
+    var t = { tickets: tickets.length, won: 0, lost: 0, push: 0, open: 0, staked: 0, returned: 0, net: 0, openStake: 0, weekStake: 0,
+      budget: WEEK_BUDGET };
+    var from = weekStart(now || new Date()).getTime(), to = from + 7 * 86400000;
+    tickets.forEach(function (tk) {
+      var g = gradeTicket(tk, finalFor);
+      if (g.status === 'pending' || g.status === 'partial') { t.open++; t.openStake += g.staked; }
+      else { t[g.status]++; t.staked += g.staked; t.returned += g.returned; }
+      var c = Date.parse(tk.createdAt);
+      if (c >= from && c < to) t.weekStake += g.staked;
+    });
+    t.net = t.returned - t.staked;
+    return t;
+  }
+
+  // ---- Wording shared by the screen, the picture and "Copy as text" ----
+  function whenText(iso) {
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+  function typeText(t) {
+    return t.type === 'parlay' ? 'Parlay · ' + t.legs.length + ' legs' : 'Single bets · ' + t.legs.length + (t.legs.length === 1 ? ' bet' : ' bets');
+  }
+  function stakeText(t) {
+    return t.type === 'parlay' ? parlay.formatMoney(t.stake)
+      : parlay.formatMoney(t.stake) + ' each × ' + t.legs.length + ' = ' + parlay.formatMoney(ticketStake(t));
+  }
+  function needsText(t) {
+    return t.type === 'parlay' ? odds.formatPct(t.breakEven, 2) : 'each bet its own % (above)';
+  }
+  function legOddsText(l) { return odds.formatOdds(l.odds) + ' · ' + odds.formatPct(odds.breakEven(l.odds)); }
+
+  function ticketText(t) {
+    var lines = [BRAND, 'PRACTICE TICKET — NOT A REAL BET', 'No. ' + t.no, whenText(t.createdAt), typeText(t), ''];
+    t.legs.forEach(function (l, i) {
+      lines.push((i + 1) + '. ' + l.label + (l.game ? ' (' + l.game + ')' : '') + '  ' + legOddsText(l));
+    });
+    lines.push('');
+    if (t.type === 'parlay') lines.push('Combined odds: ' + parlay.formatAmerican(t.american));
+    lines.push('Stake: ' + stakeText(t) + ' (pretend money)');
+    lines.push('Potential payout: ' + parlay.formatMoney(t.payout));
+    lines.push('Needs to win: ' + needsText(t));
+    lines.push('', WATERMARK, FOOTER);
+    return lines.join('\n');
+  }
+
+  // ---- Saved tickets (localStorage, key fts.tickets.v1). Every read/write is wrapped: the app works without it. ----
+  function isTicket(t) {
+    return !!t && typeof t === 'object' && typeof t.no === 'string' && (t.type === 'parlay' || t.type === 'singles') &&
+      typeof t.stake === 'number' && isFinite(t.stake) && t.stake > 0 && typeof t.createdAt === 'string' && Array.isArray(t.legs) && t.legs.length > 0 &&
+      t.legs.every(function (l) { return l && typeof l === 'object' && typeof l.label === 'string' && odds.isValidAmericanOdds(l.odds); }) &&
+      (t.type !== 'parlay' || (t.legs.length >= 2 && typeof t.american === 'number' && typeof t.breakEven === 'number'));
+  }
+  function loadTickets(storage) {
+    try {
+      var raw = storage ? storage.getItem(STORE_KEY) : null;
+      if (!raw) return { ok: !!storage, tickets: [] };
+      var list = JSON.parse(raw);
+      return { ok: true, tickets: Array.isArray(list) ? list.filter(isTicket) : [] };
+    } catch (e) { return { ok: false, tickets: [] }; }
+  }
+  function saveTickets(storage, list) {
+    try { if (!storage) return false; storage.setItem(STORE_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
+  }
+  function newestFirst(list) {
+    return list.slice().sort(function (a, b) { return Date.parse(b.createdAt) - Date.parse(a.createdAt); });
+  }
+
+  return {
+    STORE_KEY: STORE_KEY, MIN_STAKE: MIN_STAKE, MAX_STAKE: MAX_STAKE, DEFAULT_STAKE: DEFAULT_STAKE, WEEK_BUDGET: WEEK_BUDGET,
+    DUPLICATE: DUPLICATE, CONFLICT: CONFLICT, TOO_MANY: TOO_MANY, STAKE_ERROR: STAKE_ERROR, HONEST: HONEST,
+    WATERMARK: WATERMARK, BRAND: BRAND, FOOTER: FOOTER,
+    fmtLine: fmtLine, lineLeg: lineLeg, propLeg: propLeg, checkAdd: checkAdd, createSlip: createSlip,
+    parseSlipStake: parseSlipStake, slipResult: slipResult, ticketNumber: ticketNumber, makeTicket: makeTicket, ticketStake: ticketStake,
+    gradeLeg: gradeLeg, legResult: legResult, gradeTicket: gradeTicket, weekStart: weekStart, tally: tally,
+    whenText: whenText, typeText: typeText, stakeText: stakeText, needsText: needsText, legOddsText: legOddsText, ticketText: ticketText,
+    isTicket: isTicket, loadTickets: loadTickets, saveTickets: saveTickets, newestFirst: newestFirst
+  };
+});
+
 // ---- ui.js ----
 // Browser wiring: state, tabs, import, cards, copy, help tooltip/sheet, calculator.
 // Logic lives in the other modules; this file only connects them to the page.
@@ -1791,7 +2177,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 
   // ---------- Tabs: 4 groups, some with sub-tabs (segments) ----------
   // Old screen names (games, props, practice, results, backtest) still work as targets.
-  var GROUPS = { learn: ['games', 'props', 'news'], calculators: null, glossary: null, lab: null, progress: ['results', 'backtest'] };
+  var GROUPS = { learn: ['games', 'props', 'news'], calculators: null, glossary: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
   var lastSeg = { learn: 'games', progress: 'results' };
   function groupOf(name) {
     if (GROUPS.hasOwnProperty(name)) return name;
@@ -1897,6 +2283,9 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 
   // ---------- Bottom sheet (help, words, calculator) ----------
   var sheet = { history: [], returnFocus: null };
+  var customSheets = {}; // other files add sheet views (slip-ui.js: the slip and the practice ticket)
+  function registerSheet(type, fns) { customSheets[type] = fns; }
+  function currentView() { return $('#sheet-backdrop').hidden ? null : sheet.history[sheet.history.length - 1] || null; }
 
   function openSheet(view, fromEl) {
     var backdrop = $('#sheet-backdrop');
@@ -1915,9 +2304,11 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     else if (view.type === 'help') body = helpPanelHtml();
     else if (view.type === 'calc') body = calcHtml();
     else if (view.type === 'disclaimer') body = disclaimerHtml();
+    else if (customSheets[view.type]) body = customSheets[view.type].html(view);
     $('#sheet-back').hidden = sheet.history.length < 2;
     $('#sheet-body').innerHTML = body;
     if (view.type === 'calc') updateCalc();
+    if (customSheets[view.type] && customSheets[view.type].after) customSheets[view.type].after(view);
   }
 
   function closeSheet() {
@@ -2105,23 +2496,24 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     selectTab('learn');
   }
 
+  BL.ui = { selectTab: selectTab, openSheet: openSheet, closeSheet: closeSheet, renderSheet: renderSheet, registerSheet: registerSheet, currentView: currentView };
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
 
 // ---- practice.js ----
-// Browser wiring for the Practice tab: parlay legs, stake, results, four-leg example.
-// Practice only: legs live in memory on this page and nothing is ever placed as a bet.
+// Browser wiring for the parlay calculator (Calculators tab): legs, stake, results, four-leg example.
+// Practice only: the legs are the shared practice slip (BL.slipStore, slip.js) and nothing is ever placed as a bet.
 (function () {
   'use strict';
   var BL = window.BL;
   var $ = function (sel) { return document.querySelector(sel); };
-
-  var state = { legs: [], nextId: 1 };
+  var store = BL.slipStore;
 
   function update() {
-    $('#legs').innerHTML = BL.parlayView.renderLegs(state.legs);
-    $('#parlay-out').innerHTML = BL.parlayView.renderResult(state.legs, $('#parlay-stake').value);
-    $('#parlay-clear').hidden = state.legs.length === 0;
+    $('#legs').innerHTML = BL.parlayView.renderLegs(store.legs);
+    $('#parlay-out').innerHTML = BL.parlayView.renderResult(store.legs, $('#parlay-stake').value);
+    $('#parlay-clear').hidden = store.legs.length === 0;
   }
 
   function say(text, isError) {
@@ -2130,44 +2522,32 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     box.textContent = text;
   }
 
-  // Returns an error message, or null if the leg was added.
-  function addLeg(leg) {
-    if (state.legs.length >= BL.parlay.MAX_LEGS) return 'A parlay here can have at most ' + BL.parlay.MAX_LEGS + ' legs.';
-    if (leg.marketId && state.legs.some(function (l) { return l.marketId === leg.marketId; })) return 'Already in your parlay.';
-    leg.id = 'leg' + state.nextId++;
-    leg.result = 'pending';
-    state.legs.push(leg);
-    update();
-    return null;
-  }
-
   function addFromCard(btn) {
     var msg = btn.parentNode.querySelector('.parlay-msg');
-    var err = addLeg({
-      marketId: btn.getAttribute('data-market'),
+    var conflict = btn.getAttribute('data-conflict');
+    var err = store.add(BL.slip.propLeg({
+      key: btn.getAttribute('data-market'),
+      conflictKey: conflict ? 'prop|' + conflict : null,
+      side: btn.getAttribute('data-side') || null,
       label: btn.getAttribute('data-label'),
       odds: Number(btn.getAttribute('data-odds')),
       game: btn.getAttribute('data-game') || null,
+      kickoff: btn.getAttribute('data-kickoff') || null,
       note: btn.getAttribute('data-note') || null
-    });
-    msg.textContent = err || 'Added. ' + state.legs.length + ' leg(s) in your practice parlay (Practice tab).';
+    }));
+    msg.textContent = err || 'Added. ' + store.legs.length + ' leg(s) in your practice slip (tap Slip at the bottom).';
   }
 
   function addManual(e) {
     e.preventDefault();
     var o = BL.odds.parseAmericanOdds($('#leg-odds').value);
     if (o === null) { say(BL.odds.ODDS_ERROR, true); $('#leg-odds').focus(); return; }
-    var label = $('#leg-label').value.trim() || 'Leg ' + (state.legs.length + 1);
-    var err = addLeg({ marketId: null, label: label, odds: o, game: $('#leg-game').value.trim() || null, note: null });
+    var label = $('#leg-label').value.trim() || 'Leg ' + (store.legs.length + 1);
+    var err = store.add(BL.slip.propLeg({ label: label, odds: o, game: $('#leg-game').value.trim() || null }));
     if (err) { say(err, true); return; }
     say('Leg added.', false);
     $('#leg-label').value = ''; $('#leg-odds').value = '';
     $('#leg-label').focus();
-  }
-
-  function legIndex(id) {
-    for (var i = 0; i < state.legs.length; i++) if (state.legs[i].id === id) return i;
-    return -1;
   }
 
   function onClick(e) {
@@ -2175,17 +2555,14 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (!t) return;
     if (t.matches('.add-leg')) return addFromCard(t);
     if (t.matches('.leg-push')) {
-      var leg = state.legs[legIndex(t.getAttribute('data-leg'))];
-      leg.result = leg.result === 'push' ? 'pending' : 'push';
-      update();
-      var again = document.querySelector('.leg-push[data-leg="' + leg.id + '"]');
+      var id = t.getAttribute('data-leg');
+      store.togglePush(id);
+      var again = document.querySelector('.leg-push[data-leg="' + id + '"]');
       if (again) again.focus();
       return;
     }
     if (t.matches('.leg-remove')) {
-      var i = legIndex(t.getAttribute('data-leg'));
-      state.legs.splice(i, 1);
-      update();
+      var i = store.remove(t.getAttribute('data-leg'));
       say('Leg removed.', false);
       // Keep keyboard focus somewhere sensible after the button disappears.
       var removes = document.querySelectorAll('.leg-remove');
@@ -2193,8 +2570,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       return;
     }
     if (t.id === 'parlay-clear') {
-      state.legs = [];
-      update();
+      store.clear();
       say('All legs cleared.', false);
       $('#leg-label').focus();
       return;
@@ -2212,6 +2588,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     $('#leg-form').addEventListener('submit', addManual);
     $('#parlay-stake').addEventListener('input', update);
     $('#four-leg-example').innerHTML = BL.parlayView.renderFourLegExample();
+    store.onChange(update);
     update();
   }
 
@@ -2222,9 +2599,9 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 // Games tab: real games with spread, total and moneyline (consensus lines from free nflverse data),
 // each price with its break-even %, plus automatic live weather from Open-Meteo for outdoor stadiums.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'));
-  else { root.BL = root.BL || {}; root.BL.games = factory(root.BL.odds, root.BL.render); }
-})(this, function (odds, render) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'), require('./slip'));
+  else { root.BL = root.BL || {}; root.BL.games = factory(root.BL.odds, root.BL.render, root.BL.slip); }
+})(this, function (odds, render, slip) {
   'use strict';
   var esc = render.esc, term = render.term;
   var WEATHER_HOST = 'https://api.open-meteo.com/v1/forecast';
@@ -2233,6 +2610,13 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (o === null || o === undefined || !odds.isValidAmericanOdds(o)) return '<span class="muted">—</span>';
     return term(o < 0 ? 'minus-odds' : 'plus-odds', odds.formatOdds(o), 'num odds') + ' ' +
       term('break-even', odds.formatPct(odds.breakEven(o)), 'num be');
+  }
+  // "+" next to a line: adds it to the practice slip (slip-ui.js). Only lines with a valid price get one.
+  function addBtn(g, market, side) {
+    var leg = slip ? slip.lineLeg(g, market, side) : null;
+    if (!leg) return '';
+    return '<button type="button" class="slip-add" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
+      ' aria-label="Add ' + esc(leg.label) + ' to slip">+</button>';
   }
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? odds.formatOdds(n).replace(/\d.*$/, '') + Math.abs(n) : 'PK'; }
 
@@ -2267,8 +2651,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function spreadRows(g) {
     if (g.spread === null || g.spread === undefined) return '<p class="small muted">Spread not posted yet.</p>';
     var homeLine = -g.spread, awayLine = g.spread, l = lean(g, 'spread');
-    var h = row(l && l.side === 'AWAY', esc(g.awayName) + ' <span class="num">' + signed(awayLine) + '</span>', price(g.awaySpreadOdds)) +
-      row(l && l.side === 'HOME', esc(g.homeName) + ' <span class="num">' + signed(homeLine) + '</span>', price(g.homeSpreadOdds));
+    var h = row(l && l.side === 'AWAY', esc(g.awayName) + ' <span class="num">' + signed(awayLine) + '</span>', price(g.awaySpreadOdds) + addBtn(g, 'spread', 'AWAY')) +
+      row(l && l.side === 'HOME', esc(g.homeName) + ' <span class="num">' + signed(homeLine) + '</span>', price(g.homeSpreadOdds) + addBtn(g, 'spread', 'HOME'));
     if (!g.leans) return h;
     var pm = g.leans.projMargin, ours = (pm >= 0 ? g.homeName : g.awayName) + ' by ' + pts(pm), line = (g.spread >= 0 ? g.homeName : g.awayName) + ' by ' + pts(g.spread);
     var text = l
@@ -2279,8 +2663,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function totalRows(g) {
     if (g.total === null || g.total === undefined) return '<p class="small muted">Total not posted yet.</p>';
     var l = lean(g, 'total');
-    var h = row(l && l.side === 'OVER', 'Over <span class="num">' + g.total + '</span>', price(g.overOdds)) +
-      row(l && l.side === 'UNDER', 'Under <span class="num">' + g.total + '</span>', price(g.underOdds));
+    var h = row(l && l.side === 'OVER', 'Over <span class="num">' + g.total + '</span>', price(g.overOdds) + addBtn(g, 'total', 'OVER')) +
+      row(l && l.side === 'UNDER', 'Under <span class="num">' + g.total + '</span>', price(g.underOdds) + addBtn(g, 'total', 'UNDER'));
     if (!g.leans || g.leans.projTotal === null || g.leans.projTotal === undefined) return h;
     var pt = g.leans.projTotal;
     var text = l
@@ -2292,8 +2676,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (!g.awayML || !g.homeML) return '<p class="small muted">Moneyline not posted yet.</p>';
     var fav = g.awayML < g.homeML ? 'away' : 'home', l = lean(g, 'ml');
     function tag(side) { return side === fav ? ' <span class="small">(' + term('favorite', 'favorite') + ')</span>' : ' <span class="small">(' + term('underdog', 'underdog') + ')</span>'; }
-    var h = row(l && l.side === 'AWAY', esc(g.awayName) + tag('away'), price(g.awayML)) +
-      row(l && l.side === 'HOME', esc(g.homeName) + tag('home'), price(g.homeML));
+    var h = row(l && l.side === 'AWAY', esc(g.awayName) + tag('away'), price(g.awayML) + addBtn(g, 'moneyline', 'AWAY')) +
+      row(l && l.side === 'HOME', esc(g.homeName) + tag('home'), price(g.homeML) + addBtn(g, 'moneyline', 'HOME'));
     if (!g.leans || g.leans.modelHomeWin === null || g.leans.modelHomeWin === undefined) return h;
     var mh = g.leans.modelHomeWin, fh = g.leans.marketHomeWin;
     var text;
@@ -2665,6 +3049,22 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     });
   }
 
+  // Final scores seen so far (database or ESPN), for grading practice tickets. Only status "final" counts.
+  var finals = {};
+  function noteFinals(doc, docs) {
+    var changed = false;
+    Object.keys(docs).forEach(function (id) {
+      var d = clean(docs[id]);
+      if (!d || d.status !== 'final' || d.away_score === null || d.home_score === null) return;
+      var f = finals[id];
+      if (f && f.away === d.away_score && f.home === d.home_score) return;
+      finals[id] = { away: d.away_score, home: d.home_score };
+      changed = true;
+    });
+    if (changed) { try { doc.dispatchEvent(new Event('bl-finals')); } catch (e) { /* older browser */ } }
+  }
+  function finalScore(id) { return finals[id] ? { away: finals[id].away, home: finals[id].home } : null; }
+
   // The shared database, asked for once and shared with news.js. Null when there isn't one.
   var dbPromise;
   function getDb() {
@@ -2694,6 +3094,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       db.collection('live').onSnapshot(function (snap) {
         docs = {};
         snap.docs.forEach(function (s) { if (s.exists) docs[s.id] = s.data(); });
+        noteFinals(doc, docs);
         draw();
       }, function () { /* terminal error: keep what's shown; "May be out of date" appears by itself */ });
       setInterval(draw, 60 * 1000); // keeps "x min ago" and the out-of-date note current
@@ -2723,6 +3124,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       return fetch(ESPN_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (json) {
         var fresh = mapScoreboard(json, games, new Date().toISOString());
         Object.keys(fresh).forEach(function (id) { docs[id] = fresh[id]; }); // games missing from this answer keep their last values
+        noteFinals(doc, docs);
         failed = false; draw();
       }).catch(function () { failed = true; draw(); });
     }
@@ -2731,7 +3133,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     setInterval(draw, 60 * 1000);
   }
 
-  return { start: start, ESPN_URL: ESPN_URL, mapScoreboard: mapScoreboard, espnTeam: espnTeam, pollDelay: pollDelay, makePoller: makePoller, FAST_MS: FAST_MS, SLOW_MS: SLOW_MS, getDb: getDb, weatherSentence: weatherSentence, agoText: agoText, isStale: isStale, isBadWeather: isBadWeather, badWeatherNotes: badWeatherNotes, safeUrl: safeUrl, STALE_MIN: STALE_MIN };
+  return { start: start, finalScore: finalScore, noteFinals: noteFinals, ESPN_URL: ESPN_URL, mapScoreboard: mapScoreboard, espnTeam: espnTeam, pollDelay: pollDelay, makePoller: makePoller, FAST_MS: FAST_MS, SLOW_MS: SLOW_MS, getDb: getDb, weatherSentence: weatherSentence, agoText: agoText, isStale: isStale, isBadWeather: isBadWeather, badWeatherNotes: badWeatherNotes, safeUrl: safeUrl, STALE_MIN: STALE_MIN };
 });
 
 // ---- news.js ----
@@ -3038,6 +3440,407 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 
   return { renderResults: renderResults, renderBacktests: renderBacktests, renderLab: renderLab };
 });
+
+// ---- slip-ui.js ----
+// Browser wiring for the practice slip: "+" on game lines, the Slip pill and sheet, the practice ticket
+// (on screen, as a picture, as text) and Progress → Tickets. Logic lives in slip.js.
+// Practice only: no real bets, no money, no sportsbook. Text a user typed goes through esc(), textContent or canvas fillText.
+(function () {
+  'use strict';
+  var BL = window.BL;
+  var $ = function (sel, el) { return (el || document).querySelector(sel); };
+  var S = BL.slip, store = BL.slipStore, esc = BL.render.esc, term = BL.render.term;
+  var money = BL.parlay.formatMoney, pct = BL.odds.formatPct, fmtOdds = BL.odds.formatOdds;
+  var STATUS = { pending: 'Pending', partial: 'Partly graded', won: 'Won', lost: 'Lost', push: 'Push' };
+
+  // ---- Saved tickets: localStorage when the browser allows it, otherwise memory for this visit ----
+  var storage = null;
+  try { storage = window.localStorage; } catch (e) { storage = null; }
+  var loaded = S.loadTickets(storage);
+  var tickets = loaded.tickets, stored = loaded.ok, confirming = null;
+  function persist() { stored = S.saveTickets(storage, tickets); }
+  function findTicket(no) { for (var i = 0; i < tickets.length; i++) if (tickets[i].no === no) return tickets[i]; return null; }
+
+  // ---- Games and final scores ----
+  function allGames() { var d = window.BL_DATA || {}; return (d.upcoming || []).concat(d.lastweek || []); }
+  function gameById(id) { var g = allGames(); for (var i = 0; i < g.length; i++) if (g[i].id === id) return g[i]; return null; }
+  // Final score from the live feed (database or ESPN, status final only), else from the app's own data.
+  function finalFor(id) {
+    var f = BL.live && BL.live.finalScore ? BL.live.finalScore(id) : null;
+    if (f) return f;
+    var g = gameById(id);
+    return g && g.final && typeof g.final.away === 'number' && typeof g.final.home === 'number' ? g.final : null;
+  }
+
+  function oddsWithPct(o) {
+    return term(o < 0 ? 'minus-odds' : 'plus-odds', fmtOdds(o), 'num odds') + ' ' + term('break-even', pct(BL.odds.breakEven(o)), 'num be');
+  }
+  function plainOdds(o) { return '<span class="num">' + fmtOdds(o) + '</span> <span class="num be">' + pct(BL.odds.breakEven(o)) + '</span>'; }
+  function signedMoney(n) { var r = Math.round(n * 100) / 100; return (r > 0 ? '+' : r < 0 ? '−' : '') + money(Math.abs(r)); }
+
+  // ---- Pill + toast ----
+  var toastTimer = null;
+  // The dock (a band above the tab bar) only shows while there is a slip or a message.
+  function updateDock() { $('#slip-dock').hidden = store.legs.length === 0 && !$('#slip-toast').textContent; }
+  function toast(text, isError) {
+    var el = $('#slip-toast');
+    el.textContent = text;
+    el.classList.toggle('error', !!isError);
+    updateDock();
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.textContent = ''; updateDock(); }, 3500);
+  }
+  function updatePill() {
+    var n = store.legs.length;
+    $('#slip-pill').hidden = n === 0;
+    $('#slip-count').textContent = String(n);
+    $('#slip-pill').setAttribute('aria-label', 'Open slip: ' + n + (n === 1 ? ' leg' : ' legs'));
+    document.body.classList.toggle('has-slip', n > 0);
+    updateDock();
+  }
+  function addKey(b) { return b.getAttribute('data-slip-game') + '|' + b.getAttribute('data-slip-market') + '|' + b.getAttribute('data-slip-side'); }
+  function syncAddButtons() {
+    document.querySelectorAll('.slip-add').forEach(function (b) { b.classList.toggle('is-in', store.has(addKey(b))); });
+  }
+  function addLine(btn) {
+    var g = gameById(btn.getAttribute('data-slip-game'));
+    var leg = g ? S.lineLeg(g, btn.getAttribute('data-slip-market'), btn.getAttribute('data-slip-side')) : null;
+    var err = store.add(leg);
+    var n = store.legs.length;
+    toast(err || 'Added ' + leg.label + '. ' + n + (n === 1 ? ' leg' : ' legs') + ' in your slip.', !!err);
+  }
+
+  // ---- Slip sheet ----
+  function mode() { return store.legs.length < 2 ? 'singles' : store.mode; }
+
+  function slipOutHtml() {
+    var m = mode(), r = S.slipResult(store.legs, m, store.stake);
+    if (!r.ok) return '<p class="import-msg error">' + esc(r.error) + '</p>';
+    var h = '';
+    if (m === 'parlay') {
+      h += '<dl class="calc-results slip-results">' +
+        '<div><dt>' + term('combined-odds', 'Combined odds') + '</dt><dd class="num">' + BL.parlay.formatAmerican(r.american) + '</dd></div>' +
+        '<div><dt>Needs to win ' + BL.render.helpQ('break-even') + '</dt><dd class="num be">' + pct(r.breakEven, 2) + '</dd></div>' +
+        '<div><dt>' + term('payout', 'Payout') + '</dt><dd class="num">' + money(r.total) + '</dd></div>' +
+        '<div><dt>Profit</dt><dd class="num">' + money(r.profit) + '</dd></div></dl>';
+      h += '<p>All ' + store.legs.length + ' legs must win. Risk <span class="num">' + money(r.stake) + '</span> (pretend) to get back <span class="num">' +
+        money(r.total) + '</span>. It needs to hit more than <span class="num">' + pct(r.breakEven, 2) + '</span> of the time to break even.</p>';
+      if (r.sameGame.length) {
+        h += '<div class="warn-box" role="note"><p><b>' + term('correlation', 'Same-game legs') + '</b>: ' +
+          r.sameGame.map(function (g) { return esc(g.game) + ' (' + g.count + ' legs)'; }).join(', ') + '</p>' +
+          '<p>' + esc(BL.parlayView.CORRELATION_WARNING) + '</p></div>';
+      }
+      return h;
+    }
+    h += '<ul class="slip-singles">' + store.legs.map(function (l, i) {
+      return '<li><span>' + esc(l.label) + '</span><span class="num">+' + money(r.per[i].profit) + '</span></li>';
+    }).join('') + '</ul>';
+    h += '<dl class="calc-results slip-results">' +
+      '<div><dt>Total ' + term('stake', 'stake') + '</dt><dd class="num">' + money(r.totalStake) + '</dd></div>' +
+      '<div><dt>Profit if all win</dt><dd class="num">' + money(r.profit) + '</dd></div>' +
+      '<div><dt>' + term('payout', 'Total back') + '</dt><dd class="num">' + money(r.total) + '</dd></div></dl>';
+    h += '<p class="small">Each single is its own bet: <span class="num">' + money(r.stake) + '</span> on each, and each one only needs to beat its own % above.</p>';
+    return h;
+  }
+
+  function slipHtml() {
+    var legs = store.legs, n = legs.length, m = mode();
+    var h = '<h2 class="sheet-title" id="sheet-title">Your practice slip</h2><p class="small">Simulated. No real bets, no money, no sportsbook.</p>';
+    if (!n) return h + '<p class="empty">Your slip is empty. Tap + next to any line on Learn → Games.</p>';
+    h += '<ol class="legs slip-legs">' + legs.map(function (l) {
+      return '<li class="leg"><p class="leg-title">' + esc(l.label) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
+        '<div class="slip-leg-row"><p class="price">' + oddsWithPct(l.odds) + '</p>' +
+        '<button type="button" class="btn btn-ghost slip-remove" data-leg="' + esc(l.id) + '" aria-label="Remove ' + esc(l.label) + '">Remove</button></div></li>';
+    }).join('') + '</ol>';
+    h += '<div class="seg-row" role="group" aria-label="Bet type">' +
+      '<button type="button" class="mode-btn" data-mode="singles" aria-pressed="' + (m === 'singles') + '">Single bets</button>' +
+      '<button type="button" class="mode-btn" data-mode="parlay" aria-pressed="' + (m === 'parlay') + '"' + (n < 2 ? ' disabled' : '') + '>' + 'Parlay</button></div>';
+    if (n < 2) h += '<p class="small">A ' + term('parlay', 'parlay') + ' needs 2 or more legs.</p>';
+    h += '<div class="field"><label for="slip-stake">' + (m === 'parlay' ? 'Stake' : 'Stake on each bet') + ' ($1–$1,000, pretend money)</label>' +
+      '<input id="slip-stake" type="text" inputmode="decimal" autocomplete="off" value="' + esc(store.stake) + '"></div>';
+    h += '<div id="slip-out" aria-live="polite">' + slipOutHtml() + '</div>';
+    h += '<p class="warn" role="note">' + esc(S.HONEST) + '</p>';
+    h += '<div class="slip-actions"><button type="button" id="slip-make" class="btn btn-primary">Make my ticket</button>' +
+      '<button type="button" id="slip-clear" class="btn btn-secondary">Clear</button></div>' +
+      '<p id="slip-msg" class="import-msg" role="status" aria-live="polite"></p>';
+    return h;
+  }
+
+  // ---- The practice ticket (this app's own look; not any sportsbook's) ----
+  function ticketHtml(t) {
+    var h = '<article class="ticket" aria-label="Practice ticket ' + esc(t.no) + '">';
+    h += '<div class="ticket-wm">' + esc(S.WATERMARK) + '</div>';
+    h += '<p class="ticket-brand">' + esc(S.BRAND) + '</p><p class="ticket-kind">PRACTICE TICKET</p>';
+    h += '<p class="ticket-meta"><span class="num">No. ' + esc(t.no) + '</span><br>' + esc(S.whenText(t.createdAt)) + '</p>';
+    h += '<p class="ticket-type">' + esc(S.typeText(t)) + '</p>';
+    h += '<ol class="ticket-legs">' + t.legs.map(function (l) {
+      return '<li><span class="tl-label">' + esc(l.label) + '</span>' + (l.game ? '<span class="small">' + esc(l.game) + '</span>' : '') +
+        '<span class="tl-odds">' + plainOdds(l.odds) + '</span></li>';
+    }).join('') + '</ol>';
+    h += '<dl class="ticket-sum">' +
+      (t.type === 'parlay' ? '<div><dt>Combined odds</dt><dd class="num">' + BL.parlay.formatAmerican(t.american) + '</dd></div>' : '') +
+      '<div><dt>Stake</dt><dd class="num">' + esc(S.stakeText(t)) + '</dd></div>' +
+      '<div><dt>Potential payout</dt><dd class="num">' + money(t.payout) + '</dd></div>' +
+      '<div><dt>Needs to win</dt><dd class="num be">' + esc(S.needsText(t)) + '</dd></div></dl>';
+    h += '<p class="ticket-foot">' + esc(S.FOOTER) + '</p></article>';
+    return h;
+  }
+
+  function ticketSheetHtml(view) {
+    return '<h2 class="sheet-title" id="sheet-title">Your practice ticket</h2>' + ticketHtml(view.ticket) +
+      '<div class="slip-actions">' +
+      '<button type="button" id="tk-save" class="btn btn-primary"' + (view.saved ? ' disabled' : '') + '>' + (view.saved ? 'Saved to My tickets' : 'Save to My tickets') + '</button>' +
+      '<button type="button" id="tk-image" class="btn btn-secondary">Save image</button>' +
+      '<button type="button" id="tk-copy" class="btn btn-secondary">Copy as text</button></div>' +
+      '<p id="tk-msg" class="import-msg" role="status" aria-live="polite"></p><div id="tk-image-box"></div>';
+  }
+
+  function makeTicket() {
+    var r = S.makeTicket(store.legs, mode(), store.stake, new Date(), null, tickets.map(function (t) { return t.no; }));
+    if (!r.ok) { var m = $('#slip-msg'); m.className = 'import-msg error'; m.textContent = r.error; return; }
+    BL.ui.openSheet({ type: 'ticket', ticket: r.ticket, saved: false });
+  }
+
+  function saveTicket(view) {
+    if (view.saved) return;
+    tickets.push(view.ticket);
+    persist();
+    view.saved = true;
+    var b = $('#tk-save'); b.disabled = true; b.textContent = 'Saved to My tickets';
+    $('#tk-msg').textContent = stored ? 'Saved. Find it in Progress → Tickets.' : 'Saved for this visit (this browser won\'t let the app keep it after you close the page). Find it in Progress → Tickets.';
+    renderTickets();
+  }
+
+  // ---- Picture: drawn on a <canvas> in the app's own colours, then saved as PNG ----
+  function fit(x, s, max) {
+    if (x.measureText(s).width <= max) return s;
+    while (s.length > 1 && x.measureText(s + '…').width > max) s = s.slice(0, -1);
+    return s + '…';
+  }
+  function drawTicket(c, t) {
+    var W = 720, LEG = 84, H = 470 + t.legs.length * LEG + (t.type === 'parlay' ? 44 : 0), k = 2;
+    c.width = W * k; c.height = H * k;
+    var x = c.getContext('2d');
+    x.scale(k, k);
+    var HEAD = "'Plus Jakarta Sans', sans-serif", BODY = "'Inter', sans-serif", MONO = "'JetBrains Mono', monospace";
+    x.fillStyle = '#0B0E14'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#141923'; x.strokeStyle = '#232B3A'; x.lineWidth = 1;
+    x.beginPath();
+    if (x.roundRect) x.roundRect(20.5, 20.5, W - 41, H - 41, 16); else x.rect(20.5, 20.5, W - 41, H - 41);
+    x.fill(); x.stroke();
+    var L = 52, R = W - 52, y = 74;
+    function text(s, px, font, color, align) { x.font = font; x.fillStyle = color; x.textAlign = align || 'left'; x.fillText(s, px, y); }
+    function rule() { x.fillStyle = '#232B3A'; x.fillRect(L, y, R - L, 1); }
+    text(S.BRAND, L, '700 17px ' + HEAD, '#3B82F6'); y += 44;
+    text('PRACTICE TICKET', L, '800 34px ' + HEAD, '#F3F5F8'); y += 34;
+    text('No. ' + t.no, L, '600 16px ' + MONO, '#94A3B8'); y += 26;
+    text(S.whenText(t.createdAt), L, '400 16px ' + BODY, '#94A3B8'); y += 24;
+    rule(); y += 36;
+    text(S.typeText(t), L, '700 20px ' + HEAD, '#F3F5F8'); y += 18;
+    t.legs.forEach(function (l) {
+      y += 32;
+      var o = fmtOdds(l.odds), p = pct(BL.odds.breakEven(l.odds));
+      x.font = '600 18px ' + MONO; var ow = x.measureText(o + '  ' + p).width;
+      x.font = '600 20px ' + BODY; text(fit(x, l.label, R - L - ow - 24), L, '600 20px ' + BODY, '#F3F5F8');
+      text(p, R, '600 18px ' + MONO, '#93C5FD', 'right');
+      x.font = '600 18px ' + MONO; text(o, R - x.measureText('  ' + p).width, '600 18px ' + MONO, '#F3F5F8', 'right');
+      y += 26;
+      x.font = '400 15px ' + BODY; text(fit(x, l.game || '', R - L), L, '400 15px ' + BODY, '#94A3B8');
+      y += 26; rule();
+    });
+    y += 40;
+    function row(label, val, color) { text(label, L, '500 17px ' + BODY, '#94A3B8'); text(val, R, '600 18px ' + MONO, color || '#F3F5F8', 'right'); y += 38; }
+    if (t.type === 'parlay') row('Combined odds', BL.parlay.formatAmerican(t.american));
+    row('Stake (pretend)', S.stakeText(t));
+    row('Potential payout', money(t.payout));
+    row('Needs to win', S.needsText(t), '#93C5FD');
+    y += 6; rule(); y += 30;
+    text(S.FOOTER, L, '400 14px ' + BODY, '#94A3B8');
+    // Watermark across the whole ticket.
+    x.save();
+    x.translate(W / 2, H / 2); x.rotate(-Math.atan2(H - 80, W - 80) * 0.75);
+    x.font = '800 46px ' + HEAD; x.fillStyle = 'rgba(244, 63, 94, 0.22)'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.fillText(S.WATERMARK, 0, 0);
+    x.restore();
+  }
+  function inFrame() { try { return window.self !== window.top; } catch (e) { return true; } }
+  function showPicture(dataUrl, t, downloaded) {
+    $('#tk-image-box').innerHTML = '<p class="small">' + (downloaded
+      ? 'Downloaded ' + esc(t.no) + '.png. Nothing saved? Press and hold to save the picture below (or right-click it).'
+      : 'Downloads are blocked here. Press and hold to save the picture below (or right-click it, then Save image).') + '</p>' +
+      '<img class="tk-img" alt="Picture of practice ticket ' + esc(t.no) + '" src="' + dataUrl + '">';
+  }
+  function saveImage(t) {
+    var c = document.createElement('canvas'), dataUrl;
+    try { drawTicket(c, t); dataUrl = c.toDataURL('image/png'); } catch (e) { $('#tk-msg').textContent = 'Couldn\'t make the picture in this browser. Try Copy as text.'; return; }
+    if (inFrame() || !c.toBlob || !window.URL || !URL.createObjectURL) return showPicture(dataUrl, t, false);
+    c.toBlob(function (blob) {
+      if (!blob) return showPicture(dataUrl, t, false);
+      try {
+        var url = URL.createObjectURL(blob), a = document.createElement('a');
+        a.href = url; a.download = t.no + '.png'; a.hidden = true;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 30000);
+        showPicture(dataUrl, t, true);
+      } catch (e) { showPicture(dataUrl, t, false); }
+    }, 'image/png');
+  }
+
+  function copyText(text, msg) {
+    function done() { msg.textContent = 'Copied. Paste it anywhere.'; }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) return done();
+      // Last resort: show the text so it can be copied by hand.
+      msg.textContent = 'Couldn\'t copy here. Select the text below and copy it.';
+      var pre = document.createElement('pre'); pre.className = 'tk-text'; pre.textContent = text;
+      $('#tk-image-box').textContent = ''; $('#tk-image-box').appendChild(pre);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+
+  // ---- Progress → Tickets ----
+  function regrade() {
+    var changed = false;
+    tickets.forEach(function (t) {
+      t.legs.forEach(function (l) {
+        var r = l.gameId ? S.gradeLeg(l, finalFor(l.gameId)) : null;
+        if (r && l.result !== r) { l.result = r; changed = true; }
+      });
+    });
+    if (changed) persist();
+  }
+
+  function tallyHtml(a) {
+    var h = '<section class="card tally" aria-labelledby="tally-title"><h3 class="eyebrow" id="tally-title">Season tally · pretend money</h3>';
+    h += '<dl class="tally-grid">' +
+      '<div><dt>Tickets</dt><dd class="num">' + a.tickets + '</dd></div>' +
+      '<div><dt>Record (won–lost–' + term('push', 'push') + ')</dt><dd class="num">' + a.won + '–' + a.lost + '–' + a.push + '</dd></div>' +
+      '<div><dt>' + term('stake', 'Staked') + '</dt><dd class="num">' + money(a.staked) + '</dd></div>' +
+      '<div><dt>Returned</dt><dd class="num">' + money(a.returned) + '</dd></div>' +
+      '<div><dt>Net (pretend)</dt><dd class="num ' + (a.net > 0.004 ? 'hit' : a.net < -0.004 ? 'miss' : '') + '">' + signedMoney(a.net) + '</dd></div></dl>';
+    h += '<p class="small">Staked, returned and net count finished tickets only.' +
+      (a.open ? ' Still open: <span class="num">' + a.open + '</span> ticket(s), <span class="num">' + money(a.openStake) + '</span> pretend.' : '') + '</p>';
+    var hi = a.budget.high, w = Math.min(100, Math.round(a.weekStake / hi * 100));
+    h += '<h4 class="eyebrow">This week (Mon–Sun)</h4>' +
+      '<p><span class="num">' + money(a.weekStake) + '</span> staked vs the <span class="num">$' + a.budget.low + '–$' + hi + '</span> weekly parlay ' +
+      term('bankroll', 'budget') + ' idea (pretend money).</p>' +
+      '<div class="bar" role="img" aria-label="' + w + '% of the $' + hi + ' weekly budget"><span style="width:' + w + '%"></span></div>';
+    if (a.weekStake > hi) h += '<p class="warn">Over the weekly budget idea. In real life, this is the moment to stop.</p>';
+    return h + '</section>';
+  }
+
+  function ticketItemHtml(t) {
+    var g = S.gradeTicket(t, finalFor), no = esc(t.no);
+    var h = '<article class="card my-ticket" data-ticket="' + no + '">';
+    h += '<div class="card-top"><span class="num small">No. ' + no + '</span><span class="chip st-' + g.status + '">' + STATUS[g.status] + '</span></div>';
+    h += '<p class="small">' + esc(S.whenText(t.createdAt)) + ' · ' + esc(S.typeText(t)) + '</p>';
+    h += '<ol class="tk-legs">' + t.legs.map(function (l, i) {
+      var r = g.results[i], manual = !l.gameId || l.market === 'prop';
+      var li = '<li><div class="tk-leg-top"><span class="tk-leg-label">' + esc(l.label) + '</span><span class="chip st-' + r + '">' + STATUS[r] + '</span></div>' +
+        '<p class="small">' + (l.game ? esc(l.game) + ' · ' : '') + plainOdds(l.odds) + '</p>';
+      if (manual) {
+        li += '<div class="tk-grade-row" role="group" aria-label="Result for ' + esc(l.label) + '">' + ['won', 'lost', 'push'].map(function (x) {
+          return '<button type="button" class="btn btn-secondary tk-grade" data-ticket="' + no + '" data-leg="' + i + '" data-result="' + x + '" aria-pressed="' + (l.result === x) + '">' + STATUS[x] + '</button>';
+        }).join('') + '</div>';
+      } else if (r === 'pending') li += '<p class="small muted">Grades itself when the final score is in.</p>';
+      return li + '</li>';
+    }).join('') + '</ol>';
+    h += '<dl class="tk-sum"><div><dt>Stake</dt><dd class="num">' + esc(S.stakeText(t)) + '</dd></div>' +
+      (g.returned === null
+        ? '<div><dt>Pays if it wins</dt><dd class="num">' + money(t.payout) + '</dd></div>'
+        : '<div><dt>Returned</dt><dd class="num ' + (g.status === 'won' ? 'hit' : g.status === 'lost' ? 'miss' : '') + '">' + money(g.returned) + '</dd></div>') + '</dl>';
+    if (t.type === 'parlay' && g.status === 'won' && g.results.indexOf('push') >= 0) {
+      h += '<p class="small">A ' + term('push', 'push') + ' dropped out, so the odds were worked out again without it: <span class="num">' + fmtOdds(Math.round(g.american)) + '</span>.</p>';
+    }
+    h += confirming === t.no
+      ? '<div class="tk-confirm" role="group" aria-label="Delete ticket ' + no + '?"><p>Delete this practice ticket for good?</p>' +
+        '<button type="button" class="btn btn-secondary tk-del-yes" data-ticket="' + no + '">Yes, delete</button>' +
+        '<button type="button" class="btn btn-ghost tk-del-no" data-ticket="' + no + '">Keep it</button></div>'
+      : '<button type="button" class="btn btn-ghost tk-del" data-ticket="' + no + '" aria-label="Delete ticket ' + no + '">Delete</button>';
+    return h + '</article>';
+  }
+
+  function renderTickets() {
+    var box = $('#tickets-body');
+    if (!box) return;
+    regrade();
+    var h = tallyHtml(S.tally(tickets, finalFor, new Date()));
+    if (!stored) h += '<p class="small">This browser won\'t let the app save, so tickets last until you close this page.</p>';
+    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My tickets".</p>';
+    h += S.newestFirst(tickets).map(ticketItemHtml).join('');
+    box.innerHTML = h;
+  }
+  function focusIn(sel) { var el = $(sel); if (el) el.focus(); }
+
+  // ---- Events ----
+  function onClick(e) {
+    var t = e.target.closest('button');
+    if (!t) return;
+    var view = BL.ui.currentView();
+    if (t.matches('.slip-add')) return addLine(t);
+    if (t.id === 'slip-pill') return BL.ui.openSheet({ type: 'slip' }, t);
+    if (t.matches('.slip-remove')) {
+      var i = store.remove(t.getAttribute('data-leg'));
+      var left = document.querySelectorAll('.slip-remove');
+      (left[Math.min(i, left.length - 1)] || $('#sheet')).focus();
+      return;
+    }
+    if (t.matches('.mode-btn')) { store.setMode(t.getAttribute('data-mode')); return focusIn('.mode-btn[data-mode="' + store.mode + '"]'); }
+    if (t.id === 'slip-make') return makeTicket();
+    if (t.id === 'slip-clear') { store.clear(); toast('Slip cleared.'); return $('#sheet').focus(); }
+    if (t.id === 'tk-save' && view && view.ticket) return saveTicket(view);
+    if (t.id === 'tk-image' && view && view.ticket) return saveImage(view.ticket);
+    if (t.id === 'tk-copy' && view && view.ticket) return copyText(S.ticketText(view.ticket), $('#tk-msg'));
+    if (t.matches('[data-tab="tickets"]')) return renderTickets();
+    var tk = t.getAttribute('data-ticket') ? findTicket(t.getAttribute('data-ticket')) : null;
+    if (!tk) return;
+    var sel = '[data-ticket="' + CSS.escape(tk.no) + '"]';
+    if (t.matches('.tk-grade')) {
+      var leg = tk.legs[+t.getAttribute('data-leg')], res = t.getAttribute('data-result');
+      if (!leg) return;
+      leg.result = leg.result === res ? 'pending' : res;
+      persist(); renderTickets();
+      return focusIn('.tk-grade' + sel + '[data-leg="' + t.getAttribute('data-leg') + '"][data-result="' + res + '"]');
+    }
+    if (t.matches('.tk-del')) { confirming = tk.no; renderTickets(); return focusIn('.tk-del-no' + sel); }
+    if (t.matches('.tk-del-no')) { confirming = null; renderTickets(); return focusIn('.tk-del' + sel); }
+    if (t.matches('.tk-del-yes')) {
+      tickets = tickets.filter(function (x) { return x !== tk; });
+      confirming = null; persist(); renderTickets();
+      toast('Ticket deleted.');
+      return focusIn('#tickets-title');
+    }
+  }
+
+  function init() {
+    BL.ui.registerSheet('slip', { html: slipHtml });
+    BL.ui.registerSheet('ticket', { html: ticketSheetHtml });
+    store.onChange(function () {
+      updatePill(); syncAddButtons();
+      var v = BL.ui.currentView();
+      if (v && v.type === 'slip') BL.ui.renderSheet();
+    });
+    document.addEventListener('click', onClick);
+    document.addEventListener('input', function (e) {
+      if (e.target.id !== 'slip-stake') return;
+      store.setStake(e.target.value);
+      $('#slip-out').innerHTML = slipOutHtml();
+    });
+    document.addEventListener('bl-finals', renderTickets);
+    $('#tickets-title').setAttribute('tabindex', '-1');
+    updatePill();
+    renderTickets();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 
 // ---- screens.js ----
 // Fills the Games, Results and Backtest tabs from window.BL_DATA, starts automatic weather,

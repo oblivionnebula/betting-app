@@ -242,6 +242,22 @@
     });
   }
 
+  // Final scores seen so far (database or ESPN), for grading practice tickets. Only status "final" counts.
+  var finals = {};
+  function noteFinals(doc, docs) {
+    var changed = false;
+    Object.keys(docs).forEach(function (id) {
+      var d = clean(docs[id]);
+      if (!d || d.status !== 'final' || d.away_score === null || d.home_score === null) return;
+      var f = finals[id];
+      if (f && f.away === d.away_score && f.home === d.home_score) return;
+      finals[id] = { away: d.away_score, home: d.home_score };
+      changed = true;
+    });
+    if (changed) { try { doc.dispatchEvent(new Event('bl-finals')); } catch (e) { /* older browser */ } }
+  }
+  function finalScore(id) { return finals[id] ? { away: finals[id].away, home: finals[id].home } : null; }
+
   // The shared database, asked for once and shared with news.js. Null when there isn't one.
   var dbPromise;
   function getDb() {
@@ -271,6 +287,7 @@
       db.collection('live').onSnapshot(function (snap) {
         docs = {};
         snap.docs.forEach(function (s) { if (s.exists) docs[s.id] = s.data(); });
+        noteFinals(doc, docs);
         draw();
       }, function () { /* terminal error: keep what's shown; "May be out of date" appears by itself */ });
       setInterval(draw, 60 * 1000); // keeps "x min ago" and the out-of-date note current
@@ -300,6 +317,7 @@
       return fetch(ESPN_URL, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (json) {
         var fresh = mapScoreboard(json, games, new Date().toISOString());
         Object.keys(fresh).forEach(function (id) { docs[id] = fresh[id]; }); // games missing from this answer keep their last values
+        noteFinals(doc, docs);
         failed = false; draw();
       }).catch(function () { failed = true; draw(); });
     }
@@ -308,5 +326,5 @@
     setInterval(draw, 60 * 1000);
   }
 
-  return { start: start, ESPN_URL: ESPN_URL, mapScoreboard: mapScoreboard, espnTeam: espnTeam, pollDelay: pollDelay, makePoller: makePoller, FAST_MS: FAST_MS, SLOW_MS: SLOW_MS, getDb: getDb, weatherSentence: weatherSentence, agoText: agoText, isStale: isStale, isBadWeather: isBadWeather, badWeatherNotes: badWeatherNotes, safeUrl: safeUrl, STALE_MIN: STALE_MIN };
+  return { start: start, finalScore: finalScore, noteFinals: noteFinals, ESPN_URL: ESPN_URL, mapScoreboard: mapScoreboard, espnTeam: espnTeam, pollDelay: pollDelay, makePoller: makePoller, FAST_MS: FAST_MS, SLOW_MS: SLOW_MS, getDb: getDb, weatherSentence: weatherSentence, agoText: agoText, isStale: isStale, isBadWeather: isBadWeather, badWeatherNotes: badWeatherNotes, safeUrl: safeUrl, STALE_MIN: STALE_MIN };
 });

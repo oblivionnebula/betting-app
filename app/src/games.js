@@ -1,9 +1,9 @@
 // Games tab: real games with spread, total and moneyline (consensus lines from free nflverse data),
 // each price with its break-even %, plus automatic live weather from Open-Meteo for outdoor stadiums.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'));
-  else { root.BL = root.BL || {}; root.BL.games = factory(root.BL.odds, root.BL.render); }
-})(this, function (odds, render) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'), require('./slip'));
+  else { root.BL = root.BL || {}; root.BL.games = factory(root.BL.odds, root.BL.render, root.BL.slip); }
+})(this, function (odds, render, slip) {
   'use strict';
   var esc = render.esc, term = render.term;
   var WEATHER_HOST = 'https://api.open-meteo.com/v1/forecast';
@@ -12,6 +12,13 @@
     if (o === null || o === undefined || !odds.isValidAmericanOdds(o)) return '<span class="muted">—</span>';
     return term(o < 0 ? 'minus-odds' : 'plus-odds', odds.formatOdds(o), 'num odds') + ' ' +
       term('break-even', odds.formatPct(odds.breakEven(o)), 'num be');
+  }
+  // "+" next to a line: adds it to the practice slip (slip-ui.js). Only lines with a valid price get one.
+  function addBtn(g, market, side) {
+    var leg = slip ? slip.lineLeg(g, market, side) : null;
+    if (!leg) return '';
+    return '<button type="button" class="slip-add" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
+      ' aria-label="Add ' + esc(leg.label) + ' to slip">+</button>';
   }
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? odds.formatOdds(n).replace(/\d.*$/, '') + Math.abs(n) : 'PK'; }
 
@@ -46,8 +53,8 @@
   function spreadRows(g) {
     if (g.spread === null || g.spread === undefined) return '<p class="small muted">Spread not posted yet.</p>';
     var homeLine = -g.spread, awayLine = g.spread, l = lean(g, 'spread');
-    var h = row(l && l.side === 'AWAY', esc(g.awayName) + ' <span class="num">' + signed(awayLine) + '</span>', price(g.awaySpreadOdds)) +
-      row(l && l.side === 'HOME', esc(g.homeName) + ' <span class="num">' + signed(homeLine) + '</span>', price(g.homeSpreadOdds));
+    var h = row(l && l.side === 'AWAY', esc(g.awayName) + ' <span class="num">' + signed(awayLine) + '</span>', price(g.awaySpreadOdds) + addBtn(g, 'spread', 'AWAY')) +
+      row(l && l.side === 'HOME', esc(g.homeName) + ' <span class="num">' + signed(homeLine) + '</span>', price(g.homeSpreadOdds) + addBtn(g, 'spread', 'HOME'));
     if (!g.leans) return h;
     var pm = g.leans.projMargin, ours = (pm >= 0 ? g.homeName : g.awayName) + ' by ' + pts(pm), line = (g.spread >= 0 ? g.homeName : g.awayName) + ' by ' + pts(g.spread);
     var text = l
@@ -58,8 +65,8 @@
   function totalRows(g) {
     if (g.total === null || g.total === undefined) return '<p class="small muted">Total not posted yet.</p>';
     var l = lean(g, 'total');
-    var h = row(l && l.side === 'OVER', 'Over <span class="num">' + g.total + '</span>', price(g.overOdds)) +
-      row(l && l.side === 'UNDER', 'Under <span class="num">' + g.total + '</span>', price(g.underOdds));
+    var h = row(l && l.side === 'OVER', 'Over <span class="num">' + g.total + '</span>', price(g.overOdds) + addBtn(g, 'total', 'OVER')) +
+      row(l && l.side === 'UNDER', 'Under <span class="num">' + g.total + '</span>', price(g.underOdds) + addBtn(g, 'total', 'UNDER'));
     if (!g.leans || g.leans.projTotal === null || g.leans.projTotal === undefined) return h;
     var pt = g.leans.projTotal;
     var text = l
@@ -71,8 +78,8 @@
     if (!g.awayML || !g.homeML) return '<p class="small muted">Moneyline not posted yet.</p>';
     var fav = g.awayML < g.homeML ? 'away' : 'home', l = lean(g, 'ml');
     function tag(side) { return side === fav ? ' <span class="small">(' + term('favorite', 'favorite') + ')</span>' : ' <span class="small">(' + term('underdog', 'underdog') + ')</span>'; }
-    var h = row(l && l.side === 'AWAY', esc(g.awayName) + tag('away'), price(g.awayML)) +
-      row(l && l.side === 'HOME', esc(g.homeName) + tag('home'), price(g.homeML));
+    var h = row(l && l.side === 'AWAY', esc(g.awayName) + tag('away'), price(g.awayML) + addBtn(g, 'moneyline', 'AWAY')) +
+      row(l && l.side === 'HOME', esc(g.homeName) + tag('home'), price(g.homeML) + addBtn(g, 'moneyline', 'HOME'));
     if (!g.leans || g.leans.modelHomeWin === null || g.leans.modelHomeWin === undefined) return h;
     var mh = g.leans.modelHomeWin, fh = g.leans.marketHomeWin;
     var text;

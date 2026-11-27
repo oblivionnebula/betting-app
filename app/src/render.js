@@ -102,6 +102,8 @@
     var label = mk.player_name + ' ' + sideWord(mk.side) + ' ' + mk.line + ' ' + c.prop.label.toLowerCase();
     return '<div class="parlay-row"><button type="button" class="btn btn-secondary add-leg" data-market="' + esc(mk.id) + '"' +
       ' data-label="' + esc(label) + '" data-odds="' + mk.american_odds + '" data-game="' + esc(c.game.away + ' @ ' + c.game.home) + '"' +
+      ' data-side="' + esc(mk.side) + '" data-conflict="' + esc([mk.game_id, mk.player_id, mk.prop_type, mk.line].join('|')) + '"' +
+      ' data-kickoff="' + esc(c.game.kickoff || '') + '"' +
       ' data-note="' + esc(c.verdict === 'pass' ? 'This card is a Pass: ' + c.passReason + '.' : '') + '">Add to parlay</button>' +
       '<span class="parlay-msg" role="status" aria-live="polite"></span></div>';
   }

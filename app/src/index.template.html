@@ -37,7 +37,7 @@
   <div class="group-head" data-group="glossary" hidden><h1>Glossary</h1><p class="lede">Every betting word in plain English. Tap one for the full story.</p></div>
   <div class="group-head" data-group="lab" hidden><h1>Lab</h1><p class="lede">Just for you: every backtest, by season, and how close we are to the goal.</p></div>
   <div class="group-head" data-group="progress" hidden><h1>Progress</h1><p class="lede">Our honest track record: every pick and every test, wins and losses.</p>
-    <div class="seg-row" role="group" aria-label="Progress"><button type="button" class="seg" data-tab="results">Results</button><button type="button" class="seg" data-tab="backtest">Backtest</button></div></div>
+    <div class="seg-row" role="group" aria-label="Progress"><button type="button" class="seg" data-tab="results">Results</button><button type="button" class="seg" data-tab="backtest">Backtest</button><button type="button" class="seg" data-tab="tickets">Tickets</button></div></div>
   <div id="status" class="status-wrap"></div>
 
   <section class="screen" id="screen-props" data-group="learn" aria-labelledby="props-title" hidden>
@@ -122,6 +122,8 @@
   </section>
   <section class="screen" id="screen-results" data-group="progress" aria-labelledby="results-title" hidden><h2 class="screen-title" id="results-title">Results</h2><div id="results-list"></div></section>
   <section class="screen" id="screen-backtest" data-group="progress" aria-labelledby="backtest-title" hidden><h2 class="screen-title" id="backtest-title">Backtest</h2><div id="backtest-list"></div></section>
+  <section class="screen" id="screen-tickets" data-group="progress" aria-labelledby="tickets-title" hidden><h2 class="screen-title" id="tickets-title">My practice tickets</h2>
+    <p class="small">Pretend money only. Nothing here is a real bet.</p><div id="tickets-body"></div></section>
   <section class="screen" id="screen-lab" data-group="lab" aria-labelledby="lab-title" hidden><h2 class="screen-title visually-hidden" id="lab-title">Backtest lab</h2><div id="lab-body"></div></section>
   <footer class="rg-footer"><p>Not a sportsbook. No bets, no money. For educational and entertainment use only — not betting advice. 21+. Gambling problem? Call <a href="tel:18004264537">1-800-GAMBLER</a>.</p>
     <button type="button" id="btn-disclaimer" class="link-btn">Disclaimer</button></footer>
@@ -130,6 +132,11 @@
 <div class="fabs">
   <button type="button" id="fab-help" class="fab" aria-label="Help: ask a question or look up a word">?</button>
   <button type="button" id="fab-calc" class="fab" aria-label="Odds calculator">%</button>
+</div>
+
+<div class="slip-dock" id="slip-dock" hidden>
+  <p id="slip-toast" class="slip-toast" role="status" aria-live="polite"></p>
+  <button type="button" id="slip-pill" class="slip-pill" aria-haspopup="dialog" hidden>Slip · <span class="num" id="slip-count">0</span></button>
 </div>
 
 <nav class="tabbar" aria-label="Main">

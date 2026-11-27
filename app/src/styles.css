@@ -385,3 +385,80 @@ body.sheet-open .fabs { visibility: hidden; }
 .news-empty { margin: 16px 0; }
 .news-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin: 0 0 2px; background: none; border: 0;
   color: var(--accent-link); font: 600 13px var(--font-body); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Practice slip: "+" on game lines, the Slip pill, the slip sheet (slip-ui.js). Simulated only. */
+.bet-price { display: inline-flex; align-items: center; gap: 4px 8px; flex-wrap: wrap; justify-content: flex-end; }
+.slip-add { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid #33405A; background: var(--bg-elevated);
+  color: var(--text-primary); font: 600 22px/1 var(--font-mono); cursor: pointer; padding: 0; }
+.slip-add:hover { border-color: var(--accent-primary); }
+.slip-add.is-in { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+/* A solid band just above the tab bar (like the tab bar itself), so the pill never sits on top of numbers. */
+.slip-dock { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); z-index: 19;
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(11, 14, 20, 0.96);
+  border-top: 1px solid var(--border-subtle); }
+.slip-pill { min-height: 44px; min-width: 120px; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--accent-primary);
+  background: var(--accent-primary); color: #fff; font: 700 15px var(--font-body); cursor: pointer; }
+.slip-pill:hover { background: #2F74E8; }
+.slip-toast { max-width: 528px; margin: 0; padding: 10px 14px; border-radius: var(--radius-sm); background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle); font-size: 14px; color: var(--text-primary); overflow-wrap: anywhere; }
+.slip-toast.error { color: #FDA4AF; border-color: rgba(244, 63, 94, 0.4); }
+.slip-toast:empty { display: none; }
+body.has-slip main { padding-bottom: calc(var(--tabbar-h) + 150px); }
+body.sheet-open .slip-dock { visibility: hidden; }
+.slip-legs { margin: 8px 0; }
+.slip-leg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.slip-leg-row .price { margin: 0; }
+.mode-btn { flex: 1; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--text-secondary);
+  font: 600 14px var(--font-body); cursor: pointer; }
+.mode-btn[aria-pressed="true"] { background: var(--bg-elevated); color: var(--text-primary); box-shadow: inset 0 0 0 1px var(--accent-primary); }
+.mode-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+#slip-stake { font-family: var(--font-mono); }
+#slip-out { overflow-wrap: anywhere; }
+.slip-results { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.slip-singles { list-style: none; padding: 0; margin: 8px 0; }
+.slip-singles li { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border-subtle); overflow-wrap: anywhere; }
+.slip-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 8px; }
+.slip-actions .btn { flex: 1 1 auto; }
+
+/* Practice ticket: the app's own look (surface, hairline, blue accent, mono numbers) with a PRACTICE watermark. */
+.ticket { position: relative; overflow: hidden; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius);
+  padding: 18px; margin: 8px 0 12px; }
+.ticket-wm { position: absolute; left: 50%; top: 50%; width: 160%; transform: translate(-50%, -50%) rotate(-24deg); text-align: center;
+  font: 800 clamp(22px, 7vw, 34px)/1.1 var(--font-heading); letter-spacing: 0.02em; color: rgba(244, 63, 94, 0.2); pointer-events: none; white-space: nowrap; }
+.ticket-brand { font: 700 12px var(--font-heading); letter-spacing: 0.08em; color: var(--accent-primary); margin: 0 0 4px; }
+.ticket-kind { font: 800 24px/1.1 var(--font-heading); letter-spacing: -0.01em; margin: 0 0 6px; }
+.ticket-meta { font-size: 13px; color: var(--text-secondary); }
+.ticket-type { font: 700 16px var(--font-heading); margin: 10px 0 4px; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+.ticket-legs { list-style: none; padding: 0; margin: 0; }
+.ticket-legs li { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; padding: 10px 0; border-bottom: 1px solid var(--border-subtle); }
+.tl-label { font-weight: 600; overflow-wrap: anywhere; }
+.ticket-legs .small { grid-column: 1; }
+.tl-odds { grid-column: 2; grid-row: 1 / span 2; align-self: center; white-space: nowrap; }
+.ticket-sum { margin: 10px 0; display: grid; gap: 6px; }
+.ticket-sum div, .tk-sum div { display: flex; justify-content: space-between; gap: 12px; }
+.ticket-sum dt, .tk-sum dt { color: var(--text-secondary); font-size: 14px; }
+.ticket-sum dd, .tk-sum dd { margin: 0; text-align: right; font-weight: 600; }
+.ticket-foot { font-size: 12px; color: var(--text-secondary); margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
+.tk-img { display: block; width: 100%; height: auto; border-radius: var(--radius-sm); margin: 8px 0; -webkit-touch-callout: default; }
+.tk-text { white-space: pre-wrap; overflow-wrap: anywhere; user-select: all; background: var(--bg-canvas); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); padding: 12px; font: 13px/1.5 var(--font-mono); }
+
+/* Progress → Tickets */
+.tally-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.tally-grid div { background: var(--bg-elevated); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; }
+.tally-grid div:last-child { grid-column: 1 / -1; }
+.tally-grid dt { font-size: 12px; color: var(--text-secondary); }
+.tally-grid dd { margin: 4px 0 0; font: 600 18px var(--font-mono); font-variant-numeric: tabular-nums; }
+.tally .bar { margin: 6px 0 8px; }
+.tk-legs { list-style: none; padding: 0; margin: 8px 0; }
+.tk-legs li { padding: 10px 0; border-top: 1px solid var(--border-subtle); }
+.tk-leg-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.tk-leg-label { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.tk-grade-row, .tk-confirm { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; align-items: center; }
+.tk-confirm p { width: 100%; margin: 0; }
+.tk-grade[aria-pressed="true"] { border-color: var(--accent-primary); background: var(--accent-primary-soft); }
+.tk-sum { margin: 8px 0; display: grid; gap: 4px; }
+.chip.st-won { background: var(--status-win-soft); color: var(--status-win); }
+.chip.st-lost { background: var(--status-loss-soft); color: var(--status-loss); }
+.chip.st-push, .chip.st-pending, .chip.st-partial { background: var(--bg-elevated); color: var(--text-secondary); }
+.chip { white-space: nowrap; }

@@ -43,7 +43,7 @@
 
   // ---------- Tabs: 4 groups, some with sub-tabs (segments) ----------
   // Old screen names (games, props, practice, results, backtest) still work as targets.
-  var GROUPS = { learn: ['games', 'props', 'news'], calculators: null, glossary: null, lab: null, progress: ['results', 'backtest'] };
+  var GROUPS = { learn: ['games', 'props', 'news'], calculators: null, glossary: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
   var lastSeg = { learn: 'games', progress: 'results' };
   function groupOf(name) {
     if (GROUPS.hasOwnProperty(name)) return name;
@@ -149,6 +149,9 @@
 
   // ---------- Bottom sheet (help, words, calculator) ----------
   var sheet = { history: [], returnFocus: null };
+  var customSheets = {}; // other files add sheet views (slip-ui.js: the slip and the practice ticket)
+  function registerSheet(type, fns) { customSheets[type] = fns; }
+  function currentView() { return $('#sheet-backdrop').hidden ? null : sheet.history[sheet.history.length - 1] || null; }
 
   function openSheet(view, fromEl) {
     var backdrop = $('#sheet-backdrop');
@@ -167,9 +170,11 @@
     else if (view.type === 'help') body = helpPanelHtml();
     else if (view.type === 'calc') body = calcHtml();
     else if (view.type === 'disclaimer') body = disclaimerHtml();
+    else if (customSheets[view.type]) body = customSheets[view.type].html(view);
     $('#sheet-back').hidden = sheet.history.length < 2;
     $('#sheet-body').innerHTML = body;
     if (view.type === 'calc') updateCalc();
+    if (customSheets[view.type] && customSheets[view.type].after) customSheets[view.type].after(view);
   }
 
   function closeSheet() {
@@ -356,6 +361,8 @@
     renderGlossary('');
     selectTab('learn');
   }
+
+  BL.ui = { selectTab: selectTab, openSheet: openSheet, closeSheet: closeSheet, renderSheet: renderSheet, registerSheet: registerSheet, currentView: currentView };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

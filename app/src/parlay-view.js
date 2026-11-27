@@ -24,7 +24,7 @@
   // legs: [{ id, label, odds, game, result, note }]
   function renderLegs(legs) {
     if (!legs.length) {
-      return '<p class="empty">No legs yet. Add one below, or tap "Add to parlay" on a Best Props card.</p>';
+      return '<p class="empty">No legs yet. Add one below, tap + next to a line on Learn → Games, or tap "Add to parlay" on a Best Props card.</p>';
     }
     return '<ol class="legs">' + legs.map(function (l, i) {
       var pushed = l.result === 'push';
