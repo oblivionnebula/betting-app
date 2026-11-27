@@ -393,7 +393,7 @@ test('Games, Results and Backtest tabs show real data (weather blocked offline i
 
 test('Design v3: 4 tabs with icons and labels; segments switch Games/Props and Results/Backtest', { skip }, async () => {
   const { page, context, errors } = await openPage({ stayHome: true });
-  const tabs = await page.$$eval('.tab', (els) => els.map((e) => ({ t: e.textContent.trim(), svg: !!e.querySelector('svg'), h: e.getBoundingClientRect().height })));
+  const tabs = await page.$$eval('.tab:not([hidden])', (els) => els.map((e) => ({ t: e.textContent.trim(), svg: !!e.querySelector('svg'), h: e.getBoundingClientRect().height })));
   assert.deepEqual(tabs.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress']);
   assert.ok(tabs.every((x) => x.svg && x.h >= 44));
   assert.ok(await page.locator('#screen-games').isVisible(), 'opens on Learn > Games');
@@ -475,5 +475,35 @@ test('Design v3: tapping an underlined word on a phone opens the bottom sheet', 
   const { page, context } = await openPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
   await page.locator('#screen-props .term').first().tap();
   assert.ok(await page.locator('#sheet-backdrop').isVisible());
+  await context.close();
+});
+
+test('Games: our picks are outlined with a why box and an honest test record', { skip }, async () => {
+  const { page, context, errors } = await openPage({ stayHome: true });
+  const picks = await page.locator('#screen-games .bet-row.pick').count();
+  assert.ok(picks >= 10, 'picks outlined: ' + picks);
+  assert.ok(await page.locator('#screen-games .pick-badge').count() === picks);
+  assert.match(await page.textContent('#screen-games .lean'), /Why|Pass/);
+  assert.match(await page.textContent('#screen-games'), /In testing this rule went/);
+  assert.match(await page.textContent('#screen-games .honest'), /not/);
+  const border = await page.$eval('#screen-games .bet-row.pick', (e) => getComputedStyle(e).borderTopColor);
+  assert.equal(border, 'rgb(59, 130, 246)');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Lab tab is hidden until opened with #lab, then shows the goal and seasons', { skip }, async () => {
+  const { page, context, errors } = await openPage({ stayHome: true });
+  assert.ok(await page.locator('#tab-lab').isHidden());
+  await page.evaluate(() => { window.location.hash = 'lab'; });
+  await page.waitForTimeout(100);
+  assert.ok(await page.locator('#tab-lab').isVisible());
+  await page.click('#tab-lab');
+  assert.match(await page.textContent('#lab-body'), /55%\+ over 200\+/);
+  assert.equal(await page.locator('#lab-body .lab-table').count(), 2);
+  await page.click('#lab-hide');
+  assert.ok(await page.locator('#tab-lab').isHidden());
+  assert.ok(await page.locator('#screen-games').isVisible());
+  assert.deepEqual(errors, []);
   await context.close();
 });

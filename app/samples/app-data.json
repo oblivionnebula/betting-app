@@ -26,7 +26,29 @@
    "overOdds": -101,
    "underOdds": -119,
    "awayML": -248,
-   "homeML": 205
+   "homeML": 205,
+   "leans": {
+    "projMargin": -2.8,
+    "projTotal": 44.0,
+    "modelHomeWin": 0.419,
+    "marketHomeWin": 0.315,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 1.7
+    },
+    "total": {
+     "side": "OVER",
+     "score": 76,
+     "edge": 6.5
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 73
+    }
+   }
   },
   {
    "id": "2026_12_NO_CIN",
@@ -52,7 +74,29 @@
    "overOdds": -106,
    "underOdds": -113,
    "awayML": 422,
-   "homeML": -561
+   "homeML": -561,
+   "leans": {
+    "projMargin": 11.3,
+    "projTotal": 48.3,
+    "modelHomeWin": 0.8,
+    "marketHomeWin": 0.816,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 1.3
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -1.2
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   }
   },
   {
    "id": "2026_12_BAL_HOU",
@@ -78,7 +122,29 @@
    "overOdds": -106,
    "underOdds": -113,
    "awayML": 267,
-   "homeML": -332
+   "homeML": -332,
+   "leans": {
+    "projMargin": 12.1,
+    "projTotal": 47.7,
+    "modelHomeWin": 0.815,
+    "marketHomeWin": 0.738,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 76,
+     "edge": 5.6
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 0.2
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 67
+    }
+   }
   },
   {
    "id": "2026_12_NYG_IND",
@@ -104,7 +170,29 @@
    "overOdds": -111,
    "underOdds": -108,
    "awayML": -287,
-   "homeML": 236
+   "homeML": 236,
+   "leans": {
+    "projMargin": -3.8,
+    "projTotal": 45.4,
+    "modelHomeWin": 0.388,
+    "marketHomeWin": 0.286,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 2.2
+    },
+    "total": {
+     "side": "OVER",
+     "score": 62,
+     "edge": 3.9
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 73
+    }
+   }
   },
   {
    "id": "2026_12_TEN_JAX",
@@ -130,7 +218,29 @@
    "overOdds": -106,
    "underOdds": -113,
    "awayML": 770,
-   "homeML": -1260
+   "homeML": -1260,
+   "leans": {
+    "projMargin": 19.8,
+    "projTotal": 46.8,
+    "modelHomeWin": 0.929,
+    "marketHomeWin": 0.89,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 74,
+     "edge": 5.3
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -2.7
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   }
   },
   {
    "id": "2026_12_NYJ_MIA",
@@ -156,7 +266,29 @@
    "overOdds": -117,
    "underOdds": -103,
    "awayML": -246,
-   "homeML": 204
+   "homeML": 204,
+   "leans": {
+    "projMargin": -3.8,
+    "projTotal": 44.0,
+    "modelHomeWin": 0.389,
+    "marketHomeWin": 0.316,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 1.7
+    },
+    "total": {
+     "side": "OVER",
+     "score": 65,
+     "edge": 4.5
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 66
+    }
+   }
   },
   {
    "id": "2026_12_ATL_MIN",
@@ -182,7 +314,29 @@
    "overOdds": -109,
    "underOdds": -110,
    "awayML": 253,
-   "homeML": -311
+   "homeML": -311,
+   "leans": {
+    "projMargin": 4.2,
+    "projTotal": 43.0,
+    "modelHomeWin": 0.621,
+    "marketHomeWin": 0.728,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -2.8
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 1.5
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 74
+    }
+   }
   },
   {
    "id": "2026_12_NE_LAC",
@@ -208,7 +362,29 @@
    "overOdds": -109,
    "underOdds": -110,
    "awayML": -137,
-   "homeML": 115
+   "homeML": 115,
+   "leans": {
+    "projMargin": -6.9,
+    "projTotal": 46.2,
+    "modelHomeWin": 0.305,
+    "marketHomeWin": 0.446,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "AWAY",
+     "score": 69,
+     "edge": -4.4
+    },
+    "total": {
+     "side": "OVER",
+     "score": 85,
+     "edge": 10.7
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 83
+    }
+   }
   },
   {
    "id": "2026_12_WAS_ARI",
@@ -234,7 +410,29 @@
    "overOdds": -111,
    "underOdds": -108,
    "awayML": -350,
-   "homeML": 281
+   "homeML": 281,
+   "leans": {
+    "projMargin": -8.4,
+    "projTotal": 46.3,
+    "modelHomeWin": 0.267,
+    "marketHomeWin": 0.252,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -1.9
+    },
+    "total": {
+     "side": "OVER",
+     "score": 67,
+     "edge": 4.8
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   }
   },
   {
    "id": "2026_12_SEA_SF",
@@ -260,7 +458,29 @@
    "overOdds": -112,
    "underOdds": -107,
    "awayML": 129,
-   "homeML": -152
+   "homeML": -152,
+   "leans": {
+    "projMargin": 7.0,
+    "projTotal": 46.0,
+    "modelHomeWin": 0.699,
+    "marketHomeWin": 0.58,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 66,
+     "edge": 4.0
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 2.5
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 77
+    }
+   }
   },
   {
    "id": "2026_12_LV_CLE",
@@ -286,7 +506,29 @@
    "overOdds": -103,
    "underOdds": -117,
    "awayML": 201,
-   "homeML": -244
+   "homeML": -244,
+   "leans": {
+    "projMargin": 7.8,
+    "projTotal": 47.3,
+    "modelHomeWin": 0.718,
+    "marketHomeWin": 0.681,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 62,
+     "edge": 3.3
+    },
+    "total": {
+     "side": "OVER",
+     "score": 78,
+     "edge": 6.8
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   }
   },
   {
    "id": "2026_12_CAR_TB",
@@ -312,7 +554,29 @@
    "overOdds": -110,
    "underOdds": -109,
    "awayML": 132,
-   "homeML": -157
+   "homeML": -157,
+   "leans": {
+    "projMargin": 4.1,
+    "projTotal": 47.3,
+    "modelHomeWin": 0.619,
+    "marketHomeWin": 0.586,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 1.1
+    },
+    "total": {
+     "side": "OVER",
+     "score": 61,
+     "edge": 3.8
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   }
   },
   {
    "id": "2026_13_KC_LA",
@@ -338,7 +602,29 @@
    "overOdds": -110,
    "underOdds": -109,
    "awayML": -108,
-   "homeML": -109
+   "homeML": -109,
+   "leans": {
+    "projMargin": 0.0,
+    "projTotal": 44.5,
+    "modelHomeWin": 0.501,
+    "marketHomeWin": 0.501,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -1.5
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -0.0
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   }
   },
   {
    "id": "2026_13_DET_ATL",
@@ -364,7 +650,29 @@
    "overOdds": -115,
    "underOdds": -104,
    "awayML": -191,
-   "homeML": 160
+   "homeML": 160,
+   "leans": {
+    "projMargin": -8.9,
+    "projTotal": 48.4,
+    "modelHomeWin": 0.256,
+    "marketHomeWin": 0.369,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "AWAY",
+     "score": 75,
+     "edge": -5.4
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -1.1
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 76
+    }
+   }
   },
   {
    "id": "2026_13_JAX_CHI",
@@ -390,7 +698,29 @@
    "overOdds": -115,
    "underOdds": -104,
    "awayML": 130,
-   "homeML": -154
+   "homeML": -154,
+   "leans": {
+    "projMargin": -2.8,
+    "projTotal": 46.7,
+    "modelHomeWin": 0.419,
+    "marketHomeWin": 0.582,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "AWAY",
+     "score": 77,
+     "edge": -5.8
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -2.8
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 85
+    }
+   }
   },
   {
    "id": "2026_13_CIN_CLE",
@@ -416,7 +746,29 @@
    "overOdds": -113,
    "underOdds": -106,
    "awayML": -258,
-   "homeML": 212
+   "homeML": 212,
+   "leans": {
+    "projMargin": -7.6,
+    "projTotal": 46.1,
+    "modelHomeWin": 0.288,
+    "marketHomeWin": 0.308,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -1.6
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -0.4
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   }
   },
   {
    "id": "2026_13_GB_NO",
@@ -442,7 +794,29 @@
    "overOdds": -104,
    "underOdds": -115,
    "awayML": -227,
-   "homeML": 189
+   "homeML": 189,
+   "leans": {
+    "projMargin": -3.2,
+    "projTotal": 46.8,
+    "modelHomeWin": 0.407,
+    "marketHomeWin": 0.333,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 1.3
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 0.3
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 66
+    }
+   }
   },
   {
    "id": "2026_13_SF_NYG",
@@ -468,7 +842,29 @@
    "overOdds": -110,
    "underOdds": -110,
    "awayML": -295,
-   "homeML": 241
+   "homeML": 241,
+   "leans": {
+    "projMargin": -9.8,
+    "projTotal": 47.5,
+    "modelHomeWin": 0.234,
+    "marketHomeWin": 0.282,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": "AWAY",
+     "score": 62,
+     "edge": -3.3
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -0.0
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   }
   },
   {
    "id": "2026_13_LAC_TB",
@@ -494,7 +890,29 @@
    "overOdds": -110,
    "underOdds": -110,
    "awayML": 209,
-   "homeML": -253
+   "homeML": -253,
+   "leans": {
+    "projMargin": 9.6,
+    "projTotal": 44.1,
+    "modelHomeWin": 0.76,
+    "marketHomeWin": 0.689,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 67,
+     "edge": 4.1
+    },
+    "total": {
+     "side": "OVER",
+     "score": 61,
+     "edge": 3.6
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 65
+    }
+   }
   },
   {
    "id": "2026_13_WAS_TEN",
@@ -520,7 +938,29 @@
    "overOdds": -110,
    "underOdds": -110,
    "awayML": -230,
-   "homeML": 191
+   "homeML": 191,
+   "leans": {
+    "projMargin": -4.2,
+    "projTotal": 47.0,
+    "modelHomeWin": 0.378,
+    "marketHomeWin": 0.33,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 0.3
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -0.5
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   }
   },
   {
    "id": "2026_13_PHI_ARI",
@@ -546,7 +986,29 @@
    "overOdds": -106,
    "underOdds": -114,
    "awayML": -167,
-   "homeML": 141
+   "homeML": 141,
+   "leans": {
+    "projMargin": -4.4,
+    "projTotal": 45.5,
+    "modelHomeWin": 0.373,
+    "marketHomeWin": 0.399,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -1.4
+    },
+    "total": {
+     "side": "OVER",
+     "score": 85,
+     "edge": 8.0
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   }
   },
   {
    "id": "2026_13_MIA_DEN",
@@ -572,7 +1034,29 @@
    "overOdds": -110,
    "underOdds": -109,
    "awayML": 710,
-   "homeML": -1120
+   "homeML": -1120,
+   "leans": {
+    "projMargin": 14.9,
+    "projTotal": 43.7,
+    "modelHomeWin": 0.866,
+    "marketHomeWin": 0.881,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 0.4
+    },
+    "total": {
+     "side": "OVER",
+     "score": 64,
+     "edge": 4.2
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   }
   },
   {
    "id": "2026_13_CAR_MIN",
@@ -598,7 +1082,29 @@
    "overOdds": -104,
    "underOdds": -115,
    "awayML": 201,
-   "homeML": -243
+   "homeML": -243,
+   "leans": {
+    "projMargin": 2.7,
+    "projTotal": 45.3,
+    "modelHomeWin": 0.578,
+    "marketHomeWin": 0.681,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -2.8
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 1.8
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 73
+    }
+   }
   },
   {
    "id": "2026_13_BUF_NE",
@@ -624,7 +1130,29 @@
    "overOdds": -109,
    "underOdds": -110,
    "awayML": -790,
-   "homeML": 557
+   "homeML": 557,
+   "leans": {
+    "projMargin": -8.0,
+    "projTotal": 47.3,
+    "modelHomeWin": 0.276,
+    "marketHomeWin": 0.146,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 69,
+     "edge": 4.5
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 2.8
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 80
+    }
+   }
   },
   {
    "id": "2026_13_HOU_PIT",
@@ -650,7 +1178,29 @@
    "overOdds": -109,
    "underOdds": -110,
    "awayML": -224,
-   "homeML": 186
+   "homeML": 186,
+   "leans": {
+    "projMargin": -3.2,
+    "projTotal": 45.2,
+    "modelHomeWin": 0.407,
+    "marketHomeWin": 0.336,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 1.3
+    },
+    "total": {
+     "side": "OVER",
+     "score": 61,
+     "edge": 3.7
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 65
+    }
+   }
   },
   {
    "id": "2026_13_DAL_SEA",
@@ -676,7 +1226,29 @@
    "overOdds": -110,
    "underOdds": -110,
    "awayML": 223,
-   "homeML": -272
+   "homeML": -272,
+   "leans": {
+    "projMargin": 1.2,
+    "projTotal": 48.9,
+    "modelHomeWin": 0.534,
+    "marketHomeWin": 0.703,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": "AWAY",
+     "score": 72,
+     "edge": -4.8
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -2.6
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 85
+    }
+   }
   },
   {
    "id": "2026_14_MIN_NE",
@@ -1234,7 +1806,7 @@
      "Price -111 needs 52.6% to break even."
     ],
     "watch": [
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Capped at B: the rule is still unproven (needs 100+ tested bets at 54%+ before any A)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
@@ -1256,7 +1828,7 @@
     ],
     "watch": [
      "Targets moving the other way (5.3 last 3 vs 3.1 before).",
-     "Outdoor game: the live forecast is on the Games tab and updates automatically."
+     "Outdoor game \u2014 check wind/rain before kickoff."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
     "market": "Receiving yards",
@@ -1277,7 +1849,7 @@
      "Price -115 needs 53.5% to break even."
     ],
     "watch": [
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
@@ -1299,7 +1871,7 @@
      "Price -135 needs 57.4% to break even."
     ],
     "watch": [
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
@@ -1321,7 +1893,7 @@
     ],
     "watch": [
      "Targets moving the other way (5.3 last 3 vs 8.3 before).",
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
@@ -1343,7 +1915,7 @@
     ],
     "watch": [
      "Targets moving the other way (4.3 last 3 vs 6.0 before).",
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
@@ -1365,7 +1937,7 @@
     ],
     "watch": [
      "Targets moving the other way (3.3 last 3 vs 4.7 before).",
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
@@ -1387,7 +1959,7 @@
     ],
     "watch": [
      "Targets moving the other way (3.7 last 3 vs 4.9 before).",
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
@@ -1527,5 +2099,154 @@
    "verdict": "Loses",
    "detail": "Blindly betting Overs wins 49.0%, below what the price needs."
   }
- ]
+ ],
+ "lab": {
+  "goal": {
+   "pct": 55,
+   "bets": 200,
+   "text": "55%+ over 200+ bets the rule has never seen"
+  },
+  "best": {
+   "name": "Median Gap v3 (receiving yards)",
+   "pct": 52.5,
+   "bets": 40,
+   "won": 21,
+   "lost": 19
+  },
+  "gamelines": {
+   "spread": [
+    {
+     "season": 2023,
+     "won": 46,
+     "lost": 51,
+     "pushes": 3,
+     "pnl": -902,
+     "roi": -9.0
+    },
+    {
+     "season": 2024,
+     "won": 62,
+     "lost": 56,
+     "pushes": 1,
+     "pnl": 32,
+     "roi": 0.3
+    },
+    {
+     "season": 2025,
+     "won": 43,
+     "lost": 57,
+     "pushes": 0,
+     "pnl": -1833,
+     "roi": -18.3
+    },
+    {
+     "season": 2026,
+     "won": 18,
+     "lost": 21,
+     "pushes": 1,
+     "pnl": -466,
+     "roi": -11.7
+    },
+    {
+     "season": "All",
+     "won": 169,
+     "lost": 185,
+     "pushes": 5,
+     "pnl": -3170,
+     "roi": -8.8
+    }
+   ],
+   "total": [
+    {
+     "season": 2023,
+     "won": 29,
+     "lost": 37,
+     "pushes": 0,
+     "pnl": -1056,
+     "roi": -16.0
+    },
+    {
+     "season": 2024,
+     "won": 21,
+     "lost": 28,
+     "pushes": 0,
+     "pnl": -891,
+     "roi": -18.2
+    },
+    {
+     "season": 2025,
+     "won": 32,
+     "lost": 40,
+     "pushes": 0,
+     "pnl": -1081,
+     "roi": -15.0
+    },
+    {
+     "season": 2026,
+     "won": 21,
+     "lost": 33,
+     "pushes": 0,
+     "pnl": -1389,
+     "roi": -25.7
+    },
+    {
+     "season": "All",
+     "won": 103,
+     "lost": 138,
+     "pushes": 0,
+     "pnl": -4417,
+     "roi": -18.3
+    }
+   ],
+   "ml": [
+    {
+     "season": 2023,
+     "won": 68,
+     "lost": 76,
+     "pushes": 0,
+     "pnl": -1042,
+     "roi": -7.2
+    },
+    {
+     "season": 2024,
+     "won": 78,
+     "lost": 86,
+     "pushes": 0,
+     "pnl": -2390,
+     "roi": -14.6
+    },
+    {
+     "season": 2025,
+     "won": 65,
+     "lost": 71,
+     "pushes": 0,
+     "pnl": 1050,
+     "roi": 7.7
+    },
+    {
+     "season": 2026,
+     "won": 28,
+     "lost": 36,
+     "pushes": 1,
+     "pnl": -27,
+     "roi": -0.4
+    },
+    {
+     "season": "All",
+     "won": 239,
+     "lost": 269,
+     "pushes": 1,
+     "pnl": -2409,
+     "roi": -4.7
+    }
+   ]
+  },
+  "next": [
+   "Full-season team-strength model using play-by-play efficiency (EPA), tested on seasons it never saw (board task T17).",
+   "Add injuries and starting-QB news before the line moves (free nflverse injury data).",
+   "Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.",
+   "Forward test: 8 Broncos\u2013Steelers receiving picks locked before kickoff today. Graded after the game.",
+   "Keep logging v3 picks every week until it reaches 200 bets."
+  ]
+ }
 }

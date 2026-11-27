@@ -15,24 +15,85 @@
   }
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? odds.formatOdds(n).replace(/\d.*$/, '') + Math.abs(n) : 'PK'; }
 
+  // ---- Our practice picks (game-line model v1, unproven) ----
+  var TESTED = { spread: 'Game-line model v1: spread', total: 'Game-line model v1: total', ml: 'Game-line model v1: moneyline' };
+  var testedRecords = {};
+  function lean(g, market) { return g.leans && g.leans[market] && g.leans[market].side ? g.leans[market] : null; }
+  function grade(score) { return score >= 70 ? 'B' : 'C'; } // capped at B until a rule is proven
+  function pct1(x) { return (x * 100).toFixed(0) + '%'; }
+  function pts(x) { return Math.abs(Math.round(x * 10) / 10); }
+  function nameOf(g, side) { return side === 'HOME' ? g.homeName : g.awayName; }
+  function badge() { return '<span class="pick-badge">Our pick</span>'; }
+  function row(isPick, left, right) {
+    return '<div class="bet-row' + (isPick ? ' pick' : '') + '"><span class="bet-team">' + (isPick ? badge() : '') + left + '</span><span>' + right + '</span></div>';
+  }
+  function tested(market) {
+    var t = testedRecords[market];
+    if (!t) return '';
+    var n = t.won + t.lost;
+    return '<p class="tested">In testing this rule went <span class="num">' + t.won + '–' + t.lost + '</span> (<span class="num">' + (t.won / n * 100).toFixed(1) + '%</span>)' +
+      (t.needed ? '; it needs <span class="num">' + t.needed + '%</span>' : '') + '. Not proven yet, so practice only.</p>';
+  }
+  function whyBox(g, market, text) {
+    var l = lean(g, market);
+    if (!l) return '<div class="lean lean-pass"><p><span class="chip chip-wait">' + term('pass', 'Pass') + '</span> ' + text + '</p></div>';
+    return '<div class="lean"><p class="lean-head"><b>Why</b> <span class="small">' + term('evidence-score', 'Grade ' + grade(l.score) + ' · ' + l.score + '/100') + '</span></p><p>' + text + '</p>' +
+      (g.leans.qbChange && market !== 'total' ? '<p class="small">A starting ' + term('qb', 'QB') + ' change is in our number (a backup costs about 3 points).</p>' : '') +
+      tested(market) + '</div>';
+  }
+
   // nflverse spread_line = points the HOME team is favored by (negative = away favored).
   function spreadRows(g) {
     if (g.spread === null || g.spread === undefined) return '<p class="small muted">Spread not posted yet.</p>';
-    var homeLine = -g.spread, awayLine = g.spread;
-    return '<div class="bet-row"><span class="bet-team">' + esc(g.awayName) + ' <span class="num">' + signed(awayLine) + '</span></span><span>' + price(g.awaySpreadOdds) + '</span></div>' +
-      '<div class="bet-row"><span class="bet-team">' + esc(g.homeName) + ' <span class="num">' + signed(homeLine) + '</span></span><span>' + price(g.homeSpreadOdds) + '</span></div>';
+    var homeLine = -g.spread, awayLine = g.spread, l = lean(g, 'spread');
+    var h = row(l && l.side === 'AWAY', esc(g.awayName) + ' <span class="num">' + signed(awayLine) + '</span>', price(g.awaySpreadOdds)) +
+      row(l && l.side === 'HOME', esc(g.homeName) + ' <span class="num">' + signed(homeLine) + '</span>', price(g.homeSpreadOdds));
+    if (!g.leans) return h;
+    var pm = g.leans.projMargin, ours = (pm >= 0 ? g.homeName : g.awayName) + ' by ' + pts(pm), line = (g.spread >= 0 ? g.homeName : g.awayName) + ' by ' + pts(g.spread);
+    var text = l
+      ? 'We have <b>' + esc(ours) + '</b>. The line says ' + esc(line) + '. That\'s a <span class="num">' + pts(l.edge) + '</span>-point gap, so <b>' + esc(nameOf(g, l.side)) + ' ' + signed(l.side === 'HOME' ? homeLine : awayLine) + '</b> is the better side.'
+      : 'We have ' + esc(ours) + '; the line says ' + esc(line) + '. That\'s within 3 points, so there\'s no ' + term('edge', 'edge') + ' worth taking.';
+    return h + whyBox(g, 'spread', text);
   }
   function totalRows(g) {
     if (g.total === null || g.total === undefined) return '<p class="small muted">Total not posted yet.</p>';
-    return '<div class="bet-row"><span class="bet-team">Over <span class="num">' + g.total + '</span></span><span>' + price(g.overOdds) + '</span></div>' +
-      '<div class="bet-row"><span class="bet-team">Under <span class="num">' + g.total + '</span></span><span>' + price(g.underOdds) + '</span></div>';
+    var l = lean(g, 'total');
+    var h = row(l && l.side === 'OVER', 'Over <span class="num">' + g.total + '</span>', price(g.overOdds)) +
+      row(l && l.side === 'UNDER', 'Under <span class="num">' + g.total + '</span>', price(g.underOdds));
+    if (!g.leans || g.leans.projTotal === null || g.leans.projTotal === undefined) return h;
+    var pt = g.leans.projTotal;
+    var text = l
+      ? 'We project <b class="num">' + pt + '</b> total points vs the line of <span class="num">' + g.total + '</span>: <span class="num">' + pts(l.edge) + '</span> ' + (l.edge > 0 ? 'more' : 'fewer') + ', so <b>' + (l.side === 'OVER' ? 'Over' : 'Under') + ' ' + g.total + '</b>.'
+      : 'We project <span class="num">' + pt + '</span> points vs the line of <span class="num">' + g.total + '</span>. Too close to call (we need a 3.5-point gap).';
+    return h + whyBox(g, 'total', text);
   }
   function mlRows(g) {
     if (!g.awayML || !g.homeML) return '<p class="small muted">Moneyline not posted yet.</p>';
-    var fav = g.awayML < g.homeML ? 'away' : 'home';
+    var fav = g.awayML < g.homeML ? 'away' : 'home', l = lean(g, 'ml');
     function tag(side) { return side === fav ? ' <span class="small">(' + term('favorite', 'favorite') + ')</span>' : ' <span class="small">(' + term('underdog', 'underdog') + ')</span>'; }
-    return '<div class="bet-row"><span class="bet-team">' + esc(g.awayName) + tag('away') + '</span><span>' + price(g.awayML) + '</span></div>' +
-      '<div class="bet-row"><span class="bet-team">' + esc(g.homeName) + tag('home') + '</span><span>' + price(g.homeML) + '</span></div>';
+    var h = row(l && l.side === 'AWAY', esc(g.awayName) + tag('away'), price(g.awayML)) +
+      row(l && l.side === 'HOME', esc(g.homeName) + tag('home'), price(g.homeML));
+    if (!g.leans || g.leans.modelHomeWin === null || g.leans.modelHomeWin === undefined) return h;
+    var mh = g.leans.modelHomeWin, fh = g.leans.marketHomeWin;
+    var text;
+    if (l) {
+      var m = l.side === 'HOME' ? mh : 1 - mh, k = l.side === 'HOME' ? fh : 1 - fh;
+      text = 'We give <b>' + esc(nameOf(g, l.side)) + '</b> a <b class="num">' + pct1(m) + '</b> chance to win. The price says <span class="num">' + pct1(k) + '</span> (with the sportsbook\'s ' + term('juice', 'cut') + ' taken out). That\'s <span class="num">' + Math.round((m - k) * 100) + '</span> points better than the price.';
+    } else {
+      text = 'Our win chance for ' + esc(g.homeName) + ' (<span class="num">' + pct1(mh) + '</span>) is within 5 points of the price\'s (<span class="num">' + pct1(fh) + '</span>). No edge.';
+    }
+    return h + whyBox(g, 'ml', text);
+  }
+  function picksStrip(g) {
+    if (!g.leans) return '';
+    function pill(label, l, text) {
+      return '<span class="pill' + (l ? ' pill-on' : '') + '"><span class="pill-k">' + label + '</span> ' + (l ? text : 'Pass') + '</span>';
+    }
+    var s = lean(g, 'spread'), t = lean(g, 'total'), m = lean(g, 'ml');
+    return '<div class="picks-strip" aria-label="Our practice picks">' +
+      pill('Spread', s, s ? esc(s.side === 'HOME' ? g.home : g.away) + ' <span class="num">' + signed(s.side === 'HOME' ? -g.spread : g.spread) + '</span>' : '') +
+      pill('Total', t, t ? (t.side === 'OVER' ? 'Over' : 'Under') + ' <span class="num">' + g.total + '</span>' : '') +
+      pill('Moneyline', m, m ? esc(m.side === 'HOME' ? g.home : g.away) + ' <span class="num">' + odds.formatOdds(m.side === 'HOME' ? g.homeML : g.awayML) + '</span>' : '') + '</div>';
   }
 
   function whenText(iso) {
@@ -49,6 +110,7 @@
     if (g.final) {
       h += '<p class="final num">Final: ' + esc(g.awayName) + ' ' + g.final.away + ', ' + esc(g.homeName) + ' ' + g.final.home + '</p>';
     }
+    h += picksStrip(g);
     h += '<div class="weather" data-weather="' + esc(g.id) + '">' + (isIndoors(g) ? '<span class="small">Indoors (' + esc(g.stadium || 'dome') + '), so weather doesn\'t matter.</span>' : '<span class="small muted">Loading the stadium forecast…</span>') + '</div>';
     h += '<h3 class="eyebrow">' + term('spread', 'Spread') + '</h3>' + spreadRows(g);
     h += '<h3 class="eyebrow">' + term('total', 'Total (over/under)') + '</h3>' + totalRows(g);
@@ -58,7 +120,9 @@
   }
 
   function renderGames(data) {
-    var h = '<p class="small">' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. Blue % = how often that side must win to ' + term('break-even', 'break even') + '.</p>';
+    (data.backtests || []).forEach(function (b) { Object.keys(TESTED).forEach(function (k) { if (b.name === TESTED[k]) testedRecords[k] = b; }); });
+    var h = '<div class="honest"><p><b>Our picks are outlined in blue</b>, with the why under each one. They come from our first game model, which has <b>not</b> beaten the sportsbooks in testing yet. Use them to practice and learn, not to bet real money.</p></div>';
+    h += '<p class="small">' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. Blue % = how often that side must win to ' + term('break-even', 'break even') + '.</p>';
     var day = '';
     data.upcoming.forEach(function (g) {
       var d = new Date(g.kickoff).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });

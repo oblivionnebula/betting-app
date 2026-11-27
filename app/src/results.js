@@ -67,5 +67,30 @@
     return h;
   }
 
-  return { renderResults: renderResults, renderBacktests: renderBacktests };
+  // Owner-only Lab: are we there yet?
+  function renderLab(data) {
+    var L = data.lab; if (!L) return '';
+    var b = L.best, g = L.goal;
+    var h = '<div class="card lab-goal"><p class="eyebrow" style="margin-top:0">The goal</p><p class="lab-big">' + esc(g.text) + '</p>' +
+      '<p class="eyebrow">Best so far</p><p><b>' + esc(b.name) + '</b>: <span class="num">' + b.won + '–' + b.lost + '</span> = <span class="num be">' + b.pct + '%</span> over <span class="num">' + b.bets + '</span> bets.</p>' +
+      '<div class="meter"><div class="meter-row"><span>Win %</span><span class="num">' + b.pct + '% / ' + g.pct + '%</span></div><div class="bar"><span style="width:' + Math.min(100, b.pct / g.pct * 100).toFixed(1) + '%"></span></div></div>' +
+      '<div class="meter"><div class="meter-row"><span>Bets tested</span><span class="num">' + b.bets + ' / ' + g.bets + '</span></div><div class="bar"><span style="width:' + Math.min(100, b.bets / g.bets * 100).toFixed(1) + '%"></span></div></div>' +
+      '<p class="small">Not there yet. With only 40 bets, 52.5% could easily be luck: the likely true range is about 37–68%.</p></div>';
+    h += '<h3 class="eyebrow">Every test we\'ve run</h3><div class="card"><table class="lab-table"><thead><tr><th>Test</th><th>W–L</th><th>Win %</th><th>Needs</th></tr></thead><tbody>' +
+      data.backtests.map(function (t) {
+        var p = t.won / (t.won + t.lost) * 100, ok = t.needed && p >= t.needed;
+        return '<tr><td>' + esc(t.name) + '<span class="small">' + esc(t.verdict) + '</span></td><td class="num">' + t.won + '–' + t.lost + '</td><td class="num ' + (ok ? 'hit' : 'miss') + '">' + p.toFixed(1) + '%</td><td class="num">' + (t.needed ? t.needed + '%' : '—') + '</td></tr>';
+      }).join('') + '</tbody></table></div>';
+    var names = { spread: 'Spread', total: 'Total', ml: 'Moneyline' };
+    h += '<h3 class="eyebrow">Game-line model by season</h3><div class="card"><table class="lab-table"><thead><tr><th>Season</th><th>Spread</th><th>Total</th><th>Moneyline</th></tr></thead><tbody>' +
+      L.gamelines.spread.map(function (r, i) {
+        function cell(k) { var x = L.gamelines[k][i]; var n = x.won + x.lost; return '<td class="num ' + (x.roi > 0 ? 'hit' : 'miss') + '">' + x.won + '–' + x.lost + '<span class="small num">' + (n ? (x.won / n * 100).toFixed(0) + '% · ' : '') + (x.roi > 0 ? '+' : '') + x.roi + '% ROI</span></td>'; }
+        return '<tr' + (r.season === 'All' ? ' class="total-row"' : '') + '><td class="num">' + esc(String(r.season)) + '</td>' + cell('spread') + cell('total') + cell('ml') + '</tr>';
+      }).join('') + '</tbody></table><p class="small">' + term('roi', 'ROI') + ' = profit per $100 bet. Green = made money that season. Only 2024 spreads and 2025 moneylines were green, and one good season out of four is what luck looks like.</p></div>';
+    h += '<h3 class="eyebrow">What we test next</h3><ol class="lab-next">' + L.next.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>';
+    h += '<button type="button" class="btn btn-secondary full" id="lab-hide">Hide the Lab on this device</button>';
+    return h;
+  }
+
+  return { renderResults: renderResults, renderBacktests: renderBacktests, renderLab: renderLab };
 });
