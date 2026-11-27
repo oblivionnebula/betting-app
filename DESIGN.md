@@ -30,3 +30,12 @@ Goal: looks like a carefully made sports-desk app, not an AI demo. No gradients,
   - Rule: Break-even is the passing grade. Only interested if you believe it hits more often than that.
 - **Hit rate "?"**: hit rate is what happened (the past); break-even is the price. Want the first comfortably above the second, over lots of games, not just 5.
 - **Pass "?"**: like judging a TV deal from another store's flyer from yesterday. No fresh BetMGM price → no verdict. Pass ≠ bad bet; it means "can't judge right now."
+
+## Plain-language rule (Nebula, 2026-11-27) — applies to every screen
+
+This is betting for people who know NOTHING about betting. Assume the reader doesn't know what "stake", "odds", "line", "unit" or "hit" means.
+
+- **Two help buttons on every screen**, bottom-right above the tab bar: `?` (glossary: search any word; each term opens to an everyday story, what it means in the app, and a one-line rule) and `%` (odds calculator). Every calculator field has its own `?`.
+- **No jargon or abbreviations in the UI.** Write "6+ catches", not "Over 5.5 rec"; "Chiefs running back", not "KC RB1"; "Won / Lost / Tie / Skipped", not "Hit / Miss / Push / Pass" (the glossary still explains the betting words); "+$340 if you bet $100 on each", not "+3.4u".
+- If a sentence needs betting knowledge to understand, rewrite it.
+- Starter glossary terms: Stake, Odds, Minus odds, Plus odds, Break-even, Payout, Moneyline, Spread, Total (over/under), Prop, Line, Push, Hit/miss, Hit rate, Unit, Parlay, Leg, Pass, Sportsbook, Juice (vig), Bankroll, Backtest.
