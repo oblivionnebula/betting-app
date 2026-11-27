@@ -7,5 +7,6 @@
 | **MotionClone** — github.com/LPengYang/MotionClone (research code, ICLR 2025) | Copies motion from a reference clip into a new AI-generated video | **Later / not now.** Needs a powerful GPU and setup; research-grade, not a daily tool. Also only use reference clips we have rights to. |
 | **Three.js Skills** — github.com/CloudAI-X/threejs-skills (skill files for Claude Code) | Helps Claude build and animate 3D scenes for the web | **Nice-to-have, later.** Could make a 3D intro/logo sting (spinning chips, dice) for videos or the app splash. Not needed for v1 tutorials. |
 | **Awesome Claude Video Skills** — github.com/zhuyansen/awesome-claude-video-skills (curated list) | A security-rated list of video skills/toolkits for Claude Code (HyperFrames, Remotion, motion…) | **Use as our menu.** Check the security rating before installing anything from it; prefer well-known, widely used tools (HyperFrames, Remotion). |
+| **Motion Skills** — github.com/iart-ai/motion-skills (56 open-source skills) | Teaches Claude motion graphics: kinetic typography, animated text and graphics | **Strong fit for tutorials.** Kinetic text is exactly the no-face explainer style (big words, numbers popping in). Pair with HyperFrames for rendering. |
 
 Content team: read this before writing content/video-tools.md.
