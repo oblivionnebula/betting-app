@@ -1,0 +1,178 @@
+// Learn > Our Picks (app/src/picks.js) and News v2 cards (app/src/news.js). Run: node --test
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('path');
+const { pathToFileURL } = require('url');
+const picks = require('../src/picks.js');
+const news = require('../src/news.js');
+const data = require('../samples/app-data.json');
+
+const T = (iso) => Date.parse(iso);
+function game(id, kickoff, leans, extra) {
+  return Object.assign({ id, week: Number(id.split('_')[1]), kickoff, away: id.split('_')[2], home: id.split('_')[3], awayName: 'Denver Broncos', homeName: 'Pittsburgh Steelers',
+    spread: -4.5, awaySpreadOdds: -110, homeSpreadOdds: -110, total: 37.5, overOdds: -110, underOdds: -110, awayML: -205, homeML: 170, leans }, extra || {});
+}
+const L = (o) => Object.assign({ spread: { side: null, score: null }, total: { side: null, score: null }, ml: { side: null, score: null } }, o);
+
+test('ranking: same picks as the Games cards, this week only, highest Evidence score first, top 5', () => {
+  const games = [
+    game('2026_12_DEN_PIT', '2026-11-27T20:00:00Z', L({ total: { side: 'OVER', score: 76 }, ml: { side: 'HOME', score: 73 } })),
+    game('2026_12_NE_LAC', '2026-11-29T21:05:00Z', L({ spread: { side: 'AWAY', score: 69 }, total: { side: 'OVER', score: 85 }, ml: { side: 'AWAY', score: 83 } })),
+    game('2026_12_A_B', '2026-11-29T18:00:00Z', L({ spread: { side: 'HOME', score: 76 } })),
+    game('2026_12_C_D', '2026-11-29T18:00:00Z', L({})), // all Pass: no pick
+    game('2026_13_KC_LA', '2026-12-04T01:15:00Z', L({ ml: { side: 'HOME', score: 99 } })), // next week: not shown yet
+  ];
+  const now = T('2026-11-27T12:00:00Z');
+  const top = picks.topPicks(games, now, () => null);
+  assert.deepEqual(top.map((p) => p.g.id + ':' + p.market + ':' + p.score),
+    ['2026_12_NE_LAC:total:85', '2026_12_NE_LAC:ml:83', '2026_12_DEN_PIT:total:76', '2026_12_A_B:spread:76', '2026_12_DEN_PIT:ml:73'],
+    'score desc; tie at 76 goes to the earlier kickoff');
+  assert.equal(picks.topPicks(games, now, () => null, 3).length, 3);
+  assert.deepEqual(top.map((p) => p.grade), ['B', 'B', 'B', 'B', 'B']);
+  // Once every week-12 game is over, this week becomes week 13.
+  assert.equal(picks.currentWeek(games, T('2026-11-30T12:00:00Z'), () => null), 13);
+  assert.equal(picks.topPicks(games, T('2026-11-30T12:00:00Z'), () => null)[0].g.id, '2026_13_KC_LA');
+  // A final score also ends a game early.
+  assert.equal(picks.currentWeek(games.slice(0, 1), now, () => ({ away: 1, home: 2 })), 12, 'all over -> latest week');
+  assert.deepEqual(picks.topPicks([], now, () => null), []);
+});
+
+test('ranking on the real sample data uses the same picks the Games cards outline', () => {
+  const top = picks.topPicks(data.upcoming, T('2026-11-27T12:00:00Z'), () => null);
+  assert.ok(top.length >= 3 && top.length <= 5);
+  top.forEach((p, i) => {
+    assert.equal(p.g.leans[p.market].side, p.side);
+    if (i) assert.ok(top[i - 1].score >= p.score);
+  });
+});
+
+test('plain-English pick, market view from the price, result from the final score, test record', () => {
+  const g = game('2026_12_DEN_PIT', '2026-11-27T20:00:00Z', L({}));
+  assert.equal(picks.pickText({ g, market: 'ml', side: 'HOME' }), 'Steelers to win');
+  assert.equal(picks.pickText({ g, market: 'spread', side: 'AWAY' }), 'Broncos −4.5');
+  assert.equal(picks.pickText({ g, market: 'spread', side: 'HOME' }), 'Steelers +4.5');
+  assert.equal(picks.pickText({ g, market: 'total', side: 'OVER' }), 'Over 37.5 total points');
+  assert.equal(picks.nickname('San Francisco 49ers'), '49ers');
+  assert.equal(picks.marketText(-110), 'The betting market gives this about 52% (from the −110 price).');
+  assert.equal(picks.marketText(170), 'The betting market gives this about 37% (from the +170 price).');
+  assert.doesNotMatch(picks.marketText(-110), /chance to win/i);
+  const over = { g, market: 'total', slipMarket: 'total', side: 'OVER' }, ml = { g, market: 'ml', slipMarket: 'moneyline', side: 'HOME' };
+  const spread = { g, market: 'spread', slipMarket: 'spread', side: 'AWAY' };
+  assert.equal(picks.resultOf(over, { away: 17, home: 21 }), 'won');
+  assert.equal(picks.resultOf(ml, { away: 24, home: 21 }), 'lost');
+  assert.equal(picks.resultOf(spread, { away: 21, home: 17 }), 'lost');
+  assert.equal(picks.resultOf(spread, { away: 24, home: 17 }), 'won');
+  assert.equal(picks.resultOf(over, null), null);
+  assert.equal(picks.testedText('total', data.backtests), 'In testing, this kind of pick went 103–138 (42.7%). It needs 52.4% to break even.');
+  assert.equal(picks.testedText('ml', data.backtests), 'In testing, this kind of pick went 239–269 (47.0%).');
+  assert.equal(picks.testedText('total', []), '');
+});
+
+test('news: v2 fields cleaned, v2/v1 card choice, big first, filter by game teams', () => {
+  const v2 = news.clean({ headline: 'Steelers start backup QB', who: ' Mason Rudolph ', what: ['Starter hurt his ankle.', '', 5, ' Backup starts. '], slip_impact: ['Steelers score less.'],
+    importance: 'BIG', category: 'qb', teams: [{ code: 'PIT', effect: 'starts backup QB' }] }, 'a');
+  assert.equal(v2.who, 'Mason Rudolph');
+  assert.deepEqual(v2.what, ['Starter hurt his ankle.', 'Backup starts.']);
+  assert.equal(v2.importance, 'big');
+  assert.equal(news.isV2(v2), true);
+  const v1 = news.clean({ headline: 'Old style', summary: 'A paragraph.', importance: 'huge', teams: [{ code: 'KC' }] }, 'b');
+  assert.equal(v1.importance, '');
+  assert.equal(news.isV2(v1), false);
+  assert.ok(news.clean({ who: 'Someone' }), 'a story with only v2 fields is kept');
+  const med = news.clean({ headline: 'Medium', importance: 'medium', rank: 1, teams: [{ code: 'DEN' }] }, 'c');
+  assert.deepEqual(news.sortStories([v1, med, v2]).map((s) => s.id), ['a', 'c', 'b'], 'big first, then rank');
+  assert.deepEqual(news.forGame([v1, med, v2], 'DEN', 'PIT').map((s) => s.id), ['a', 'c']);
+  assert.deepEqual(news.forGame([v1, med, v2], 'NO', 'CIN'), []);
+  assert.equal(news.MAX_SHOWN, 8);
+});
+
+let playwright = null;
+try { playwright = require('playwright'); } catch (e) { playwright = null; }
+const skip = playwright ? false : 'playwright not available';
+const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+
+test('browser 390px: Our Picks opens first with news per game and Add to slip; News v2 card is bullets, no paragraph', { skip }, async () => {
+  const browser = await playwright.chromium.launch();
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await context.route('**/*', (r) => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));
+    await context.addInitScript(() => {
+      localStorage.setItem('bl-age-ok', 'yes');
+      window.__xss = 0;
+      const t = (min) => new Date(Date.now() - min * 60000).toISOString();
+      const db = { collection: (name) => ({ onSnapshot: (next) => {
+        setTimeout(() => {
+          // A v2 story about the first pick's away team (read from the page, so this works whichever week it is), plus an old-style story for a team with no pick.
+          const box = document.querySelector('.pick-news-list');
+          const code = box ? box.getAttribute('data-away') : 'PIT';
+          const docs = name !== 'news' ? [] : [
+            { id: 'v2', exists: true, data: () => ({ headline: 'Big QB news <img src=x onerror="window.__xss=1">', who: 'Their starting QB', what: ['He hurt his ankle.', 'The backup starts.'],
+              slip_impact: ['This team may score less.', 'Unders get more interesting.'], importance: 'big', category: 'qb', rank: 2, summary: 'SHOULD NOT SHOW',
+              published_at: t(60), updated_at: t(5), source: 'Sample Wire', source_url: 'https://example.org/qb', teams: [{ code, effect: 'starts backup QB' }] }) },
+            { id: 'v1', exists: true, data: () => ({ headline: 'Old-style story', summary: 'A plain paragraph.', category: 'injury', rank: 1, published_at: t(30), teams: [{ code: 'ZZ' }] }) },
+          ];
+          next({ docs });
+        }, 50);
+        return () => {};
+      } }) };
+      window.claude = { use: () => new Promise((res) => setTimeout(() => res(db), 100)) };
+    });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto(FILE_URL);
+
+    assert.ok(await page.locator('#screen-picks').isVisible(), 'Learn opens on Our Picks');
+    assert.equal(await page.locator('.seg[data-tab="picks"]').getAttribute('aria-current'), 'page');
+    const body = page.locator('#picks-body');
+    assert.match(await body.locator('.learn').first().innerText(), /These are practice picks from our model\. It's not proven yet\. Use them to learn, not to bet\./);
+    const n = await page.locator('.pick-card').count();
+    assert.ok(n >= 1 && n <= 5, 'shows 1–5 picks: ' + n);
+    const first = page.locator('.pick-card').first();
+    const text = await first.innerText();
+    assert.match(text, /OUR PICK/i);
+    assert.match(text, /Grade [BC] · Evidence score \d+\/100/);
+    assert.doesNotMatch(await body.innerText(), /chance to win/i);
+    assert.match(text, /The betting market gives this about \d+% \(from the [−+]\d+ price\)\./);
+    assert.match(text, /News for this game/);
+
+    // News arrives: the first pick shows the v2 story in compact form; the ZZ story shows on no pick.
+    await first.locator('.news-compact').waitFor();
+    assert.match(await first.locator('.news-compact').innerText(), /Big QB news <img[\s\S]*This team may score less\./);
+    assert.equal(await body.locator('img').count(), 0);
+    assert.doesNotMatch(await body.innerText(), /Old-style story/);
+    if (n > 1) assert.ok(await body.locator('.pick-nonews, .news-compact').count() >= n);
+
+    // + Add to slip uses the same practice slip.
+    const add = first.locator('.pick-add');
+    assert.ok((await add.boundingBox()).height >= 44);
+    await add.click();
+    assert.match(await page.textContent('#slip-pill'), /Slip · 1/);
+    assert.match(await add.getAttribute('class'), /is-in/);
+    await page.click('#slip-pill');
+    assert.equal(await page.locator('#sheet .slip-legs .leg').count(), 1);
+    await page.click('#sheet-close');
+
+    // News tab: the v2 card is bullets with a "What it means for your slip" learning box; no summary paragraph. Old stories keep the old card.
+    await page.click('.seg[data-tab="news"]');
+    const v2 = page.locator('.news-card.news-v2');
+    assert.equal(await v2.count(), 1);
+    const v2text = await v2.innerText();
+    assert.match(v2text, /BIG/);
+    assert.match(v2text, /Who\s*Their starting QB/);
+    assert.match(v2text, /What happened/);
+    assert.equal(await v2.locator('.news-bullets li').count(), 4);
+    assert.match(await v2.locator('.learn').innerText(), /What it means for your slip[\s\S]*Unders get more interesting\./);
+    assert.match(v2text, /· starts backup QB/);
+    assert.match(v2text, /Sample Wire · 1 hr ago/);
+    assert.equal(await v2.locator('.news-sum').count(), 0);
+    assert.doesNotMatch(v2text, /SHOULD NOT SHOW/);
+    assert.equal(await page.locator('.news-card').first().getAttribute('class'), 'card news-card news-v2', 'big story first even with a lower rank');
+    assert.equal(await page.locator('.news-card:not(.news-v2) .news-sum').count(), 1);
+
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390));
+    assert.equal(await page.evaluate(() => window.__xss), 0);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});

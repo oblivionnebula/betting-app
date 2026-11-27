@@ -410,6 +410,30 @@ body.sheet-open .fabs { visibility: hidden; }
   color: var(--text-primary); font: 600 22px/1 var(--font-mono); cursor: pointer; padding: 0; }
 .slip-add:hover { border-color: var(--accent-primary); }
 .slip-add.is-in { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+
+/* News v2: bullets, no paragraphs */
+.news-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.news-big { font: 700 11px var(--font-mono); letter-spacing: 0.08em; padding: 3px 8px; border-radius: 999px; background: var(--status-loss); color: #fff; }
+.news-wholine { margin: 0 0 6px; font-size: 15px; overflow-wrap: anywhere; }
+.news-label { font: 600 13px var(--font-body); color: var(--text-secondary); margin: 10px 0 4px; }
+.news-bullets { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.news-v2 .learn { margin: 10px 0; }
+.news-tchips { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.news-tchip { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 4px 10px; font-size: 13px; overflow-wrap: anywhere; }
+.news-tchip .small { color: var(--text-secondary); }
+
+/* Learn > Our Picks (picks.js) */
+.pick-when { margin: 0; }
+.pick-game { font: 700 17px/1.3 var(--font-heading); margin: 4px 0 8px; }
+.pick-line { font-size: 17px; margin: 0 0 4px; }
+.pick-grade { margin: 0 0 4px; }
+.pick-result { margin: 8px 0; }
+.slip-add.pick-add { width: auto; height: auto; min-height: 44px; flex: none; border-radius: 999px; padding: 0 18px; margin: 10px 0 4px; font: 600 15px var(--font-body); }
+.pick-news { border-top: 1px solid var(--border-subtle); margin-top: 12px; padding-top: 4px; }
+.news-compact { margin: 6px 0 10px; }
+.news-chead { font-weight: 600; margin: 0 0 4px; overflow-wrap: anywhere; }
+.news-compact .news-bullets { font-size: 14px; }
+.pick-nonews { margin: 4px 0; }
 /* A solid band just above the tab bar (like the tab bar itself), so the pill never sits on top of numbers. */
 .slip-dock { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); z-index: 19;
   display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(11, 14, 20, 0.96);
@@ -524,7 +548,7 @@ body.sheet-open .slip-dock { visibility: hidden; }
 
 <main id="main">
   <div class="group-head" data-group="learn"><h1>Learn</h1><p class="lede">Real games and props, with every word explained.</p>
-    <div class="seg-row" role="group" aria-label="Learn"><button type="button" class="seg" data-tab="games">Games</button><button type="button" class="seg" data-tab="props">Props</button><button type="button" class="seg" data-tab="news" hidden>News</button></div></div>
+    <div class="seg-row" role="group" aria-label="Learn"><button type="button" class="seg" data-tab="picks" hidden>Our Picks</button><button type="button" class="seg" data-tab="games">Games</button><button type="button" class="seg" data-tab="props">Props</button><button type="button" class="seg" data-tab="news" hidden>News</button></div></div>
   <div class="group-head" data-group="calculators" hidden><h1>Calculators</h1><p class="lede">See what a price needs to win and what it pays. Practice only.</p></div>
   <div class="group-head" data-group="glossary" hidden><h1>Glossary</h1><p class="lede">Every betting word in plain English. Tap one for the full story.</p></div>
   <div class="group-head" data-group="lab" hidden><h1>Lab</h1><p class="lede">Just for you: every backtest, by season, and how close we are to the goal.</p></div>
@@ -558,6 +582,7 @@ body.sheet-open .slip-dock { visibility: hidden; }
     <p class="footnote">Educational research only. No bets are placed here.</p>
   </section>
 
+  <section class="screen" id="screen-picks" data-group="learn" aria-labelledby="picks-title" hidden><h2 class="screen-title" id="picks-title">Our Picks</h2><div id="picks-body"></div></section>
   <section class="screen" id="screen-games" data-group="learn" aria-labelledby="games-title"><h2 class="screen-title" id="games-title">Games</h2><div id="games-list"></div></section>
   <section class="screen" id="screen-news" data-group="learn" aria-labelledby="news-title" hidden><h2 class="screen-title" id="news-title">NFL news</h2><div id="news-body"></div></section>
   <section class="screen" id="screen-calc" data-group="calculators" aria-labelledby="calc-title" hidden>
@@ -2343,7 +2368,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 
   // ---------- Tabs: 4 groups, some with sub-tabs (segments) ----------
   // Old screen names (games, props, practice, results, backtest) still work as targets.
-  var GROUPS = { learn: ['games', 'props', 'news'], calculators: null, glossary: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
+  var GROUPS = { learn: ['picks', 'games', 'props', 'news'], calculators: null, glossary: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
   var lastSeg = { learn: 'games', progress: 'results' };
   function groupOf(name) {
     if (GROUPS.hasOwnProperty(name)) return name;
@@ -2969,7 +2994,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     })();
   }
 
-  return { renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
+  // lean/grade/TESTED are shared with Our Picks (picks.js) so both screens mark the same picks the same way.
+  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });
 
 // ---- live.js ----
@@ -3317,11 +3343,14 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   var CATEGORIES = { injury: 'Injury', qb: 'QB', trade: 'Trade', coaching: 'Coaching', suspension: 'Suspension', weather: 'Weather', other: 'Other' };
   var ROSE = { injury: 1, suspension: 1 }, BLUE = { qb: 1, coaching: 1, trade: 1 };
   var NEWS_URL = './news.json'; // same site only
+  var MAX_SHOWN = 8; // News tab: at most this many stories, big ones first
+  var MAX_BULLETS = 6;
 
   // ---- Pure helpers (unit tested) ----
   function str(x) { return typeof x === 'string' ? x.trim() : ''; }
   function time(iso) { var t = typeof iso === 'string' ? Date.parse(iso) : NaN; return isNaN(t) ? null : t; }
   function teamCode(x) { var c = str(x).toUpperCase(); return /^[A-Z]{2,3}$/.test(c) ? c : ''; }
+  function bullets(x) { return (Array.isArray(x) ? x : []).map(str).filter(Boolean).slice(0, MAX_BULLETS); }
 
   function clean(raw, id) {
     if (!raw || typeof raw !== 'object') return null;
@@ -3331,12 +3360,18 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     }).filter(function (t) { if (!t || !t.code || seen[t.code]) return false; seen[t.code] = 1; return true; });
     var s = { id: String(id || ''), headline: str(raw.headline), summary: str(raw.summary), category: cat ? (CATEGORIES[cat] ? cat : 'other') : '',
       teams: teams, published_at: raw.published_at, updated_at: raw.updated_at, source: str(raw.source), source_url: live.safeUrl(raw.source_url),
-      rank: typeof raw.rank === 'number' && isFinite(raw.rank) ? raw.rank : null };
-    return s.headline || s.summary || teams.length ? s : null;
+      rank: typeof raw.rank === 'number' && isFinite(raw.rank) ? raw.rank : null,
+      // v2 (bullets for beginners): who, what happened, what it means for your slip, big or medium.
+      who: str(raw.who), what: bullets(raw.what), slip_impact: bullets(raw.slip_impact), importance: str(raw.importance).toLowerCase() === 'big' ? 'big' : str(raw.importance).toLowerCase() === 'medium' ? 'medium' : '' };
+    return s.headline || s.summary || teams.length || isV2(s) ? s : null;
   }
-  // Most important first (rank 1), stories without a rank after; ties: newest published first.
+  // v2 card when any of the new fields came in; otherwise the old card with the summary paragraph.
+  function isV2(s) { return !!(s && (s.who || (s.what && s.what.length) || (s.slip_impact && s.slip_impact.length))); }
+  // Big stories first, then most important (rank 1), stories without a rank after; ties: newest published first.
   function sortStories(list) {
     return list.slice().sort(function (a, b) {
+      var ba = a.importance === 'big' ? 0 : 1, bb = b.importance === 'big' ? 0 : 1;
+      if (ba !== bb) return ba - bb;
       var ra = a.rank === null ? Infinity : a.rank, rb = b.rank === null ? Infinity : b.rank;
       if (ra !== rb) return ra < rb ? -1 : 1;
       return (time(b.published_at) || 0) - (time(a.published_at) || 0);
@@ -3352,6 +3387,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     return Object.keys(seen).sort();
   }
   function countForGame(list, away, home) { return filterStories(list, [away, home]).length; }
+  // Stories that list either team of a game, most important first (Our Picks).
+  function forGame(list, away, home) { return sortStories(filterStories(list, [away, home])); }
   function newestUpdated(list) {
     var best = null, bestT = -Infinity;
     list.forEach(function (s) { var t = time(s.updated_at); if (t !== null && t > bestT) { bestT = t; best = s.updated_at; } });
@@ -3373,7 +3410,76 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   }
   function pillClass(cat) { return 'news-cat' + (ROSE[cat] ? ' is-rose' : BLUE[cat] ? ' is-blue' : ''); }
 
+  function bulletList(doc, items, cls) {
+    var ul = el(doc, 'ul', cls);
+    items.forEach(function (t) { ul.appendChild(el(doc, 'li', '', t)); });
+    return ul;
+  }
+  function footer(doc, s, now, prefix) {
+    var bits = [], ago = live.agoText(s.published_at, now);
+    var foot = el(doc, 'p', 'news-foot small muted');
+    if (s.source_url) {
+      var a = el(doc, 'a', '', s.source || 'source');
+      a.href = s.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      bits.push(a);
+    } else if (s.source) bits.push(doc.createTextNode(s.source));
+    if (ago) bits.push(doc.createTextNode(prefix + ago));
+    bits.forEach(function (b, i) { if (i) foot.appendChild(doc.createTextNode(' · ')); foot.appendChild(b); });
+    return bits.length ? foot : null;
+  }
+  function slipBox(doc, items) {
+    var box = el(doc, 'div', 'learn news-slip');
+    box.setAttribute('role', 'note');
+    box.appendChild(el(doc, 'p', 'learn-label', '\uD83E\uDDE0 What it means for your slip'));
+    box.appendChild(bulletList(doc, items, 'news-bullets'));
+    return box;
+  }
+  // v2: short bullets, no paragraphs (Nebula, 2026-11-27: news was too wordy for beginners).
+  function storyCardV2(doc, s, now) {
+    var card = el(doc, 'article', 'card news-card news-v2');
+    var top = el(doc, 'div', 'news-top');
+    if (s.category) top.appendChild(el(doc, 'span', pillClass(s.category), CATEGORIES[s.category]));
+    if (s.importance === 'big') top.appendChild(el(doc, 'span', 'news-big', 'BIG'));
+    if (top.childNodes.length) card.appendChild(top);
+    if (s.headline) card.appendChild(el(doc, 'h3', 'news-head', s.headline));
+    if (s.who) {
+      var who = el(doc, 'p', 'news-wholine');
+      who.appendChild(el(doc, 'span', 'muted', '\uD83D\uDC64 Who '));
+      who.appendChild(doc.createTextNode(s.who));
+      card.appendChild(who);
+    }
+    if (s.what.length) {
+      card.appendChild(el(doc, 'p', 'news-label', 'What happened'));
+      card.appendChild(bulletList(doc, s.what, 'news-bullets'));
+    }
+    if (s.slip_impact.length) card.appendChild(slipBox(doc, s.slip_impact));
+    if (s.teams.length) {
+      var ul = el(doc, 'ul', 'news-tchips');
+      ul.setAttribute('aria-label', 'Teams it affects');
+      s.teams.forEach(function (t) {
+        var li = el(doc, 'li', 'news-tchip');
+        li.appendChild(el(doc, 'b', 'num', t.code));
+        if (t.effect) { li.appendChild(doc.createTextNode(' · ')); li.appendChild(el(doc, 'span', 'small', t.effect)); }
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+    var foot = footer(doc, s, now, '');
+    if (foot) card.appendChild(foot);
+    return card;
+  }
+  // Compact form for Our Picks: headline + what it means for your slip.
+  function compactCard(doc, s, now) {
+    var card = el(doc, 'div', 'news-compact');
+    if (s.headline) card.appendChild(el(doc, 'p', 'news-chead', s.headline));
+    if (s.slip_impact.length) card.appendChild(bulletList(doc, s.slip_impact, 'news-bullets'));
+    var foot = footer(doc, s, now, '');
+    if (foot) card.appendChild(foot);
+    return card;
+  }
+
   function storyCard(doc, s, now) {
+    if (isV2(s)) return storyCardV2(doc, s, now);
     var card = el(doc, 'article', 'card news-card');
     if (s.category) card.appendChild(el(doc, 'span', pillClass(s.category), CATEGORIES[s.category]));
     if (s.headline) card.appendChild(el(doc, 'h3', 'news-head', s.headline));
@@ -3424,7 +3530,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       });
       body.appendChild(row);
     }
-    var shown = sortStories(filterStories(stories, state.filter));
+    var shown = sortStories(filterStories(stories, state.filter)).slice(0, MAX_SHOWN);
     if (!stories.length) body.appendChild(el(doc, 'p', 'muted news-empty', 'No news loaded yet. Claude refreshes this during the day.'));
     shown.forEach(function (s) { body.appendChild(storyCard(doc, s, now)); });
     var honest = el(doc, 'div', 'learn news-honest');
@@ -3458,13 +3564,20 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     });
   }
 
+  var latest = []; // newest cleaned stories, for Our Picks (picks.js)
+  function stories() { return latest; }
+
   // Subscribes once. Never blocks first paint.
   function start(data, doc) {
     if (!doc.getElementById('news-body') || !live || !live.getDb) return;
     var p = live.getDb();
     var games = data && data.upcoming ? data.upcoming.map(function (g) { return { id: g.id, away: g.away, home: g.home }; }) : [];
     var state = { stories: [], filter: [] };
-    function draw() { try { render(doc, state, Date.now()); renderGameLinks(doc, state, games); } catch (e) { /* never break the app */ } }
+    function draw() {
+      latest = state.stories;
+      try { render(doc, state, Date.now()); renderGameLinks(doc, state, games); } catch (e) { /* never break the app */ }
+      try { doc.dispatchEvent(new Event('bl-news')); } catch (e) { /* older browser */ } // Our Picks redraws its news blocks
+    }
     if (!p) { startPublic(doc, state, draw); return; }
     p.then(function (db) {
       if (!db) return;
@@ -3510,7 +3623,170 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   }
 
   return { start: start, clean: clean, fromJson: fromJson, NEWS_URL: NEWS_URL, sortStories: sortStories, filterStories: filterStories, teamChips: teamChips,
-    countForGame: countForGame, newestUpdated: newestUpdated, gameLinkText: gameLinkText, CATEGORIES: CATEGORIES };
+    countForGame: countForGame, forGame: forGame, isV2: isV2, storyCard: storyCard, compactCard: compactCard, stories: stories, MAX_SHOWN: MAX_SHOWN, newestUpdated: newestUpdated, gameLinkText: gameLinkText, CATEGORIES: CATEGORIES };
+});
+
+// ---- picks.js ----
+// Learn > Our Picks: this week's top practice picks, best Evidence score first, each with only the news for that game.
+// The picks are exactly the ones outlined on the Games cards (games.js lean/grade, game-line model v1). Nothing new is modeled here.
+// Practice only: "+ Add to slip" uses the same practice slip as the Games cards (slip-ui.js). News text goes on screen with textContent only (news.js).
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'), require('./render.js'), require('./slip.js'), require('./games.js'), require('./news.js'), require('./live.js'));
+  else { root.BL = root.BL || {}; root.BL.picks = factory(root.BL.odds, root.BL.render, root.BL.slip, root.BL.games, root.BL.news, root.BL.live); }
+})(this, function (odds, render, slip, games, news, live) {
+  'use strict';
+  var esc = render.esc, term = render.term;
+  var MARKETS = [{ k: 'spread', slip: 'spread' }, { k: 'total', slip: 'total' }, { k: 'ml', slip: 'moneyline' }];
+  var MAX = 5, NEWS_PER_GAME = 3, GAME_MS = 270 * 60000; // a game counts as live for 4 h 30 after kickoff (same as weather)
+  var RESULT = { won: 'Won', lost: 'Lost', push: 'Push' };
+
+  // ---- Pure helpers (unit tested) ----
+  function weekOf(g) {
+    if (typeof g.week === 'number') return g.week;
+    var m = /^\d{4}_(\d{2})_/.exec(String(g.id || ''));
+    return m ? Number(m[1]) : null;
+  }
+  // Over = a final score is known, or kickoff was more than 4 h 30 ago.
+  function isOver(g, now, finalFor) {
+    if (finalFor && finalFor(g.id)) return true;
+    var k = Date.parse(g.kickoff);
+    return !isNaN(k) && now > k + GAME_MS;
+  }
+  // This week = the earliest week that still has a game not over. If every game is over: the latest week.
+  function currentWeek(list, now, finalFor) {
+    var open = list.filter(function (g) { return !isOver(g, now, finalFor); }).map(weekOf).filter(function (w) { return w !== null; });
+    if (open.length) return Math.min.apply(null, open);
+    var all = list.map(weekOf).filter(function (w) { return w !== null; });
+    return all.length ? Math.max.apply(null, all) : null;
+  }
+  // Every outlined pick (same rule as the Games cards).
+  function allPicks(list) {
+    var out = [];
+    list.forEach(function (g) {
+      MARKETS.forEach(function (m, i) {
+        var l = games.lean(g, m.k);
+        if (l && typeof l.score === 'number') out.push({ g: g, market: m.k, slipMarket: m.slip, side: l.side, score: l.score, grade: games.grade(l.score), order: i });
+      });
+    });
+    return out;
+  }
+  // This week's picks, highest Evidence score first (ties: earlier kickoff, then spread, total, moneyline). Top n (default 5).
+  function topPicks(list, now, finalFor, n) {
+    list = list || [];
+    var wk = currentWeek(list, now, finalFor);
+    return allPicks(list.filter(function (g) { return weekOf(g) === wk; })).sort(function (a, b) {
+      if (a.score !== b.score) return b.score - a.score;
+      var ka = Date.parse(a.g.kickoff) || 0, kb = Date.parse(b.g.kickoff) || 0;
+      if (ka !== kb) return ka - kb;
+      return a.order - b.order;
+    }).slice(0, n || MAX);
+  }
+  function nickname(name) { var w = String(name || '').trim().split(/\s+/); return w[w.length - 1] || ''; }
+  // "Steelers to win", "Over 37.5 total points", "Broncos −4.5".
+  function pickText(p) {
+    var g = p.g, name = nickname(p.side === 'HOME' ? g.homeName : g.awayName);
+    if (p.market === 'ml') return name + ' to win';
+    if (p.market === 'spread') return name + ' ' + games.signed(p.side === 'HOME' ? -g.spread : g.spread);
+    return (p.side === 'OVER' ? 'Over ' : 'Under ') + g.total + ' total points';
+  }
+  function leg(p) { return slip.lineLeg(p.g, p.slipMarket, p.side); }
+  // The market's view from the price: the implied % (= break-even %). Never called a chance to win.
+  function marketText(o) {
+    return 'The betting market gives this about ' + Math.round(odds.breakEven(o) * 100) + '% (from the ' + odds.formatOdds(o) + ' price).';
+  }
+  // 'won' | 'lost' | 'push', or null with no final score. Same grading as practice tickets.
+  function resultOf(p, final) {
+    var g = p.g, line = p.market === 'spread' ? (p.side === 'HOME' ? -g.spread : g.spread) : p.market === 'total' ? g.total : null;
+    return slip.gradeLeg({ market: p.slipMarket, side: p.side, line: line }, final);
+  }
+  // How this kind of pick did in testing, from the app's backtests (Game-line model v1). '' when there's no record.
+  function testedText(market, backtests) {
+    var t = (backtests || []).filter(function (b) { return b.name === games.TESTED[market]; })[0];
+    if (!t || !(t.won + t.lost)) return '';
+    return 'In testing, this kind of pick went ' + t.won + '–' + t.lost + ' (' + (t.won / (t.won + t.lost) * 100).toFixed(1) + '%)' +
+      (t.needed ? '. It needs ' + t.needed + '% to break even' : '') + '.';
+  }
+
+  // ---- DOM ----
+  function whenText(iso) {
+    return new Date(iso).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  }
+  function finalFor(data) {
+    var byId = {};
+    (data.upcoming || []).forEach(function (g) { byId[g.id] = g; });
+    return function (id) {
+      var f = live && live.finalScore ? live.finalScore(id) : null;
+      if (f) return f;
+      var g = byId[id];
+      return g && g.final && typeof g.final.away === 'number' && typeof g.final.home === 'number' ? g.final : null;
+    };
+  }
+
+  function cardHtml(p, data, now, ff) {
+    var g = p.g, final = ff(g.id), over = isOver(g, now, ff), l = leg(p), store = typeof window !== 'undefined' && window.BL ? window.BL.slipStore : null;
+    var h = '<article class="card pick-card" data-pick-game="' + esc(g.id) + '">';
+    h += '<p class="small pick-when">' + esc(whenText(g.kickoff)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') + '</p>';
+    h += '<h3 class="pick-game">' + esc(g.awayName) + ' <span class="muted">@</span> ' + esc(g.homeName) + '</h3>';
+    h += '<p class="pick-line"><span class="pick-badge">Our pick</span><b>' + esc(pickText(p)) + '</b></p>';
+    h += '<p class="small pick-grade">' + term('evidence-score', 'Grade ' + p.grade + ' · Evidence score ' + p.score + '/100') + '</p>';
+    if (final) {
+      var r = resultOf(p, final);
+      h += '<p class="pick-result"><span class="chip st-' + r + '">' + RESULT[r] + '</span> <span class="num">Final: ' + esc(g.away) + ' ' + final.away + ', ' + esc(g.home) + ' ' + final.home + '</span></p>';
+    } else if (over) {
+      h += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
+    } else if (l) {
+      h += render.learnBox('<p>' + esc(marketText(l.odds)) + '</p>', 'What the market thinks');
+    }
+    var tested = testedText(p.market, data.backtests);
+    if (tested) h += '<p class="tested">' + esc(tested) + ' Not proven yet, so practice only.</p>';
+    if (!final && !over && l) {
+      h += '<button type="button" class="slip-add pick-add' + (store && store.has(l.key) ? ' is-in' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + p.slipMarket +
+        '" data-slip-side="' + p.side + '" aria-label="Add to slip: ' + esc(l.label) + '">+ Add to slip</button>';
+    }
+    h += '<div class="pick-news"><p class="news-label">News for this game</p><div class="pick-news-list" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div></div>';
+    return h + '</article>';
+  }
+
+  // Fills (or refills) every "News for this game" block from the latest stories (news.js).
+  function drawNews(doc, now) {
+    var list = news && news.stories ? news.stories() : [];
+    doc.querySelectorAll('.pick-news-list').forEach(function (box) {
+      box.textContent = '';
+      var mine = news.forGame(list, box.getAttribute('data-away'), box.getAttribute('data-home')).slice(0, NEWS_PER_GAME);
+      if (!mine.length) { var p = doc.createElement('p'); p.className = 'small muted pick-nonews'; p.textContent = 'No big news for these teams.'; box.appendChild(p); return; }
+      mine.forEach(function (s) { box.appendChild(news.compactCard(doc, s, now)); });
+    });
+  }
+
+  function render_(doc, data, now) {
+    var body = doc.getElementById('picks-body');
+    if (!body) return [];
+    var ff = finalFor(data), picks = topPicks(data.upcoming || [], now, ff);
+    var h = render.learnBox('<p>These are practice picks from our model. It\'s not proven yet. Use them to learn, not to bet.</p>' +
+      '<p>Best ' + term('evidence-score', 'Evidence score') + ' first. Each pick shows how that kind of pick did in testing.</p>', 'Learning moment', 'picks-honest');
+    if (!picks.length) h += '<p class="muted">No picks this week yet.</p>';
+    picks.forEach(function (p) { h += cardHtml(p, data, now, ff); });
+    body.innerHTML = h; // our own data, escaped; news goes in below with textContent only
+    drawNews(doc, now);
+    return picks;
+  }
+
+  // Our Picks comes first and opens by default when there are picks; otherwise its segment stays hidden and Games stays the default.
+  function start(data, doc) {
+    if (!data || !doc.getElementById('picks-body')) return;
+    var picks = [];
+    try { picks = render_(doc, data, Date.now()); } catch (e) { return; }
+    var seg = doc.querySelector('.seg[data-tab="picks"]');
+    if (!picks.length || !seg) return;
+    seg.hidden = false;
+    var learnOpen = doc.querySelector('.tab[data-tab="learn"][aria-current="page"]');
+    if (learnOpen && window.BL.ui && window.BL.ui.selectTab) window.BL.ui.selectTab('picks');
+    doc.addEventListener('bl-news', function () { try { drawNews(doc, Date.now()); } catch (e) { /* never break the app */ } });
+    doc.addEventListener('bl-finals', function () { try { render_(doc, data, Date.now()); } catch (e) { /* never break the app */ } });
+  }
+
+  return { start: start, topPicks: topPicks, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, nickname: nickname,
+    marketText: marketText, resultOf: resultOf, testedText: testedText, MAX: MAX };
 });
 
 // ---- results.js ----
@@ -4050,6 +4326,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       $('lab-body').innerHTML = window.BL.results.renderLab(data);
       window.BL.games.startWeather(data, document);
       if (window.BL.live) window.BL.live.start(data, document); // live score + weather written by Claude (published app only)
+      if (window.BL.picks) window.BL.picks.start(data, document); // Learn > Our Picks (opens first when there are picks)
       if (window.BL.news) window.BL.news.start(data, document); // NFL news written by Claude (published app only)
     }
     // The Lab tab is just for Nebula: it appears only after opening the app with #lab at the end of the link.

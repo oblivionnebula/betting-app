@@ -203,5 +203,6 @@
     })();
   }
 
-  return { renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
+  // lean/grade/TESTED are shared with Our Picks (picks.js) so both screens mark the same picks the same way.
+  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });

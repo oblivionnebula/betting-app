@@ -392,6 +392,30 @@ body.sheet-open .fabs { visibility: hidden; }
   color: var(--text-primary); font: 600 22px/1 var(--font-mono); cursor: pointer; padding: 0; }
 .slip-add:hover { border-color: var(--accent-primary); }
 .slip-add.is-in { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+
+/* News v2: bullets, no paragraphs */
+.news-top { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.news-big { font: 700 11px var(--font-mono); letter-spacing: 0.08em; padding: 3px 8px; border-radius: 999px; background: var(--status-loss); color: #fff; }
+.news-wholine { margin: 0 0 6px; font-size: 15px; overflow-wrap: anywhere; }
+.news-label { font: 600 13px var(--font-body); color: var(--text-secondary); margin: 10px 0 4px; }
+.news-bullets { margin: 0; padding-left: 20px; display: grid; gap: 4px; font-size: 15px; line-height: 1.45; overflow-wrap: anywhere; }
+.news-v2 .learn { margin: 10px 0; }
+.news-tchips { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.news-tchip { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 999px; padding: 4px 10px; font-size: 13px; overflow-wrap: anywhere; }
+.news-tchip .small { color: var(--text-secondary); }
+
+/* Learn > Our Picks (picks.js) */
+.pick-when { margin: 0; }
+.pick-game { font: 700 17px/1.3 var(--font-heading); margin: 4px 0 8px; }
+.pick-line { font-size: 17px; margin: 0 0 4px; }
+.pick-grade { margin: 0 0 4px; }
+.pick-result { margin: 8px 0; }
+.slip-add.pick-add { width: auto; height: auto; min-height: 44px; flex: none; border-radius: 999px; padding: 0 18px; margin: 10px 0 4px; font: 600 15px var(--font-body); }
+.pick-news { border-top: 1px solid var(--border-subtle); margin-top: 12px; padding-top: 4px; }
+.news-compact { margin: 6px 0 10px; }
+.news-chead { font-weight: 600; margin: 0 0 4px; overflow-wrap: anywhere; }
+.news-compact .news-bullets { font-size: 14px; }
+.pick-nonews { margin: 4px 0; }
 /* A solid band just above the tab bar (like the tab bar itself), so the pill never sits on top of numbers. */
 .slip-dock { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); z-index: 19;
   display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(11, 14, 20, 0.96);

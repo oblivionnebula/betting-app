@@ -444,7 +444,8 @@ test('Design v3: 4 tabs with icons and labels; segments switch Games/Props and R
   const tabs = await page.$$eval('.tab:not([hidden])', (els) => els.map((e) => ({ t: e.textContent.trim(), svg: !!e.querySelector('svg'), h: e.getBoundingClientRect().height })));
   assert.deepEqual(tabs.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress']);
   assert.ok(tabs.every((x) => x.svg && x.h >= 44));
-  assert.ok(await page.locator('#screen-games').isVisible(), 'opens on Learn > Games');
+  assert.ok(await page.locator('#screen-picks').isVisible(), 'opens on Learn > Our Picks when there are picks');
+  assert.deepEqual(await page.$$eval('.seg-row[aria-label="Learn"] .seg:not([hidden])', (els) => els.map((e) => e.textContent)).then((x) => x.slice(0, 3)), ['Our Picks', 'Games', 'Props']);
   const active = await page.$eval('.tab[aria-current="page"]', (e) => getComputedStyle(e).color);
   assert.equal(active, 'rgb(59, 130, 246)');
   await page.click('.seg[data-tab="props"]');
@@ -551,7 +552,7 @@ test('Lab tab is hidden until opened with #lab, then shows the goal and seasons'
   assert.equal(await page.locator('#lab-body .lab-table').count(), 2);
   await page.click('#lab-hide');
   assert.ok(await page.locator('#tab-lab').isHidden());
-  assert.ok(await page.locator('#screen-games').isVisible());
+  assert.ok(await page.locator('#screen-picks').isVisible());
   assert.deepEqual(errors, []);
   await context.close();
 });

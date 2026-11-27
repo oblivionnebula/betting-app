@@ -56,7 +56,7 @@
 
   // ---------- Tabs: 4 groups, some with sub-tabs (segments) ----------
   // Old screen names (games, props, practice, results, backtest) still work as targets.
-  var GROUPS = { learn: ['games', 'props', 'news'], calculators: null, glossary: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
+  var GROUPS = { learn: ['picks', 'games', 'props', 'news'], calculators: null, glossary: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
   var lastSeg = { learn: 'games', progress: 'results' };
   function groupOf(name) {
     if (GROUPS.hasOwnProperty(name)) return name;

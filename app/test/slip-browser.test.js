@@ -35,6 +35,7 @@ async function openPage(context) {
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(FILE_URL);
   if (await page.locator('#age-gate').isVisible()) await page.click('#age-yes');
+  await page.click('.seg[data-tab="games"]'); // Learn opens on Our Picks now; these checks are on the Games cards
   return { page, context, errors, blocked };
 }
 const card = (page) => page.locator('.game-card[data-game="2026_12_DEN_PIT"]');
@@ -202,6 +203,7 @@ test('slip: copy as text and the downloads-blocked fallback inside a frame (pict
   await page.goto(pathToFileURL(wrapper).href);
   const f = page.frameLocator('iframe');
   await f.locator('#age-yes').click();
+  await f.locator('.seg[data-tab="games"]').click();
   await f.locator('.game-card[data-game="2026_12_DEN_PIT"]').getByLabel('Add DEN ML to slip').click();
   await f.locator('#slip-pill').click();
   await f.locator('#slip-make').click();

@@ -10,11 +10,14 @@
   var CATEGORIES = { injury: 'Injury', qb: 'QB', trade: 'Trade', coaching: 'Coaching', suspension: 'Suspension', weather: 'Weather', other: 'Other' };
   var ROSE = { injury: 1, suspension: 1 }, BLUE = { qb: 1, coaching: 1, trade: 1 };
   var NEWS_URL = './news.json'; // same site only
+  var MAX_SHOWN = 8; // News tab: at most this many stories, big ones first
+  var MAX_BULLETS = 6;
 
   // ---- Pure helpers (unit tested) ----
   function str(x) { return typeof x === 'string' ? x.trim() : ''; }
   function time(iso) { var t = typeof iso === 'string' ? Date.parse(iso) : NaN; return isNaN(t) ? null : t; }
   function teamCode(x) { var c = str(x).toUpperCase(); return /^[A-Z]{2,3}$/.test(c) ? c : ''; }
+  function bullets(x) { return (Array.isArray(x) ? x : []).map(str).filter(Boolean).slice(0, MAX_BULLETS); }
 
   function clean(raw, id) {
     if (!raw || typeof raw !== 'object') return null;
@@ -24,12 +27,18 @@
     }).filter(function (t) { if (!t || !t.code || seen[t.code]) return false; seen[t.code] = 1; return true; });
     var s = { id: String(id || ''), headline: str(raw.headline), summary: str(raw.summary), category: cat ? (CATEGORIES[cat] ? cat : 'other') : '',
       teams: teams, published_at: raw.published_at, updated_at: raw.updated_at, source: str(raw.source), source_url: live.safeUrl(raw.source_url),
-      rank: typeof raw.rank === 'number' && isFinite(raw.rank) ? raw.rank : null };
-    return s.headline || s.summary || teams.length ? s : null;
+      rank: typeof raw.rank === 'number' && isFinite(raw.rank) ? raw.rank : null,
+      // v2 (bullets for beginners): who, what happened, what it means for your slip, big or medium.
+      who: str(raw.who), what: bullets(raw.what), slip_impact: bullets(raw.slip_impact), importance: str(raw.importance).toLowerCase() === 'big' ? 'big' : str(raw.importance).toLowerCase() === 'medium' ? 'medium' : '' };
+    return s.headline || s.summary || teams.length || isV2(s) ? s : null;
   }
-  // Most important first (rank 1), stories without a rank after; ties: newest published first.
+  // v2 card when any of the new fields came in; otherwise the old card with the summary paragraph.
+  function isV2(s) { return !!(s && (s.who || (s.what && s.what.length) || (s.slip_impact && s.slip_impact.length))); }
+  // Big stories first, then most important (rank 1), stories without a rank after; ties: newest published first.
   function sortStories(list) {
     return list.slice().sort(function (a, b) {
+      var ba = a.importance === 'big' ? 0 : 1, bb = b.importance === 'big' ? 0 : 1;
+      if (ba !== bb) return ba - bb;
       var ra = a.rank === null ? Infinity : a.rank, rb = b.rank === null ? Infinity : b.rank;
       if (ra !== rb) return ra < rb ? -1 : 1;
       return (time(b.published_at) || 0) - (time(a.published_at) || 0);
@@ -45,6 +54,8 @@
     return Object.keys(seen).sort();
   }
   function countForGame(list, away, home) { return filterStories(list, [away, home]).length; }
+  // Stories that list either team of a game, most important first (Our Picks).
+  function forGame(list, away, home) { return sortStories(filterStories(list, [away, home])); }
   function newestUpdated(list) {
     var best = null, bestT = -Infinity;
     list.forEach(function (s) { var t = time(s.updated_at); if (t !== null && t > bestT) { bestT = t; best = s.updated_at; } });
@@ -66,7 +77,76 @@
   }
   function pillClass(cat) { return 'news-cat' + (ROSE[cat] ? ' is-rose' : BLUE[cat] ? ' is-blue' : ''); }
 
+  function bulletList(doc, items, cls) {
+    var ul = el(doc, 'ul', cls);
+    items.forEach(function (t) { ul.appendChild(el(doc, 'li', '', t)); });
+    return ul;
+  }
+  function footer(doc, s, now, prefix) {
+    var bits = [], ago = live.agoText(s.published_at, now);
+    var foot = el(doc, 'p', 'news-foot small muted');
+    if (s.source_url) {
+      var a = el(doc, 'a', '', s.source || 'source');
+      a.href = s.source_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      bits.push(a);
+    } else if (s.source) bits.push(doc.createTextNode(s.source));
+    if (ago) bits.push(doc.createTextNode(prefix + ago));
+    bits.forEach(function (b, i) { if (i) foot.appendChild(doc.createTextNode(' · ')); foot.appendChild(b); });
+    return bits.length ? foot : null;
+  }
+  function slipBox(doc, items) {
+    var box = el(doc, 'div', 'learn news-slip');
+    box.setAttribute('role', 'note');
+    box.appendChild(el(doc, 'p', 'learn-label', '\uD83E\uDDE0 What it means for your slip'));
+    box.appendChild(bulletList(doc, items, 'news-bullets'));
+    return box;
+  }
+  // v2: short bullets, no paragraphs (Nebula, 2026-11-27: news was too wordy for beginners).
+  function storyCardV2(doc, s, now) {
+    var card = el(doc, 'article', 'card news-card news-v2');
+    var top = el(doc, 'div', 'news-top');
+    if (s.category) top.appendChild(el(doc, 'span', pillClass(s.category), CATEGORIES[s.category]));
+    if (s.importance === 'big') top.appendChild(el(doc, 'span', 'news-big', 'BIG'));
+    if (top.childNodes.length) card.appendChild(top);
+    if (s.headline) card.appendChild(el(doc, 'h3', 'news-head', s.headline));
+    if (s.who) {
+      var who = el(doc, 'p', 'news-wholine');
+      who.appendChild(el(doc, 'span', 'muted', '\uD83D\uDC64 Who '));
+      who.appendChild(doc.createTextNode(s.who));
+      card.appendChild(who);
+    }
+    if (s.what.length) {
+      card.appendChild(el(doc, 'p', 'news-label', 'What happened'));
+      card.appendChild(bulletList(doc, s.what, 'news-bullets'));
+    }
+    if (s.slip_impact.length) card.appendChild(slipBox(doc, s.slip_impact));
+    if (s.teams.length) {
+      var ul = el(doc, 'ul', 'news-tchips');
+      ul.setAttribute('aria-label', 'Teams it affects');
+      s.teams.forEach(function (t) {
+        var li = el(doc, 'li', 'news-tchip');
+        li.appendChild(el(doc, 'b', 'num', t.code));
+        if (t.effect) { li.appendChild(doc.createTextNode(' · ')); li.appendChild(el(doc, 'span', 'small', t.effect)); }
+        ul.appendChild(li);
+      });
+      card.appendChild(ul);
+    }
+    var foot = footer(doc, s, now, '');
+    if (foot) card.appendChild(foot);
+    return card;
+  }
+  // Compact form for Our Picks: headline + what it means for your slip.
+  function compactCard(doc, s, now) {
+    var card = el(doc, 'div', 'news-compact');
+    if (s.headline) card.appendChild(el(doc, 'p', 'news-chead', s.headline));
+    if (s.slip_impact.length) card.appendChild(bulletList(doc, s.slip_impact, 'news-bullets'));
+    var foot = footer(doc, s, now, '');
+    if (foot) card.appendChild(foot);
+    return card;
+  }
+
   function storyCard(doc, s, now) {
+    if (isV2(s)) return storyCardV2(doc, s, now);
     var card = el(doc, 'article', 'card news-card');
     if (s.category) card.appendChild(el(doc, 'span', pillClass(s.category), CATEGORIES[s.category]));
     if (s.headline) card.appendChild(el(doc, 'h3', 'news-head', s.headline));
@@ -117,7 +197,7 @@
       });
       body.appendChild(row);
     }
-    var shown = sortStories(filterStories(stories, state.filter));
+    var shown = sortStories(filterStories(stories, state.filter)).slice(0, MAX_SHOWN);
     if (!stories.length) body.appendChild(el(doc, 'p', 'muted news-empty', 'No news loaded yet. Claude refreshes this during the day.'));
     shown.forEach(function (s) { body.appendChild(storyCard(doc, s, now)); });
     var honest = el(doc, 'div', 'learn news-honest');
@@ -151,13 +231,20 @@
     });
   }
 
+  var latest = []; // newest cleaned stories, for Our Picks (picks.js)
+  function stories() { return latest; }
+
   // Subscribes once. Never blocks first paint.
   function start(data, doc) {
     if (!doc.getElementById('news-body') || !live || !live.getDb) return;
     var p = live.getDb();
     var games = data && data.upcoming ? data.upcoming.map(function (g) { return { id: g.id, away: g.away, home: g.home }; }) : [];
     var state = { stories: [], filter: [] };
-    function draw() { try { render(doc, state, Date.now()); renderGameLinks(doc, state, games); } catch (e) { /* never break the app */ } }
+    function draw() {
+      latest = state.stories;
+      try { render(doc, state, Date.now()); renderGameLinks(doc, state, games); } catch (e) { /* never break the app */ }
+      try { doc.dispatchEvent(new Event('bl-news')); } catch (e) { /* older browser */ } // Our Picks redraws its news blocks
+    }
     if (!p) { startPublic(doc, state, draw); return; }
     p.then(function (db) {
       if (!db) return;
@@ -203,5 +290,5 @@
   }
 
   return { start: start, clean: clean, fromJson: fromJson, NEWS_URL: NEWS_URL, sortStories: sortStories, filterStories: filterStories, teamChips: teamChips,
-    countForGame: countForGame, newestUpdated: newestUpdated, gameLinkText: gameLinkText, CATEGORIES: CATEGORIES };
+    countForGame: countForGame, forGame: forGame, isV2: isV2, storyCard: storyCard, compactCard: compactCard, stories: stories, MAX_SHOWN: MAX_SHOWN, newestUpdated: newestUpdated, gameLinkText: gameLinkText, CATEGORIES: CATEGORIES };
 });

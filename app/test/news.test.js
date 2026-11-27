@@ -67,6 +67,7 @@ async function open(browser, initScript) {
   page.on('pageerror', (e) => errors.push(String(e)));
   page.on('dialog', (d) => { errors.push('dialog: ' + d.message()); d.dismiss(); });
   await page.goto(FILE_URL);
+  await page.click('.seg[data-tab="games"]'); // Learn opens on Our Picks now; these checks are on the Games cards
   return { page, errors, blocked };
 }
 

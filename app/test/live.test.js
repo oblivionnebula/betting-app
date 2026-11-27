@@ -69,6 +69,7 @@ test('browser: fake database shows the LIVE strip, Live now row and hides the fa
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto(pathToFileURL(path.join(__dirname, '..', 'index.html')).href);
+    await page.click('.seg[data-tab="games"]'); // Learn opens on Our Picks now; these checks are on the Games cards
     const strip = page.locator('.game-card[data-game="2026_12_DEN_PIT"] .live-strip');
     await strip.waitFor();
     const text = await strip.innerText();

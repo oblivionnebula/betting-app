@@ -164,6 +164,7 @@ test('browser: Props opens on real players, every card has a 🧠 learning box; 
 });
 
 async function makeTicket(page) {
+  await page.click('.seg[data-tab="games"]'); // Learn opens on Our Picks now; these checks are on the Games cards
   await page.locator('.game-card[data-game="2026_12_DEN_PIT"]').getByLabel('Add DEN ML to slip').click();
   await page.click('#slip-pill');
   assert.ok((await page.locator('#sheet .learn').innerText()).includes(BRAIN), 'honest parlay line is a learning box');

@@ -176,6 +176,7 @@ test('browser (public site): ESPN score with quarter and time left, news.json, P
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
     await page.goto(origin + '/');
+    await page.click('.seg[data-tab="games"]'); // Learn opens on Our Picks now; these checks are on the Games cards
     const strip = page.locator('.game-card[data-game="2026_12_DEN_PIT"] .live-strip');
     await strip.waitFor();
     const text = await strip.innerText();
@@ -226,7 +227,7 @@ test('browser (public site): no news.json → News stays hidden', { skip: playwr
     await got404;
     await page.waitForTimeout(100);
     assert.equal(await page.locator('.seg[data-tab="news"]').isVisible(), false);
-    assert.ok(await page.locator('#screen-games').isVisible());
+    assert.ok(await page.locator('#screen-picks').isVisible());
     // Same disclaimer footer and sheet on the public site.
     assert.match(await page.locator('.rg-footer p').innerText(), /^Not a sportsbook\. No bets, no money\. For educational and entertainment use only — not betting advice\. 21\+\. Gambling problem\? Call 1-800-GAMBLER\.$/);
     await page.click('#btn-disclaimer');
