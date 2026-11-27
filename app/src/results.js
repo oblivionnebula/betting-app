@@ -1,0 +1,71 @@
+// Results and Backtest tabs: our real, honest track record and every test we've run.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'));
+  else { root.BL = root.BL || {}; root.BL.results = factory(root.BL.odds, root.BL.render); }
+})(this, function (odds, render) {
+  'use strict';
+  var esc = render.esc, term = render.term;
+
+  function oddsBit(o) {
+    if (!o || !odds.isValidAmericanOdds(o)) return '';
+    return ' ' + term(o < 0 ? 'minus-odds' : 'plus-odds', odds.formatOdds(o), 'num odds') + ' ' + term('break-even', odds.formatPct(odds.breakEven(o)), 'num be');
+  }
+  function sideWord(s) { return s === 'OVER' ? 'Over' : s === 'UNDER' ? 'Under' : s; }
+  function chip(result) {
+    var cls = result === 'Won' ? 'chip-look' : result === 'Lost' ? 'chip-pass' : 'chip-wait';
+    return '<span class="chip ' + cls + '">' + esc(result) + '</span>';
+  }
+
+  function renderResults(data) {
+    var R = data.results, h = '';
+    var lb = R.lookback, won = lb.filter(function (x) { return x.result === 'Won'; }).length;
+    h += '<p class="lede">Every pick we flag is saved <strong>before kickoff</strong> and graded after, wins and losses. Practice only: no real money.</p>';
+
+    h += '<h2 class="eyebrow">Locked before kickoff · ' + esc(R.forward.length ? R.forward[0].game : '') + '</h2>';
+    h += '<p class="small">Receiving yards, locked at 2:45am PT on Nov 27. ' + term('evidence-score', 'Grades') + ' are capped at B until the rule is proven.</p>';
+    R.forward.forEach(function (p) {
+      h += '<article class="card"><div class="card-top"><span class="small">' + esc(p.team || '') + '</span>' + chip('Waiting for the final') + '</div>' +
+        '<h3 class="pick-title">' + esc(p.player) + ': ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
+        '<p class="small">' + term('evidence-score', 'Grade ' + p.grade + ' · ' + p.score + '/100') + '</p>' +
+        '<ul class="why">' + p.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
+        (p.watch.length ? '<ul class="watch">' + p.watch.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') + '</article>';
+    });
+
+    h += '<h2 class="eyebrow">Look-back: this week\'s holiday games</h2>';
+    h += '<p class="small">Graded as if before kickoff (only earlier games used), then compared with what happened. Record: <strong class="num">' + won + '–' + (lb.length - won) + '</strong>.</p>';
+    lb.forEach(function (p) {
+      h += '<article class="card"><div class="card-top"><span class="small">' + esc(p.game) + '</span>' + chip(p.result) + '</div>' +
+        '<h3 class="pick-title">' + esc(p.player) + ' (' + esc(p.team) + '): ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
+        '<p class="small">Grade ' + esc(p.grade) + ' · actual <strong class="num">' + p.actual + ' yards</strong></p><p class="small">' + esc(p.note) + '</p></article>';
+    });
+
+    var g = R.gamelines_lastweek;
+    h += '<h2 class="eyebrow">Game lines: last week</h2><article class="card"><p>Our first game-line model on last week\'s games: ' +
+      term('spread', 'spread') + ' <strong class="num">' + esc(g.spread) + '</strong>, ' + term('total', 'total') + ' <strong class="num">' + esc(g.total) + '</strong>, ' +
+      term('moneyline', 'moneyline') + ' <strong class="num">' + esc(g.moneyline) + '</strong>. Down <span class="num">$' + Math.abs(g.pnl) + '</span> at $100 a bet.</p>' +
+      '<p class="small">Lesson: the line already knows about injuries and starting quarterbacks. A simple model that disagrees with it is usually wrong. See Backtest.</p></article>';
+    return h;
+  }
+
+  function renderBacktests(data) {
+    var h = '<p class="lede">Every rule we\'ve tested, including the ones that failed. A rule is only "proven" after ' +
+      '<strong>55%+ over 200+ bets it has never seen</strong>.</p>';
+    h += '<p class="small">How to read it: ' + term('hit-rate', 'Win %') + ' has to beat ' + term('break-even', 'what the price needs') + '. ' + term('backtest', 'What is a backtest?') + '</p>';
+    data.backtests.forEach(function (b, i) {
+      var n = b.won + b.lost, p = n ? b.won / n : 0, se = Math.sqrt(p * (1 - p) / n);
+      var lo = Math.max(0, p - 1.96 * se), hi = Math.min(1, p + 1.96 * se);
+      var good = b.verdict.indexOf('Promising') === 0;
+      h += '<article class="card"><div class="card-top"><h3 class="pick-title">' + esc(b.name) + '</h3><span class="chip ' + (good ? 'chip-look' : 'chip-pass') + '">' + esc(b.verdict) + '</span></div>' +
+        '<p class="small">' + esc(b.what) + '</p>' +
+        '<div class="bt-stats"><div><span class="num big">' + b.won + '–' + b.lost + '</span><span class="small">won–lost</span></div>' +
+        '<div><span class="num big">' + (p * 100).toFixed(1) + '%</span><span class="small">won</span></div>' +
+        '<div><span class="num big">' + (b.needed ? b.needed + '%' : '—') + '</span><span class="small">needed</span></div></div>' +
+        '<div class="range" aria-hidden="true"><span class="range-band" style="left:' + (lo * 100).toFixed(1) + '%;width:' + ((hi - lo) * 100).toFixed(1) + '%"></span>' +
+        (b.needed ? '<span class="range-need" style="left:' + b.needed + '%"></span>' : '') + '</div>' +
+        '<p class="small">Likely true range: <span class="num">' + Math.round(lo * 100) + '–' + Math.round(hi * 100) + '%</span> over <span class="num">' + n.toLocaleString() + '</span> bets. ' + esc(b.detail) + '</p></article>';
+    });
+    return h;
+  }
+
+  return { renderResults: renderResults, renderBacktests: renderBacktests };
+});

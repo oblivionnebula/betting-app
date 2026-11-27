@@ -22,3 +22,10 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 | 2026-11-27 | Pre-registered backtest v3 (0 credits): v2 + targets trend + game script + weather. 40 bets, 21–19 (52.5%) vs 53.5% needed, −$74 at $100/bet; line moved our way 19 vs 9 (avg +1.0 yd). Still no proven edge; better than v2. Small-sample hint: receivers whose targets just jumped went Over only 5/13 (books adjust fast). |
 | 2026-11-27 | Look-back test of Wed/Thu Week 12 receiving props with the grader (0 credits): bets graded C+ went 1–3 (−$218 at $100). Shakir Over lost in Buffalo rain/wind that our free weather data didn't have. Lesson: add a pre-game weather lookup for outdoor games. |
 | 2026-11-27 | Pre-registered game-line model v1 (0 credits, nflverse): 2023→2026 wk10 spread 169–185 (47.7%), total 103–138 (42.7%), moneyline 239–269 (47.0%) — all lose. This past week (wk11 + holiday games): spread 3–5, total 3–4, ML 4–5. Lesson: a simple power-rating model disagreeing with the closing line is usually the model being wrong. Next: test specific situations instead. |
+
+## 2026-11-27 (in-session, ~3:30am PT) — app finished for a private preview
+- Games, Results and Backtest tabs are now real (free nflverse data, consensus lines, not BetMGM).
+- **Weather is the one allowed internet call:** the app asks the free Open-Meteo forecast (no key, no account) every 30 minutes for outdoor games. Test updated to allow only `https://api.open-meteo.com/`. Reason: Nebula's rule "weather is automatic, always".
+- Added a 21+ check on first open and a footer: "21+ only. Educational… Gambling problem? Call 1-800-GAMBLER."
+- Demo-data banner shows only on Props/Practice; the other tabs use real data.
+- Publishing: shared as a **private** preview link only. Making it public is Nebula's call (see report: 21+, state rules, data rights, BetMGM name).

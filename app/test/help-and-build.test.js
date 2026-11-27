@@ -54,7 +54,10 @@ test('app/index.html is self-contained (works offline from a download)', () => {
   const html = buildHtml();
   assert.doesNotMatch(html, /<script[^>]+src=/i);
   assert.doesNotMatch(html, /type="module"/);
-  assert.doesNotMatch(html, /\bfetch\(|XMLHttpRequest|import\(/);
+  assert.doesNotMatch(html, /XMLHttpRequest|import\(/);
+  // The only fetch allowed is the free weather forecast (DESIGN.md: weather is automatic).
+  const fetches = html.match(/\bfetch\([^)]*\)/g) || [];
+  fetches.forEach((f) => assert.match(f, /weatherUrl|WEATHER_HOST|url\b/, 'unexpected fetch: ' + f));
   assert.match(html, /window\.BL_DEMO = /);
   assert.doesNotMatch(html, /endzone/i);
 });
@@ -66,6 +69,8 @@ test('app/index.html loads nothing from the internet', () => {
   assert.doesNotMatch(html, /@import/i, 'no CSS @import');
   assert.doesNotMatch(html, /url\(\s*["']?(https?:)?\/\//i, 'no CSS url() to http(s)');
   assert.doesNotMatch(html, /<(img|iframe|source|audio|video)[^>]+src=["']?(https?:)?\/\//i, 'no media from http(s)');
-  // Strictest check: no http(s) address appears anywhere in the file.
-  assert.doesNotMatch(html, /https?:\/\//i);
+  // Strictest check: the only web addresses allowed are the free weather service
+  // (Open-Meteo, no key, no account) and the 1-800-GAMBLER phone link.
+  const urls = html.match(/https?:\/\/[^\s"'<>)]+/gi) || [];
+  urls.forEach((u) => assert.match(u, /^https:\/\/api\.open-meteo\.com\//, 'unexpected address: ' + u));
 });

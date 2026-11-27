@@ -31,6 +31,8 @@ async function openPage(opts) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto(FILE_URL);
+  // Answer the 21+ check so the older tests can reach the app.
+  if (!(opts && opts.keepAgeGate) && await page.locator('#age-gate').isVisible()) await page.click('#age-yes');
   return { page, context, errors, blocked };
 }
 
@@ -112,7 +114,7 @@ test('5: alt book never labeled BetMGM; demo never says live; no projection -> n
   const body = await page.locator('body').innerText();
   assert.doesNotMatch(body, /\blive\b/i);
   const books = await page.$$eval('.book', (els) => els.map((e) => e.textContent.trim()));
-  const cardsInfo = await page.$$eval('article.card', (els) => els.map((c) => ({
+  const cardsInfo = await page.$$eval('#screen-props article.card', (els) => els.map((c) => ({
     book: c.querySelector('.book').textContent.trim(),
     noProj: !!c.querySelector('.no-proj'),
     edge: /Estimated edge/.test(c.innerText),
@@ -358,5 +360,31 @@ test('T6: keyboard: add from a card, open Practice, add a leg, remove it, toggle
   assert.ok(await tabTo('#example-toggle'));
   await page.keyboard.press('Space');
   assert.equal(await page.locator('#four-leg-example').isVisible(), true);
+  await context.close();
+});
+
+test('21+ check shows first, "No" keeps the app closed, "Yes" opens it', { skip }, async () => {
+  const { page, context, errors } = await openPage({ keepAgeGate: true });
+  assert.ok(await page.locator('#age-gate').isVisible());
+  await page.click('#age-no');
+  assert.match(await page.textContent('#age-msg'), /only for adults 21/);
+  assert.ok(await page.locator('#age-gate').isVisible());
+  await page.click('#age-yes');
+  assert.ok(await page.locator('#age-gate').isHidden());
+  assert.match(await page.textContent('.rg-footer'), /1-800-GAMBLER/);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Games, Results and Backtest tabs show real data (weather blocked offline is handled)', { skip }, async () => {
+  const { page, context, errors } = await openPage();
+  await page.click('[data-tab="games"]');
+  assert.ok(await page.locator('#games-list .game-card').count() > 5);
+  await page.waitForTimeout(300);
+  await page.click('[data-tab="results"]');
+  assert.match(await page.textContent('#results-list'), /Waiting for the final/);
+  await page.click('[data-tab="backtest"]');
+  assert.match(await page.textContent('#backtest-list'), /Median Gap/);
+  assert.deepEqual(errors, []);
   await context.close();
 });

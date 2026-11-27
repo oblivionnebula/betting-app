@@ -5,12 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For the Streets – Betting Lab</title>
 <!-- GENERATED FILE: edit app/src/ and run `node app/build.js`. -->
-<!-- No web fonts: the file makes no network requests. Inter / Space Grotesk are used only if installed. -->
+<!-- No web fonts. The only network request is the free Open-Meteo weather forecast (DESIGN.md: weather is automatic). Inter / Space Grotesk are used only if installed. -->
 <style>
 /*@@STYLES@@*/
 </style>
 </head>
 <body>
+<div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-title" hidden>
+  <div class="age-box">
+    <p class="brand">For the Streets <span class="brand-sub">Betting Lab</span></p>
+    <h1 id="age-title">Are you 21 or older?</h1>
+    <p class="small">This app teaches sports betting. It's for adults 21+ only. Nothing here places a bet.</p>
+    <div class="age-actions"><button type="button" id="age-yes" class="btn btn-primary">Yes, I'm 21+</button><button type="button" id="age-no" class="btn btn-secondary">No</button></div>
+    <p id="age-msg" class="small" role="status"></p>
+  </div>
+</div>
 <header class="topbar">
   <p class="brand">For the Streets <span class="brand-sub">Betting Lab</span></p>
 </header>
@@ -41,7 +50,7 @@
     <p class="footnote">Educational research only. No bets are placed here.</p>
   </section>
 
-  <section class="screen" id="screen-games" hidden><h1>Games</h1><p class="soon">Coming soon: game lines (moneyline, spread, total).</p></section>
+  <section class="screen" id="screen-games" aria-labelledby="games-title" hidden><h1 id="games-title">Games</h1><div id="games-list"></div></section>
   <section class="screen" id="screen-practice" aria-labelledby="practice-title" hidden>
     <h1 id="practice-title">Parlay calculator — practice only, no real bets</h1>
     <p class="small">Simulated. Nothing here places a bet or connects to a sportsbook.</p>
@@ -70,8 +79,9 @@
     <button type="button" class="toggle" id="example-toggle" aria-expanded="false" aria-controls="four-leg-example">Show the four-leg example</button>
     <div id="four-leg-example" class="example card" hidden></div>
   </section>
-  <section class="screen" id="screen-results" hidden><h1>Results</h1><p class="soon">Coming soon: past picks and how they turned out.</p></section>
-  <section class="screen" id="screen-backtest" hidden><h1>Backtest</h1><p class="soon">Coming soon: testing rules on past games.</p></section>
+  <section class="screen" id="screen-results" aria-labelledby="results-title" hidden><h1 id="results-title">Results</h1><div id="results-list"></div></section>
+  <section class="screen" id="screen-backtest" aria-labelledby="backtest-title" hidden><h1 id="backtest-title">Backtest</h1><div id="backtest-list"></div></section>
+  <footer class="rg-footer"><p>21+ only. Educational research and practice. No bets are placed here. Gambling problem? Call <a href="tel:18004264537">1-800-GAMBLER</a>.</p></footer>
 </main>
 
 <div class="fabs">
