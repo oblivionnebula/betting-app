@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* Nebula DESIGN.md v3 palette. No emoji, no gradients, no glow. */
+      :root {
+        --ground: #0b0e14;
+        --ink: #f3f5f8;
+        --muted: #9aa3b2;
+        --line: #232a36;
+        --accent: #3b82f6;
+        --loss: #f43f5e;
+        --win: #10b981;
+        --font-text: "Inter", sans-serif;
+        --font-num: "JetBrains Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        background: var(--ground);
+        font-family: var(--font-text);
+        color: var(--ink);
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 288px 310px 672px 130px;
+        text-align: left;
+      }
+      .kicker {
+        font-size: 40px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 40px;
+      }
+      .headline {
+        font-size: 80px;
+        font-weight: 900;
+        line-height: 1.05;
+        letter-spacing: -0.03em;
+      }
+      .sub {
+        font-size: 44px;
+        font-weight: 400;
+        line-height: 1.35;
+        color: var(--muted);
+        margin-top: 48px;
+      }
+      .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 700; }
+      .coin {
+        width: 240px;
+        height: 240px;
+        border-radius: 50%;
+        border: 14px solid var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 100px;
+        font-weight: 900;
+        color: var(--accent);
+        margin-bottom: 60px;
+      }
+      .row {
+        width: 630px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 36px 0;
+        border-bottom: 3px solid var(--line);
+      }
+      .row .label { font-size: 52px; font-weight: 700; text-align: left; }
+      .row .label small { display: block; font-size: 36px; font-weight: 400; color: var(--muted); margin-top: 10px; }
+      .row .amt { font-size: 96px; }
+      .loss { color: var(--loss); }
+      .win { color: var(--win); }
+      .accent { color: var(--accent); }
+      .tally { width: 630px; margin-top: 40px; }
+      .tally .row { padding: 16px 0; }
+      .tally .row .label { font-size: 44px; }
+      .tally .row .amt { font-size: 64px; }
+      .tally .total { border-bottom: none; }
+      .big {
+        font-size: 180px;
+        line-height: 1;
+        letter-spacing: -0.04em;
+      }
+      .formula {
+        font-size: 52px;
+        color: var(--muted);
+        margin-top: 40px;
+      }
+      .bar {
+        width: 630px;
+        height: 36px;
+        border-radius: 18px;
+        background: var(--line);
+        margin-top: 50px;
+        position: relative;
+        overflow: hidden;
+      }
+      .bar .fill {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 630px;
+        background: var(--accent);
+        transform-origin: left center;
+      }
+      .bar .half {
+        position: absolute;
+        left: 312px;
+        top: 0;
+        bottom: 0;
+        width: 6px;
+        background: var(--ink);
+      }
+      .barlabels { width: 630px; display: flex; justify-content: space-between; font-size: 34px; color: var(--muted); margin-top: 18px; }
+      .footer {
+        margin-top: 80px;
+        text-align: left;
+        font-size: 36px;
+        color: var(--muted);
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="20"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Beat 1: 0-4s -->
+      <section id="s1" class="scene clip" data-start="0" data-duration="4" data-track-index="0">
+        <div id="s1-coin" class="coin num">$</div>
+        <div id="s1-kick" class="kicker">Break-even, explained</div>
+        <h1 id="s1-head" class="headline">Flip a coin with a friend.</h1>
+      </section>
+
+      <!-- Beat 2: 4-9s -->
+      <section id="s2" class="scene clip" data-start="4" data-duration="5" data-track-index="0">
+        <div id="s2-kick" class="kicker">But the deal isn't even</div>
+        <div id="s2-r1" class="row">
+          <div class="label">You lose<small>you pay her</small></div>
+          <div class="amt num loss">$110</div>
+        </div>
+        <div id="s2-r2" class="row">
+          <div class="label">You win<small>she pays you</small></div>
+          <div class="amt num win">$100</div>
+        </div>
+      </section>
+
+      <!-- Beat 3: 9-13s -->
+      <section id="s3" class="scene clip" data-start="9" data-duration="4" data-track-index="0">
+        <h1 id="s3-head" class="headline">Win half?<br />You're still down.</h1>
+        <div id="s3-tally" class="tally">
+          <div class="row"><div class="label">5 wins</div><div class="amt num win">+$500</div></div>
+          <div class="row"><div class="label">5 losses</div><div class="amt num loss">&minus;$550</div></div>
+          <div class="row total"><div class="label">After 10 flips</div><div class="amt num loss">&minus;$50</div></div>
+        </div>
+      </section>
+
+      <!-- Beat 4: 13-17.5s -->
+      <section id="s4" class="scene clip" data-start="13" data-duration="3.8" data-track-index="0">
+        <div id="s4-kick" class="kicker">So the odds say</div>
+        <div id="s4-line" class="num" style="font-size: 96px;">&minus;110 needs</div>
+        <div id="s4-big" class="big num accent">52.4%</div>
+        <div id="s4-formula" class="formula num">110 &divide; 210 = 0.524</div>
+        <div id="s4-bar" class="bar"><div id="s4-fill" class="fill"></div><div class="half"></div></div>
+        <div id="s4-barlabels" class="barlabels"><span>0%</span><span>50%</span><span>100%</span></div>
+      </section>
+
+      <!-- Beat 5: 17.5-20s -->
+      <section id="s5" class="scene clip" data-start="16.8" data-duration="3.2" data-track-index="0">
+        <h1 id="s5-head" class="headline">Break-even is the <span class="accent">passing grade.</span></h1>
+        <p id="s5-sub" class="sub">Win more often than that, or lose over time.</p>
+        <div id="s5-foot" class="footer">Practice only &middot; 21+ &middot; 1-800-GAMBLER</div>
+      </section>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const rise = { opacity: 0, y: 40 };
+      const land = { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" };
+
+      // Beat 1
+            tl.fromTo("#s1-coin", { rotationY: 0 }, { rotationY: 720, duration: 1.6, ease: "power2.inOut" }, 0.3);
+      
+      // Beat 2
+      tl.fromTo("#s2-kick", rise, land, 4.1);
+      tl.fromTo("#s2-r1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 4.5);
+      tl.fromTo("#s2-r2", { opacity: 0, x: 60 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 5.6);
+
+      // Beat 3
+      tl.fromTo("#s3-head", rise, land, 9.1);
+      tl.fromTo("#s3-tally .row", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out", stagger: 0.5 }, 9.8);
+
+      // Beat 4
+      tl.fromTo("#s4-kick", rise, land, 13.1);
+      tl.fromTo("#s4-line", rise, land, 13.3);
+      tl.fromTo("#s4-big", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.6, ease: "back.out(1.4)" }, 13.7);
+      tl.fromTo("#s4-formula", rise, land, 14.4);
+      tl.fromTo("#s4-bar", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.9);
+      tl.fromTo("#s4-barlabels", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 14.9);
+      tl.fromTo("#s4-fill", { scaleX: 0 }, { scaleX: 0.524, duration: 1.2, ease: "power2.out" }, 15.1);
+
+      // Beat 5
+      tl.fromTo("#s5-head", rise, land, 16.9);
+      tl.fromTo("#s5-sub", rise, land, 17.3);
+      tl.fromTo("#s5-foot", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 17.5);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
