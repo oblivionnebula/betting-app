@@ -96,10 +96,16 @@
       need(ev, p, 'source', isText, 'must be text', true);
     });
 
+    var analyzed = {};
     data.analysis.forEach(function (a, i) {
       var p = 'analysis[' + i + ']';
       if (!isObj(a)) return err(p, 'must be an object');
       need(a, p, 'market_id', function (v) { return isText(v) && marketIds[v]; }, 'must match one of the markets\' ids');
+      // One card per price: a second analysis for the same market would duplicate the card.
+      if (isText(a.market_id)) {
+        if (has(analyzed, a.market_id)) err(p + '.market_id', 'is already used by analysis[' + analyzed[a.market_id] + '] ("' + a.market_id + '"); use one analysis per market');
+        else analyzed[a.market_id] = i;
+      }
       need(a, p, 'rationale', isText, 'must be text (the strongest reason it could hit)');
       need(a, p, 'counterargument', isText, 'must be text (the strongest reason it could miss)');
       need(a, p, 'takeaway', isText, 'must be text (the line to say on camera)');

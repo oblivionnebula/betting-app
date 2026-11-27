@@ -7,6 +7,7 @@
   'use strict';
 
   var MINUS = '−'; // typographic minus used for display
+  var MIN_STAKE = 0.01, MAX_STAKE = 1000000; // calculator limits
 
   // Valid American odds are whole numbers at or beyond +/-100.
   // 0 and anything between -100 and +100 (exclusive) are not real prices.
@@ -57,8 +58,8 @@
       return { ok: false, error: 'Odds need to look like −110 or +120: a minus or plus sign and a number of 100 or more.' };
     }
     var stake = Number(String(stakeText).replace(/[$,\s]/g, ''));
-    if (String(stakeText).trim() === '' || !isFinite(stake) || stake <= 0) {
-      return { ok: false, error: 'Stake needs to be an amount of money above $0, like 10 or 50.' };
+    if (String(stakeText).trim() === '' || !isFinite(stake) || stake < MIN_STAKE || stake > MAX_STAKE) {
+      return { ok: false, error: 'Stake needs to be an amount between $0.01 and $1,000,000, like 10 or 50.' };
     }
     var be = breakEven(o), win = profit(o, stake);
     return {

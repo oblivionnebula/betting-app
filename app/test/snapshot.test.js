@@ -107,8 +107,17 @@ test('ranking never uses hit rate', () => {
 
 test('shows at most 3 cards', () => {
   const d = demo();
-  d.analysis.push(Object.assign({}, d.analysis[1]), Object.assign({}, d.analysis[2]));
+  d.analysis.push(Object.assign({}, d.analysis[1], { market_id: 'demo-m1-other' }), Object.assign({}, d.analysis[0], { market_id: 'demo-m2-other' }));
+  assert.deepEqual(schema.validateSnapshot(d).errors, []);
   assert.equal(cards.buildCards(d, NOW).length, 3);
+});
+
+test('two analyses for the same market are rejected', () => {
+  const d = demo();
+  d.analysis.push(Object.assign({}, d.analysis[1])); // second analysis for demo-m1
+  const r = schema.validateSnapshot(d);
+  assert.equal(r.ok, false);
+  assert.deepEqual(r.errors, ['analysis[3].market_id is already used by analysis[1] ("demo-m1"); use one analysis per market']);
 });
 
 test('alternate book is never labeled BetMGM and becomes a Pass', () => {

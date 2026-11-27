@@ -67,9 +67,8 @@ button { font: inherit; color: inherit; }
   font: inherit; color: inherit; line-height: inherit; min-height: 0; }
 .term.num { font-family: var(--num); font-variant-numeric: tabular-nums; }
 .term.on-tag, .term.on-chip { text-decoration-color: currentColor; }
-.q { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); background: var(--inset);
-  font-weight: 700; font-size: 14px; cursor: pointer; margin-left: 6px; vertical-align: middle; position: relative; }
-.q::after { content: ''; position: absolute; inset: -8px; } /* 44px touch area */
+.q { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--inset);
+  font-weight: 700; font-size: 16px; cursor: pointer; margin-left: 6px; vertical-align: middle; padding: 0; }
 
 /* First-time tip and import */
 .tip-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
@@ -141,7 +140,7 @@ textarea, input[type="text"] { width: 100%; background: var(--inset); color: var
 /* Tooltip */
 .tooltip { position: absolute; z-index: 40; background: var(--inset); border: 1px solid var(--border); border-radius: 12px;
   padding: 10px 12px; font-size: 14px; }
-.tip-more { display: block; margin-top: 6px; background: none; border: 0; padding: 6px 0; min-height: 32px; color: var(--blue);
+.tip-more { display: block; margin-top: 6px; background: none; border: 0; padding: 6px 0; min-height: 44px; color: var(--blue);
   font-weight: 600; cursor: pointer; text-decoration: underline; }
 
 /* Bottom sheet */
@@ -160,6 +159,8 @@ textarea, input[type="text"] { width: 100%; background: var(--inset); color: var
 .words { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .word { min-height: 44px; padding: 8px 12px; background: var(--inset); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-size: 14px; }
 .field { display: grid; gap: 4px; margin: 12px 0; }
+/* Standalone help words (calculator labels) get a full 44px target; inline words in sentences stay text-height. */
+.field .term, .calc-results .term { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .calc-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
 .calc-results div { background: var(--inset); border-radius: 12px; padding: 10px; min-width: 0; }
 .calc-results dt { font-size: 12px; color: var(--text-2); display: flex; align-items: center; flex-wrap: wrap; }
@@ -242,6 +243,7 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
   'use strict';
 
   var MINUS = '−'; // typographic minus used for display
+  var MIN_STAKE = 0.01, MAX_STAKE = 1000000; // calculator limits
 
   // Valid American odds are whole numbers at or beyond +/-100.
   // 0 and anything between -100 and +100 (exclusive) are not real prices.
@@ -292,8 +294,8 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
       return { ok: false, error: 'Odds need to look like −110 or +120: a minus or plus sign and a number of 100 or more.' };
     }
     var stake = Number(String(stakeText).replace(/[$,\s]/g, ''));
-    if (String(stakeText).trim() === '' || !isFinite(stake) || stake <= 0) {
-      return { ok: false, error: 'Stake needs to be an amount of money above $0, like 10 or 50.' };
+    if (String(stakeText).trim() === '' || !isFinite(stake) || stake < MIN_STAKE || stake > MAX_STAKE) {
+      return { ok: false, error: 'Stake needs to be an amount between $0.01 and $1,000,000, like 10 or 50.' };
     }
     var be = breakEven(o), win = profit(o, stake);
     return {
@@ -402,8 +404,12 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
 
   var MISSING_BETMGM = 'No BetMGM price in this snapshot.';
 
+  // Case, spaces and punctuation don't matter, and a trailing "sportsbook" is allowed:
+  // "BetMGM", "betmgm", "bet_mgm", "BetMGM Sportsbook" all count. Nothing else does.
   function isBetMGM(name) {
-    return typeof name === 'string' && name.trim().toLowerCase() === 'betmgm';
+    if (typeof name !== 'string') return false;
+    var n = name.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/sportsbook$/, '');
+    return n === 'betmgm';
   }
 
   function bookLabel(name) {
@@ -558,10 +564,16 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
       need(ev, p, 'source', isText, 'must be text', true);
     });
 
+    var analyzed = {};
     data.analysis.forEach(function (a, i) {
       var p = 'analysis[' + i + ']';
       if (!isObj(a)) return err(p, 'must be an object');
       need(a, p, 'market_id', function (v) { return isText(v) && marketIds[v]; }, 'must match one of the markets\' ids');
+      // One card per price: a second analysis for the same market would duplicate the card.
+      if (isText(a.market_id)) {
+        if (has(analyzed, a.market_id)) err(p + '.market_id', 'is already used by analysis[' + analyzed[a.market_id] + '] ("' + a.market_id + '"); use one analysis per market');
+        else analyzed[a.market_id] = i;
+      }
       need(a, p, 'rationale', isText, 'must be text (the strongest reason it could hit)');
       need(a, p, 'counterargument', isText, 'must be text (the strongest reason it could miss)');
       need(a, p, 'takeaway', isText, 'must be text (the line to say on camera)');

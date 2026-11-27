@@ -50,6 +50,17 @@ test('calculator: results and friendly errors', () => {
   assert.equal(odds.calculate('-110', 'abc').ok, false);
 });
 
+test('calculator: absurd or sub-cent stakes get a friendly message', () => {
+  ['1e308', 'Infinity', '1000000.01', '0.001', '0.009', '-5'].forEach((s) => {
+    const r = odds.calculate('-110', s);
+    assert.equal(r.ok, false, s);
+    assert.match(r.error, /between \$0\.01 and \$1,000,000/, s);
+  });
+  assert.equal(odds.calculate('-110', '0.01').ok, true);
+  assert.equal(odds.calculate('-110', '1,000,000').ok, true);
+  assert.doesNotMatch(odds.calculate('+120', '1000000').sentence, /Infinity|NaN/);
+});
+
 test('grading: hit / miss / push', () => {
   assert.equal(grading.gradeVsLine(63, 62.5, 'over'), 'hit');
   assert.equal(grading.gradeVsLine(62, 62.5, 'over'), 'miss');
@@ -118,5 +129,16 @@ test('only "betmgm" is labeled BetMGM', () => {
     assert.equal(sportsbook.isBetMGM(b), false);
   });
   assert.equal(sportsbook.bookLabel('Other book'), 'Other book');
+});
+
+test('BetMGM name matching ignores case, spaces, punctuation and a trailing "sportsbook"', () => {
+  ['BetMGM', 'betmgm', 'BETMGM', 'Bet MGM', 'bet_mgm', 'Bet-MGM', 'BetMGM Sportsbook', 'betmgm_sportsbook', ' BetMGM. '].forEach((b) => {
+    assert.equal(sportsbook.isBetMGM(b), true, b);
+    assert.equal(sportsbook.bookLabel(b), 'BetMGM', b);
+  });
+  ['BetMGM Casino', 'not betmgm', 'betmgm2', 'mgm', 'Sportsbook', 'BetRivers', 'DraftKings Sportsbook'].forEach((b) => {
+    assert.equal(sportsbook.isBetMGM(b), false, b);
+    assert.notEqual(sportsbook.bookLabel(b), 'BetMGM', b);
+  });
   assert.equal(sportsbook.MISSING_BETMGM, 'No BetMGM price in this snapshot.');
 });

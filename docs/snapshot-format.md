@@ -12,6 +12,8 @@ Validation code: `app/src/schema.js`.
 
 ## The five groups
 
+(`sportsbook` matching: "BetMGM", "bet_mgm", "BetMGM Sportsbook" etc. all count as BetMGM — case, spaces and punctuation are ignored.)
+
 ### `metadata` (object)
 | Field | Required | Meaning |
 |---|---|---|
@@ -64,7 +66,7 @@ Other markets with the same game, player, prop, side and line are shown on the c
 ### `analysis` (list) — one per candidate card (the app shows up to 3)
 | Field | Required | Meaning |
 |---|---|---|
-| `market_id` | yes | The price this card is about. |
+| `market_id` | yes | The price this card is about. One analysis per market. |
 | `rationale` | yes | Strongest reason it could hit. |
 | `counterargument` | yes | Strongest reason it could miss. |
 | `projection` | yes, may be null | `null` = no projection, so no edge is shown. Otherwise `{ probability (0–1), by, method, inputs: [..], uncertainty }`. |

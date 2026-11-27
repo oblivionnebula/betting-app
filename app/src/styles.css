@@ -57,9 +57,8 @@ button { font: inherit; color: inherit; }
   font: inherit; color: inherit; line-height: inherit; min-height: 0; }
 .term.num { font-family: var(--num); font-variant-numeric: tabular-nums; }
 .term.on-tag, .term.on-chip { text-decoration-color: currentColor; }
-.q { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); background: var(--inset);
-  font-weight: 700; font-size: 14px; cursor: pointer; margin-left: 6px; vertical-align: middle; position: relative; }
-.q::after { content: ''; position: absolute; inset: -8px; } /* 44px touch area */
+.q { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid var(--border); background: var(--inset);
+  font-weight: 700; font-size: 16px; cursor: pointer; margin-left: 6px; vertical-align: middle; padding: 0; }
 
 /* First-time tip and import */
 .tip-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
@@ -131,7 +130,7 @@ textarea, input[type="text"] { width: 100%; background: var(--inset); color: var
 /* Tooltip */
 .tooltip { position: absolute; z-index: 40; background: var(--inset); border: 1px solid var(--border); border-radius: 12px;
   padding: 10px 12px; font-size: 14px; }
-.tip-more { display: block; margin-top: 6px; background: none; border: 0; padding: 6px 0; min-height: 32px; color: var(--blue);
+.tip-more { display: block; margin-top: 6px; background: none; border: 0; padding: 6px 0; min-height: 44px; color: var(--blue);
   font-weight: 600; cursor: pointer; text-decoration: underline; }
 
 /* Bottom sheet */
@@ -150,6 +149,8 @@ textarea, input[type="text"] { width: 100%; background: var(--inset); color: var
 .words { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .word { min-height: 44px; padding: 8px 12px; background: var(--inset); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-size: 14px; }
 .field { display: grid; gap: 4px; margin: 12px 0; }
+/* Standalone help words (calculator labels) get a full 44px target; inline words in sentences stay text-height. */
+.field .term, .calc-results .term { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .calc-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
 .calc-results div { background: var(--inset); border-radius: 12px; padding: 10px; min-width: 0; }
 .calc-results dt { font-size: 12px; color: var(--text-2); display: flex; align-items: center; flex-wrap: wrap; }

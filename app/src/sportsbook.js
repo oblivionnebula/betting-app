@@ -8,8 +8,12 @@
 
   var MISSING_BETMGM = 'No BetMGM price in this snapshot.';
 
+  // Case, spaces and punctuation don't matter, and a trailing "sportsbook" is allowed:
+  // "BetMGM", "betmgm", "bet_mgm", "BetMGM Sportsbook" all count. Nothing else does.
   function isBetMGM(name) {
-    return typeof name === 'string' && name.trim().toLowerCase() === 'betmgm';
+    if (typeof name !== 'string') return false;
+    var n = name.toLowerCase().replace(/[^a-z0-9]/g, '').replace(/sportsbook$/, '');
+    return n === 'betmgm';
   }
 
   function bookLabel(name) {
