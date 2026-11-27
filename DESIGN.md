@@ -53,3 +53,12 @@ Every prop card shows, next to the price:
 - **Tested record** line, e.g. "Picks like this: 21–19 (52.5%) in 40 tested bets — promising, not proven."
 - PASS cards say why (no clear lean / not enough games / no fresh price).
 - "?" on Evidence score: everyday story = a report card for the evidence, not a promise; rule = "A strong case can still lose."
+
+## Weather is automatic, always (Nebula, 2026-11-27)
+
+- NEVER tell the user to "check the weather". The app checks it.
+- Every outdoor/open-roof game pulls a live forecast for the stadium at kickoff time from **Open-Meteo** (free, no key, works from the browser): temperature (°F), wind & gusts (mph), rain chance & amount. Refresh every 30 minutes until kickoff, then every 10 minutes during the game. Dome/closed-roof games show "Indoors — weather doesn't matter".
+- Show it in plain words on every game and prop card, e.g. "☀️ 58°F, light wind (6 mph)" / "🌧️ 38°F, rain likely, wind 18 mph — passing usually suffers". Use icons from the icon set, not emoji, in the real build.
+- Store each fetched forecast with its time, so backtests and graded picks record the weather that was known before kickoff.
+- Grader: wind ≥ 15 mph or heavy rain or ≤ 32°F outdoors counts as bad weather (lowers Overs on passing/receiving, supports Unders).
+- Needs a stadium list with latitude/longitude and roof type (`data/stadiums.json`).

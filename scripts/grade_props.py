@@ -52,7 +52,7 @@ def grade(name, line, over_odds, under_odds, gid, book='BetMGM', captured=None):
         if (side=='OVER' and not bad) or (side=='UNDER' and bad): s+=10
         else: watch.append("Weather works against this side.")
     else: s+=5; 
-    if outdoors and not (wind or temp): watch.append("Outdoor game — check wind/rain before kickoff.")
+    if outdoors and not (wind or temp): watch.append("Outdoor game — forecast not loaded yet (the app fetches it automatically before kickoff).")
     b=be(odds); s+= 15 if b<=0.524 else 10 if b<=0.54 else 5 if b<=0.56 else 0
     why.append(f"Price {odds:+d} needs {b:.1%} to break even.")
     if len(yds)<6: s-=10; watch.append(f"Only {len(yds)} earlier games.")
