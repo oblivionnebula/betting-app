@@ -8,17 +8,18 @@
   var state = { snapshot: null };
 
   // ---------- Snapshot loading ----------
-  function show(snapshot) {
+  function show(snapshot, builtInDemo) {
     state.snapshot = snapshot;
-    var cards = BL.cards.buildCards(snapshot, new Date());
-    $('#status').innerHTML = BL.render.renderStatus(snapshot);
+    state.builtInDemo = builtInDemo;
+    var cards = BL.cards.buildCards(snapshot, new Date(), { builtInDemo: builtInDemo });
+    $('#status').innerHTML = BL.render.renderStatus(snapshot, { builtInDemo: builtInDemo });
     $('#cards').innerHTML = BL.render.renderCards(cards, snapshot);
   }
 
   function loadDemo() {
     var r = BL.schema.validateSnapshot(JSON.parse(JSON.stringify(window.BL_DEMO)));
     if (!r.ok) { showImportErrors(r.errors); return; } // only if the built-in demo was broken
-    show(r.snapshot);
+    show(r.snapshot, true);
     setImportMessage('Demo loaded.', false);
   }
 
@@ -36,7 +37,7 @@
   function importPasted() {
     var res = BL.schema.importSnapshot(state.snapshot, $('#import-text').value);
     if (res.errors.length) { showImportErrors(res.errors); return; }
-    show(res.snapshot);
+    show(res.snapshot, false);
     setImportMessage('Snapshot loaded.', false);
   }
 

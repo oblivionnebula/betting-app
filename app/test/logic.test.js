@@ -114,11 +114,15 @@ test('freshness rule', () => {
   assert.match(freshness.priceStatus(mk({}), game, at('2026-12-01T09:00:00-05:00')).reason, /later than now/);
 });
 
-test('reference time: demo frozen at generated_at, imported uses the clock', () => {
+test('reference time: only the built-in demo is frozen; anything pasted uses the clock', () => {
   const now = new Date('2026-11-27T12:00:00Z');
   const md = (status) => ({ metadata: { status, generated_at: '2026-12-06T09:00:00-05:00' } });
-  assert.equal(freshness.referenceTime(md('demo'), now).toISOString(), '2026-12-06T14:00:00.000Z');
-  assert.equal(freshness.referenceTime(md('imported'), now), now);
+  assert.equal(freshness.referenceTime(md('demo'), now, true).toISOString(), '2026-12-06T14:00:00.000Z');
+  // A pasted snapshot that merely claims "demo" must not get the frozen clock.
+  assert.equal(freshness.referenceTime(md('demo'), now, false), now);
+  assert.equal(freshness.referenceTime(md('demo'), now), now);
+  assert.equal(freshness.referenceTime(md('imported'), now, true), now);
+  assert.equal(freshness.referenceTime(md('imported'), now, false), now);
 });
 
 test('only "betmgm" is labeled BetMGM', () => {

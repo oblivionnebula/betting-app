@@ -88,8 +88,9 @@
     }).map(function (w) { return w.c; });
   }
 
-  function buildCards(snapshot, now) {
-    var ref = freshness.referenceTime(snapshot, now);
+  // opts.builtInDemo: true only for the demo bundled in the app (see freshness.referenceTime).
+  function buildCards(snapshot, now, opts) {
+    var ref = freshness.referenceTime(snapshot, now, !!(opts && opts.builtInDemo));
     var games = byId(snapshot.games), markets = byId(snapshot.markets);
     var cards = snapshot.analysis.map(function (a) { return buildCard(snapshot, a, games, markets, ref); });
     return rankCards(cards).slice(0, MAX_CARDS);

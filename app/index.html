@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For the Streets – Betting Lab</title>
 <!-- GENERATED FILE: edit app/src/ and run `node app/build.js`. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<!-- No web fonts: the file makes no network requests. Inter / Space Grotesk are used only if installed. -->
 <style>
 /* DESIGN.md v2: black and modern. No gradients, emoji or glow. */
 :root {
@@ -434,10 +433,11 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
   var STALE_AFTER_HOURS = 12;
   var PAST_TYPES = { opening: 'an opening', closing: 'a closing', historical: 'a historical' };
 
-  // Demo snapshots are frozen at their generated_at time so the examples stay
-  // stable. Imported snapshots are judged against the device clock (now).
-  function referenceTime(snapshot, now) {
-    if (snapshot.metadata.status === 'demo') return new Date(snapshot.metadata.generated_at);
+  // Only the BUILT-IN demo (the "Load demo" button) is frozen at its generated_at
+  // time, so the examples stay stable. Anything pasted or imported is always
+  // judged against the device clock (now), even if it says "status": "demo".
+  function referenceTime(snapshot, now, builtInDemo) {
+    if (builtInDemo === true && snapshot.metadata.status === 'demo') return new Date(snapshot.metadata.generated_at);
     return now instanceof Date ? now : new Date();
   }
 
@@ -949,8 +949,9 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
     }).map(function (w) { return w.c; });
   }
 
-  function buildCards(snapshot, now) {
-    var ref = freshness.referenceTime(snapshot, now);
+  // opts.builtInDemo: true only for the demo bundled in the app (see freshness.referenceTime).
+  function buildCards(snapshot, now, opts) {
+    var ref = freshness.referenceTime(snapshot, now, !!(opts && opts.builtInDemo));
     var games = byId(snapshot.games), markets = byId(snapshot.markets);
     var cards = snapshot.analysis.map(function (a) { return buildCard(snapshot, a, games, markets, ref); });
     return rankCards(cards).slice(0, MAX_CARDS);
@@ -1006,7 +1007,10 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
   }
 
   // Data-status bar shown at the top of every screen.
-  function renderStatus(snapshot) {
+  // opts.builtInDemo: the bundled demo (frozen clock). Pasted data always uses the device clock.
+  function renderStatus(snapshot, opts) {
+    var clockNote = '<span class="status-meta">Price freshness is checked against this device\'s clock.</span>';
+    var builtIn = !!(opts && opts.builtInDemo);
     var m = snapshot.metadata;
     var tz = snapshot.games.length ? snapshot.games[0].timezone || null : null; // show in the games' timezone
     var made = formatWhen(m.generated_at, tz);
@@ -1015,13 +1019,12 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
         '<span class="status-tag">' + term('demo-data', 'DEMO DATA', 'on-tag') + '</span>' +
         '<span>Example players, teams and prices. Not real.</span>' +
         '<span class="status-meta">' + term('snapshot', 'Snapshot') + ' as of <span class="num">' + esc(made) + '</span> · Source: ' + esc(m.source) + '</span>' +
-        '</div>';
+        (builtIn ? '' : clockNote) + '</div>';
     }
     return '<div class="status" role="note">' +
       '<span class="status-tag">IMPORTED ' + term('snapshot', 'SNAPSHOT', 'on-tag') + '</span>' +
       '<span class="status-meta">Made <span class="num">' + esc(made) + '</span> · Source: ' + esc(m.source) + '</span>' +
-      '<span class="status-meta">Price freshness is checked against this device\'s clock.</span>' +
-      '</div>';
+      clockNote + '</div>';
   }
 
   function renderCard(c, snapshot) {
@@ -1177,17 +1180,18 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
   var state = { snapshot: null };
 
   // ---------- Snapshot loading ----------
-  function show(snapshot) {
+  function show(snapshot, builtInDemo) {
     state.snapshot = snapshot;
-    var cards = BL.cards.buildCards(snapshot, new Date());
-    $('#status').innerHTML = BL.render.renderStatus(snapshot);
+    state.builtInDemo = builtInDemo;
+    var cards = BL.cards.buildCards(snapshot, new Date(), { builtInDemo: builtInDemo });
+    $('#status').innerHTML = BL.render.renderStatus(snapshot, { builtInDemo: builtInDemo });
     $('#cards').innerHTML = BL.render.renderCards(cards, snapshot);
   }
 
   function loadDemo() {
     var r = BL.schema.validateSnapshot(JSON.parse(JSON.stringify(window.BL_DEMO)));
     if (!r.ok) { showImportErrors(r.errors); return; } // only if the built-in demo was broken
-    show(r.snapshot);
+    show(r.snapshot, true);
     setImportMessage('Demo loaded.', false);
   }
 
@@ -1205,7 +1209,7 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
   function importPasted() {
     var res = BL.schema.importSnapshot(state.snapshot, $('#import-text').value);
     if (res.errors.length) { showImportErrors(res.errors); return; }
-    show(res.snapshot);
+    show(res.snapshot, false);
     setImportMessage('Snapshot loaded.', false);
   }
 

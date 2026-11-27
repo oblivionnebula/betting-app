@@ -12,6 +12,7 @@ const glossary = require('../src/glossary.js');
 const DEMO_TEXT = fs.readFileSync(path.join(__dirname, '..', 'samples', 'demo-snapshot.json'), 'utf8');
 const demo = () => JSON.parse(DEMO_TEXT);
 const NOW = new Date('2026-11-27T12:00:00Z');
+const BUILT_IN = { builtInDemo: true }; // the demo bundled in the app (frozen clock)
 const byId = (list, id) => list.find((c) => c.id === id);
 
 test('the sample snapshot is valid', () => {
@@ -77,8 +78,24 @@ test('a bad import keeps the last valid snapshot', () => {
   assert.notEqual(ok.snapshot, good);
 });
 
+test('a pasted snapshot claiming "demo" is judged against the real clock', () => {
+  const d = demo(); // status "demo", prices captured Dec 5-6 2026
+  const later = new Date('2026-12-20T12:00:00Z'); // two weeks after these games
+  const pasted = cards.buildCards(d, later); // no builtInDemo flag = pasted/imported
+  assert.ok(pasted.length > 0);
+  pasted.forEach((c) => {
+    assert.equal(c.verdict, 'pass', c.id);
+    assert.equal(c.edge, null, c.id);
+  });
+  // The same file as the bundled demo uses its frozen clock and keeps its examples.
+  assert.equal(byId(cards.buildCards(d, later, BUILT_IN), 'demo-m1').verdict, 'look');
+  // The status bar tells a pasted "demo" file that the device clock is used.
+  assert.match(render.renderStatus(d), /checked against this device's clock/);
+  assert.doesNotMatch(render.renderStatus(d, BUILT_IN), /device's clock/);
+});
+
 test('demo scenarios: worth a look, stale Pass, whole-number line with a push', () => {
-  const list = cards.buildCards(demo(), NOW);
+  const list = cards.buildCards(demo(), NOW, BUILT_IN);
   assert.equal(list.length, 3);
   const a = byId(list, 'demo-m1'), b = byId(list, 'demo-m2'), c = byId(list, 'demo-m3');
   assert.equal(a.verdict, 'look');
@@ -94,7 +111,7 @@ test('demo scenarios: worth a look, stale Pass, whole-number line with a push', 
 });
 
 test('ranking never uses hit rate', () => {
-  const list = cards.buildCards(demo(), NOW);
+  const list = cards.buildCards(demo(), NOW, BUILT_IN);
   // Banks has the higher hit rate, but Vale ranks first because only Vale has a projected edge.
   assert.ok(byId(list, 'demo-m3').record.hitRate > byId(list, 'demo-m1').record.hitRate);
   assert.deepEqual(list.map((c) => c.id), ['demo-m1', 'demo-m3', 'demo-m2']);
@@ -102,14 +119,14 @@ test('ranking never uses hit rate', () => {
   const d = demo();
   d.evidence.forEach((e) => { if (e.player_id === 'demo-wr-vale') e.value = 0; });
   d.evidence.push(...[1, 2, 3, 4, 5].map((i) => ({ player_id: 'demo-wr-vale', game_date: '2025-10-0' + i, opponent: 'X', stat_type: 'receiving_yards', value: 0, unit: 'yards', role_note: null, comparable_role: true, source: null })));
-  assert.deepEqual(cards.buildCards(d, NOW).map((c) => c.id), ['demo-m1', 'demo-m3', 'demo-m2']);
+  assert.deepEqual(cards.buildCards(d, NOW, BUILT_IN).map((c) => c.id), ['demo-m1', 'demo-m3', 'demo-m2']);
 });
 
 test('shows at most 3 cards', () => {
   const d = demo();
   d.analysis.push(Object.assign({}, d.analysis[1], { market_id: 'demo-m1-other' }), Object.assign({}, d.analysis[0], { market_id: 'demo-m2-other' }));
   assert.deepEqual(schema.validateSnapshot(d).errors, []);
-  assert.equal(cards.buildCards(d, NOW).length, 3);
+  assert.equal(cards.buildCards(d, NOW, BUILT_IN).length, 3);
 });
 
 test('two analyses for the same market are rejected', () => {
@@ -123,7 +140,7 @@ test('two analyses for the same market are rejected', () => {
 test('alternate book is never labeled BetMGM and becomes a Pass', () => {
   const d = demo();
   d.analysis[1].market_id = 'demo-m1-other'; // point Vale's analysis at the Other book price
-  const card = byId(cards.buildCards(d, NOW), 'demo-m1-other');
+  const card = byId(cards.buildCards(d, NOW, BUILT_IN), 'demo-m1-other');
   assert.equal(card.bookLabel, 'Other book');
   assert.equal(card.verdict, 'pass');
   assert.match(card.passReason, /No BetMGM price/);
@@ -133,7 +150,7 @@ test('alternate book is never labeled BetMGM and becomes a Pass', () => {
   assert.match(html, /data-term="sportsbook">Other book</);
   assert.doesNotMatch(html, /data-term="sportsbook">BetMGM</);
   // On the Vale demo card, the Other book price is listed under its own name.
-  const vale = byId(cards.buildCards(demo(), NOW), 'demo-m1');
+  const vale = byId(cards.buildCards(demo(), NOW, BUILT_IN), 'demo-m1');
   assert.equal(vale.otherPrices[0].bookLabel, 'Other book');
   assert.match(render.renderDetail(vale), /<li>Other book: /);
 });
@@ -141,7 +158,7 @@ test('alternate book is never labeled BetMGM and becomes a Pass', () => {
 test('missing price is a Pass with no edge', () => {
   const d = demo();
   d.markets[0].american_odds = null;
-  const card = byId(cards.buildCards(d, NOW), 'demo-m1');
+  const card = byId(cards.buildCards(d, NOW, BUILT_IN), 'demo-m1');
   assert.equal(card.verdict, 'pass');
   assert.equal(card.passReason, 'No price in this snapshot');
   assert.equal(card.edge, null);
@@ -150,7 +167,7 @@ test('missing price is a Pass with no edge', () => {
 
 test('rendered screen: no projection means no edge; hit rate is not a win chance; demo never says live', () => {
   const d = demo();
-  const list = cards.buildCards(d, NOW);
+  const list = cards.buildCards(d, NOW, BUILT_IN);
   const html = render.renderStatus(d) + render.renderCards(list, d);
   const banks = render.renderCard(byId(list, 'demo-m3'), d);
   assert.match(banks, /No projection — no edge shown/);
@@ -168,8 +185,8 @@ test('rendered screen: no projection means no edge; hit rate is not a win chance
 
 test('every underlined word on screen has a glossary entry', () => {
   const d = demo();
-  const html = render.renderCards(cards.buildCards(d, NOW), d) + render.renderStatus(d) +
-    cards.buildCards(d, NOW).map((c) => render.renderDetail(c)).join('');
+  const html = render.renderCards(cards.buildCards(d, NOW, BUILT_IN), d) + render.renderStatus(d) +
+    cards.buildCards(d, NOW, BUILT_IN).map((c) => render.renderDetail(c)).join('');
   const keys = [...html.matchAll(/data-term="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(keys.length > 10);
   keys.forEach((k) => assert.ok(glossary.TERMS[k], 'missing glossary entry: ' + k));

@@ -56,8 +56,16 @@ test('app/index.html is self-contained (works offline from a download)', () => {
   assert.doesNotMatch(html, /type="module"/);
   assert.doesNotMatch(html, /\bfetch\(|XMLHttpRequest|import\(/);
   assert.match(html, /window\.BL_DEMO = /);
-  // Only external reference allowed is the optional Google Fonts stylesheet.
-  const urls = [...html.matchAll(/https?:\/\/[^\s"')]+/g)].map((m) => m[0]);
-  urls.forEach((u) => assert.match(u, /^https:\/\/fonts\.(googleapis|gstatic)\.com/, u));
   assert.doesNotMatch(html, /endzone/i);
+});
+
+test('app/index.html loads nothing from the internet', () => {
+  const html = buildHtml();
+  assert.doesNotMatch(html, /<link[^>]+href=["']?(https?:)?\/\//i, 'no <link href> to http(s)');
+  assert.doesNotMatch(html, /<script[^>]+src=["']?(https?:)?\/\//i, 'no <script src> to http(s)');
+  assert.doesNotMatch(html, /@import/i, 'no CSS @import');
+  assert.doesNotMatch(html, /url\(\s*["']?(https?:)?\/\//i, 'no CSS url() to http(s)');
+  assert.doesNotMatch(html, /<(img|iframe|source|audio|video)[^>]+src=["']?(https?:)?\/\//i, 'no media from http(s)');
+  // Strictest check: no http(s) address appears anywhere in the file.
+  assert.doesNotMatch(html, /https?:\/\//i);
 });

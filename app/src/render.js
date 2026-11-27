@@ -44,7 +44,10 @@
   }
 
   // Data-status bar shown at the top of every screen.
-  function renderStatus(snapshot) {
+  // opts.builtInDemo: the bundled demo (frozen clock). Pasted data always uses the device clock.
+  function renderStatus(snapshot, opts) {
+    var clockNote = '<span class="status-meta">Price freshness is checked against this device\'s clock.</span>';
+    var builtIn = !!(opts && opts.builtInDemo);
     var m = snapshot.metadata;
     var tz = snapshot.games.length ? snapshot.games[0].timezone || null : null; // show in the games' timezone
     var made = formatWhen(m.generated_at, tz);
@@ -53,13 +56,12 @@
         '<span class="status-tag">' + term('demo-data', 'DEMO DATA', 'on-tag') + '</span>' +
         '<span>Example players, teams and prices. Not real.</span>' +
         '<span class="status-meta">' + term('snapshot', 'Snapshot') + ' as of <span class="num">' + esc(made) + '</span> · Source: ' + esc(m.source) + '</span>' +
-        '</div>';
+        (builtIn ? '' : clockNote) + '</div>';
     }
     return '<div class="status" role="note">' +
       '<span class="status-tag">IMPORTED ' + term('snapshot', 'SNAPSHOT', 'on-tag') + '</span>' +
       '<span class="status-meta">Made <span class="num">' + esc(made) + '</span> · Source: ' + esc(m.source) + '</span>' +
-      '<span class="status-meta">Price freshness is checked against this device\'s clock.</span>' +
-      '</div>';
+      clockNote + '</div>';
   }
 
   function renderCard(c, snapshot) {

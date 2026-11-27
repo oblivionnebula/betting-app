@@ -17,8 +17,8 @@ A price is **stale** (→ Pass) if any of these is true:
 Separately, a price that isn't from BetMGM is also a Pass, with the reason "No BetMGM price".
 
 ## What "now" means
-- **Demo data:** "now" is frozen at the snapshot's `generated_at` time, so the examples look the same every day.
-- **Imported snapshots:** "now" is the clock on the device viewing the app. So a snapshot from last week will show its prices as stale.
+- **The built-in demo** (the "Load demo" button): "now" is frozen at the demo's `generated_at` time, so the examples look the same every day.
+- **Anything pasted or imported:** "now" is the clock on the device viewing the app, even if the file says `"status": "demo"`. So a snapshot from last week will show its prices as stale. A file can't switch off this check by calling itself a demo.
 
 ## Questions for Nebula
 - Is 12 hours the right limit? (Lines can move a lot on game day; a shorter limit like 3 hours on game day may be safer.)

@@ -10,10 +10,11 @@
   var STALE_AFTER_HOURS = 12;
   var PAST_TYPES = { opening: 'an opening', closing: 'a closing', historical: 'a historical' };
 
-  // Demo snapshots are frozen at their generated_at time so the examples stay
-  // stable. Imported snapshots are judged against the device clock (now).
-  function referenceTime(snapshot, now) {
-    if (snapshot.metadata.status === 'demo') return new Date(snapshot.metadata.generated_at);
+  // Only the BUILT-IN demo (the "Load demo" button) is frozen at its generated_at
+  // time, so the examples stay stable. Anything pasted or imported is always
+  // judged against the device clock (now), even if it says "status": "demo".
+  function referenceTime(snapshot, now, builtInDemo) {
+    if (builtInDemo === true && snapshot.metadata.status === 'demo') return new Date(snapshot.metadata.generated_at);
     return now instanceof Date ? now : new Date();
   }
 
