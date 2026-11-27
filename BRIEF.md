@@ -103,3 +103,12 @@ At the end of the run, give me a concise update with the review link, what I can
 - **Data to pull for each game and player:** weather, the last 5 games (including how they did against the over/under), season statistics, probabilities, and percentages.
 - **Parlay finder.** Suggest parlays that give the best payout for the amount risked, while being honest about risk: show the combined break-even, how correlated legs affect it, and that every leg must hit.
 - **Backtesting with real props.** Start backtesting football props against real historical lines. Scope is football first, eventually covering every prop and bet type.
+
+## 9. More from Nebula (2026-11-27, later)
+
+- **Black and modern look.** Easy to navigate, as little difficulty as possible. See `DESIGN.md`.
+- **Past picks and whether they hit.** A Results screen that shows every potential bet the app flagged, and how it turned out.
+- **"Say it on camera" stays.**
+- **Weekly parlay ($50–100).** Track a weekly parlay all season: what it was, what it paid, and the running total.
+- **Practice journal (paper betting).** People practice before betting for real, with live odds, payouts and live scores, like paper trading.
+- **My story.** I'm not big into sports — I'm learning and figuring it out too, and the app shows that.

@@ -25,8 +25,11 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 5. [ ] **T5 — Backtesting** (BRIEF §6, §8): markets in Nebula's order — 1) RB rushing yards, 2) QB passing yards, 3) WR receptions, 4) game totals (over/under); explicit threshold, timeframe, sample size, missing games, pushes, method; only data available before the decision; uncertainty shown; reproducible. Build and test on demo/fixture data first; real historical lines only after the EndzoneAPI check and with a credit estimate approved by Nebula. Then expand market by market toward "every prop".
 6. [ ] **T6 — Parlay finder** (BRIEF §4, §6, §8): combine candidate legs; show total payout per $ risked, combined break-even, all-legs-must-hit risk, and correlation warnings. Rank by value against price and evidence, not payout alone (the biggest payout is usually the least likely). Educational; never places bets. Includes the four-leg educational example.
 7. [ ] **T7 — Live research pilot** (BRIEF §6): only after Nebula verifies EndzoneAPI sign-in — one game, one market; confirm BetMGM coverage, weather, freshness, credit cost, data rights; recommend connector-to-JSON vs server-side.
-8. [ ] **T8 — Game-day snapshots** (BRIEF §2): day-before and game-day research snapshots, after T7 decides the data path.
-9. [ ] **T9 — Explainer videos** (BRIEF §8): let each "?" link to a short video. Later; needs Nebula's videos or a plan for making them.
+8. [ ] **T10 — Results / track record** (BRIEF §9): every Best Props pick (and Pass) graded against the exact line and price shown; hit/miss/push record, hit rate, units at listed prices.
+9. [ ] **T11 — Practice journal** (BRIEF §9): play-money bets with a "why I made this bet" note before kickoff, live odds/payout and live score, auto-settle at final (paper trading). Live data needs an approved credit estimate.
+10. [ ] **T12 — Weekly parlay tracker** (BRIEF §9): log Nebula's weekly $50–100 parlay (she places any real bet herself; the app only records it): legs, stake, payout, legs hit, season net. Honest season summary.
+11. [ ] **T8 — Game-day snapshots** (BRIEF §2): day-before and game-day research snapshots, after T7 decides the data path.
+12. [ ] **T9 — Explainer videos** (BRIEF §8): let each "?" link to a short video. Later; needs Nebula's videos or a plan for making them.
 
 ## In progress
 
