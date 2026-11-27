@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For the Streets – Betting Lab</title>
+<!-- GENERATED FILE: edit app/src/ and run `node app/build.js`. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/*@@STYLES@@*/
+</style>
+</head>
+<body>
+<header class="topbar">
+  <p class="brand">For the Streets <span class="brand-sub">Betting Lab</span></p>
+</header>
+
+<main id="main">
+  <div id="status" class="status-wrap"></div>
+
+  <section class="screen" id="screen-props" aria-labelledby="props-title">
+    <h1 id="props-title">Best Props</h1>
+
+    <div id="first-tip" class="tip-card" hidden>
+      <p>New to betting? Hover over or tap any underlined word to see what it means, or tap the ? in the corner to ask anything.</p>
+      <button type="button" id="tip-ok" class="btn btn-secondary">Got it</button>
+    </div>
+
+    <div class="data-actions">
+      <button type="button" id="btn-demo" class="btn btn-secondary">Load demo</button>
+      <button type="button" id="btn-paste" class="btn btn-secondary" aria-expanded="false" aria-controls="import-box">Paste JSON</button>
+    </div>
+    <div id="import-box" class="import-box" hidden>
+      <label for="import-text">Paste a research snapshot (JSON)</label>
+      <textarea id="import-text" rows="6" spellcheck="false"></textarea>
+      <button type="button" id="btn-import" class="btn btn-primary">Check &amp; load</button>
+    </div>
+    <p id="import-msg" class="import-msg" role="status" aria-live="polite"></p>
+
+    <div id="cards"></div>
+    <p class="footnote">Educational research only. No bets are placed here.</p>
+  </section>
+
+  <section class="screen" id="screen-games" hidden><h1>Games</h1><p class="soon">Coming soon: game lines (moneyline, spread, total).</p></section>
+  <section class="screen" id="screen-practice" hidden><h1>Practice</h1><p class="soon">Coming soon: a practice journal with play money.</p></section>
+  <section class="screen" id="screen-results" hidden><h1>Results</h1><p class="soon">Coming soon: past picks and how they turned out.</p></section>
+  <section class="screen" id="screen-backtest" hidden><h1>Backtest</h1><p class="soon">Coming soon: testing rules on past games.</p></section>
+</main>
+
+<div class="fabs">
+  <button type="button" id="fab-help" class="fab" aria-label="Help: ask a question or look up a word">?</button>
+  <button type="button" id="fab-calc" class="fab" aria-label="Odds calculator">%</button>
+</div>
+
+<nav class="tabbar" aria-label="Main">
+  <button type="button" class="tab" data-tab="props" aria-current="page">Props</button>
+  <button type="button" class="tab" data-tab="games">Games</button>
+  <button type="button" class="tab" data-tab="practice">Practice</button>
+  <button type="button" class="tab" data-tab="results">Results</button>
+  <button type="button" class="tab" data-tab="backtest">Backtest</button>
+</nav>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+<div id="sheet-backdrop" class="sheet-backdrop" hidden>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+    <div class="sheet-bar">
+      <button type="button" id="sheet-back" class="btn btn-ghost" hidden>Back</button>
+      <button type="button" id="sheet-close" class="btn btn-ghost">Close</button>
+    </div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<script>
+/*@@SCRIPTS@@*/
+</script>
+</body>
+</html>

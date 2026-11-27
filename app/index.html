@@ -1,0 +1,1421 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For the Streets – Betting Lab</title>
+<!-- GENERATED FILE: edit app/src/ and run `node app/build.js`. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* DESIGN.md v2: black and modern. No gradients, emoji or glow. */
+:root {
+  --ground: #0A0A0B; --card: #141416; --border: #26262A; --inset: #222226;
+  --text: #F5F5F4; --text-2: #A1A1AA;
+  --blue: #6B9BFF; --blue-chip-bg: #1E2A4A; --blue-chip-fg: #A9C1FF;
+  --orange: #F08A4B; --orange-chip-bg: #3A1F12; --orange-chip-fg: #FDBA8C;
+  --radius: 16px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --num: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  --tabbar-h: 64px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--ground); color: var(--text); font: 16px/1.5 var(--font);
+  overflow-x: hidden;
+}
+body.sheet-open { overflow: hidden; }
+main { max-width: 560px; margin: 0 auto; padding: 0 16px calc(var(--tabbar-h) + 96px); }
+h1 { font-size: 28px; line-height: 1.2; margin: 16px 0 12px; font-weight: 700; letter-spacing: -0.01em; }
+h2, h3 { margin: 0; }
+p { margin: 0 0 8px; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.num { font-family: var(--num); font-variant-numeric: tabular-nums; }
+.muted, .small.muted { color: var(--text-2); }
+.small { font-size: 13px; color: var(--text-2); }
+.hit { color: var(--blue); }
+.miss { color: var(--orange); }
+
+.topbar { border-bottom: 1px solid var(--border); }
+.brand { max-width: 560px; margin: 0 auto; padding: 14px 16px; font-weight: 700; font-size: 17px; }
+.brand-sub { color: var(--text-2); font-weight: 500; margin-left: 6px; }
+
+/* Data status */
+.status-wrap { margin-top: 12px; }
+.status { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--card); font-size: 13px; color: var(--text-2); }
+.status-demo { border-color: var(--orange); }
+.status-tag { font-weight: 700; letter-spacing: 0.06em; color: var(--orange-chip-fg); background: var(--orange-chip-bg);
+  padding: 2px 8px; border-radius: 6px; font-size: 12px; }
+.status-meta { width: 100%; }
+
+/* Buttons */
+.btn { min-height: 44px; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--border); background: var(--inset);
+  font-weight: 600; cursor: pointer; }
+.btn-primary { background: var(--text); color: var(--ground); border-color: var(--text); }
+.btn-secondary { background: var(--inset); }
+.btn-ghost { background: transparent; border-color: transparent; color: var(--text-2); }
+.btn.full { width: 100%; margin: 12px 0; }
+.data-actions { display: flex; gap: 8px; margin: 12px 0 8px; flex-wrap: wrap; }
+
+/* Underlined help words: real buttons that look like text */
+.term { background: none; border: 0; padding: 0; margin: 0; cursor: help; text-align: inherit;
+  text-decoration: underline dotted var(--text-2); text-underline-offset: 3px; text-decoration-thickness: 1px;
+  font: inherit; color: inherit; line-height: inherit; min-height: 0; }
+.term.num { font-family: var(--num); font-variant-numeric: tabular-nums; }
+.term.on-tag, .term.on-chip { text-decoration-color: currentColor; }
+.q { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); background: var(--inset);
+  font-weight: 700; font-size: 14px; cursor: pointer; margin-left: 6px; vertical-align: middle; position: relative; }
+.q::after { content: ''; position: absolute; inset: -8px; } /* 44px touch area */
+
+/* First-time tip and import */
+.tip-card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 12px; }
+.tip-card p { color: var(--text-2); }
+.import-box { display: grid; gap: 8px; margin: 8px 0; }
+.import-box label { font-size: 14px; color: var(--text-2); }
+textarea, input[type="text"] { width: 100%; background: var(--inset); color: var(--text); border: 1px solid var(--border);
+  border-radius: 12px; padding: 10px 12px; font: 14px/1.4 var(--num); min-height: 44px; }
+.import-msg { font-size: 14px; color: var(--text-2); min-height: 0; }
+.import-msg:empty { display: none; }
+.import-msg.error { color: var(--orange-chip-fg); background: var(--orange-chip-bg); padding: 10px 12px; border-radius: 12px; }
+
+/* Cards */
+.card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin: 12px 0; }
+.card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+.chip-row { display: flex; align-items: center; }
+.chip { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.chip-look { background: var(--blue-chip-bg); color: var(--blue-chip-fg); }
+.chip-pass { background: var(--orange-chip-bg); color: var(--orange-chip-fg); }
+.tag-demo { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--orange); border: 1px solid var(--orange); border-radius: 6px; padding: 1px 6px; }
+.pass-reason { color: var(--orange-chip-fg); font-size: 14px; }
+.player { font-size: 20px; font-weight: 700; line-height: 1.25; }
+.meta { color: var(--text-2); font-size: 14px; margin: 2px 0 8px; }
+.market { font-size: 17px; font-weight: 600; }
+.market .big { font-size: 20px; }
+.price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 4px 0; }
+.price .odds { font-size: 22px; font-weight: 600; }
+.be { color: var(--blue); font-weight: 600; }
+.price .be { font-size: 17px; }
+.book { color: var(--text-2); font-size: 14px; }
+.warn { color: var(--orange-chip-fg); font-size: 14px; }
+.case { margin: 12px 0; display: grid; gap: 8px; }
+.case div { background: var(--inset); border-radius: 12px; padding: 10px 12px; }
+.case dt { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); }
+.case dd { margin: 2px 0 0; }
+.expand { width: 100%; min-height: 44px; background: transparent; border: 1px solid var(--border); border-radius: 12px; font-weight: 600; cursor: pointer; }
+.detail { margin-top: 12px; }
+.detail section { border-top: 1px solid var(--border); padding: 12px 0; }
+.detail h3 { font-size: 15px; margin-bottom: 6px; }
+.plain { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 4px; }
+.be-line { display: flex; align-items: center; gap: 4px; }
+.be-big { font-size: 22px; color: var(--blue); font-weight: 600; margin-left: auto; }
+.no-proj { color: var(--text-2); font-weight: 600; }
+.record { font-size: 15px; }
+.games { list-style: none; padding: 0; margin: 8px 0 0; }
+.games li { padding: 8px 0; border-top: 1px solid var(--border); font-size: 14px; }
+.games li.not-counted { color: var(--text-2); }
+.g-main { display: grid; grid-template-columns: 4.5em 1fr auto 4.5em; gap: 8px; align-items: baseline; }
+.g-note { color: var(--text-2); font-size: 12px; }
+.res { font-weight: 600; text-align: right; }
+.res-hit { color: var(--blue); } .res-miss { color: var(--orange); } .res-push, .res-no-data { color: var(--text-2); }
+.takeaway { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); }
+.label, .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); margin: 12px 0 4px; }
+.takeaway .label { margin-top: 0; }
+.quote { font-size: 16px; }
+.copy-row { display: flex; align-items: center; gap: 12px; }
+.copied { color: var(--blue); font-size: 14px; font-weight: 600; }
+.footnote, .soon, .empty { color: var(--text-2); font-size: 14px; }
+
+/* Corner buttons and tab bar */
+.fabs { position: fixed; right: 16px; bottom: calc(var(--tabbar-h) + 16px); display: flex; flex-direction: column; gap: 10px; z-index: 20; }
+.fab { width: 48px; height: 48px; border-radius: 50%; background: var(--text); color: var(--ground); border: 0;
+  font: 700 20px var(--num); cursor: pointer; }
+.tabbar { position: fixed; left: 0; right: 0; bottom: 0; height: var(--tabbar-h); display: flex; background: var(--ground);
+  border-top: 1px solid var(--border); z-index: 20; padding-bottom: env(safe-area-inset-bottom); }
+.tab { flex: 1; min-width: 0; min-height: 44px; background: none; border: 0; color: var(--text-2); font-size: 12px; font-weight: 600; cursor: pointer; }
+.tab[aria-current="page"] { color: var(--text); }
+
+/* Tooltip */
+.tooltip { position: absolute; z-index: 40; background: var(--inset); border: 1px solid var(--border); border-radius: 12px;
+  padding: 10px 12px; font-size: 14px; }
+.tip-more { display: block; margin-top: 6px; background: none; border: 0; padding: 6px 0; min-height: 32px; color: var(--blue);
+  font-weight: 600; cursor: pointer; text-decoration: underline; }
+
+/* Bottom sheet */
+.sheet-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.6); z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+.sheet-backdrop[hidden] { display: none; }
+.sheet { width: 100%; max-width: 560px; max-height: 85vh; overflow-y: auto; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0; padding: 8px 16px 24px; }
+.sheet:focus { outline: none; }
+.sheet-bar { display: flex; justify-content: space-between; }
+.sheet-bar #sheet-close { margin-left: auto; }
+.sheet-title { font-size: 22px; margin: 4px 0 6px; }
+.lede { color: var(--text-2); }
+.rule { font-weight: 700; border-left: 3px solid var(--blue); padding-left: 10px; margin: 12px 0; }
+.ask-row { display: flex; gap: 8px; }
+.answer { background: var(--inset); border-radius: 12px; padding: 12px; margin-top: 12px; }
+.words { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.word { min-height: 44px; padding: 8px 12px; background: var(--inset); border: 1px solid var(--border); border-radius: 999px; cursor: pointer; font-size: 14px; }
+.field { display: grid; gap: 4px; margin: 12px 0; }
+.calc-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
+.calc-results div { background: var(--inset); border-radius: 12px; padding: 10px; min-width: 0; }
+.calc-results dt { font-size: 12px; color: var(--text-2); display: flex; align-items: center; flex-wrap: wrap; }
+.calc-results dd { margin: 4px 0 0; font-size: 18px; font-weight: 600; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <p class="brand">For the Streets <span class="brand-sub">Betting Lab</span></p>
+</header>
+
+<main id="main">
+  <div id="status" class="status-wrap"></div>
+
+  <section class="screen" id="screen-props" aria-labelledby="props-title">
+    <h1 id="props-title">Best Props</h1>
+
+    <div id="first-tip" class="tip-card" hidden>
+      <p>New to betting? Hover over or tap any underlined word to see what it means, or tap the ? in the corner to ask anything.</p>
+      <button type="button" id="tip-ok" class="btn btn-secondary">Got it</button>
+    </div>
+
+    <div class="data-actions">
+      <button type="button" id="btn-demo" class="btn btn-secondary">Load demo</button>
+      <button type="button" id="btn-paste" class="btn btn-secondary" aria-expanded="false" aria-controls="import-box">Paste JSON</button>
+    </div>
+    <div id="import-box" class="import-box" hidden>
+      <label for="import-text">Paste a research snapshot (JSON)</label>
+      <textarea id="import-text" rows="6" spellcheck="false"></textarea>
+      <button type="button" id="btn-import" class="btn btn-primary">Check &amp; load</button>
+    </div>
+    <p id="import-msg" class="import-msg" role="status" aria-live="polite"></p>
+
+    <div id="cards"></div>
+    <p class="footnote">Educational research only. No bets are placed here.</p>
+  </section>
+
+  <section class="screen" id="screen-games" hidden><h1>Games</h1><p class="soon">Coming soon: game lines (moneyline, spread, total).</p></section>
+  <section class="screen" id="screen-practice" hidden><h1>Practice</h1><p class="soon">Coming soon: a practice journal with play money.</p></section>
+  <section class="screen" id="screen-results" hidden><h1>Results</h1><p class="soon">Coming soon: past picks and how they turned out.</p></section>
+  <section class="screen" id="screen-backtest" hidden><h1>Backtest</h1><p class="soon">Coming soon: testing rules on past games.</p></section>
+</main>
+
+<div class="fabs">
+  <button type="button" id="fab-help" class="fab" aria-label="Help: ask a question or look up a word">?</button>
+  <button type="button" id="fab-calc" class="fab" aria-label="Odds calculator">%</button>
+</div>
+
+<nav class="tabbar" aria-label="Main">
+  <button type="button" class="tab" data-tab="props" aria-current="page">Props</button>
+  <button type="button" class="tab" data-tab="games">Games</button>
+  <button type="button" class="tab" data-tab="practice">Practice</button>
+  <button type="button" class="tab" data-tab="results">Results</button>
+  <button type="button" class="tab" data-tab="backtest">Backtest</button>
+</nav>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+<div id="sheet-backdrop" class="sheet-backdrop" hidden>
+  <div id="sheet" class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" tabindex="-1">
+    <div class="sheet-bar">
+      <button type="button" id="sheet-back" class="btn btn-ghost" hidden>Back</button>
+      <button type="button" id="sheet-close" class="btn btn-ghost">Close</button>
+    </div>
+    <div id="sheet-body"></div>
+  </div>
+</div>
+
+<script>
+// Demo snapshot (from app/samples/demo-snapshot.json)
+window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_at":"2026-12-06T09:00:00-05:00","source":"Made-up demo data (example only)","notes":"DEMO: every player, team, stat and price here is invented for practice. Not real, not current."},"games":[{"id":"demo_2026_14_RIV_LAK","season":2026,"week":14,"away":"RIV","home":"LAK","away_name":"Riverton Comets (example team)","home_name":"Lakeshore Owls (example team)","kickoff":"2026-12-06T13:00:00-05:00","timezone":"America/New_York"},{"id":"demo_2026_14_HBR_SPR","season":2026,"week":14,"away":"HBR","home":"SPR","away_name":"Harbor City Gulls (example team)","home_name":"Springvale Elks (example team)","kickoff":"2026-12-06T16:25:00-05:00","timezone":"America/New_York"}],"markets":[{"id":"demo-m1","game_id":"demo_2026_14_RIV_LAK","player_id":"demo-wr-vale","player_name":"Jordan Vale (Example WR)","prop_type":"receiving_yards","side":"over","line":62.5,"american_odds":-115,"sportsbook":"betmgm","snapshot_type":"current","captured_at":"2026-12-06T08:45:00-05:00","source_ref":"Demo example price"},{"id":"demo-m1-other","game_id":"demo_2026_14_RIV_LAK","player_id":"demo-wr-vale","player_name":"Jordan Vale (Example WR)","prop_type":"receiving_yards","side":"over","line":62.5,"american_odds":-105,"sportsbook":"Other book","snapshot_type":"current","captured_at":"2026-12-06T08:40:00-05:00","source_ref":"Demo example price"},{"id":"demo-m2","game_id":"demo_2026_14_HBR_SPR","player_id":"demo-rb-hale","player_name":"Marcus Hale (Example RB)","prop_type":"rushing_yards","side":"over","line":74.5,"american_odds":-110,"sportsbook":"betmgm","snapshot_type":"current","captured_at":"2026-12-05T15:00:00-05:00","source_ref":"Demo example price"},{"id":"demo-m2-other","game_id":"demo_2026_14_HBR_SPR","player_id":"demo-rb-hale","player_name":"Marcus Hale (Example RB)","prop_type":"rushing_yards","side":"over","line":74.5,"american_odds":-120,"sportsbook":"Other book","snapshot_type":"current","captured_at":"2026-12-06T08:30:00-05:00","source_ref":"Demo example price"},{"id":"demo-m3","game_id":"demo_2026_14_RIV_LAK","player_id":"demo-te-banks","player_name":"Theo Banks (Example TE)","prop_type":"receptions","side":"over","line":5,"american_odds":105,"sportsbook":"betmgm","snapshot_type":"current","captured_at":"2026-12-06T08:50:00-05:00","source_ref":"Demo example price"}],"evidence":[{"player_id":"demo-wr-vale","game_date":"2026-11-29","opponent":"SPR","stat_type":"receiving_yards","value":71,"unit":"yards","role_note":"Starter, 9 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-11-22","opponent":"HBR","stat_type":"receiving_yards","value":88,"unit":"yards","role_note":"Starter, 10 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-11-15","opponent":"MTN","stat_type":"receiving_yards","value":45,"unit":"yards","role_note":"Starter, 6 targets, tough cornerback matchup","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-11-08","opponent":"BAY","stat_type":"receiving_yards","value":64,"unit":"yards","role_note":"Starter, 8 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-11-01","opponent":"LAK","stat_type":"receiving_yards","value":12,"unit":"yards","role_note":"Left early (hamstring), 14 snaps","comparable_role":false,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-10-25","opponent":"PIN","stat_type":"receiving_yards","value":79,"unit":"yards","role_note":"Starter, 9 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-10-18","opponent":"MTN","stat_type":"receiving_yards","value":58,"unit":"yards","role_note":"Starter, 7 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-rb-hale","game_date":"2026-11-29","opponent":"RIV","stat_type":"rushing_yards","value":81,"unit":"yards","role_note":"RB1, 18 carries","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-rb-hale","game_date":"2026-11-22","opponent":"BAY","stat_type":"rushing_yards","value":66,"unit":"yards","role_note":"RB1, 16 carries","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-rb-hale","game_date":"2026-11-15","opponent":"PIN","stat_type":"rushing_yards","value":102,"unit":"yards","role_note":"RB1, 21 carries","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-rb-hale","game_date":"2026-11-08","opponent":"LAK","stat_type":"rushing_yards","value":77,"unit":"yards","role_note":"RB1, 17 carries","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-rb-hale","game_date":"2026-11-01","opponent":"MTN","stat_type":"rushing_yards","value":59,"unit":"yards","role_note":"RB1, 14 carries, team trailed most of the game","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-11-29","opponent":"HBR","stat_type":"receptions","value":6,"unit":"catches","role_note":"Starting TE, 8 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-11-22","opponent":"PIN","stat_type":"receptions","value":5,"unit":"catches","role_note":"Starting TE, 7 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-11-15","opponent":"BAY","stat_type":"receptions","value":7,"unit":"catches","role_note":"Starting TE, 9 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-11-08","opponent":"MTN","stat_type":"receptions","value":0,"unit":"catches","role_note":"Played the full game but only 2 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-11-01","opponent":"SPR","stat_type":"receptions","value":6,"unit":"catches","role_note":"Starting TE, 8 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-10-25","opponent":"RIV","stat_type":"receptions","value":8,"unit":"catches","role_note":"Starting TE, 10 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-10-18","opponent":"HBR","stat_type":"receptions","value":null,"unit":"catches","role_note":"Stat missing from the demo source","comparable_role":null,"source":"Demo example stats"}],"analysis":[{"market_id":"demo-m2","rationale":"He is the clear RB1 and has topped 74.5 rushing yards in 3 of his last 5 games.","counterargument":"When his team falls behind they stop running; he had only 59 yards in the last game they trailed.","projection":null,"takeaway":"I'm passing on Marcus Hale over 74.5 rushing yards for now. The BetMGM price I have is from yesterday, and I don't judge a bet on an old price."},{"market_id":"demo-m1","rationale":"He has cleared 62.5 receiving yards in 4 of his last 6 full games, on steady 7 to 10 targets.","counterargument":"LAK has a top cornerback (assumption: he shadows Vale), and Vale's one game against a shutdown corner ended at 45 yards.","projection":{"probability":0.58,"by":"Demo model (example only)","method":"Example method: average targets times yards per target, adjusted for opponent","inputs":["Last 6 full games (targets, yards)","Opponent pass defense rank (example)","Expected game script: close game (assumption)"],"uncertainty":"Wide: could be anywhere from about 50% to 66%. Small sample and made-up numbers."},"takeaway":"Jordan Vale over 62.5 receiving yards at -115 needs to hit about 53.5% of the time to break even. He's cleared it in 4 of his last 6 full games, but a tough cornerback is the real risk, so I'm watching it, not promising it."},{"market_id":"demo-m3","rationale":"He has caught 6 or more passes in 4 of his last 6 games as the starting tight end.","counterargument":"He had 0 catches on just 2 targets against MTN, so a game plan that ignores him is a real possibility.","projection":null,"takeaway":"Theo Banks over 5 catches at +105: exactly 5 is a push and I get my money back. He's had 6 or more in 4 of his last 6, but with no projection yet, this is a closer look, not a call."}]};
+
+// ---- odds.js ----
+// American odds math: break-even, payouts, and display formatting.
+// Works as a classic browser script (window.BL.odds) and in Node (require).
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else { root.BL = root.BL || {}; root.BL.odds = factory(); }
+})(this, function () {
+  'use strict';
+
+  var MINUS = '−'; // typographic minus used for display
+
+  // Valid American odds are whole numbers at or beyond +/-100.
+  // 0 and anything between -100 and +100 (exclusive) are not real prices.
+  function isValidAmericanOdds(n) {
+    return typeof n === 'number' && Number.isInteger(n) && Math.abs(n) >= 100;
+  }
+
+  // Accepts numbers or text like "-110", "−110" (minus sign), "–110" (en dash),
+  // "+120" or "120". Returns the number, or null if it isn't valid odds.
+  function parseAmericanOdds(input) {
+    if (typeof input === 'number') return isValidAmericanOdds(input) ? input : null;
+    if (typeof input !== 'string') return null;
+    var s = input.trim().replace(/[−–—]/g, '-').replace(/\s+/g, '');
+    if (!/^[+-]?\d+$/.test(s)) return null;
+    var n = Number(s);
+    return isValidAmericanOdds(n) ? n : null;
+  }
+
+  // Break-even probability (0..1): how often a bet at these odds must win
+  // to come out even. -110 -> 0.5238, +120 -> 0.4545.
+  function breakEven(odds) {
+    if (!isValidAmericanOdds(odds)) throw new Error('Invalid American odds: ' + odds);
+    return odds < 0 ? -odds / (-odds + 100) : 100 / (odds + 100);
+  }
+
+  // Profit (not including the stake back) if the bet wins.
+  function profit(odds, stake) {
+    if (!isValidAmericanOdds(odds)) throw new Error('Invalid American odds: ' + odds);
+    return odds < 0 ? stake * 100 / -odds : stake * odds / 100;
+  }
+
+  function formatOdds(odds) {
+    return odds < 0 ? MINUS + Math.abs(odds) : '+' + odds;
+  }
+
+  function formatPct(p, digits) {
+    return (p * 100).toFixed(digits === undefined ? 1 : digits) + '%';
+  }
+
+  function formatMoney(n) {
+    return '$' + n.toFixed(2);
+  }
+
+  // The % calculator: text inputs in, plain results (or a friendly error) out.
+  function calculate(oddsText, stakeText) {
+    var o = parseAmericanOdds(oddsText);
+    if (o === null) {
+      return { ok: false, error: 'Odds need to look like −110 or +120: a minus or plus sign and a number of 100 or more.' };
+    }
+    var stake = Number(String(stakeText).replace(/[$,\s]/g, ''));
+    if (String(stakeText).trim() === '' || !isFinite(stake) || stake <= 0) {
+      return { ok: false, error: 'Stake needs to be an amount of money above $0, like 10 or 50.' };
+    }
+    var be = breakEven(o), win = profit(o, stake);
+    return {
+      ok: true, odds: o, stake: stake, breakEven: be, profit: win, total: stake + win,
+      sentence: 'At ' + formatOdds(o) + ', you risk ' + formatMoney(stake) + ' to win ' + formatMoney(win) +
+        '. To break even, bets like this need to win more than ' + formatPct(be) + ' of the time.'
+    };
+  }
+
+  return {
+    calculate: calculate,
+    isValidAmericanOdds: isValidAmericanOdds,
+    parseAmericanOdds: parseAmericanOdds,
+    breakEven: breakEven,
+    profit: profit,
+    formatOdds: formatOdds,
+    formatPct: formatPct,
+    formatMoney: formatMoney
+  };
+});
+
+// ---- grading.js ----
+// Grading past games against an exact line: hit / miss / push.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else { root.BL = root.BL || {}; root.BL.grading = factory(); }
+})(this, function () {
+  'use strict';
+
+  function isWholeNumber(line) {
+    return Number.isInteger(line);
+  }
+
+  // value: the stat in that game (0 is a real value; null = missing data).
+  // A push (tie) can only happen when the line is a whole number.
+  function gradeVsLine(value, line, side) {
+    if (value === null || value === undefined) return 'no-data';
+    if (value === line) return isWholeNumber(line) ? 'push' : (side === 'over' ? 'hit' : 'miss');
+    var over = value > line;
+    if (side === 'over') return over ? 'hit' : 'miss';
+    if (side === 'under') return over ? 'miss' : 'hit';
+    throw new Error('side must be "over" or "under"');
+  }
+
+  // rows: evidence rows (newest first is fine). Rows marked comparable_role:false
+  // are listed but not counted, because the player's role was different.
+  function historicalRecord(rows, line, side) {
+    var out = { games: 0, hits: 0, misses: 0, pushes: 0, noData: 0, notComparable: 0, rows: [], hitRate: null };
+    rows.forEach(function (r) {
+      var result = gradeVsLine(r.value, line, side);
+      var counted = result !== 'no-data' && r.comparable_role !== false;
+      out.rows.push({ row: r, result: result, counted: counted });
+      if (result === 'no-data') { out.noData++; return; }
+      if (r.comparable_role === false) { out.notComparable++; return; }
+      out.games++;
+      if (result === 'hit') out.hits++;
+      else if (result === 'miss') out.misses++;
+      else out.pushes++;
+    });
+    // Hit rate leaves pushes out (a push is a refund, neither a win nor a loss).
+    // This is what HAPPENED, never a win probability.
+    var decided = out.hits + out.misses;
+    out.hitRate = decided > 0 ? out.hits / decided : null;
+    return out;
+  }
+
+  // Plain-English "what needs to happen" for a line.
+  // Assumes whole-number stats (yards, catches), which is how NFL stats are kept.
+  function describeOutcomes(line, side, unit) {
+    var u = unit || '';
+    var res = { hit: '', miss: '', push: null };
+    if (isWholeNumber(line)) {
+      var up = (line + 1) + ' or more ' + u, down = (line - 1) + ' or fewer ' + u;
+      res.hit = side === 'over' ? up : down;
+      res.miss = side === 'over' ? down : up;
+      res.push = 'exactly ' + line + ' ' + u + ' is a push (a tie): the bet is refunded';
+    } else if (Number.isInteger(line * 2)) {
+      var hi = Math.ceil(line) + ' or more ' + u, lo = Math.floor(line) + ' or fewer ' + u;
+      res.hit = side === 'over' ? hi : lo;
+      res.miss = side === 'over' ? lo : hi;
+    } else {
+      res.hit = (side === 'over' ? 'more than ' : 'less than ') + line + ' ' + u;
+      res.miss = (side === 'over' ? 'less than ' : 'more than ') + line + ' ' + u;
+    }
+    res.hit = res.hit.trim(); res.miss = res.miss.trim();
+    if (res.push) res.push = res.push.replace('  ', ' ');
+    return res;
+  }
+
+  return {
+    isWholeNumber: isWholeNumber,
+    gradeVsLine: gradeVsLine,
+    historicalRecord: historicalRecord,
+    describeOutcomes: describeOutcomes
+  };
+});
+
+// ---- sportsbook.js ----
+// Sportsbook labels. Only a price whose sportsbook is "betmgm" is ever shown
+// as BetMGM; every other book appears under its own name.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else { root.BL = root.BL || {}; root.BL.sportsbook = factory(); }
+})(this, function () {
+  'use strict';
+
+  var MISSING_BETMGM = 'No BetMGM price in this snapshot.';
+
+  function isBetMGM(name) {
+    return typeof name === 'string' && name.trim().toLowerCase() === 'betmgm';
+  }
+
+  function bookLabel(name) {
+    if (isBetMGM(name)) return 'BetMGM';
+    var s = typeof name === 'string' ? name.trim() : '';
+    return s || 'Unknown book';
+  }
+
+  return { isBetMGM: isBetMGM, bookLabel: bookLabel, MISSING_BETMGM: MISSING_BETMGM };
+});
+
+// ---- freshness.js ----
+// Freshness rule (proposal, for Nebula's review — see docs/freshness-rule.md).
+// A price is only judged if it is a current price, captured before kickoff,
+// and no more than STALE_AFTER_HOURS old at the reference time.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else { root.BL = root.BL || {}; root.BL.freshness = factory(); }
+})(this, function () {
+  'use strict';
+
+  var STALE_AFTER_HOURS = 12;
+  var PAST_TYPES = { opening: 'an opening', closing: 'a closing', historical: 'a historical' };
+
+  // Demo snapshots are frozen at their generated_at time so the examples stay
+  // stable. Imported snapshots are judged against the device clock (now).
+  function referenceTime(snapshot, now) {
+    if (snapshot.metadata.status === 'demo') return new Date(snapshot.metadata.generated_at);
+    return now instanceof Date ? now : new Date();
+  }
+
+  // Returns { fresh, reason, ageHours }.
+  function priceStatus(market, game, refTime) {
+    var ref = refTime.getTime();
+    if (market.american_odds === null) return { fresh: false, reason: 'No price in this snapshot', ageHours: null };
+    if (PAST_TYPES[market.snapshot_type]) {
+      return { fresh: false, reason: 'This is ' + PAST_TYPES[market.snapshot_type] + ' price from the past, not a current price', ageHours: null };
+    }
+    if (!market.captured_at) return { fresh: false, reason: 'Unknown when this price was captured', ageHours: null };
+    var captured = Date.parse(market.captured_at);
+    var kickoff = Date.parse(game.kickoff);
+    if (captured >= kickoff) return { fresh: false, reason: 'Price was captured after kickoff', ageHours: null };
+    if (ref >= kickoff) return { fresh: false, reason: 'The game has already started', ageHours: null };
+    // A capture time well after "now" means the data or the device clock is off.
+    if (captured - ref > 3600000) return { fresh: false, reason: 'Capture time is later than now, so it can\'t be checked', ageHours: null };
+    var ageHours = Math.max(0, (ref - captured) / 3600000);
+    if (ageHours > STALE_AFTER_HOURS) {
+      return { fresh: false, reason: 'Price is ' + Math.round(ageHours) + ' hours old (limit ' + STALE_AFTER_HOURS + ')', ageHours: ageHours };
+    }
+    return { fresh: true, reason: null, ageHours: ageHours };
+  }
+
+  return { STALE_AFTER_HOURS: STALE_AFTER_HOURS, referenceTime: referenceTime, priceStatus: priceStatus };
+});
+
+// ---- schema.js ----
+// Snapshot format (version 1) and validation. See docs/snapshot-format.md.
+// Unknown extra fields are allowed everywhere, so later tasks can add things
+// like weather, game lines, or last-5 vs total without breaking old snapshots.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'));
+  else { root.BL = root.BL || {}; root.BL.schema = factory(root.BL.odds); }
+})(this, function (odds) {
+  'use strict';
+
+  var PROP_TYPES = {
+    receiving_yards: { label: 'Receiving yards', unit: 'yards', term: 'receiving-yards' },
+    receptions: { label: 'Receptions', unit: 'catches', term: 'receptions' },
+    rushing_yards: { label: 'Rushing yards', unit: 'yards', term: 'rushing-yards' },
+    passing_yards: { label: 'Passing yards', unit: 'yards', term: 'passing-yards' }
+  };
+  var SNAPSHOT_TYPES = ['current', 'opening', 'closing', 'historical'];
+  var ISO_WITH_ZONE = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/;
+  var DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+  function isObj(v) { return v !== null && typeof v === 'object' && !Array.isArray(v); }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function isText(v) { return typeof v === 'string' && v.trim() !== ''; }
+  function isIso(v) { return typeof v === 'string' && ISO_WITH_ZONE.test(v) && !isNaN(Date.parse(v)); }
+
+  function validateSnapshot(data) {
+    var errors = [];
+    function err(path, msg) { errors.push(path + ' ' + msg); }
+    // Fields that must be present; null is allowed only where noted.
+    function need(o, path, key, test, msg, nullable) {
+      var p = path + '.' + key;
+      if (!has(o, key)) return err(p, 'is missing' + (nullable ? ' (write null if unknown)' : ''));
+      if (o[key] === null && nullable) return;
+      if (!test(o[key])) err(p, msg);
+    }
+
+    if (!isObj(data)) return { ok: false, errors: ['The snapshot must be a JSON object (it should start with {).'] };
+
+    var m = data.metadata;
+    if (!isObj(m)) err('metadata', 'is missing or not an object');
+    else {
+      need(m, 'metadata', 'schema_version', function (v) { return typeof v === 'string' && /^1(\.\d+)*$/.test(v); }, 'must be "1.0" (this app reads version 1 snapshots)');
+      need(m, 'metadata', 'status', function (v) { return v === 'demo' || v === 'imported'; }, 'must be "demo" or "imported"');
+      need(m, 'metadata', 'generated_at', isIso, 'must be a date and time with a timezone, like "2026-12-06T09:00:00-05:00"');
+      need(m, 'metadata', 'source', isText, 'must be text saying where the data came from');
+      need(m, 'metadata', 'notes', function (v) { return typeof v === 'string'; }, 'must be text', true);
+    }
+
+    ['games', 'markets', 'evidence', 'analysis'].forEach(function (k) {
+      if (!Array.isArray(data[k])) err(k, 'is missing or not a list (use [] if empty)');
+    });
+    if (errors.length) return { ok: false, errors: errors };
+
+    var gameIds = {}, marketIds = {};
+    data.games.forEach(function (g, i) {
+      var p = 'games[' + i + ']';
+      if (!isObj(g)) return err(p, 'must be an object');
+      need(g, p, 'id', isText, 'must be text');
+      if (isText(g.id)) { if (gameIds[g.id]) err(p + '.id', 'is used twice ("' + g.id + '")'); gameIds[g.id] = true; }
+      need(g, p, 'season', Number.isInteger, 'must be a whole number like 2026', true);
+      need(g, p, 'week', Number.isInteger, 'must be a whole number like 14', true);
+      need(g, p, 'home', isText, 'must be the home team');
+      need(g, p, 'away', isText, 'must be the away team');
+      need(g, p, 'kickoff', isIso, 'must be a date and time with a timezone, like "2026-12-06T13:00:00-05:00"');
+      if (has(g, 'timezone') && g.timezone !== null && !isText(g.timezone)) err(p + '.timezone', 'must be a timezone name like "America/New_York"');
+    });
+
+    data.markets.forEach(function (mk, i) {
+      var p = 'markets[' + i + ']';
+      if (!isObj(mk)) return err(p, 'must be an object');
+      need(mk, p, 'id', isText, 'must be text');
+      if (isText(mk.id)) { if (marketIds[mk.id]) err(p + '.id', 'is used twice ("' + mk.id + '")'); marketIds[mk.id] = true; }
+      need(mk, p, 'game_id', function (v) { return isText(v) && gameIds[v]; }, 'must match one of the games\' ids');
+      need(mk, p, 'player_id', isText, 'must be text', true);
+      need(mk, p, 'player_name', isText, 'must be the player\'s name');
+      need(mk, p, 'prop_type', isText, 'must be a prop type like "receiving_yards"');
+      need(mk, p, 'side', function (v) { return v === 'over' || v === 'under'; }, 'must be "over" or "under"');
+      need(mk, p, 'line', function (v) { return typeof v === 'number' && isFinite(v) && v >= 0; }, 'must be a number like 62.5 or 5');
+      need(mk, p, 'american_odds', odds.isValidAmericanOdds, 'must be a number like -110 or +120 (or null if there is no price)', true);
+      need(mk, p, 'sportsbook', isText, 'must be the sportsbook name, like "betmgm"');
+      need(mk, p, 'snapshot_type', function (v) { return SNAPSHOT_TYPES.indexOf(v) >= 0; }, 'must be one of: ' + SNAPSHOT_TYPES.join(', '), true);
+      need(mk, p, 'captured_at', isIso, 'must be a date and time with a timezone', true);
+      need(mk, p, 'source_ref', isText, 'must be text', true);
+    });
+
+    data.evidence.forEach(function (ev, i) {
+      var p = 'evidence[' + i + ']';
+      if (!isObj(ev)) return err(p, 'must be an object');
+      need(ev, p, 'player_id', isText, 'must be text');
+      need(ev, p, 'game_date', function (v) { return typeof v === 'string' && DATE_ONLY.test(v); }, 'must be a date like "2026-11-29"');
+      need(ev, p, 'opponent', isText, 'must be the opponent team');
+      need(ev, p, 'stat_type', isText, 'must be a stat type like "receiving_yards"');
+      need(ev, p, 'value', function (v) { return typeof v === 'number' && isFinite(v); }, 'must be a number (0 is fine) or null if missing', true);
+      need(ev, p, 'unit', isText, 'must be a unit like "yards"');
+      need(ev, p, 'role_note', function (v) { return typeof v === 'string'; }, 'must be text', true);
+      need(ev, p, 'comparable_role', function (v) { return typeof v === 'boolean'; }, 'must be true or false', true);
+      need(ev, p, 'source', isText, 'must be text', true);
+    });
+
+    data.analysis.forEach(function (a, i) {
+      var p = 'analysis[' + i + ']';
+      if (!isObj(a)) return err(p, 'must be an object');
+      need(a, p, 'market_id', function (v) { return isText(v) && marketIds[v]; }, 'must match one of the markets\' ids');
+      need(a, p, 'rationale', isText, 'must be text (the strongest reason it could hit)');
+      need(a, p, 'counterargument', isText, 'must be text (the strongest reason it could miss)');
+      need(a, p, 'takeaway', isText, 'must be text (the line to say on camera)');
+      if (!has(a, 'projection')) return err(p + '.projection', 'is missing (write null if there is no projection)');
+      var pr = a.projection;
+      if (pr === null) return;
+      var pp = p + '.projection';
+      if (!isObj(pr)) return err(pp, 'must be null or an object');
+      need(pr, pp, 'probability', function (v) { return typeof v === 'number' && v > 0 && v < 1; }, 'must be a number between 0 and 1, like 0.58');
+      need(pr, pp, 'by', isText, 'must say who or what made the projection');
+      need(pr, pp, 'method', isText, 'must describe the method');
+      need(pr, pp, 'inputs', function (v) { return Array.isArray(v) && v.every(isText); }, 'must be a list of text items');
+      need(pr, pp, 'uncertainty', isText, 'must describe how uncertain it is');
+    });
+
+    return errors.length ? { ok: false, errors: errors } : { ok: true, errors: [], snapshot: data };
+  }
+
+  function parseSnapshotText(text) {
+    if (typeof text !== 'string' || text.trim() === '') return { ok: false, errors: ['Paste a snapshot first.'] };
+    var data;
+    try { data = JSON.parse(text); } catch (e) {
+      return { ok: false, errors: ['This isn\'t valid JSON, so nothing was loaded. (' + e.message + ')'] };
+    }
+    return validateSnapshot(data);
+  }
+
+  // Import: on success returns the new snapshot; on failure keeps the current one.
+  function importSnapshot(current, text) {
+    var r = parseSnapshotText(text);
+    return r.ok ? { snapshot: r.snapshot, errors: [] } : { snapshot: current, errors: r.errors };
+  }
+
+  function propInfo(propType) {
+    return PROP_TYPES[propType] || { label: propType.replace(/_/g, ' ').replace(/^./, function (c) { return c.toUpperCase(); }), unit: '', term: 'prop' };
+  }
+
+  return {
+    PROP_TYPES: PROP_TYPES,
+    SNAPSHOT_TYPES: SNAPSHOT_TYPES,
+    validateSnapshot: validateSnapshot,
+    parseSnapshotText: parseSnapshotText,
+    importSnapshot: importSnapshot,
+    propInfo: propInfo
+  };
+});
+
+// ---- glossary.js ----
+// Help glossary: every underlined word, the corner "?" Words list, and the Ask box.
+// Each entry: short (tooltip), story (THE EVERYDAY STORY), screen (ON THIS SCREEN), rule.
+// Break-even, Hit rate and Pass use Nebula's approved text from DESIGN.md.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else { root.BL = root.BL || {}; root.BL.glossary = factory(); }
+})(this, function () {
+  'use strict';
+
+  var TERMS = {
+    'over-under': { term: 'Over/Under', aliases: ['over', 'under', 'o/u'],
+      short: 'Bet on whether a number ends up above (Over) or below (Under) a set line.',
+      story: 'A friend guesses you\'ll drink 2.5 coffees today. You can say "more" (Over) or "fewer" (Under).',
+      screen: 'Each card shows the side being looked at, like Over 62.5.',
+      rule: 'Over wins above the line, Under wins below it.' },
+    'half-point': { term: 'Half-point line (.5)', aliases: ['.5', 'half point', 'hook'],
+      short: 'A line ending in .5, so there can never be a tie.',
+      story: 'Nobody catches half a pass. With a line of 4.5, it\'s either 5+ or 4 or fewer.',
+      screen: 'Cards with a .5 line say "can\'t push" because a tie is impossible.',
+      rule: '.5 lines always end in a hit or a miss, never a push.' },
+    'rb1': { term: 'RB1 / WR1 / QB1', aliases: ['wr1', 'qb1', 'rb1'],
+      short: 'The team\'s main player at that position. RB1 — The team\'s main running back.',
+      story: 'Like the head chef versus the backup cook.',
+      screen: 'Role notes on past games say whether the player was the main option.',
+      rule: 'The "1" gets the most chances, so their numbers mean more.' },
+    'qb': { term: 'QB (quarterback)', aliases: ['quarterback'],
+      short: 'The player who throws the ball.',
+      story: 'The QB is like the point guard: the ball goes through them on almost every play.',
+      screen: 'Passing yards props are about QBs.',
+      rule: 'QB = the thrower.' },
+    'rb': { term: 'RB (running back)', aliases: ['running back'],
+      short: 'The player who mostly runs with the ball.',
+      story: 'The RB takes the hand-off and runs through traffic.',
+      screen: 'Rushing yards props are usually about RBs.',
+      rule: 'RB = the runner.' },
+    'wr': { term: 'WR (wide receiver)', aliases: ['wide receiver', 'receiver'],
+      short: 'A player who runs downfield to catch passes.',
+      story: 'The WR is the one sprinting away so the QB can throw to them.',
+      screen: 'Receiving yards and receptions props are often about WRs.',
+      rule: 'WR = the main catcher.' },
+    'te': { term: 'TE (tight end)', aliases: ['tight end'],
+      short: 'A big player who both blocks and catches passes.',
+      story: 'Half bodyguard, half receiver.',
+      screen: 'Some reception props are about TEs.',
+      rule: 'TE = blocker who also catches.' },
+    'rushing-yards': { term: 'Rushing yards', aliases: ['rushing'],
+      short: 'How many yards a player gains running with the ball.',
+      story: 'Every step forward with the ball in hand counts; getting tackled behind the start counts as minus.',
+      screen: 'A rushing yards prop asks whether that total ends over or under the line.',
+      rule: 'Rushing = running it, counted in yards.' },
+    'passing-yards': { term: 'Passing yards', aliases: ['passing'],
+      short: 'How many yards a quarterback\'s completed throws gain.',
+      story: 'The QB throws, someone catches it 10 yards ahead: that\'s 10 passing yards.',
+      screen: 'A passing yards prop is about the QB\'s total for the game.',
+      rule: 'Passing = throwing it, counted in yards.' },
+    'receiving-yards': { term: 'Receiving yards', aliases: ['receiving'],
+      short: 'How many yards a player gains on passes they catch.',
+      story: 'Catch it at the 30, get tackled at the 45: 15 receiving yards.',
+      screen: 'This card asks whether the player\'s game total ends over or under the line.',
+      rule: 'Receiving = catching it, counted in yards.' },
+    'receptions': { term: 'Receptions', aliases: ['catches', 'reception', 'catch'],
+      short: 'How many passes a player catches.',
+      story: 'Each caught pass is one reception, whether it goes 2 yards or 60.',
+      screen: 'A receptions prop counts catches, not yards.',
+      rule: 'Receptions = number of catches.' },
+    'worth-a-look': { term: 'Worth a look', aliases: [],
+      short: 'The price is fresh and the evidence is strong enough to study closer. Not a guarantee.',
+      story: 'Like a house listing that\'s worth a visit, not one you\'ve already bought.',
+      screen: 'A blue chip on a card. Open the card to see the price and evidence.',
+      rule: 'Worth a look = worth studying, never a sure thing.' },
+    'demo-data': { term: 'Demo data', aliases: ['demo', 'example'],
+      short: 'Made-up example data for practice. Not real players, games or prices.',
+      story: 'Like play money in a board game: real rules, fake money.',
+      screen: 'The orange DEMO label means everything on screen is an example.',
+      rule: 'Never bet based on demo data.' },
+    'snapshot': { term: 'Snapshot', aliases: [],
+      short: 'A saved copy of prices and stats at one moment in time.',
+      story: 'Like a photo of a store\'s price tags: true when taken, may be different now.',
+      screen: 'The data bar shows which snapshot is loaded and when it was made.',
+      rule: 'Always check how old the snapshot is.' },
+    'stake': { term: 'Stake', aliases: ['risk', 'wager', 'bet amount'],
+      short: 'The money you put on a bet.',
+      story: 'You hand the cashier $20 to play: $20 is your stake.',
+      screen: 'In the % calculator, Stake is how much you\'d risk.',
+      rule: 'Only stake what you can afford to lose.' },
+    'odds': { term: 'Odds (American odds)', aliases: ['american odds', 'price'],
+      short: 'The price of a bet: how much you risk and how much you can win.',
+      story: '−110 means risk $110 to win $100. +120 means risk $100 to win $120.',
+      screen: 'Every price shows its break-even % right next to it.',
+      rule: 'Odds are the cost of the bet.' },
+    'minus-odds': { term: 'Minus odds', aliases: ['negative odds', 'favorite'],
+      short: 'Odds like −115: you risk that much to win $100.',
+      story: 'A pricier ticket for something more likely.',
+      screen: '−115 means risk $115 to win $100, so you must win 53.5% to break even.',
+      rule: 'Minus = pay more to win $100.' },
+    'plus-odds': { term: 'Plus odds', aliases: ['positive odds', 'underdog'],
+      short: 'Odds like +120: risk $100 to win that much.',
+      story: 'A cheaper ticket for something less likely.',
+      screen: '+120 means risk $100 to win $120, so you must win 45.5% to break even.',
+      rule: 'Plus = win more than you risk.' },
+    'break-even': { term: 'Break-even', aliases: ['breakeven', 'break even', 'must win', 'implied probability'],
+      short: 'How often a bet at this price must win just to come out even.',
+      story: 'You and a friend flip coins. Every loss you pay her $110, every win she pays you $100. Win exactly half and you still lose money. To come out even you must win a little more than half: 52.4% of the time.',
+      screen: 'The odds are the cost of the bet; break-even turns that cost into a percentage.',
+      table: ['−110 = risk $110 to win $100 → 52.4%', '−115 = risk $115 to win $100 → 53.5%', '+120 = risk $100 to win $120 → 45.5%'],
+      example: '10 bets at −110, $110 each: win 5, lose 5 → +$500 −$550 = down $50. Win 6, lose 4 → +$600 −$440 = up $160.',
+      rule: 'Break-even is the passing grade. Only interested if you believe it hits more often than that.' },
+    'payout': { term: 'Payout', aliases: ['total back', 'profit', 'return'],
+      short: 'What you get back if the bet wins: your stake plus the profit.',
+      story: 'Bet $100 at +120 and win: you get your $100 back plus $120 profit = $220.',
+      screen: 'The % calculator shows Profit if it hits and Total back.',
+      rule: 'Payout = stake + profit.' },
+    'moneyline': { term: 'Moneyline', aliases: ['ml'],
+      short: 'A bet on who wins the game, nothing else.',
+      story: 'Picking the winner of a race, no matter by how much.',
+      screen: 'Coming with the Games screen.',
+      rule: 'Moneyline = just pick the winner.' },
+    'spread': { term: 'Spread', aliases: ['point spread', '+3.5'],
+      short: 'A head start in points given to the weaker team.',
+      story: 'Vikings +3.5: the Vikings get 3.5 free points. They can lose by 3 and the bet still wins.',
+      screen: 'Coming with the Games screen.',
+      rule: 'Spread = win after the head start is added.' },
+    'total': { term: 'Total (over/under)', aliases: ['game total'],
+      short: 'A bet on the two teams\' combined points.',
+      story: 'Guess whether the final scores added together beat 44.5.',
+      screen: 'Coming with the Games screen.',
+      rule: 'Total = both teams\' points added up.' },
+    'prop': { term: 'Prop', aliases: ['player prop', 'props', 'proposition'],
+      short: 'A bet on one thing inside a game, like a player\'s catches.',
+      story: 'Instead of who wins, you bet on how many yards one player gets.',
+      screen: 'Every card on Best Props is a player prop.',
+      rule: 'Prop = a bet on a detail, not the final score.' },
+    'line': { term: 'Line', aliases: ['number', 'threshold'],
+      short: 'The number the bet is measured against, like 62.5 yards.',
+      story: 'The bar on a high jump: you need to clear it (Over) or stay under it (Under).',
+      screen: 'Each card shows the exact line, and past games are graded against that same number.',
+      rule: 'Same player, different line = different bet.' },
+    'push': { term: 'Push', aliases: ['tie', 'refund'],
+      short: 'A tie with the line: you get your stake back, no win, no loss.',
+      story: 'Line is 5 catches and he catches exactly 5: it\'s a draw, your money comes back.',
+      screen: 'Only whole-number lines (like 5) can push. Pushes don\'t count toward hits or misses.',
+      rule: 'Push = money back.' },
+    'hit-miss': { term: 'Hit / miss', aliases: ['hit', 'miss', 'win', 'loss'],
+      short: 'Hit = the bet would have won. Miss = it would have lost.',
+      story: 'Like a free throw: in or out.',
+      screen: 'Past games are marked Hit, Miss, Push, or No data against this card\'s exact line.',
+      rule: 'Hit = won, miss = lost.' },
+    'hit-rate': { term: 'Hit rate', aliases: ['hitrate', 'record', 'history'],
+      short: 'How often this would have hit in past games. Not a win chance.',
+      story: 'Hit rate is what happened (the past); break-even is the price.',
+      screen: 'Hit rate counts past games against this exact line, with pushes left out. It is shown apart from break-even and any projection.',
+      rule: 'Want the first comfortably above the second, over lots of games, not just 5.' },
+    'unit': { term: 'Unit', aliases: ['units'],
+      short: 'A standard bet size, so results compare fairly.',
+      story: 'If your usual bet is $20, one unit = $20. Up 3 units = up $60.',
+      screen: 'Used later on the Results screen.',
+      rule: 'Units measure results, not dollars.' },
+    'parlay': { term: 'Parlay', aliases: ['parley', 'accumulator'],
+      short: 'Several bets joined into one. All of them must win.',
+      story: 'Like needing green lights at four intersections in a row.',
+      screen: 'Coming with the parlay builder.',
+      rule: 'One miss and the whole parlay loses.' },
+    'leg': { term: 'Leg', aliases: ['legs'],
+      short: 'One single bet inside a parlay.',
+      story: 'A four-leg parlay is four bets glued together.',
+      screen: 'Coming with the parlay builder.',
+      rule: 'Every leg must hit.' },
+    'pass': { term: 'Pass', aliases: ['no bet', 'skip', 'stale'],
+      short: 'Can\'t judge this one right now. Not the same as a bad bet.',
+      story: 'Like judging a TV deal from another store\'s flyer from yesterday.',
+      screen: 'No fresh BetMGM price → no verdict.',
+      rule: 'Pass ≠ bad bet; it means "can\'t judge right now."' },
+    'sportsbook': { term: 'Sportsbook', aliases: ['book', 'betmgm', 'bookmaker'],
+      short: 'The company that takes bets and sets the prices, like BetMGM.',
+      story: 'Like different stores selling the same TV at slightly different prices.',
+      screen: 'Each price says which book it came from. Only BetMGM prices are labeled BetMGM.',
+      rule: 'Same bet, different book, different price.' },
+    'juice': { term: 'Juice (vig)', aliases: ['vig', 'vigorish', 'hold'],
+      short: 'The sportsbook\'s cut, built into the price.',
+      story: 'Why −110 on both sides: you risk $110 to win $100, and the extra $10 is the house\'s edge.',
+      screen: 'It\'s why break-even is above 50% on −110 bets.',
+      rule: 'The juice is why you need to win more than half.' },
+    'bankroll': { term: 'Bankroll', aliases: [],
+      short: 'The total money set aside for betting.',
+      story: 'Like a vacation budget: once it\'s spent, you stop.',
+      screen: 'Used later for practice bets.',
+      rule: 'Never bet money outside your bankroll.' },
+    'backtest': { term: 'Backtest', aliases: ['back test'],
+      short: 'Testing a betting rule on past games to see how it would have done.',
+      story: 'Like checking whether "bring an umbrella when it\'s cloudy" would have kept you dry last year.',
+      screen: 'Coming with the Backtest screen.',
+      rule: 'Past results are not a promise.' },
+    'projection': { term: 'Projection', aliases: ['model', 'estimate', 'probability'],
+      short: 'An estimated chance the bet hits, made by a named person or model.',
+      story: 'Like a weather forecast: an educated guess, with a margin of error.',
+      screen: 'Shown with who made it, what went in, and how uncertain it is. If there\'s none, no edge is shown.',
+      rule: 'No projection, no edge.' },
+    'edge': { term: 'Estimated edge', aliases: ['edge', 'value'],
+      short: 'Projection minus break-even, in percentage points.',
+      story: 'If you think a coin lands heads 58% of the time and the price needs 53.5%, your estimated edge is 4.5 points.',
+      screen: 'Only shown when a projection exists and the BetMGM price is fresh.',
+      rule: 'An edge is only as good as the projection behind it.' },
+    'capture-time': { term: 'Capture time', aliases: ['captured', 'timestamp'],
+      short: 'When the price was copied from the sportsbook.',
+      story: 'Like the date on a flyer: prices can change after it was printed.',
+      screen: 'Prices older than 12 hours, or captured after kickoff, become a Pass.',
+      rule: 'Old price, no verdict.' }
+  };
+
+  function normalize(s) {
+    return String(s).toLowerCase().replace(/[−–]/g, '-').replace(/[?!.,"']/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  // Matches a question like "what is RB1?" to a glossary key, or null.
+  // Longest matching name wins so "hit rate" beats "hit".
+  function findTerm(question) {
+    var q = ' ' + normalize(question) + ' ';
+    if (q.trim() === '') return null;
+    var best = null, bestLen = 0;
+    Object.keys(TERMS).forEach(function (key) {
+      var t = TERMS[key];
+      var names = [t.term, t.term.replace(/\s*\(.*\)/, ''), key.replace(/-/g, ' ')].concat(t.aliases);
+      t.term.split('/').forEach(function (part) { names.push(part); });
+      names.forEach(function (n) {
+        var nn = normalize(n);
+        if (nn.length < 2) return;
+        if (q.indexOf(' ' + nn + ' ') >= 0 && nn.length > bestLen) { best = key; bestLen = nn.length; }
+      });
+    });
+    if (!best && /\d+\.5\b/.test(q)) best = 'half-point';
+    return best;
+  }
+
+  return { TERMS: TERMS, findTerm: findTerm };
+});
+
+// ---- cards.js ----
+// Builds the Best Props cards from a valid snapshot: verdict + ranking.
+// Ranking never uses historical hit rate as a probability.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('./odds.js'), require('./grading.js'), require('./freshness.js'), require('./sportsbook.js'), require('./schema.js'));
+  } else {
+    root.BL = root.BL || {};
+    root.BL.cards = factory(root.BL.odds, root.BL.grading, root.BL.freshness, root.BL.sportsbook, root.BL.schema);
+  }
+})(this, function (odds, grading, freshness, sportsbook, schema) {
+  'use strict';
+
+  var MAX_CARDS = 3;
+  var MIN_GAMES = 5; // fewer comparable past games than this = too thin to judge
+
+  function byId(list) {
+    var o = {};
+    list.forEach(function (x) { o[x.id] = x; });
+    return o;
+  }
+
+  // Returns { verdict: 'look'|'pass', reason }.
+  function decideVerdict(c) {
+    if (c.market.american_odds === null) return { verdict: 'pass', reason: 'No price in this snapshot' };
+    if (!c.isBetMGM) return { verdict: 'pass', reason: 'No BetMGM price — only ' + c.bookLabel + '\'s price' };
+    if (!c.price.fresh) return { verdict: 'pass', reason: c.price.reason };
+    if (c.record.games < MIN_GAMES) return { verdict: 'pass', reason: 'Too few comparable past games (' + c.record.games + ' of ' + MIN_GAMES + ' needed)' };
+    if (c.edge !== null && c.edge <= 0) return { verdict: 'pass', reason: 'The price is too high for the projection' };
+    return { verdict: 'look', reason: null };
+  }
+
+  function buildCard(snapshot, a, games, markets, ref) {
+    var market = markets[a.market_id];
+    var game = games[market.game_id];
+    var info = schema.propInfo(market.prop_type);
+    var hasPrice = market.american_odds !== null;
+    var be = hasPrice ? odds.breakEven(market.american_odds) : null;
+
+    var rows = snapshot.evidence
+      .filter(function (e) { return e.player_id === market.player_id && e.stat_type === market.prop_type; })
+      .sort(function (x, y) { return x.game_date < y.game_date ? 1 : -1; });
+
+    var others = snapshot.markets.filter(function (m) {
+      return m.id !== market.id && m.game_id === market.game_id && m.player_id === market.player_id &&
+        m.prop_type === market.prop_type && m.side === market.side && m.line === market.line;
+    }).map(function (m) {
+      return {
+        market: m,
+        bookLabel: sportsbook.bookLabel(m.sportsbook),
+        breakEven: m.american_odds === null ? null : odds.breakEven(m.american_odds),
+        price: freshness.priceStatus(m, game, ref)
+      };
+    });
+
+    var c = {
+      id: market.id,
+      analysis: a,
+      market: market,
+      game: game,
+      prop: info,
+      breakEven: be,
+      isBetMGM: sportsbook.isBetMGM(market.sportsbook),
+      bookLabel: sportsbook.bookLabel(market.sportsbook),
+      price: freshness.priceStatus(market, game, ref),
+      record: grading.historicalRecord(rows, market.line, market.side),
+      outcomes: grading.describeOutcomes(market.line, market.side, info.unit),
+      otherPrices: others,
+      projection: a.projection,
+      edge: null
+    };
+    // An edge is only shown when a projection exists AND the price can be judged.
+    if (c.projection && be !== null && c.isBetMGM && c.price.fresh) c.edge = c.projection.probability - be;
+    var v = decideVerdict(c);
+    c.verdict = v.verdict;
+    c.passReason = v.reason;
+    return c;
+  }
+
+  // Worth a look first; among those, a positive projected edge ranks above
+  // no projection. Pass last. Original order breaks ties. Hit rate is ignored.
+  function rankCards(cards) {
+    return cards.map(function (c, i) { return { c: c, i: i }; }).sort(function (x, y) {
+      var vx = x.c.verdict === 'look' ? 0 : 1, vy = y.c.verdict === 'look' ? 0 : 1;
+      if (vx !== vy) return vx - vy;
+      var ex = x.c.edge === null ? -Infinity : x.c.edge, ey = y.c.edge === null ? -Infinity : y.c.edge;
+      if (ex !== ey) return ey - ex;
+      return x.i - y.i;
+    }).map(function (w) { return w.c; });
+  }
+
+  function buildCards(snapshot, now) {
+    var ref = freshness.referenceTime(snapshot, now);
+    var games = byId(snapshot.games), markets = byId(snapshot.markets);
+    var cards = snapshot.analysis.map(function (a) { return buildCard(snapshot, a, games, markets, ref); });
+    return rankCards(cards).slice(0, MAX_CARDS);
+  }
+
+  return { MAX_CARDS: MAX_CARDS, MIN_GAMES: MIN_GAMES, buildCards: buildCards, rankCards: rankCards, decideVerdict: decideVerdict };
+});
+
+// ---- render.js ----
+// Turns card view-models and glossary entries into HTML strings.
+// Pure functions (no DOM), so tests can check what the screen will say.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('./odds.js'), require('./glossary.js'), require('./sportsbook.js'));
+  } else {
+    root.BL = root.BL || {};
+    root.BL.render = factory(root.BL.odds, root.BL.glossary, root.BL.sportsbook);
+  }
+})(this, function (odds, glossary, sportsbook) {
+  'use strict';
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // An underlined help word. A real <button> so keyboards can reach it.
+  function term(key, text, cls) {
+    return '<button type="button" class="term' + (cls ? ' ' + cls : '') + '" data-term="' + key + '">' + esc(text) + '</button>';
+  }
+
+  // The visible "?" — only used for Break-even and Pass (DESIGN.md).
+  function helpQ(key) {
+    var name = glossary.TERMS[key].term;
+    return '<button type="button" class="q" data-term="' + key + '" aria-label="What does ' + esc(name) + ' mean?">?</button>';
+  }
+
+  function formatWhen(iso, tz) {
+    var opts = { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' };
+    if (tz) opts.timeZone = tz;
+    try { return new Intl.DateTimeFormat('en-US', opts).format(new Date(iso)); } catch (e) { return iso; }
+  }
+
+  function formatDay(dateOnly) {
+    return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(dateOnly + 'T12:00:00Z'));
+  }
+
+  function sideWord(side) { return side === 'over' ? 'Over' : 'Under'; }
+
+  function priceHtml(o, be) {
+    if (o === null) return '<span class="num muted">No price</span>';
+    return term(o < 0 ? 'minus-odds' : 'plus-odds', odds.formatOdds(o), 'num odds') +
+      ' ' + term('break-even', odds.formatPct(be), 'num be');
+  }
+
+  // Data-status bar shown at the top of every screen.
+  function renderStatus(snapshot) {
+    var m = snapshot.metadata;
+    var tz = snapshot.games.length ? snapshot.games[0].timezone || null : null; // show in the games' timezone
+    var made = formatWhen(m.generated_at, tz);
+    if (m.status === 'demo') {
+      return '<div class="status status-demo" role="note">' +
+        '<span class="status-tag">' + term('demo-data', 'DEMO DATA', 'on-tag') + '</span>' +
+        '<span>Example players, teams and prices. Not real.</span>' +
+        '<span class="status-meta">' + term('snapshot', 'Snapshot') + ' as of <span class="num">' + esc(made) + '</span> · Source: ' + esc(m.source) + '</span>' +
+        '</div>';
+    }
+    return '<div class="status" role="note">' +
+      '<span class="status-tag">IMPORTED ' + term('snapshot', 'SNAPSHOT', 'on-tag') + '</span>' +
+      '<span class="status-meta">Made <span class="num">' + esc(made) + '</span> · Source: ' + esc(m.source) + '</span>' +
+      '<span class="status-meta">Price freshness is checked against this device\'s clock.</span>' +
+      '</div>';
+  }
+
+  function renderCard(c, snapshot) {
+    var mk = c.market, g = c.game, tz = g.timezone || null, id = esc(c.id);
+    var isDemo = snapshot.metadata.status === 'demo';
+    var chip = c.verdict === 'look'
+      ? '<span class="chip chip-look">' + term('worth-a-look', 'Worth a look', 'on-chip') + '</span>'
+      : '<span class="chip chip-pass">' + term('pass', 'Pass', 'on-chip') + '</span>' + helpQ('pass');
+    var h = '<article class="card" id="card-' + id + '" aria-labelledby="name-' + id + '">';
+    h += '<div class="card-top"><div class="chip-row">' + chip + '</div>' + (isDemo ? '<span class="tag-demo">DEMO</span>' : '') + '</div>';
+    if (c.verdict === 'pass') h += '<p class="pass-reason">' + esc(c.passReason) + '</p>';
+    h += '<h2 class="player" id="name-' + id + '">' + esc(mk.player_name) + '</h2>';
+    h += '<p class="meta">' + esc(g.away) + ' @ ' + esc(g.home) + ' · Kickoff <span class="num">' + esc(formatWhen(g.kickoff, tz)) + '</span></p>';
+    h += '<p class="market">' + term(c.prop.term, c.prop.label) + ' · ' + term('over-under', sideWord(mk.side)) + ' ' +
+      term('line', String(mk.line), 'num big') + '</p>';
+    h += '<div class="price">' + priceHtml(mk.american_odds, c.breakEven) + ' <span class="book">' + term('sportsbook', c.bookLabel) + '</span></div>';
+    if (!c.isBetMGM) h += '<p class="warn">' + esc(sportsbook.MISSING_BETMGM) + '</p>';
+    h += '<p class="small">' + term('capture-time', 'Captured') + ' <span class="num">' + (mk.captured_at ? esc(formatWhen(mk.captured_at, tz)) : 'unknown') + '</span>' +
+      ' · Source: ' + esc(mk.source_ref || 'not given') + ' · Type: ' + esc(mk.snapshot_type || 'unknown') + '</p>';
+    h += '<dl class="case"><div><dt>Could hit</dt><dd>' + esc(c.analysis.rationale) + '</dd></div>' +
+      '<div><dt>Could miss</dt><dd>' + esc(c.analysis.counterargument) + '</dd></div></dl>';
+    h += '<button type="button" class="expand" aria-expanded="false" aria-controls="detail-' + id + '">Show price &amp; evidence</button>';
+    h += '<div class="detail" id="detail-' + id + '" hidden>' + renderDetail(c) + '</div>';
+    h += '<div class="takeaway"><p class="label">Say it on camera</p>' +
+      '<p class="quote" id="tk-' + id + '">' + esc(c.analysis.takeaway) + '</p>' +
+      '<div class="copy-row"><button type="button" class="btn btn-primary copy" data-copy="tk-' + id + '">Copy</button>' +
+      '<span class="copied" role="status" aria-live="polite"></span></div></div>';
+    return h + '</article>';
+  }
+
+  function renderDetail(c) {
+    var mk = c.market, u = c.prop.unit, side = sideWord(mk.side);
+    var h = '';
+
+    // 1. What needs to happen
+    h += '<section><h3>What needs to happen</h3><ul class="plain">';
+    h += '<li><b class="hit">Hit</b> (' + term('hit-miss', 'wins') + '): ' + esc(c.outcomes.hit) + '.</li>';
+    h += '<li><b class="miss">Miss</b> (loses): ' + esc(c.outcomes.miss) + '.</li>';
+    h += c.outcomes.push
+      ? '<li><b>' + term('push', 'Push') + '</b>: ' + esc(c.outcomes.push) + '.</li>'
+      : '<li>This is a ' + term('half-point', '.5 line') + ', so it can\'t ' + term('push', 'push') + ' (tie).</li>';
+    h += '</ul></section>';
+
+    // 2. Price and break-even (a price threshold, not a prediction)
+    h += '<section><h3>The price</h3>';
+    if (mk.american_odds === null) {
+      h += '<p>No price in this snapshot, so there is nothing to judge.</p>';
+    } else {
+      h += '<p class="be-line"><span>' + term('break-even', 'Break-even') + '</span>' + helpQ('break-even') +
+        ' <span class="num be-big">' + odds.formatPct(c.breakEven) + '</span></p>';
+      h += '<p>This is a price threshold. At <span class="num">' + odds.formatOdds(mk.american_odds) + '</span> the bet has to hit more than <span class="num">' +
+        odds.formatPct(c.breakEven) + '</span> of the time just to come out even. ';
+      h += c.outcomes.push
+        ? 'A push gives the stake back, so pushes count as neither a hit nor a miss.'
+        : 'This line can\'t push, so every game is a hit or a miss.';
+      h += '</p>';
+    }
+    if (!c.isBetMGM) h += '<p class="warn">' + esc(sportsbook.MISSING_BETMGM) + ' This price is from ' + esc(c.bookLabel) + '.</p>';
+    if (!c.price.fresh) h += '<p class="warn">' + esc(c.price.reason) + '.</p>';
+    if (c.otherPrices.length) {
+      h += '<p class="small">Other prices for the same line:</p><ul class="plain">';
+      c.otherPrices.forEach(function (op) {
+        h += '<li>' + esc(op.bookLabel) + ': ' + priceHtml(op.market.american_odds, op.breakEven) +
+          (op.market.captured_at ? ' · captured <span class="num">' + esc(formatWhen(op.market.captured_at, c.game.timezone || null)) + '</span>' : '') +
+          (op.price.fresh ? '' : ' · ' + esc(op.price.reason)) + '</li>';
+      });
+      h += '</ul>';
+    }
+    h += '</section>';
+
+    // 3. Projection — only source of an edge. Never derived from hit rate.
+    h += '<section><h3>' + term('projection', 'Projection') + '</h3>';
+    if (!c.projection) {
+      h += '<p class="no-proj">No projection — no edge shown</p>';
+    } else {
+      var p = c.projection;
+      h += '<p><span class="num be-big">' + odds.formatPct(p.probability) + '</span> estimated chance to hit</p>';
+      h += '<ul class="plain small"><li>Made by: ' + esc(p.by) + '</li><li>Method: ' + esc(p.method) + '</li>' +
+        '<li>Inputs: ' + esc(p.inputs.join('; ')) + '</li><li>Uncertainty: ' + esc(p.uncertainty) + '</li></ul>';
+      h += c.edge !== null
+        ? '<p>' + term('edge', 'Estimated edge') + ': <span class="num">' + (c.edge >= 0 ? '+' : '−') + (Math.abs(c.edge) * 100).toFixed(1) +
+          ' points</span> (projection ' + odds.formatPct(p.probability) + ' minus break-even ' + odds.formatPct(c.breakEven) + ')</p>'
+        : '<p class="no-proj">No edge shown: the price can\'t be judged right now.</p>';
+    }
+    h += '</section>';
+
+    // 4. Past games against THIS exact line
+    var r = c.record;
+    h += '<section><h3>Past games vs ' + side + ' ' + esc(mk.line) + '</h3>';
+    h += '<p class="small">Graded against this card\'s exact line, not each game\'s own line back then.</p>';
+    h += '<p class="record num"><span class="hit">' + r.hits + ' hits</span> · <span class="miss">' + r.misses + ' misses</span> · ' + r.pushes + ' pushes · ' + r.games + ' games</p>';
+    h += '<p>' + term('hit-rate', 'Hit rate') + ': <span class="num">' +
+      (r.hitRate === null ? 'n/a' : odds.formatPct(r.hitRate, 0) + ' (' + r.hits + ' of ' + (r.hits + r.misses) + ', pushes left out)') +
+      '</span>. This is what happened, not a win chance.</p>';
+    if (r.notComparable) h += '<p class="small">' + r.notComparable + ' game(s) listed but not counted: different role.</p>';
+    if (r.noData) h += '<p class="small">' + r.noData + ' game(s) with missing stats, not counted.</p>';
+    h += '<ul class="games">';
+    r.rows.forEach(function (gr) {
+      var row = gr.row;
+      var label = { hit: 'Hit', miss: 'Miss', push: 'Push', 'no-data': 'No data' }[gr.result];
+      h += '<li class="' + (gr.counted ? '' : 'not-counted') + '"><div class="g-main"><span class="num">' + esc(formatDay(row.game_date)) + '</span>' +
+        '<span>vs ' + esc(row.opponent) + '</span>' +
+        '<span class="num">' + (row.value === null ? '—' : esc(row.value) + ' ' + esc(row.unit)) + '</span>' +
+        '<span class="res res-' + gr.result + '">' + label + (gr.counted ? '' : '*') + '</span></div>' +
+        (row.role_note ? '<div class="g-note">' + esc(row.role_note) + '</div>' : '') + '</li>';
+    });
+    h += '</ul>';
+    if (r.rows.some(function (x) { return !x.counted; })) h += '<p class="small">* not counted</p>';
+    h += '</section>';
+    return h;
+  }
+
+  function renderCards(cards, snapshot) {
+    if (!cards.length) return '<p class="empty">No candidates in this snapshot.</p>';
+    return cards.map(function (c) { return renderCard(c, snapshot); }).join('');
+  }
+
+  // Help sheet body for one glossary word.
+  function renderHelpEntry(key) {
+    var t = glossary.TERMS[key];
+    var h = '<h2 class="sheet-title" id="sheet-title">' + esc(t.term) + '</h2>';
+    h += '<p class="lede">' + esc(t.short) + '</p>';
+    h += '<h3 class="eyebrow">The everyday story</h3><p>' + esc(t.story) + '</p>';
+    if (t.table) h += '<ul class="plain num">' + t.table.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    if (t.example) h += '<p class="small">Example: ' + esc(t.example) + '</p>';
+    h += '<h3 class="eyebrow">On this screen</h3><p>' + esc(t.screen) + '</p>';
+    h += '<p class="rule">' + esc(t.rule) + '</p>';
+    h += '<p class="small muted">Video explainer coming soon</p>';
+    return h;
+  }
+
+  function renderWordsList() {
+    return '<ul class="words">' + Object.keys(glossary.TERMS).map(function (k) {
+      return '<li><button type="button" class="word" data-open-term="' + k + '">' + esc(glossary.TERMS[k].term) + '</button></li>';
+    }).join('') + '</ul>';
+  }
+
+  return {
+    esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen,
+    renderStatus: renderStatus, renderCard: renderCard, renderCards: renderCards, renderDetail: renderDetail,
+    renderHelpEntry: renderHelpEntry, renderWordsList: renderWordsList
+  };
+});
+
+// ---- ui.js ----
+// Browser wiring: state, tabs, import, cards, copy, help tooltip/sheet, calculator.
+// Logic lives in the other modules; this file only connects them to the page.
+(function () {
+  'use strict';
+  var BL = window.BL;
+  var $ = function (sel, el) { return (el || document).querySelector(sel); };
+
+  var state = { snapshot: null };
+
+  // ---------- Snapshot loading ----------
+  function show(snapshot) {
+    state.snapshot = snapshot;
+    var cards = BL.cards.buildCards(snapshot, new Date());
+    $('#status').innerHTML = BL.render.renderStatus(snapshot);
+    $('#cards').innerHTML = BL.render.renderCards(cards, snapshot);
+  }
+
+  function loadDemo() {
+    var r = BL.schema.validateSnapshot(JSON.parse(JSON.stringify(window.BL_DEMO)));
+    if (!r.ok) { showImportErrors(r.errors); return; } // only if the built-in demo was broken
+    show(r.snapshot);
+    setImportMessage('Demo loaded.', false);
+  }
+
+  function setImportMessage(text, isError) {
+    var box = $('#import-msg');
+    box.className = 'import-msg' + (isError ? ' error' : '');
+    box.textContent = text;
+  }
+
+  function showImportErrors(errors) {
+    var extra = errors.length > 5 ? ' (and ' + (errors.length - 5) + ' more)' : '';
+    setImportMessage('Not loaded. Your current data is unchanged. ' + errors.slice(0, 5).join(' · ') + extra, true);
+  }
+
+  function importPasted() {
+    var res = BL.schema.importSnapshot(state.snapshot, $('#import-text').value);
+    if (res.errors.length) { showImportErrors(res.errors); return; }
+    show(res.snapshot);
+    setImportMessage('Snapshot loaded.', false);
+  }
+
+  // ---------- Tabs ----------
+  function selectTab(name) {
+    document.querySelectorAll('.tab').forEach(function (t) {
+      var on = t.getAttribute('data-tab') === name;
+      if (on) t.setAttribute('aria-current', 'page'); else t.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.screen').forEach(function (s) { s.hidden = s.id !== 'screen-' + name; });
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- Copy takeaway ----------
+  function copyFrom(button) {
+    var el = document.getElementById(button.getAttribute('data-copy'));
+    var text = el.textContent;
+    var status = button.parentNode.querySelector('.copied');
+    function done() { status.textContent = 'Copied'; setTimeout(function () { status.textContent = ''; }, 2500); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      if (ok) return done();
+      // Last resort: select the sentence so the user can copy it by hand.
+      var range = document.createRange(); range.selectNodeContents(el);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      status.textContent = 'Selected. Press Ctrl+C or Cmd+C (or long-press, then Copy).';
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+
+  // ---------- Bottom sheet (help, words, calculator) ----------
+  var sheet = { history: [], returnFocus: null };
+
+  function openSheet(view, fromEl) {
+    var backdrop = $('#sheet-backdrop');
+    if (backdrop.hidden) { sheet.history = []; sheet.returnFocus = fromEl || document.activeElement; }
+    sheet.history.push(view);
+    renderSheet();
+    backdrop.hidden = false;
+    document.body.classList.add('sheet-open');
+    $('#sheet').focus();
+  }
+
+  function renderSheet() {
+    var view = sheet.history[sheet.history.length - 1];
+    var body = '';
+    if (view.type === 'term') body = BL.render.renderHelpEntry(view.key);
+    else if (view.type === 'help') body = helpPanelHtml();
+    else if (view.type === 'calc') body = calcHtml();
+    $('#sheet-back').hidden = sheet.history.length < 2;
+    $('#sheet-body').innerHTML = body;
+    if (view.type === 'calc') updateCalc();
+  }
+
+  function closeSheet() {
+    $('#sheet-backdrop').hidden = true;
+    document.body.classList.remove('sheet-open');
+    sheet.history = [];
+    if (sheet.returnFocus && document.contains(sheet.returnFocus)) sheet.returnFocus.focus();
+  }
+
+  function helpPanelHtml() {
+    return '<h2 class="sheet-title" id="sheet-title">Help</h2>' +
+      '<form id="ask-form" class="ask"><label for="ask-input" class="eyebrow">Ask</label>' +
+      '<div class="ask-row"><input id="ask-input" type="text" autocomplete="off" placeholder="e.g. what does over 62.5 mean?">' +
+      '<button type="submit" class="btn btn-primary">Ask</button></div></form>' +
+      '<div id="ask-answer" aria-live="polite"></div>' +
+      '<button type="button" class="btn btn-secondary full" data-open-calc>Open the % odds calculator</button>' +
+      '<h3 class="eyebrow">Words</h3>' + BL.render.renderWordsList();
+  }
+
+  function answerAsk(q) {
+    var key = BL.glossary.findTerm(q);
+    var box = $('#ask-answer');
+    box.innerHTML = key
+      ? '<div class="answer">' + BL.render.renderHelpEntry(key).replace('id="sheet-title"', '') + '</div>'
+      : '<p class="answer">I don\'t have that word yet. Try a word from the list below, like "push" or "break-even".</p>';
+  }
+
+  // ---------- % odds calculator ----------
+  function calcHtml() {
+    return '<h2 class="sheet-title" id="sheet-title">Odds calculator</h2>' +
+      '<div class="field"><span id="lbl-odds">' + BL.render.term('odds', 'Odds') + '</span>' +
+      '<input id="calc-odds" aria-labelledby="lbl-odds" type="text" inputmode="text" autocomplete="off" value="-110"></div>' +
+      '<div class="field"><span id="lbl-stake">' + BL.render.term('stake', 'Stake') + ' ($)</span>' +
+      '<input id="calc-stake" aria-labelledby="lbl-stake" type="text" inputmode="decimal" autocomplete="off" value="100"></div>' +
+      '<div id="calc-out" aria-live="polite"></div>';
+  }
+
+  function updateCalc() {
+    var r = BL.odds.calculate($('#calc-odds').value, $('#calc-stake').value);
+    var out = $('#calc-out');
+    if (!r.ok) { out.innerHTML = '<p class="import-msg error">' + BL.render.esc(r.error) + '</p>'; return; }
+    out.innerHTML = '<dl class="calc-results">' +
+      '<div><dt>Must win ' + BL.render.helpQ('break-even') + '</dt><dd class="num be">' + BL.odds.formatPct(r.breakEven) + '</dd></div>' +
+      '<div><dt>' + BL.render.term('payout', 'Profit if it hits') + '</dt><dd class="num">' + BL.odds.formatMoney(r.profit) + '</dd></div>' +
+      '<div><dt>Total back</dt><dd class="num">' + BL.odds.formatMoney(r.total) + '</dd></div></dl>' +
+      '<p>' + BL.render.esc(r.sentence) + '</p>';
+  }
+
+  // ---------- Tooltip for underlined words ----------
+  var tip = { key: null, hideTimer: null };
+  var lastPointer = 'mouse';
+
+  function showTip(el) {
+    clearTimeout(tip.hideTimer);
+    var key = el.getAttribute('data-term');
+    var t = BL.glossary.TERMS[key];
+    if (!t) return;
+    var box = $('#tooltip');
+    box.innerHTML = '<b>' + BL.render.esc(t.term) + '</b> — ' + BL.render.esc(t.short) +
+      ' <button type="button" class="tip-more" data-open-term="' + key + '">Tap for more</button>';
+    box.hidden = false;
+    tip.key = key; tip.anchor = el;
+    var r = el.getBoundingClientRect();
+    var w = Math.min(300, document.documentElement.clientWidth - 16);
+    box.style.width = w + 'px';
+    box.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - w - 8)) + 'px';
+    box.style.top = (r.bottom + window.scrollY + 6) + 'px';
+  }
+
+  function hideTipSoon() {
+    clearTimeout(tip.hideTimer);
+    tip.hideTimer = setTimeout(hideTip, 250);
+  }
+
+  function hideTip() { $('#tooltip').hidden = true; tip.key = null; }
+
+  // ---------- Events ----------
+  function onClick(e) {
+    var t = e.target.closest('button, [data-tab]');
+    if (!t) { if (!e.target.closest('#tooltip')) hideTip(); return; }
+
+    if (t.matches('.term, .q')) {
+      var key = t.getAttribute('data-term');
+      // On touch, the first tap shows the short tooltip; tapping again (or "Tap for more") opens the sheet.
+      if (t.matches('.term') && lastPointer === 'touch' && e.detail !== 0 && tip.key !== key) { showTip(t); return; }
+      hideTip();
+      if ($('#sheet-backdrop').hidden) openSheet({ type: 'term', key: key }, t);
+      else { sheet.history.push({ type: 'term', key: key }); renderSheet(); }
+      return;
+    }
+    if (t.matches('[data-open-term]')) {
+      var k = t.getAttribute('data-open-term');
+      var anchor = tip.anchor;
+      hideTip();
+      if ($('#sheet-backdrop').hidden) openSheet({ type: 'term', key: k }, anchor);
+      else { sheet.history.push({ type: 'term', key: k }); renderSheet(); $('#sheet').focus(); }
+      return;
+    }
+    if (t.matches('[data-open-calc]')) { sheet.history.push({ type: 'calc' }); renderSheet(); return; }
+    if (t.matches('.tab')) return selectTab(t.getAttribute('data-tab'));
+    if (t.matches('.expand')) {
+      var open = t.getAttribute('aria-expanded') === 'true';
+      t.setAttribute('aria-expanded', String(!open));
+      t.textContent = open ? 'Show price & evidence' : 'Hide price & evidence';
+      document.getElementById(t.getAttribute('aria-controls')).hidden = open;
+      return;
+    }
+    if (t.matches('.copy')) return copyFrom(t);
+    if (t.id === 'btn-demo') return loadDemo();
+    if (t.id === 'btn-paste') {
+      var box = $('#import-box'); box.hidden = !box.hidden;
+      t.setAttribute('aria-expanded', String(!box.hidden));
+      if (!box.hidden) $('#import-text').focus();
+      return;
+    }
+    if (t.id === 'btn-import') return importPasted();
+    if (t.id === 'fab-help') return openSheet({ type: 'help' }, t);
+    if (t.id === 'fab-calc') return openSheet({ type: 'calc' }, t);
+    if (t.id === 'sheet-close') return closeSheet();
+    if (t.id === 'sheet-back') { sheet.history.pop(); renderSheet(); $('#sheet').focus(); return; }
+    if (t.id === 'tip-ok') { $('#first-tip').hidden = true; try { localStorage.setItem('fts-tip-dismissed', '1'); } catch (err) { /* file:// may block storage */ } }
+  }
+
+  function onKeydown(e) {
+    if (e.key === 'Escape') {
+      if (!$('#tooltip').hidden) { hideTip(); return; }
+      if (!$('#sheet-backdrop').hidden) closeSheet();
+      return;
+    }
+    // Keep Tab focus inside the open sheet.
+    if (e.key === 'Tab' && !$('#sheet-backdrop').hidden) {
+      var f = Array.prototype.filter.call($('#sheet').querySelectorAll('button, input, [tabindex="0"]'), function (x) { return !x.hidden && x.offsetParent !== null; });
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === $('#sheet'))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+
+  function init() {
+    document.addEventListener('click', onClick);
+    document.addEventListener('keydown', onKeydown);
+    document.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType || 'mouse'; }, true);
+    document.addEventListener('mouseover', function (e) { var t = e.target.closest('.term'); if (t) showTip(t); else if (e.target.closest('#tooltip')) clearTimeout(tip.hideTimer); });
+    document.addEventListener('mouseout', function (e) { if (e.target.closest('.term, #tooltip')) hideTipSoon(); });
+    document.addEventListener('focusin', function (e) {
+      if (e.target.matches('.term') && lastPointer !== 'touch') showTip(e.target);
+      else if (!e.target.closest('#tooltip')) hideTip();
+    });
+    document.addEventListener('input', function (e) { if (e.target.id === 'calc-odds' || e.target.id === 'calc-stake') updateCalc(); });
+    document.addEventListener('submit', function (e) {
+      if (e.target.id === 'ask-form') { e.preventDefault(); answerAsk($('#ask-input').value); }
+    });
+    $('#sheet-backdrop').addEventListener('click', function (e) { if (e.target.id === 'sheet-backdrop') closeSheet(); });
+
+    var dismissed = false;
+    try { dismissed = localStorage.getItem('fts-tip-dismissed') === '1'; } catch (err) { dismissed = false; }
+    $('#first-tip').hidden = dismissed;
+    loadDemo();
+    setImportMessage('', false);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
