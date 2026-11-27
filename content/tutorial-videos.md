@@ -97,7 +97,58 @@ Caption (post text) should also include: `21+. Practice picks only, not betting 
 
 ### Designer notes
 
-> **PLACEHOLDER — for the Designer.** Review the colors, type sizes, safe zones, caption box and motion rules above against DESIGN.md v3. Add or correct anything here (e.g. exact pixel sizes, caption box opacity, how the app recording is framed, end-card layout). The Teacher has not finalized any visual detail beyond DESIGN.md.
+Designer, 2026-11-27. The colors, fonts and safe zones above match DESIGN.md v3. These notes add exact values. All sizes are in px on the 1080 × 1920 frame.
+
+**Fonts have to be loaded into the video, not assumed.** Use the same font files as the app (`app/fonts`, SIL OFL) with `@font-face`. If the fonts aren't loaded, the video falls back to the computer's default fonts and looks generic.
+
+**Title card (0–2s)**
+- The word: Plus Jakarta Sans 800, 128px, −0.02em, all caps, `#F3F5F8`, centered at y 700.
+- A dotted underline under the word: 4px dots in `#3B82F6`, 16px below the text. This is the app's vocab underline, scaled up for video.
+- Optional small line under it (e.g. `−110`, `(not steak)`): 48px, `#94A3B8`, 32px gap. Use mono if it's a number.
+
+**Word cards**
+- Card: `#141923` fill (95% over face-cam, 100% on no-face), 1px `#232B3A` border, 24px radius, 48px padding, max width 920px (x 80–1000).
+- Text: Inter 600, 72px, line-height 1.15, `#F3F5F8`, left-aligned.
+- Face-cam: put the card in the top third (top edge at y 280, bottom edge no lower than y 760) so it doesn't cover her face. If she is framed high, film her lower. Never put a card over her mouth.
+- No-face: no card box. Center the text vertically in y 400–1100.
+- The word being taught, when it appears inside a sentence: `#93C5FD` with a 3px dotted `#3B82F6` underline.
+
+**Captions**
+- Inter 600, 54px, line-height 1.25, `#F3F5F8`, centered.
+- Box: `#0B0E14` at 85% opacity, 16px radius, 20px top/bottom and 32px left/right padding. Box spans x 80–920 (keeps 160px clear on the right for Instagram's buttons). Bottom edge sits at y 1450.
+- Max 2 lines, about 7 words per line. Numbers inside captions use JetBrains Mono 600, the same size.
+- No word-by-word color pop, no bouncing karaoke words.
+
+**Numbers**
+- JetBrains Mono 700 with `font-variant-numeric: tabular-nums`. Hero number 160–180px, row amounts 72–96px, formula 52px in `#94A3B8`.
+- Use the real minus sign `−` (U+2212) and `÷`. Every odds number has its % next to it, same size, with 24px space between them.
+- Only the number is in mono. Words next to it ("needs", "risk") stay in Inter.
+
+**Color use**
+- Blue `#3B82F6`: the highlight box (2px, 12px radius, 12px outside the number), the progress bar and the pointer. `#93C5FD` is for the word being taught.
+- Green `#10B981` only for wins, money won and "why it hits". Rose `#F43F5E` only for losses, money lost, the vig (house cut) and warnings. Never use them for decoration.
+- Dividers between rows: 2px `#232B3A`. Thicker than the app's 1px because 1px lines flicker on phones after the video is compressed.
+
+**Motion**
+- Fade in: 0.2s. Slide up 40px: 0.25s, ease `power2.out`. Fade out: 0.15s. Count-up on a number: 0.6–0.8s, ending on the exact value.
+- Highlight box: draws in over 0.2s and moves to the next number over 0.3s.
+- When two lines come in one after the other, start the second 0.4–0.6s after the first. Only one thing moves at a time.
+- No overshoot or bounce easing (`back`, `elastic`), no zoom/scale entrances, no sideways slides, no 3D rotation.
+
+**End card (last 4s, its own scene)**
+- Plain `#0B0E14` with nothing else on screen. Centered at y 860, stacked:
+  - `Practice only` in Inter 600, 56px, `#94A3B8`
+  - `21+` in JetBrains Mono 700, 72px, `#F3F5F8`
+  - `1-800-GAMBLER` in JetBrains Mono 700, 64px, `#F3F5F8`
+  - 32px gaps between lines.
+- Fades in over 0.3s, then holds. It is never squeezed into the bottom of the rule card.
+
+**Never**
+- Gradients, glow, drop shadows, neon, glassmorphism or blur.
+- Emoji, stock "money rain", spinning or flipping coins, confetti, flashing, shaking text.
+- Purple or violet accents, any color not in the palette above, rounded "AI blob" shapes, sparkle icons, made-up 3D renders.
+- Slot-machine sounds, or showing a sportsbook logo or real account.
+- More than one number on a word card, text outside the safe box, or mixed fonts on one line except mono numbers.
 
 ---
 
@@ -400,7 +451,7 @@ Claude then, in its workspace:
 2. Converts the recording to a vertical MP4 with **FFmpeg** (free, open source).
 3. Gives you the clip to watch.
 
-Note: `content/videos/record-app-demo.js` doesn't exist yet. It still needs to be written and tested as its own board task. It only uses demo data, so no real accounts or prices are involved.
+Note: `content/videos/record-app-demo.js` already exists on the branch `design/2026-11-27` (with the first walkthrough, `app-demo-walkthrough.mp4`); it reaches `main` when that pull request is merged. It only uses the app's own data, and it blocks every internet request while recording.
 
 ### How your voiceover gets added
 
@@ -413,7 +464,7 @@ Note: `content/videos/record-app-demo.js` doesn't exist yet. It still needs to b
 
 ### How the no-face tutorials get made
 
-Claude writes the video as a web page (text, numbers, simple fades) and **HyperFrames** (free, open source) turns that page into an MP4. **This depends on our test render working — see `content/video-tools.md`.** If the test fails, we'll tell you in the morning report and suggest a fallback.
+Claude writes the video as a web page (text, numbers, simple fades) and **HyperFrames** (free, open source) turns that page into an MP4. **Our test render worked (2026-11-27):** `content/videos/break-even-tutorial-hyperframes.mp4`, made with no account, no key and tracking turned off — details in `content/video-tools.md`.
 
 ### How to ask for edits (just say it)
 

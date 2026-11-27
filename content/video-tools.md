@@ -53,7 +53,7 @@
 - **Safety notes (important):**
   - **Tracking is ON by default.** The command-line tool sends anonymous usage stats to PostHog (an analytics company). It can be switched off with `HYPERFRAMES_NO_TELEMETRY=1` or `DO_NOT_TRACK=1`, or `hyperframes telemetry disable`. We always ran it with tracking off.
   - **Paid / account features we must not use:** `cloud render` (HeyGen's servers), `auth login` / `share` (needs a HeyGen sign-in), the "Pro" plan ($25/month per its README) with credits for AI video/voice/music, templates and the `reverse-any-video` / `style-sampling` skills (Pro). Several of its skills (media-use, style-sampling) tell the agent to ask the person to sign in — we would not.
-  - **What it downloads without a key:** the tool itself from npm, the GSAP animation library from jsdelivr (a public CDN), and possibly fonts from Google Fonts. No keys needed for the local path.
+  - **What it downloads without a key:** the tool itself from npm. Its starter template loads the GSAP animation library from jsdelivr (a public CDN) and may fetch fonts from Google Fonts, but we keep GSAP and our fonts inside the project, so our renders need neither. No keys needed for the local path.
   - Its downloaded copy had 35 large test files stored with Git LFS that didn't fully download; this doesn't affect use.
 - **Install:** Nothing to install permanently. Claude runs `npx hyperframes init`, writes the page, then `npx hyperframes check` and `npx hyperframes render`. Needs Node 22+, FFmpeg and Chrome (already on our machine).
 - **How we'd use it:** 15–30 second "learn one idea" explainers in our design style (break-even, odds, parlays), plus title cards and end cards for app-demo reels. Its `check` command is useful: it warns when text sits under TikTok/Reels/Shorts buttons.
@@ -133,15 +133,17 @@
   - `content/videos/app-demo-captioned-sample.srt` — the caption file (11 lines)
 - **To try it:** on GitHub, open the pull request, click the .mp4 file, then "Download raw file", and open it in your browser or Photos.
 
-### (ii) HyperFrames break-even explainer — **worked**
+### (ii) HyperFrames break-even explainer — **worked** (revised after design review)
 
-- Ran HyperFrames v0.9.103 locally, tracking off, no sign-in, no key, no cloud. `check` passed with no errors; we fixed its warnings that text sat under TikTok/Reels/Shorts buttons (the text is laid out left-aligned inside the safe area).
-- Beats: "Flip a coin with a friend" → you pay $110 when you lose / she pays $100 when you win → "Win half? You're still down." (5 wins +$500, 5 losses −$550, −$50) → "−110 needs 52.4%" (110 ÷ 210) with a progress bar → "Break-even is the passing grade." + "Practice only · 21+ · 1-800-GAMBLER". DESIGN.md v3 colours, Inter + JetBrains Mono for numbers, no emoji, gradients or glow. Silent (no music).
-- We looked at 5 frames; one fix made (the helpline line was wrapping).
+- Ran HyperFrames v0.9.103 locally, tracking off, no sign-in, no key, no cloud. `check` passed with no errors and no safe-zone warnings (text is left-aligned inside the area TikTok/Reels/Shorts buttons don't cover).
+- Beats: "Flip a coin with a friend" → you pay $110 when you lose / she pays $100 when you win → "Win half? You're still down." (5 wins +$500, 5 losses −$550, −$50) → "−110 needs 52.4%" (110 ÷ 210) with a bar at 52.4% → rule card in Nebula's approved wording: "Break-even is the passing grade." / "Only interested if you believe it hits more often than that." → 3-second end card: "Practice only · 21+ · Gamble responsibly · 1-800-GAMBLER". Silent (no music).
+- Design-review fixes: coin spin removed (coin just fades in); motion is fades and short upward moves only, 0.22 s, no overshoot; muted #94A3B8, lines #232B3A; Plus Jakarta Sans headings (−0.02em), Inter body, JetBrains Mono only for numbers.
+- **Works offline now:** the fonts are copied from `app/fonts` (SIL Open Font License, licence file included) and GSAP 3.15.0 is saved inside the source folder (GSAP's Standard License, free to use), so rendering no longer downloads anything from a CDN or Google Fonts. (`npx` itself still fetches the HyperFrames tool from npm the first time.)
+- We looked at 4 frames (opening, 52.4%, rule card, end card): all readable, nothing cut off.
 - **Files:**
-  - `content/videos/break-even-tutorial-hyperframes.mp4` — 1080×1920, H.264, 20.0 s, 0.6 MB
-  - `content/videos/break-even-hyperframes-src/` — our source (`index.html` plus the small HyperFrames project files). No downloaded libraries included.
-- Render time on our 2-core machine: 4 min 19 s the first time, 30 s the second.
+  - `content/videos/break-even-tutorial-hyperframes.mp4` — 1080×1920, H.264, 23.3 s, 0.45 MB
+  - `content/videos/break-even-hyperframes-src/` — our source: `index.html`, the small HyperFrames project files, `assets/fonts/` (4 fonts + OFL.txt) and `assets/vendor/gsap-3.15.0.min.js`. No other downloaded libraries.
+- Render time on our 2-core machine: about 4 min 20 s.
 
 ## Skills saved for Nebula to read (not installed)
 
