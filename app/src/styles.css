@@ -335,3 +335,21 @@ body.sheet-open .fabs { visibility: hidden; }
 .lab-table .total-row td { font-weight: 700; }
 .lab-next { padding-left: 20px; margin: 0; display: grid; gap: 8px; font-size: 14px; }
 .lab-table td.num { white-space: nowrap; } .lab-table td.num .small { white-space: normal; }
+
+/* Live score + weather strip (written by Claude into the published app's database; see live.js) */
+.live-strip { margin: -2px 0 12px; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bg-elevated); border: 1px solid var(--border-subtle); }
+.live-top { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.live-pill { font: 700 11px var(--font-mono); letter-spacing: 0.08em; padding: 3px 8px; border-radius: 999px; background: var(--bg-surface); color: var(--text-secondary); white-space: nowrap; }
+.live-pill.is-live { background: var(--status-loss-soft); color: var(--status-loss); }
+.live-score { font-size: 22px; font-weight: 700; color: var(--text-primary); }
+.live-period, .live-wx, .live-foot, .live-stale { margin: 4px 0 0; }
+.live-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent-link); }
+.game-card { scroll-margin-top: 80px; }
+/* Claude's live weather replaces the forecast-failed message on that card. */
+.game-card.live-wx .weather:has(.wx-fail) { display: none; }
+.live-now { margin: 8px 0 4px; }
+.live-now .eyebrow { margin: 0 0 6px; }
+.live-now-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0 0 6px; padding: 8px 12px; text-align: left;
+  background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-primary); font: inherit; cursor: pointer; }
+.live-now-item:hover { border-color: var(--accent-primary); }
+.live-now-item .num { font-weight: 600; }

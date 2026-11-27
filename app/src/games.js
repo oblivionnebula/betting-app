@@ -177,7 +177,7 @@
       fetch(weatherUrl(g)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (json) {
         var w = pickHour(json, g.kickoff);
         el.innerHTML = w ? weatherHtml(w, new Date(), g.roof) : '<span class="small muted">Forecast not available yet. It will refresh automatically.</span>';
-      }).catch(function () { el.innerHTML = '<span class="small muted">Live forecast couldn\'t load here (no internet, or a preview that blocks it). It loads by itself when the app is opened in a regular browser, and keeps retrying every 30 minutes.</span>'; });
+      }).catch(function () { el.innerHTML = '<span class="small muted wx-fail">Live forecast couldn\'t load here (no internet, or a preview that blocks it). It loads by itself when the app is opened in a regular browser, and keeps retrying every 30 minutes.</span>'; });
     });
   }
   function startWeather(data, doc) {
