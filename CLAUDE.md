@@ -11,6 +11,7 @@ Every agent on this team reads this file first. It is the team's shared memory b
 - **Designer** (`.claude/agents/designer.md`) — screen specs before building, design review after; owns DESIGN.md look and wording.
 - **Researcher** (`.claude/agents/researcher.md`) — free data (nflverse), team/player research, injuries and starting QBs with sources.
 - **Quant** (`.claude/agents/quant.md`) — analyst + risk manager: pre-registered backtests, grading, keeps us honest.
+- **Social** (`.claude/agents/social.md`) — Nebula's social media manager: content calendar, scripts, captions, video plans (drafts only).
 - **Teacher** (`.claude/agents/teacher.md`) — glossary, hover meanings, Learn section, on-camera lines, video scripts.
 
 Use the smallest team that fits the task: not every task needs every role.
