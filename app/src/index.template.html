@@ -42,7 +42,34 @@
   </section>
 
   <section class="screen" id="screen-games" hidden><h1>Games</h1><p class="soon">Coming soon: game lines (moneyline, spread, total).</p></section>
-  <section class="screen" id="screen-practice" hidden><h1>Practice</h1><p class="soon">Coming soon: a practice journal with play money.</p></section>
+  <section class="screen" id="screen-practice" aria-labelledby="practice-title" hidden>
+    <h1 id="practice-title">Parlay calculator — practice only, no real bets</h1>
+    <p class="small">Simulated. Nothing here places a bet or connects to a sportsbook.</p>
+
+    <h2 class="eyebrow">Your legs</h2>
+    <div id="legs"></div>
+    <p id="leg-msg" class="import-msg" role="status" aria-live="polite"></p>
+
+    <form id="leg-form" class="leg-form" novalidate>
+      <h2 class="eyebrow">Add a leg</h2>
+      <div class="field"><label for="leg-label">What is the bet?</label>
+        <input id="leg-label" type="text" autocomplete="off" placeholder="e.g. Example WR over 62.5 yards"></div>
+      <div class="field"><label for="leg-odds">Odds</label>
+        <input id="leg-odds" type="text" inputmode="text" autocomplete="off" placeholder="-110"></div>
+      <div class="field"><label for="leg-game">Game (optional)</label>
+        <input id="leg-game" type="text" autocomplete="off" placeholder="e.g. RIV @ LAK"></div>
+      <button type="submit" class="btn btn-primary">Add leg</button>
+    </form>
+
+    <div class="field"><label for="parlay-stake">Stake ($)</label>
+      <input id="parlay-stake" type="text" inputmode="decimal" autocomplete="off" value="10"></div>
+    <div id="parlay-out" aria-live="polite"></div>
+    <button type="button" id="parlay-clear" class="btn btn-secondary">Clear all legs</button>
+
+    <h2 class="eyebrow">Four-leg example</h2>
+    <button type="button" class="toggle" id="example-toggle" aria-expanded="false" aria-controls="four-leg-example">Show the four-leg example</button>
+    <div id="four-leg-example" class="example card" hidden></div>
+  </section>
   <section class="screen" id="screen-results" hidden><h1>Results</h1><p class="soon">Coming soon: past picks and how they turned out.</p></section>
   <section class="screen" id="screen-backtest" hidden><h1>Backtest</h1><p class="soon">Coming soon: testing rules on past games.</p></section>
 </main>

@@ -11,7 +11,7 @@ const OUT = path.join(__dirname, 'index.html');
 const DEMO = path.join(__dirname, 'samples', 'demo-snapshot.json');
 
 // Order matters: each module may use the ones before it via window.BL.
-const SCRIPTS = ['odds.js', 'grading.js', 'sportsbook.js', 'freshness.js', 'schema.js', 'glossary.js', 'cards.js', 'render.js', 'ui.js'];
+const SCRIPTS = ['odds.js', 'grading.js', 'sportsbook.js', 'freshness.js', 'schema.js', 'glossary.js', 'cards.js', 'render.js', 'parlay.js', 'parlay-view.js', 'ui.js', 'practice.js'];
 
 function read(file) { return fs.readFileSync(file, 'utf8'); }
 

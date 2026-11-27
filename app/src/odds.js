@@ -51,16 +51,22 @@
     return '$' + n.toFixed(2);
   }
 
+  var ODDS_ERROR = 'Odds need to look like −110 or +120: a minus or plus sign and a number of 100 or more.';
+  var STAKE_ERROR = 'Stake needs to be an amount between $0.01 and $1,000,000, like 10 or 50.';
+
+  // Shared stake rule ($0.01 to $1,000,000). Returns the number, or null.
+  function parseStake(stakeText) {
+    var stake = Number(String(stakeText).replace(/[$,\s]/g, ''));
+    if (String(stakeText).trim() === '' || !isFinite(stake) || stake < MIN_STAKE || stake > MAX_STAKE) return null;
+    return stake;
+  }
+
   // The % calculator: text inputs in, plain results (or a friendly error) out.
   function calculate(oddsText, stakeText) {
     var o = parseAmericanOdds(oddsText);
-    if (o === null) {
-      return { ok: false, error: 'Odds need to look like −110 or +120: a minus or plus sign and a number of 100 or more.' };
-    }
-    var stake = Number(String(stakeText).replace(/[$,\s]/g, ''));
-    if (String(stakeText).trim() === '' || !isFinite(stake) || stake < MIN_STAKE || stake > MAX_STAKE) {
-      return { ok: false, error: 'Stake needs to be an amount between $0.01 and $1,000,000, like 10 or 50.' };
-    }
+    if (o === null) return { ok: false, error: ODDS_ERROR };
+    var stake = parseStake(stakeText);
+    if (stake === null) return { ok: false, error: STAKE_ERROR };
     var be = breakEven(o), win = profit(o, stake);
     return {
       ok: true, odds: o, stake: stake, breakEven: be, profit: win, total: stake + win,
@@ -70,6 +76,9 @@
   }
 
   return {
+    ODDS_ERROR: ODDS_ERROR,
+    STAKE_ERROR: STAKE_ERROR,
+    parseStake: parseStake,
     calculate: calculate,
     isValidAmericanOdds: isValidAmericanOdds,
     parseAmericanOdds: parseAmericanOdds,

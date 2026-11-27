@@ -247,3 +247,116 @@ test('awkward: double-clicks, zero markets, huge odds, line 0, zero stats, HTML 
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+// ---- T6: Practice tab parlay calculator ----
+test('T6: add legs from cards and by hand, push, remove, clear; same-game warning', { skip }, async () => {
+  const { page, context, errors } = await openPage();
+  // Add Vale (RIV @ LAK) and Banks (RIV @ LAK) from Best Props.
+  await page.click('#card-demo-m1 .add-leg');
+  assert.match(await page.textContent('#card-demo-m1 .parlay-msg'), /Added\. 1 leg/);
+  await page.click('#card-demo-m1 .add-leg');
+  assert.match(await page.textContent('#card-demo-m1 .parlay-msg'), /Already in your parlay/);
+  await page.click('#card-demo-m3 .add-leg');
+  await page.click('.tab[data-tab="practice"]');
+  assert.equal(await page.locator('#screen-practice').isVisible(), true);
+  assert.match(await page.textContent('#practice-title'), /Parlay calculator — practice only, no real bets/);
+  assert.equal(await page.locator('.leg').count(), 2);
+  let out = await page.innerText('#parlay-out');
+  assert.match(out, /Every leg must win — one miss and the whole parlay loses/);
+  assert.match(out, /Same-game legs/);
+  assert.match(out, /don't behave like separate coin flips/);
+  // Each leg shows odds with break-even % next to them.
+  assert.match(await page.innerText('#legs'), /−115\s+53\.5%/);
+  // Manual leg: bad odds, then good.
+  await page.fill('#leg-label', 'Example leg');
+  await page.fill('#leg-odds', '+50');
+  await page.press('#leg-odds', 'Enter');
+  assert.match(await page.textContent('#leg-msg'), /Odds need to look like/);
+  assert.equal(await page.locator('.leg').count(), 2);
+  await page.fill('#leg-odds', '–110');
+  await page.fill('#leg-game', 'HBR @ SPR');
+  await page.click('#leg-form button[type="submit"]');
+  assert.equal(await page.locator('.leg').count(), 3);
+  // Push drops a leg; undo; remove; clear.
+  await page.locator('.leg-push').nth(2).click();
+  assert.match(await page.innerText('#parlay-out'), /1 leg\(s\) pushed and dropped out/);
+  await page.locator('.leg-push').nth(2).click();
+  await page.locator('.leg-remove').first().click();
+  assert.equal(await page.locator('.leg').count(), 2);
+  out = await page.innerText('#parlay-out');
+  assert.doesNotMatch(out, /Same-game legs/);
+  await page.fill('#parlay-stake', '1e308');
+  assert.match(await page.innerText('#parlay-out'), /between \$0\.01 and \$1,000,000/);
+  await page.fill('#parlay-stake', '100');
+  assert.doesNotMatch(await page.innerText('#parlay-out'), /NaN|Infinity|undefined/);
+  await page.click('#parlay-clear');
+  assert.equal(await page.locator('.leg').count(), 0);
+  assert.match(await page.innerText('#legs'), /No legs yet/);
+  // Four-leg example.
+  await page.click('#example-toggle');
+  const ex = await page.innerText('#four-leg-example');
+  assert.match(ex, /EXAMPLE/);
+  assert.match(ex, /9\.15%/);
+  assert.match(ex, /6\.25%/);
+  assert.match(ex, /7\.53%/);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('T6: a card with no price cannot be added, and says why', { skip }, async () => {
+  const { page, context } = await openPage();
+  const x = JSON.parse(DEMO_TEXT);
+  x.markets.find((m) => m.id === 'demo-m2').american_odds = null;
+  await pasteAndLoad(page, JSON.stringify(x));
+  assert.equal(await page.locator('#card-demo-m2 .add-leg').count(), 0);
+  assert.match(await page.innerText('#card-demo-m2'), /Can't add to a practice parlay: there is no price in this snapshot/);
+  await context.close();
+});
+
+for (const width of [360, 390]) {
+  test('T6: Practice tab at ' + width + 'px: no horizontal scroll, 44px targets', { skip }, async () => {
+    const { page, context } = await openPage({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true });
+    for (const id of ['demo-m1', 'demo-m3', 'demo-m2']) await page.click('#card-' + id + ' .add-leg');
+    await page.click('.tab[data-tab="practice"]');
+    await page.click('#example-toggle');
+    const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    assert.ok(sw[0] <= sw[1], 'scrollWidth ' + sw[0] + ' > ' + sw[1]);
+    const small = await page.$$eval('#screen-practice button:not(.term), #screen-practice input, .add-leg', (els) =>
+      els.filter((e) => e.offsetParent !== null).map((e) => {
+        const r = e.getBoundingClientRect(); return { id: e.id || e.className, w: r.width, h: r.height };
+      }).filter((r) => r.w < 44 || r.h < 44));
+    assert.deepEqual(small, []);
+    await context.close();
+  });
+}
+
+test('T6: keyboard: add from a card, open Practice, add a leg, remove it, toggle example', { skip }, async () => {
+  const { page, context } = await openPage();
+  async function tabTo(selector, max = 300) {
+    for (let i = 0; i < max; i++) {
+      await page.keyboard.press('Tab');
+      if (await page.evaluate((s) => document.activeElement && document.activeElement.matches(s), selector)) return true;
+    }
+    return false;
+  }
+  assert.ok(await tabTo('.add-leg'));
+  await page.keyboard.press('Enter');
+  assert.ok(await tabTo('.tab[data-tab="practice"]'));
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('.leg').count(), 1);
+  assert.ok(await tabTo('#leg-label'));
+  await page.keyboard.type('Keyboard leg');
+  await page.keyboard.press('Tab');
+  await page.keyboard.type('+120');
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('.leg').count(), 2);
+  assert.match(await page.innerText('#parlay-out'), /Combined odds/);
+  assert.ok(await tabTo('.leg-remove'));
+  await page.keyboard.press('Enter');
+  assert.equal(await page.locator('.leg').count(), 1);
+  assert.ok(await page.evaluate(() => document.activeElement.matches('.leg-remove, #leg-label')), 'focus kept in the list');
+  assert.ok(await tabTo('#example-toggle'));
+  await page.keyboard.press('Space');
+  assert.equal(await page.locator('#four-leg-example').isVisible(), true);
+  await context.close();
+});

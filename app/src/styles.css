@@ -94,7 +94,7 @@ textarea, input[type="text"] { width: 100%; background: var(--inset); color: var
 .case div { background: var(--inset); border-radius: 12px; padding: 10px 12px; }
 .case dt { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); }
 .case dd { margin: 2px 0 0; }
-.expand { width: 100%; min-height: 44px; background: transparent; border: 1px solid var(--border); border-radius: 12px; font-weight: 600; cursor: pointer; }
+.expand, .toggle { width: 100%; min-height: 44px; background: transparent; border: 1px solid var(--border); border-radius: 12px; font-weight: 600; cursor: pointer; }
 .detail { margin-top: 12px; }
 .detail section { border-top: 1px solid var(--border); padding: 12px 0; }
 .detail h3 { font-size: 15px; margin-bottom: 6px; }
@@ -155,3 +155,21 @@ textarea, input[type="text"] { width: 100%; background: var(--inset); color: var
 .calc-results div { background: var(--inset); border-radius: 12px; padding: 10px; min-width: 0; }
 .calc-results dt { font-size: 12px; color: var(--text-2); display: flex; align-items: center; flex-wrap: wrap; }
 .calc-results dd { margin: 4px 0 0; font-size: 18px; font-weight: 600; }
+
+/* Practice tab: parlay calculator */
+.legs { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.leg { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.leg-pushed { opacity: 0.75; }
+.leg-title { font-weight: 600; overflow-wrap: anywhere; }
+.leg-actions, .parlay-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.parlay-msg { font-size: 14px; color: var(--blue); }
+.leg-form { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px 16px; margin: 12px 0; }
+.leg-form .eyebrow { margin-top: 0; }
+#parlay-out { overflow-wrap: anywhere; }
+#parlay-out .calc-results { grid-template-columns: repeat(2, 1fr); }
+.warn-box { border: 1px solid var(--orange); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+#parlay-clear { margin: 8px 0 4px; }
+.example { margin-top: 8px; }
+.ex-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+.ex-table th, .ex-table td { text-align: left; padding: 6px 4px; border-top: 1px solid var(--border); }
+.ex-table th { color: var(--text-2); font-weight: 600; }

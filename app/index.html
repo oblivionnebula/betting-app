@@ -103,7 +103,7 @@ textarea, input[type="text"] { width: 100%; background: var(--inset); color: var
 .case div { background: var(--inset); border-radius: 12px; padding: 10px 12px; }
 .case dt { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-2); }
 .case dd { margin: 2px 0 0; }
-.expand { width: 100%; min-height: 44px; background: transparent; border: 1px solid var(--border); border-radius: 12px; font-weight: 600; cursor: pointer; }
+.expand, .toggle { width: 100%; min-height: 44px; background: transparent; border: 1px solid var(--border); border-radius: 12px; font-weight: 600; cursor: pointer; }
 .detail { margin-top: 12px; }
 .detail section { border-top: 1px solid var(--border); padding: 12px 0; }
 .detail h3 { font-size: 15px; margin-bottom: 6px; }
@@ -164,6 +164,24 @@ textarea, input[type="text"] { width: 100%; background: var(--inset); color: var
 .calc-results div { background: var(--inset); border-radius: 12px; padding: 10px; min-width: 0; }
 .calc-results dt { font-size: 12px; color: var(--text-2); display: flex; align-items: center; flex-wrap: wrap; }
 .calc-results dd { margin: 4px 0 0; font-size: 18px; font-weight: 600; }
+
+/* Practice tab: parlay calculator */
+.legs { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.leg { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; }
+.leg-pushed { opacity: 0.75; }
+.leg-title { font-weight: 600; overflow-wrap: anywhere; }
+.leg-actions, .parlay-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+.parlay-msg { font-size: 14px; color: var(--blue); }
+.leg-form { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 16px 16px; margin: 12px 0; }
+.leg-form .eyebrow { margin-top: 0; }
+#parlay-out { overflow-wrap: anywhere; }
+#parlay-out .calc-results { grid-template-columns: repeat(2, 1fr); }
+.warn-box { border: 1px solid var(--orange); border-radius: 12px; padding: 10px 12px; margin: 8px 0; }
+#parlay-clear { margin: 8px 0 4px; }
+.example { margin-top: 8px; }
+.ex-table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 14px; }
+.ex-table th, .ex-table td { text-align: left; padding: 6px 4px; border-top: 1px solid var(--border); }
+.ex-table th { color: var(--text-2); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -198,7 +216,34 @@ textarea, input[type="text"] { width: 100%; background: var(--inset); color: var
   </section>
 
   <section class="screen" id="screen-games" hidden><h1>Games</h1><p class="soon">Coming soon: game lines (moneyline, spread, total).</p></section>
-  <section class="screen" id="screen-practice" hidden><h1>Practice</h1><p class="soon">Coming soon: a practice journal with play money.</p></section>
+  <section class="screen" id="screen-practice" aria-labelledby="practice-title" hidden>
+    <h1 id="practice-title">Parlay calculator — practice only, no real bets</h1>
+    <p class="small">Simulated. Nothing here places a bet or connects to a sportsbook.</p>
+
+    <h2 class="eyebrow">Your legs</h2>
+    <div id="legs"></div>
+    <p id="leg-msg" class="import-msg" role="status" aria-live="polite"></p>
+
+    <form id="leg-form" class="leg-form" novalidate>
+      <h2 class="eyebrow">Add a leg</h2>
+      <div class="field"><label for="leg-label">What is the bet?</label>
+        <input id="leg-label" type="text" autocomplete="off" placeholder="e.g. Example WR over 62.5 yards"></div>
+      <div class="field"><label for="leg-odds">Odds</label>
+        <input id="leg-odds" type="text" inputmode="text" autocomplete="off" placeholder="-110"></div>
+      <div class="field"><label for="leg-game">Game (optional)</label>
+        <input id="leg-game" type="text" autocomplete="off" placeholder="e.g. RIV @ LAK"></div>
+      <button type="submit" class="btn btn-primary">Add leg</button>
+    </form>
+
+    <div class="field"><label for="parlay-stake">Stake ($)</label>
+      <input id="parlay-stake" type="text" inputmode="decimal" autocomplete="off" value="10"></div>
+    <div id="parlay-out" aria-live="polite"></div>
+    <button type="button" id="parlay-clear" class="btn btn-secondary">Clear all legs</button>
+
+    <h2 class="eyebrow">Four-leg example</h2>
+    <button type="button" class="toggle" id="example-toggle" aria-expanded="false" aria-controls="four-leg-example">Show the four-leg example</button>
+    <div id="four-leg-example" class="example card" hidden></div>
+  </section>
   <section class="screen" id="screen-results" hidden><h1>Results</h1><p class="soon">Coming soon: past picks and how they turned out.</p></section>
   <section class="screen" id="screen-backtest" hidden><h1>Backtest</h1><p class="soon">Coming soon: testing rules on past games.</p></section>
 </main>
@@ -286,16 +331,22 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
     return '$' + n.toFixed(2);
   }
 
+  var ODDS_ERROR = 'Odds need to look like −110 or +120: a minus or plus sign and a number of 100 or more.';
+  var STAKE_ERROR = 'Stake needs to be an amount between $0.01 and $1,000,000, like 10 or 50.';
+
+  // Shared stake rule ($0.01 to $1,000,000). Returns the number, or null.
+  function parseStake(stakeText) {
+    var stake = Number(String(stakeText).replace(/[$,\s]/g, ''));
+    if (String(stakeText).trim() === '' || !isFinite(stake) || stake < MIN_STAKE || stake > MAX_STAKE) return null;
+    return stake;
+  }
+
   // The % calculator: text inputs in, plain results (or a friendly error) out.
   function calculate(oddsText, stakeText) {
     var o = parseAmericanOdds(oddsText);
-    if (o === null) {
-      return { ok: false, error: 'Odds need to look like −110 or +120: a minus or plus sign and a number of 100 or more.' };
-    }
-    var stake = Number(String(stakeText).replace(/[$,\s]/g, ''));
-    if (String(stakeText).trim() === '' || !isFinite(stake) || stake < MIN_STAKE || stake > MAX_STAKE) {
-      return { ok: false, error: 'Stake needs to be an amount between $0.01 and $1,000,000, like 10 or 50.' };
-    }
+    if (o === null) return { ok: false, error: ODDS_ERROR };
+    var stake = parseStake(stakeText);
+    if (stake === null) return { ok: false, error: STAKE_ERROR };
     var be = breakEven(o), win = profit(o, stake);
     return {
       ok: true, odds: o, stake: stake, breakEven: be, profit: win, total: stake + win,
@@ -305,6 +356,9 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
   }
 
   return {
+    ODDS_ERROR: ODDS_ERROR,
+    STAKE_ERROR: STAKE_ERROR,
+    parseStake: parseStake,
     calculate: calculate,
     isValidAmericanOdds: isValidAmericanOdds,
     parseAmericanOdds: parseAmericanOdds,
@@ -782,13 +836,23 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
     'parlay': { term: 'Parlay', aliases: ['parley', 'accumulator'],
       short: 'Several bets joined into one. All of them must win.',
       story: 'Like needing green lights at four intersections in a row.',
-      screen: 'Coming with the parlay builder.',
+      screen: 'The Practice tab has a parlay calculator: add legs and see the combined odds and how often all of them must win. Practice only, no real bets.',
       rule: 'One miss and the whole parlay loses.' },
     'leg': { term: 'Leg', aliases: ['legs'],
       short: 'One single bet inside a parlay.',
       story: 'A four-leg parlay is four bets glued together.',
-      screen: 'Coming with the parlay builder.',
+      screen: 'In the Practice tab, each leg shows its own odds and break-even %. A leg that pushes drops out.',
       rule: 'Every leg must hit.' },
+    'correlation': { term: 'Correlation / same-game', aliases: ['correlated', 'same game', 'same-game parlay', 'sgp', 'connected legs'],
+      short: 'Legs that are connected, so one result changes the chances of another.',
+      story: 'If it rains, "the picnic gets cancelled" and "the park is empty" tend to happen together. They aren\'t two separate coin flips.',
+      screen: 'When 2 or more parlay legs come from the same game, the Practice tab warns you: the simple math assumes separate coin flips, so it can be wrong, and sportsbooks may price or limit these combos.',
+      rule: 'Connected legs don\'t follow the simple parlay math.' },
+    'combined-odds': { term: 'Combined odds', aliases: ['parlay odds', 'total odds'],
+      short: 'The single price you get when parlay legs are multiplied together.',
+      story: 'Two −110 bets joined together pay about +264: risk $100 to win about $264, but both have to win.',
+      screen: 'The Practice tab shows the combined odds with the break-even % next to them.',
+      rule: 'Bigger combined odds = smaller chance that every leg wins.' },
     'pass': { term: 'Pass', aliases: ['no bet', 'skip', 'stale'],
       short: 'Can\'t judge this one right now. Not the same as a bad bet.',
       story: 'Like judging a TV deal from another store\'s flyer from yesterday.',
@@ -1048,11 +1112,25 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
       '<div><dt>Could miss</dt><dd>' + esc(c.analysis.counterargument) + '</dd></div></dl>';
     h += '<button type="button" class="expand" aria-expanded="false" aria-controls="detail-' + id + '">Show price &amp; evidence</button>';
     h += '<div class="detail" id="detail-' + id + '" hidden>' + renderDetail(c) + '</div>';
+    h += renderAddToParlay(c);
     h += '<div class="takeaway"><p class="label">Say it on camera</p>' +
       '<p class="quote" id="tk-' + id + '">' + esc(c.analysis.takeaway) + '</p>' +
       '<div class="copy-row"><button type="button" class="btn btn-primary copy" data-copy="tk-' + id + '">Copy</button>' +
       '<span class="copied" role="status" aria-live="polite"></span></div></div>';
     return h + '</article>';
+  }
+
+  // "Add to parlay" (Practice tab). Needs a valid price; leg details travel as data attributes.
+  function renderAddToParlay(c) {
+    var mk = c.market;
+    if (mk.american_odds === null) {
+      return '<p class="small parlay-cant">Can\'t add to a practice parlay: there is no price in this snapshot.</p>';
+    }
+    var label = mk.player_name + ' ' + sideWord(mk.side) + ' ' + mk.line + ' ' + c.prop.label.toLowerCase();
+    return '<div class="parlay-row"><button type="button" class="btn btn-secondary add-leg" data-market="' + esc(mk.id) + '"' +
+      ' data-label="' + esc(label) + '" data-odds="' + mk.american_odds + '" data-game="' + esc(c.game.away + ' @ ' + c.game.home) + '"' +
+      ' data-note="' + esc(c.verdict === 'pass' ? 'This card is a Pass: ' + c.passReason + '.' : '') + '">Add to parlay</button>' +
+      '<span class="parlay-msg" role="status" aria-live="polite"></span></div>';
   }
 
   function renderDetail(c) {
@@ -1166,6 +1244,206 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
     esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen,
     renderStatus: renderStatus, renderCard: renderCard, renderCards: renderCards, renderDetail: renderDetail,
     renderHelpEntry: renderHelpEntry, renderWordsList: renderWordsList
+  };
+});
+
+// ---- parlay.js ----
+// Parlay math (practice only — nothing here places a bet).
+// A parlay multiplies the decimal odds of every leg; every leg must win.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'));
+  else { root.BL = root.BL || {}; root.BL.parlay = factory(root.BL.odds); }
+})(this, function (odds) {
+  'use strict';
+
+  var MIN_LEGS = 2, MAX_LEGS = 10;
+  var DROPPED = { push: true, void: true }; // legs that tie or are cancelled drop out
+
+  // -110 -> 1.9091 (get back $1.91 per $1, stake included). +120 -> 2.2.
+  function toDecimal(american) {
+    if (!odds.isValidAmericanOdds(american)) throw new Error('Invalid American odds: ' + american);
+    return american < 0 ? 1 + 100 / -american : 1 + american / 100;
+  }
+
+  // Decimal back to American. Not rounded: two -110 legs give +264.46.
+  function toAmerican(decimal) {
+    if (!(decimal > 1) || !isFinite(decimal)) throw new Error('Invalid decimal odds: ' + decimal);
+    return decimal >= 2 ? (decimal - 1) * 100 : -100 / (decimal - 1);
+  }
+
+  // Combined American odds for display, up to 2 decimals: +264.46, +1,228.33, −110.
+  function formatAmerican(american) {
+    var n = Math.round(american * 100) / 100;
+    var text = Math.abs(n).toLocaleString('en-US', { maximumFractionDigits: 2 });
+    return (n < 0 ? '−' : '+') + text;
+  }
+
+  // Money with thousands separators, e.g. $1,228.33 (handles very large parlays).
+  function formatMoney(n) {
+    return '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  // Chance that ALL n independent legs hit when each hits with probability p.
+  function allLegsChance(p, n) {
+    return Math.pow(p, n);
+  }
+
+  // legs: [{ odds: number, result?: 'pending'|'push'|'void', game?: string|null }]
+  // Returns { ok, error } or the full result. kind: 'parlay' | 'single' | 'refund'.
+  function calculateParlay(legs, stakeText) {
+    if (!Array.isArray(legs) || legs.length < MIN_LEGS) return { ok: false, error: 'Add at least 2 legs to make a parlay.' };
+    if (legs.length > MAX_LEGS) return { ok: false, error: 'A parlay here can have at most ' + MAX_LEGS + ' legs.' };
+    for (var i = 0; i < legs.length; i++) {
+      if (!odds.isValidAmericanOdds(legs[i].odds)) return { ok: false, error: 'Leg ' + (i + 1) + ': ' + odds.ODDS_ERROR };
+    }
+    var stake = odds.parseStake(stakeText);
+    if (stake === null) return { ok: false, error: odds.STAKE_ERROR };
+
+    var active = legs.filter(function (l) { return !DROPPED[l.result]; });
+    var dropped = legs.length - active.length;
+    if (active.length === 0) {
+      return { ok: true, kind: 'refund', stake: stake, activeLegs: 0, droppedLegs: dropped, decimal: 1, american: null,
+        breakEven: null, profit: 0, total: stake, sameGame: sameGameGroups(legs) };
+    }
+    var decimal = active.reduce(function (acc, l) { return acc * toDecimal(l.odds); }, 1);
+    return {
+      ok: true,
+      kind: active.length === 1 ? 'single' : 'parlay',
+      stake: stake,
+      activeLegs: active.length,
+      droppedLegs: dropped,
+      decimal: decimal,
+      american: toAmerican(decimal),
+      breakEven: 1 / decimal, // combined break-even = 1 / combined decimal odds
+      profit: stake * (decimal - 1),
+      total: stake * decimal,
+      sameGame: sameGameGroups(active)
+    };
+  }
+
+  // Games that appear in 2+ legs (connected legs). Returns [{ game, count }].
+  function sameGameGroups(legs) {
+    var counts = {}, order = [];
+    legs.forEach(function (l) {
+      var g = typeof l.game === 'string' ? l.game.trim().toLowerCase() : '';
+      if (!g) return;
+      if (!counts[g]) { counts[g] = { game: l.game.trim(), count: 0 }; order.push(g); }
+      counts[g].count++;
+    });
+    return order.map(function (g) { return counts[g]; }).filter(function (x) { return x.count >= 2; });
+  }
+
+  return {
+    MIN_LEGS: MIN_LEGS, MAX_LEGS: MAX_LEGS,
+    toDecimal: toDecimal, toAmerican: toAmerican, formatAmerican: formatAmerican, formatMoney: formatMoney,
+    allLegsChance: allLegsChance, calculateParlay: calculateParlay, sameGameGroups: sameGameGroups
+  };
+});
+
+// ---- parlay-view.js ----
+// HTML for the Practice tab's parlay calculator and the four-leg example.
+// Pure functions (no DOM) so tests can check the wording.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('./odds.js'), require('./parlay.js'), require('./render.js'));
+  } else {
+    root.BL = root.BL || {};
+    root.BL.parlayView = factory(root.BL.odds, root.BL.parlay, root.BL.render);
+  }
+})(this, function (odds, parlay, render) {
+  'use strict';
+  var esc = render.esc, term = render.term;
+
+  var ALL_LEGS_WARNING = 'Every leg must win — one miss and the whole parlay loses.';
+  var CORRELATION_WARNING = 'These legs are connected: they come from the same game, so they don\'t behave like separate coin flips. ' +
+    'If one happens, the other can become more (or less) likely, so the simple math above can be wrong. ' +
+    'Sportsbooks know this and may price these combos differently or not allow them.';
+
+  function oddsWithPct(o) {
+    return term(o < 0 ? 'minus-odds' : 'plus-odds', odds.formatOdds(o), 'num odds') + ' ' +
+      term('break-even', odds.formatPct(odds.breakEven(o)), 'num be');
+  }
+
+  // legs: [{ id, label, odds, game, result, note }]
+  function renderLegs(legs) {
+    if (!legs.length) {
+      return '<p class="empty">No legs yet. Add one below, or tap "Add to parlay" on a Best Props card.</p>';
+    }
+    return '<ol class="legs">' + legs.map(function (l, i) {
+      var pushed = l.result === 'push';
+      return '<li class="leg' + (pushed ? ' leg-pushed' : '') + '">' +
+        '<p class="leg-title"><span class="muted">' + term('leg', 'Leg') + ' ' + (i + 1) + '</span> ' + esc(l.label) + '</p>' +
+        '<p class="price">' + oddsWithPct(l.odds) + '</p>' +
+        (l.game ? '<p class="small">Game: ' + esc(l.game) + '</p>' : '') +
+        (l.note ? '<p class="small warn">' + esc(l.note) + '</p>' : '') +
+        (pushed ? '<p class="small">Marked as a ' + term('push', 'push') + ': this leg drops out and the parlay is worked out with the rest.</p>' : '') +
+        '<div class="leg-actions">' +
+        '<button type="button" class="btn btn-secondary leg-push" data-leg="' + esc(l.id) + '" aria-pressed="' + pushed + '">' + (pushed ? 'Undo push' : 'Mark as push') + '</button>' +
+        '<button type="button" class="btn btn-ghost leg-remove" data-leg="' + esc(l.id) + '" aria-label="Remove leg ' + (i + 1) + ': ' + esc(l.label) + '">Remove</button>' +
+        '</div></li>';
+    }).join('') + '</ol>';
+  }
+
+  function renderResult(legs, stakeText) {
+    if (legs.length < parlay.MIN_LEGS) return '<p class="small">Add at least 2 legs to see the combined odds.</p>';
+    var r = parlay.calculateParlay(legs, stakeText);
+    if (!r.ok) return '<p class="import-msg error">' + esc(r.error) + '</p>';
+    var h = '';
+    if (r.kind === 'refund') {
+      h += '<p>Every leg is a push, so the whole stake comes back: <span class="num">' + parlay.formatMoney(r.total) + '</span>.</p>';
+    } else {
+      if (r.droppedLegs) {
+        h += '<p class="small">' + r.droppedLegs + ' leg(s) pushed and dropped out. ' +
+          (r.kind === 'single' ? 'Only one leg is left, so this is now a single bet.' : 'The parlay now has ' + r.activeLegs + ' legs.') + '</p>';
+      }
+      h += '<dl class="calc-results">' +
+        '<div><dt>' + term('combined-odds', 'Combined odds') + '</dt><dd class="num">' + parlay.formatAmerican(r.american) + '</dd></div>' +
+        '<div><dt>Must win ' + render.helpQ('break-even') + '</dt><dd class="num be">' + odds.formatPct(r.breakEven, 2) + '</dd></div>' +
+        '<div><dt>' + term('payout', 'Profit if all hit') + '</dt><dd class="num">' + parlay.formatMoney(r.profit) + '</dd></div>' +
+        '<div><dt>Total back</dt><dd class="num">' + parlay.formatMoney(r.total) + '</dd></div></dl>';
+      h += '<p>Risk <span class="num">' + parlay.formatMoney(r.stake) + '</span> to win <span class="num">' + parlay.formatMoney(r.profit) +
+        '</span>. To break even, ' + (r.kind === 'single' ? 'this bet needs' : 'all ' + r.activeLegs + ' legs together need') +
+        ' to win more than <span class="num">' + odds.formatPct(r.breakEven, 2) + '</span> of the time.</p>';
+      if (r.kind === 'parlay') h += '<p class="warn" role="note">' + esc(ALL_LEGS_WARNING) + '</p>';
+    }
+    if (r.sameGame.length) {
+      h += '<div class="warn-box" role="note"><p><b>' + term('correlation', 'Same-game legs') + '</b>: ' +
+        r.sameGame.map(function (g) { return esc(g.game) + ' (' + g.count + ' legs)'; }).join(', ') + '</p>' +
+        '<p>' + esc(CORRELATION_WARNING) + '</p></div>';
+    }
+    return h;
+  }
+
+  // The four-leg walkthrough. Numbers come from the same functions the calculator uses.
+  function renderFourLegExample() {
+    var legOdds = -110, n = 4;
+    var legBe = odds.breakEven(legOdds);
+    var r = parlay.calculateParlay([{ odds: legOdds }, { odds: legOdds }, { odds: legOdds }, { odds: legOdds }], '10');
+    var at55 = parlay.allLegsChance(0.55, n), at50 = parlay.allLegsChance(0.5, n);
+    var pct = function (p) { return '<span class="num">' + odds.formatPct(p, 2) + '</span>'; };
+    var h = '<span class="tag-demo">EXAMPLE</span>';
+    h += '<p>Imagine four separate bets, each at <span class="num">' + odds.formatOdds(legOdds) + '</span>. On its own, each one needs to win ' +
+      pct(legBe) + ' of the time to break even.</p>';
+    h += '<p>Join them into one four-leg ' + term('parlay', 'parlay') + ' and the price becomes <span class="num">' + parlay.formatAmerican(r.american) +
+      '</span>: a $10 bet would pay <span class="num">' + parlay.formatMoney(r.profit) + '</span> profit. That sounds great, but now all four must win, ' +
+      'so it needs to hit ' + pct(r.breakEven) + ' of the time to break even.</p>';
+    h += '<table class="ex-table"><caption class="small">How often all four win</caption>' +
+      '<thead><tr><th scope="col">If each leg wins</th><th scope="col">All four win</th><th scope="col">Needed</th></tr></thead><tbody>' +
+      '<tr><td class="num">55%</td><td class="num hit">' + odds.formatPct(at55, 2) + '</td><td class="num">' + odds.formatPct(r.breakEven, 2) + '</td></tr>' +
+      '<tr><td class="num">50%</td><td class="num miss">' + odds.formatPct(at50, 2) + '</td><td class="num">' + odds.formatPct(r.breakEven, 2) + '</td></tr>' +
+      '</tbody></table>';
+    h += '<p>Even if you\'re right and every leg is a bit better than a coin flip (55%), all four win only about ' +
+      Math.round(at55 * 100) + ' times out of 100. You lose the whole bet the other ' + (100 - Math.round(at55 * 100)) + '.</p>';
+    h += '<p>If each leg is really a coin flip (50%), all four win just ' + pct(at50) + ' of the time — less than the ' + pct(r.breakEven) +
+      ' needed, because the sportsbook\'s cut is charged on every leg.</p>';
+    h += '<p class="rule">Bigger payout, smaller chance. A parlay is only as good as every single leg.</p>';
+    h += '<p class="small">This assumes the four legs are not connected (different games). Same-game legs can move together, and the simple math can be wrong.</p>';
+    return h;
+  }
+
+  return {
+    ALL_LEGS_WARNING: ALL_LEGS_WARNING, CORRELATION_WARNING: CORRELATION_WARNING,
+    renderLegs: renderLegs, renderResult: renderResult, renderFourLegExample: renderFourLegExample
   };
 });
 
@@ -1428,6 +1706,116 @@ window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_
     $('#first-tip').hidden = dismissed;
     loadDemo();
     setImportMessage('', false);
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+
+// ---- practice.js ----
+// Browser wiring for the Practice tab: parlay legs, stake, results, four-leg example.
+// Practice only: legs live in memory on this page and nothing is ever placed as a bet.
+(function () {
+  'use strict';
+  var BL = window.BL;
+  var $ = function (sel) { return document.querySelector(sel); };
+
+  var state = { legs: [], nextId: 1 };
+
+  function update() {
+    $('#legs').innerHTML = BL.parlayView.renderLegs(state.legs);
+    $('#parlay-out').innerHTML = BL.parlayView.renderResult(state.legs, $('#parlay-stake').value);
+    $('#parlay-clear').hidden = state.legs.length === 0;
+  }
+
+  function say(text, isError) {
+    var box = $('#leg-msg');
+    box.className = 'import-msg' + (isError ? ' error' : '');
+    box.textContent = text;
+  }
+
+  // Returns an error message, or null if the leg was added.
+  function addLeg(leg) {
+    if (state.legs.length >= BL.parlay.MAX_LEGS) return 'A parlay here can have at most ' + BL.parlay.MAX_LEGS + ' legs.';
+    if (leg.marketId && state.legs.some(function (l) { return l.marketId === leg.marketId; })) return 'Already in your parlay.';
+    leg.id = 'leg' + state.nextId++;
+    leg.result = 'pending';
+    state.legs.push(leg);
+    update();
+    return null;
+  }
+
+  function addFromCard(btn) {
+    var msg = btn.parentNode.querySelector('.parlay-msg');
+    var err = addLeg({
+      marketId: btn.getAttribute('data-market'),
+      label: btn.getAttribute('data-label'),
+      odds: Number(btn.getAttribute('data-odds')),
+      game: btn.getAttribute('data-game') || null,
+      note: btn.getAttribute('data-note') || null
+    });
+    msg.textContent = err || 'Added. ' + state.legs.length + ' leg(s) in your practice parlay (Practice tab).';
+  }
+
+  function addManual(e) {
+    e.preventDefault();
+    var o = BL.odds.parseAmericanOdds($('#leg-odds').value);
+    if (o === null) { say(BL.odds.ODDS_ERROR, true); $('#leg-odds').focus(); return; }
+    var label = $('#leg-label').value.trim() || 'Leg ' + (state.legs.length + 1);
+    var err = addLeg({ marketId: null, label: label, odds: o, game: $('#leg-game').value.trim() || null, note: null });
+    if (err) { say(err, true); return; }
+    say('Leg added.', false);
+    $('#leg-label').value = ''; $('#leg-odds').value = '';
+    $('#leg-label').focus();
+  }
+
+  function legIndex(id) {
+    for (var i = 0; i < state.legs.length; i++) if (state.legs[i].id === id) return i;
+    return -1;
+  }
+
+  function onClick(e) {
+    var t = e.target.closest('button');
+    if (!t) return;
+    if (t.matches('.add-leg')) return addFromCard(t);
+    if (t.matches('.leg-push')) {
+      var leg = state.legs[legIndex(t.getAttribute('data-leg'))];
+      leg.result = leg.result === 'push' ? 'pending' : 'push';
+      update();
+      var again = document.querySelector('.leg-push[data-leg="' + leg.id + '"]');
+      if (again) again.focus();
+      return;
+    }
+    if (t.matches('.leg-remove')) {
+      var i = legIndex(t.getAttribute('data-leg'));
+      state.legs.splice(i, 1);
+      update();
+      say('Leg removed.', false);
+      // Keep keyboard focus somewhere sensible after the button disappears.
+      var removes = document.querySelectorAll('.leg-remove');
+      (removes[Math.min(i, removes.length - 1)] || $('#leg-label')).focus();
+      return;
+    }
+    if (t.id === 'parlay-clear') {
+      state.legs = [];
+      update();
+      say('All legs cleared.', false);
+      $('#leg-label').focus();
+      return;
+    }
+    if (t.id === 'example-toggle') {
+      var open = t.getAttribute('aria-expanded') === 'true';
+      t.setAttribute('aria-expanded', String(!open));
+      t.textContent = open ? 'Show the four-leg example' : 'Hide the four-leg example';
+      $('#four-leg-example').hidden = open;
+    }
+  }
+
+  function init() {
+    document.addEventListener('click', onClick);
+    $('#leg-form').addEventListener('submit', addManual);
+    $('#parlay-stake').addEventListener('input', update);
+    $('#four-leg-example').innerHTML = BL.parlayView.renderFourLegExample();
+    update();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

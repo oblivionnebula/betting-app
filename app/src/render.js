@@ -85,11 +85,25 @@
       '<div><dt>Could miss</dt><dd>' + esc(c.analysis.counterargument) + '</dd></div></dl>';
     h += '<button type="button" class="expand" aria-expanded="false" aria-controls="detail-' + id + '">Show price &amp; evidence</button>';
     h += '<div class="detail" id="detail-' + id + '" hidden>' + renderDetail(c) + '</div>';
+    h += renderAddToParlay(c);
     h += '<div class="takeaway"><p class="label">Say it on camera</p>' +
       '<p class="quote" id="tk-' + id + '">' + esc(c.analysis.takeaway) + '</p>' +
       '<div class="copy-row"><button type="button" class="btn btn-primary copy" data-copy="tk-' + id + '">Copy</button>' +
       '<span class="copied" role="status" aria-live="polite"></span></div></div>';
     return h + '</article>';
+  }
+
+  // "Add to parlay" (Practice tab). Needs a valid price; leg details travel as data attributes.
+  function renderAddToParlay(c) {
+    var mk = c.market;
+    if (mk.american_odds === null) {
+      return '<p class="small parlay-cant">Can\'t add to a practice parlay: there is no price in this snapshot.</p>';
+    }
+    var label = mk.player_name + ' ' + sideWord(mk.side) + ' ' + mk.line + ' ' + c.prop.label.toLowerCase();
+    return '<div class="parlay-row"><button type="button" class="btn btn-secondary add-leg" data-market="' + esc(mk.id) + '"' +
+      ' data-label="' + esc(label) + '" data-odds="' + mk.american_odds + '" data-game="' + esc(c.game.away + ' @ ' + c.game.home) + '"' +
+      ' data-note="' + esc(c.verdict === 'pass' ? 'This card is a Pass: ' + c.passReason + '.' : '') + '">Add to parlay</button>' +
+      '<span class="parlay-msg" role="status" aria-live="polite"></span></div>';
   }
 
   function renderDetail(c) {
