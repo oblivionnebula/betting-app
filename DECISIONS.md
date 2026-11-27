@@ -15,3 +15,4 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 | 2026-11-27 | Backtesting order: 1) RB rushing yards, 2) QB passing yards, 3) WR receptions, 4) game totals (over/under). |
 | 2026-11-27 | Look & feel: concept v1 in `DESIGN.md` — must not look AI-generated; easy to navigate. |
 | 2026-11-27 | Pulled the real NFL schedule (EndzoneAPI `get_schedule`, 2 credits): 27 games Fri Nov 27 → Thu Dec 10 saved to `data/snapshots/2026-11-27-schedule.json`. Player props cost 10 credits per game before kickoff (20 after); pending Nebula's approval. |
+| 2026-11-27 | Nebula approved and Claude pulled all player props for DEN @ PIT (10 credits): 542 prices from 7 books incl. 48 BetMGM lines → `data/snapshots/2026-11-27-DEN_PIT-props.json`. Purpose: first test of the app on a real game. |

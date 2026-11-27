@@ -20,6 +20,7 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
    - Stack suggestion (planner may refine): a static site with no build step (plain HTML/CSS/JS) so Nebula can try it by downloading `index.html` from GitHub and opening it in her browser — no Terminal. Logic in plain JS modules tested with Node's built-in test runner (`node --test`).
 
 ## Backlog (after T1, in order)
+- [ ] **T14 — First forward test: DEN @ PIT (Fri Nov 27)** — real props saved in `data/snapshots/2026-11-27-DEN_PIT-props.json` (542 prices, 7 books, 48 BetMGM lines). Before kickoff (12pm PT) the app records which props it would flag; after the final, grade each vs the exact BetMGM line (Won/Lost/Tie). Grading needs final player stats (EndzoneAPI ~5 credits; Nebula approves). Feed results into the Results screen.
 2. [ ] **T2 — Game lines board (BRIEF §8):** BetMGM-style list of games with moneyline, spread, and over/under; tap a game to open its matchup. "?" on each bet type. Demo data until live data is verified.
 3. [ ] **T3 — Matchup & player screens** (BRIEF §6, §8): verified kickoff, **weather**, last five completed games **including results vs the over/under**, season stats, opponent, usage; passing, RBs, QB rushing; "why this stat matters" per market; percentages and probabilities clearly labeled (historical rate ≠ win probability).
 4. [ ] **T4 — Learn & practice** (BRIEF §6): spreads, moneylines, totals, props, American odds, break-even, pushes, line movement (line vs price moves); practice slip. Simulated only.
