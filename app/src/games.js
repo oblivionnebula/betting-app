@@ -148,9 +148,9 @@
     if (w.temp <= 32) warn.push('Freezing cold usually means lower scoring.');
     return { text: bits.join(', '), warn: warn };
   }
-  function weatherHtml(w, fetchedAt, roof) {
+  function weatherHtml(w, fetchedAt, roof, playing) {
     var d = describeWeather(w);
-    var h = '<span class="small">' + term('weather', 'Kickoff forecast') + ': <strong>' + esc(d.text) + '</strong>' + (roof === 'unknown' ? ' (retractable roof: may be closed)' : '') + '</span>';
+    var h = '<span class="small">' + term('weather', playing ? 'Forecast now' : 'Kickoff forecast') + ': <strong>' + esc(d.text) + '</strong>' + (roof === 'unknown' ? ' (retractable roof: may be closed)' : '') + '</span>';
     if (d.warn.length) h += '<span class="small miss"> ' + esc(d.warn.join(' ')) + '</span>';
     h += '<span class="small muted"> · updated ' + esc(fetchedAt.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })) + '</span>';
     return h;
@@ -166,6 +166,13 @@
     return WEATHER_HOST + '?latitude=' + g.lat + '&longitude=' + g.lon +
       '&hourly=temperature_2m,precipitation_probability,wind_speed_10m,wind_gusts_10m&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=GMT&forecast_days=16';
   }
+  // During a game (kickoff to 4 h 30 after): refresh every 10 minutes and use the current hour. Otherwise every 30 minutes.
+  function isPlaying(g, now) { var k = new Date(g.kickoff).getTime(); return !isNaN(k) && now >= k && now <= k + 270 * 60000; }
+  function weatherDelay(games, now) {
+    return (games || []).some(function (g) { return !isIndoors(g) && isPlaying(g, now); }) ? 10 * 60 * 1000 : 30 * 60 * 1000;
+  }
+  var latest = {}; // newest forecast per game id, for the live strip (live.js)
+  function latestWeather(id) { return latest[id] || null; }
   function loadWeather(data, doc) {
     if (typeof fetch !== 'function') return;
     data.upcoming.forEach(function (g) {
@@ -175,15 +182,19 @@
       if (days > 15) { el.innerHTML = '<span class="small muted">The forecast appears about 2 weeks before kickoff.</span>'; return; }
       if (days < -0.25) { el.innerHTML = ''; return; }
       fetch(weatherUrl(g)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (json) {
-        var w = pickHour(json, g.kickoff);
-        el.innerHTML = w ? weatherHtml(w, new Date(), g.roof) : '<span class="small muted">Forecast not available yet. It will refresh automatically.</span>';
+        var playing = isPlaying(g, Date.now());
+        var w = pickHour(json, playing ? new Date().toISOString() : g.kickoff);
+        if (w) { latest[g.id] = w; try { doc.dispatchEvent(new Event('bl-weather')); } catch (e) { /* older browser */ } }
+        el.innerHTML = w ? weatherHtml(w, new Date(), g.roof, playing) : '<span class="small muted">Forecast not available yet. It will refresh automatically.</span>';
       }).catch(function () { el.innerHTML = '<span class="small muted wx-fail">Live forecast couldn\'t load here (no internet, or a preview that blocks it). It loads by itself when the app is opened in a regular browser, and keeps retrying every 30 minutes.</span>'; });
     });
   }
   function startWeather(data, doc) {
-    loadWeather(data, doc);
-    setInterval(function () { loadWeather(data, doc); }, 30 * 60 * 1000); // refresh every 30 minutes
+    (function again() {
+      loadWeather(data, doc);
+      setTimeout(again, weatherDelay(data.upcoming, Date.now())); // 30 minutes, or 10 during a game
+    })();
   }
 
-  return { renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, WEATHER_HOST: WEATHER_HOST };
+  return { renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });

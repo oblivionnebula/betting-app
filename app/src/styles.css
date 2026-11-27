@@ -347,6 +347,8 @@ body.sheet-open .fabs { visibility: hidden; }
 .game-card { scroll-margin-top: 80px; }
 /* Claude's live weather replaces the forecast-failed message on that card. */
 .game-card.live-wx .weather:has(.wx-fail) { display: none; }
+.game-card.live-fc .weather { display: none; }
+.live-big { font: 700 22px/1.2 var(--font-mono); margin: 6px 0 0; color: var(--text-primary); }
 .live-now { margin: 8px 0 4px; }
 .live-now .eyebrow { margin: 0 0 6px; }
 .live-now-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; margin: 0 0 6px; padding: 8px 12px; text-align: left;

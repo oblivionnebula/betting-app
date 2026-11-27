@@ -1,6 +1,6 @@
 // NFL news and which teams it affects. Claude writes stories into the published app's shared database
 // (collection "news", one document per story, id = short slug); the app only displays them.
-// No database (downloaded file, signed out, older viewer): the News segment stays hidden and nothing else changes.
+// No database (public site, downloaded file): reads ./news.json from the same site every 10 min; if there is none, News stays hidden.
 // Values from the database are untrusted: they go on screen with textContent only, links only if they are https links.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./live.js'), require('./render.js'));
@@ -9,6 +9,7 @@
   'use strict';
   var CATEGORIES = { injury: 'Injury', qb: 'QB', trade: 'Trade', coaching: 'Coaching', suspension: 'Suspension', weather: 'Weather', other: 'Other' };
   var ROSE = { injury: 1, suspension: 1 }, BLUE = { qb: 1, coaching: 1, trade: 1 };
+  var NEWS_URL = './news.json'; // same site only
 
   // ---- Pure helpers (unit tested) ----
   function str(x) { return typeof x === 'string' ? x.trim() : ''; }
@@ -48,6 +49,11 @@
     var best = null, bestT = -Infinity;
     list.forEach(function (s) { var t = time(s.updated_at); if (t !== null && t > bestT) { bestT = t; best = s.updated_at; } });
     return best;
+  }
+  // news.json: an array of story objects (same fields as the database docs, plus an optional id). Null if it isn't one.
+  function fromJson(arr) {
+    if (!Array.isArray(arr)) return null;
+    return arr.map(function (raw, i) { return clean(raw, raw && typeof raw === 'object' && raw.id ? raw.id : 'story-' + (i + 1)); }).filter(Boolean);
   }
   function gameLinkText(n, away, home) { return n + ' news item' + (n === 1 ? '' : 's') + ' for ' + away + ' / ' + home; }
 
@@ -147,10 +153,10 @@
   function start(data, doc) {
     if (!doc.getElementById('news-body') || !live || !live.getDb) return;
     var p = live.getDb();
-    if (!p) return;
     var games = data && data.upcoming ? data.upcoming.map(function (g) { return { id: g.id, away: g.away, home: g.home }; }) : [];
     var state = { stories: [], filter: [] };
     function draw() { try { render(doc, state, Date.now()); renderGameLinks(doc, state, games); } catch (e) { /* never break the app */ } }
+    if (!p) { startPublic(doc, state, draw); return; }
     p.then(function (db) {
       if (!db) return;
       var seg = doc.querySelector('.seg[data-tab="news"]');
@@ -166,6 +172,34 @@
     }).catch(function () {});
   }
 
-  return { start: start, clean: clean, sortStories: sortStories, filterStories: filterStories, teamChips: teamChips,
+  function startPublic(doc, state, draw) {
+    if (typeof fetch !== 'function') return;
+    var seg = doc.querySelector('.seg[data-tab="news"]');
+    function hide() {
+      state.stories = [];
+      draw();
+      if (!seg || seg.hidden) return;
+      if (seg.getAttribute('aria-current') === 'page') { var games = doc.querySelector('.seg[data-tab="games"]'); if (games) games.click(); }
+      seg.hidden = true;
+    }
+    function load() {
+      fetch(NEWS_URL, { cache: 'no-store' }).then(function (r) {
+        if (r.status === 404) { hide(); return; }
+        if (!r.ok) return; // keep what's shown
+        return r.json().then(function (json) {
+          var list = fromJson(json);
+          if (!list) return;
+          state.stories = list;
+          if (seg) seg.hidden = false;
+          draw();
+        });
+      }).catch(function () { /* offline or opened as a file: keep what's shown */ });
+    }
+    load();
+    setInterval(load, 10 * 60 * 1000);
+    setInterval(function () { if (seg && !seg.hidden) draw(); }, 60 * 1000); // keeps "x min ago" current
+  }
+
+  return { start: start, clean: clean, fromJson: fromJson, NEWS_URL: NEWS_URL, sortStories: sortStories, filterStories: filterStories, teamChips: teamChips,
     countForGame: countForGame, newestUpdated: newestUpdated, gameLinkText: gameLinkText, CATEGORIES: CATEGORIES };
 });

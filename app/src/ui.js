@@ -330,7 +330,13 @@
     var dismissed = false;
     try { dismissed = localStorage.getItem('fts-tip-dismissed') === '1'; } catch (err) { dismissed = false; }
     $('#first-tip').hidden = dismissed;
-    loadDemo();
+    if (window.BL_PUBLIC && window.BL_PUBLIC.prices === false) {
+      // Public version without prices: no price cards on open. The tip, the made-up demo (button) and every word's meaning stay.
+      var note = document.createElement('p');
+      note.className = 'honest public-note';
+      note.textContent = 'Prices aren\'t shown on the public version.';
+      $('#cards').parentNode.insertBefore(note, $('#cards'));
+    } else loadDemo();
     setImportMessage('', false);
     initSliders();
     renderGlossary('');
