@@ -29,7 +29,8 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 9. [ ] **T11 — Practice journal** (BRIEF §9): play-money bets with a "why I made this bet" note before kickoff, live odds/payout and live score, auto-settle at final (paper trading). Live data needs an approved credit estimate.
 10. [ ] **T12 — Weekly parlay tracker** (BRIEF §9): log Nebula's weekly $50–100 parlay (she places any real bet herself; the app only records it): legs, stake, payout, legs hit, season net. Honest season summary.
 11. [ ] **T8 — Game-day snapshots** (BRIEF §2): day-before and game-day research snapshots, after T7 decides the data path.
-12. [ ] **T9 — Explainer videos** (BRIEF §8): let each "?" link to a short video. Later; needs Nebula's videos or a plan for making them.
+12. [ ] **T13 — AI helper (Ask)** (DESIGN.md): upgrade the glossary-matching Ask box to a real AI that explains anything on screen in the everyday-story format. Needs Nebula's approval: an AI service costs money per question and must run on a server so no key is ever in the app.
+13. [ ] **T9 — Explainer videos** (BRIEF §8): let each "?" link to a short video. Later; needs Nebula's videos or a plan for making them.
 
 ## In progress
 

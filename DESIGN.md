@@ -36,6 +36,7 @@ Goal: looks like a carefully made sports-desk app, not an AI demo. No gradients,
 This is betting for people who know NOTHING about betting. Assume the reader doesn't know what "stake", "odds", "line", "unit" or "hit" means.
 
 - **Two help buttons on every screen**, bottom-right above the tab bar: `?` (glossary: search any word; each term opens to an everyday story, what it means in the app, and a one-line rule) and `%` (odds calculator). Every calculator field has its own `?`.
-- **No jargon or abbreviations in the UI.** Write "6+ catches", not "Over 5.5 rec"; "Chiefs running back", not "KC RB1"; "Won / Lost / Tie / Skipped", not "Hit / Miss / Push / Pass" (the glossary still explains the betting words); "+$340 if you bet $100 on each", not "+3.4u".
-- If a sentence needs betting knowledge to understand, rewrite it.
-- Starter glossary terms: Stake, Odds, Minus odds, Plus odds, Break-even, Payout, Moneyline, Spread, Total (over/under), Prop, Line, Push, Hit/miss, Hit rate, Unit, Parlay, Leg, Pass, Sportsbook, Juice (vig), Bankroll, Backtest.
+- **Keep the real betting words** (Over 62.5, RB1, push, parlay…) so people learn the language, but **put a small `?` right next to every term, number and label**. Tapping it opens the glossary at that exact word. (Nebula, 2026-11-27 — supersedes the earlier "no jargon" idea.)
+- **Ask box** in the help panel: people type "what is RB1?" or "what does over 62.5 mean?" and get the everyday story / in the app / one-line rule answer. v1 matches the question to the glossary (no AI service, no cost). A real AI helper is a later task (T13).
+- Plain sentences: if a sentence needs betting knowledge to understand, rewrite it or put a `?` on the word.
+- Starter glossary terms: Over/Under, Half-point line (.5), RB1/WR1/QB1, QB, RB, WR, TE, Rushing yards, Passing yards, Receptions, Worth a look, Demo data, Snapshot, Stake, Odds, Minus odds, Plus odds, Break-even, Payout, Moneyline, Spread, Total (over/under), Prop, Line, Push, Hit/miss, Hit rate, Unit, Parlay, Leg, Pass, Sportsbook, Juice (vig), Bankroll, Backtest.
