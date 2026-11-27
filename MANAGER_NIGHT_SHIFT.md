@@ -39,6 +39,13 @@ Stop early if a task needs something only Nebula can provide (a decision, an acc
 ## Questions for Nebula
 1. [question]  a) ___  b) ___  c) ___   ← reply with just the letter
 
+## Who did what (team log)
+- Manager: [what you decided and why]
+- Planner: [tasks given → what came back]
+- Builder: [tasks given → what came back]
+- Tester: [what was tested → pass/fail]
+- Reviewer: [approve / send back + why]
+
 ## Tomorrow night's plan
 - [next 1–3 tasks]
 

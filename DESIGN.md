@@ -44,3 +44,21 @@ This is betting for people who know NOTHING about betting. Assume the reader doe
 - **Ask box** in the help panel: people type "what is RB1?" or "what does over 62.5 mean?" and get the everyday story / in the app / one-line rule answer. v1 matches the question to the glossary (no AI service, no cost). A real AI helper is a later task (T13).
 - Plain sentences: if a sentence needs betting knowledge to understand, rewrite it or put a `?` on the word.
 - Starter glossary terms: Over/Under, Half-point line (.5), RB1/WR1/QB1, QB, RB, WR, TE, Rushing yards, Passing yards, Receptions, Worth a look, Demo data, Snapshot, Stake, Odds, Minus odds, Plus odds, Break-even, Payout, Moneyline, Spread, Total (over/under), Prop, Line, Push, Hit/miss, Hit rate, Unit, Parlay, Leg, Pass, Sportsbook, Juice (vig), Bankroll, Backtest.
+
+## Grades on every pick (Nebula, 2026-11-27)
+
+Every prop card shows, next to the price:
+- **Grade (A–F/PASS) + Evidence Score /100** from `scripts/grade_props.py` — label it "Evidence score", NEVER "chance to win". A is disabled ("Capped at B") until a rule passes 100+ tested bets at 54%+.
+- **Why** (green-ish/blue bullets) and **Watch out** (orange bullets) in plain English, straight from the grader.
+- **Tested record** line, e.g. "Picks like this: 21–19 (52.5%) in 40 tested bets — promising, not proven."
+- PASS cards say why (no clear lean / not enough games / no fresh price).
+- "?" on Evidence score: everyday story = a report card for the evidence, not a promise; rule = "A strong case can still lose."
+
+## Weather is automatic, always (Nebula, 2026-11-27)
+
+- NEVER tell the user to "check the weather". The app checks it.
+- Every outdoor/open-roof game pulls a live forecast for the stadium at kickoff time from **Open-Meteo** (free, no key, works from the browser): temperature (°F), wind & gusts (mph), rain chance & amount. Refresh every 30 minutes until kickoff, then every 10 minutes during the game. Dome/closed-roof games show "Indoors — weather doesn't matter".
+- Show it in plain words on every game and prop card, e.g. "☀️ 58°F, light wind (6 mph)" / "🌧️ 38°F, rain likely, wind 18 mph — passing usually suffers". Use icons from the icon set, not emoji, in the real build.
+- Store each fetched forecast with its time, so backtests and graded picks record the weather that was known before kickoff.
+- Grader: wind ≥ 15 mph or heavy rain or ≤ 32°F outdoors counts as bad weather (lowers Overs on passing/receiving, supports Unders).
+- Needs a stadium list with latitude/longitude and roof type (`data/stadiums.json`).

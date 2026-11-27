@@ -8,6 +8,13 @@ Every agent on this team reads this file first. It is the team's shared memory b
 - **Builder** (`.claude/agents/builder.md`) — writes the code for one task at a time.
 - **Tester** (`.claude/agents/tester.md`) — writes and runs tests; tries to break things.
 - **Reviewer** (`.claude/agents/reviewer.md`) — final check before anything goes to Nebula.
+- **Designer** (`.claude/agents/designer.md`) — screen specs before building, design review after; owns DESIGN.md look and wording.
+- **Researcher** (`.claude/agents/researcher.md`) — free data (nflverse), team/player research, injuries and starting QBs with sources.
+- **Quant** (`.claude/agents/quant.md`) — analyst + risk manager: pre-registered backtests, grading, keeps us honest.
+- **Social** (`.claude/agents/social.md`) — Nebula's social media manager: content calendar, scripts, captions, video plans (drafts only).
+- **Teacher** (`.claude/agents/teacher.md`) — glossary, hover meanings, Learn section, on-camera lines, video scripts.
+
+Use the smallest team that fits the task: not every task needs every role.
 
 ## Key files
 - `BRIEF.md` — what the app is, who it's for, what "done" means. Source of truth. Only Nebula changes the goals in it.

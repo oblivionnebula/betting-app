@@ -1,0 +1,41 @@
+[B 79] Matthew Golden: OVER 74.5 (-115) → actual 39 → LOST  $-100 | line moved against us (74.5→73.5)
+     + Typical game 90 yds vs line 74.5 (+20%) over his last 8 games.
+     + Targets up (10.7 last 3 vs 9.9 before) — supports the over.
+     + Team underdog by 2.5 — no blowout run-the-clock risk.
+[PASS] Christian Watson: line 74.5 → actual 65 (Under would have won) — His typical game (80 yds) is within 15% of the line (74.5) — no clear lean (needs 15% and 8+ yards).
+     + His typical game (80 yds) is within 15% of the line (74.5) — no clear lean (needs 15% and 8+ yards).
+[C 68] Amon-Ra St. Brown: UNDER 86.5 (-115) → actual 146 → LOST  $-100 | line moved our way (86.5→82.5)
+     + Typical game 72 yds vs line 86.5 (-17%) over his last 8 games.
+     + Targets down (7.0 last 3 vs 10.9 before) — supports the under.
+     + Price -115 needs 53.5% to break even.
+[PASS] Jameson Williams: line 57.5 → actual 68 (Over would have won) — His typical game (60 yds) is within 15% of the line (57.5) — no clear lean (needs 15% and 8+ yards).
+     + His typical game (60 yds) is within 15% of the line (57.5) — no clear lean (needs 15% and 8+ yards).
+[PASS] Rome Odunze: line 47.5 → actual 87 (Over would have won) — His typical game (52 yds) is within 15% of the line (47.5) — no clear lean (needs 15% and 8+ yards).
+     + His typical game (52 yds) is within 15% of the line (47.5) — no clear lean (needs 15% and 8+ yards).
+[PASS] Luther Burden III: line 60.5 → actual 44 (Under would have won) — His typical game (62 yds) is within 15% of the line (60.5) — no clear lean (needs 15% and 8+ yards).
+     + His typical game (62 yds) is within 15% of the line (60.5) — no clear lean (needs 15% and 8+ yards).
+[PASS] DeVonta Smith: line 63.5 → actual 200 (Over would have won) — His typical game (65 yds) is within 15% of the line (63.5) — no clear lean (needs 15% and 8+ yards).
+     + His typical game (65 yds) is within 15% of the line (63.5) — no clear lean (needs 15% and 8+ yards).
+[D 58] CeeDee Lamb: UNDER 89.5 (-115) → actual 134 → LOST (D grade — would not bet) | line moved against us (89.5→90.5)
+     + Typical game 73 yds vs line 89.5 (-18%) over his last 8 games.
+     + Team favored by 8.5 — likely to run late.
+     + Price -115 needs 53.5% to break even.
+     ! Targets moving the other way (13.7 last 3 vs 11.5 before).
+[D 59] Travis Kelce: OVER 46.5 (-115) → actual 71 → WON (D grade — would not bet) | line moved against us (46.5→44.5)
+     + Typical game 56 yds vs line 46.5 (+20%) over his last 8 games.
+     + Team underdog by 3.0 — no blowout run-the-clock risk.
+     + Price -115 needs 53.5% to break even.
+     ! Targets moving the other way (5.0 last 3 vs 6.0 before).
+     ! Outdoor game — check wind/rain before kickoff.
+[C 66] Josh Downs: UNDER 40.5 (-122) → actual 13 → WON  $+82 | line moved our way (40.5→35.5)
+     + Typical game 32 yds vs line 40.5 (-21%) over his last 8 games.
+     + Targets down (5.3 last 3 vs 6.4 before) — supports the under.
+     + Price -122 needs 55.0% to break even.
+     ! Outdoor game — check wind/rain before kickoff.
+[B 80] Khalil Shakir: OVER 39.5 (-113) → actual 33 → LOST  $-100 | line moved against us (39.5→36.5)
+     + Typical game 61 yds vs line 39.5 (+54%) over his last 8 games.
+     + Targets steady (5.3 last 3 vs 5.4 before).
+     + Team favored by 3.0 — no blowout run-the-clock risk.
+     ! Outdoor game — check wind/rain before kickoff.
+
+BETS (grade C or better): 1-3  P&L at $100 each: $-218

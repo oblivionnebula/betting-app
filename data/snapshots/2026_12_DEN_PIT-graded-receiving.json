@@ -1,0 +1,339 @@
+{
+ "game": "2026_12_DEN_PIT",
+ "generated": "2026-11-27",
+ "scoring": "scripts/grade_props.py v1",
+ "picks": [
+  {
+   "player": "Jaylen Waddle",
+   "team": "DEN",
+   "line": 42.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "side": "UNDER",
+   "odds": -111,
+   "breakeven": 0.526,
+   "typical": 29.5,
+   "gap": -0.306,
+   "score": 87,
+   "grade": "B",
+   "why": [
+    "Typical game 30 yds vs line 42.5 (-31%) over his last 8 games.",
+    "Targets down (4.3 last 3 vs 6.4 before) \u2014 supports the under.",
+    "Low-scoring game expected (total 37.5)",
+    "Price -111 needs 52.6% to break even."
+   ],
+   "watch": [
+    "Outdoor game \u2014 check wind/rain before kickoff.",
+    "Capped at B: the rule is still unproven (needs 100+ tested bets at 54%+ before any A)."
+   ],
+   "tested_record": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven"
+  },
+  {
+   "player": "Evan Engram",
+   "team": "DEN",
+   "line": 20.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "side": "UNDER",
+   "odds": -105,
+   "breakeven": 0.512,
+   "typical": 9.5,
+   "gap": -0.537,
+   "score": 75,
+   "grade": "B",
+   "why": [
+    "Typical game 10 yds vs line 20.5 (-54%) over his last 8 games.",
+    "Low-scoring game expected (total 37.5)",
+    "Price -105 needs 51.2% to break even."
+   ],
+   "watch": [
+    "Targets moving the other way (5.3 last 3 vs 3.1 before).",
+    "Outdoor game \u2014 check wind/rain before kickoff."
+   ],
+   "tested_record": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven"
+  },
+  {
+   "player": "Darnell Washington",
+   "team": "PIT",
+   "line": 15.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "side": "OVER",
+   "odds": -115,
+   "breakeven": 0.535,
+   "typical": 23.5,
+   "gap": 0.516,
+   "score": 70,
+   "grade": "C",
+   "why": [
+    "Typical game 24 yds vs line 15.5 (+52%) over his last 8 games.",
+    "Targets steady (3.7 last 3 vs 3.3 before).",
+    "Team underdog by 4.5 \u2014 no blowout run-the-clock risk.",
+    "Price -115 needs 53.5% to break even."
+   ],
+   "watch": [
+    "Outdoor game \u2014 check wind/rain before kickoff.",
+    "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
+   ],
+   "tested_record": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven"
+  },
+  {
+   "player": "Pat Bryant",
+   "team": "DEN",
+   "line": 24.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "side": "OVER",
+   "odds": -135,
+   "breakeven": 0.574,
+   "typical": 43.0,
+   "gap": 0.755,
+   "score": 70,
+   "grade": "C",
+   "why": [
+    "Typical game 43 yds vs line 24.5 (+76%) over his last 6 games.",
+    "Targets up (4.0 last 3 vs 3.0 before) \u2014 supports the over.",
+    "Team favored by 4.5 \u2014 no blowout run-the-clock risk.",
+    "Price -135 needs 57.4% to break even."
+   ],
+   "watch": [
+    "Outdoor game \u2014 check wind/rain before kickoff.",
+    "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
+   ],
+   "tested_record": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven"
+  },
+  {
+   "player": "DK Metcalf",
+   "team": "PIT",
+   "line": 28.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "side": "OVER",
+   "odds": -105,
+   "breakeven": 0.512,
+   "typical": 42.5,
+   "gap": 0.491,
+   "score": 65,
+   "grade": "C",
+   "why": [
+    "Typical game 42 yds vs line 28.5 (+49%) over his last 8 games.",
+    "Team underdog by 4.5 \u2014 no blowout run-the-clock risk.",
+    "Price -105 needs 51.2% to break even."
+   ],
+   "watch": [
+    "Targets moving the other way (5.3 last 3 vs 8.3 before).",
+    "Outdoor game \u2014 check wind/rain before kickoff.",
+    "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
+   ],
+   "tested_record": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven"
+  },
+  {
+   "player": "Roman Wilson",
+   "team": "PIT",
+   "line": 14.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "side": "OVER",
+   "odds": 100,
+   "breakeven": 0.5,
+   "typical": 35.5,
+   "gap": 1.448,
+   "score": 65,
+   "grade": "C",
+   "why": [
+    "Typical game 36 yds vs line 14.5 (+145%) over his last 6 games.",
+    "Team underdog by 4.5 \u2014 no blowout run-the-clock risk.",
+    "Price +100 needs 50.0% to break even."
+   ],
+   "watch": [
+    "Targets moving the other way (4.3 last 3 vs 6.0 before).",
+    "Outdoor game \u2014 check wind/rain before kickoff.",
+    "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
+   ],
+   "tested_record": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven"
+  },
+  {
+   "player": "Pat Freiermuth",
+   "team": "PIT",
+   "line": 20.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "side": "OVER",
+   "odds": -120,
+   "breakeven": 0.545,
+   "typical": 32.5,
+   "gap": 0.585,
+   "score": 55,
+   "grade": "D",
+   "why": [
+    "Typical game 32 yds vs line 20.5 (+59%) over his last 8 games.",
+    "Team underdog by 4.5 \u2014 no blowout run-the-clock risk.",
+    "Price -120 needs 54.5% to break even."
+   ],
+   "watch": [
+    "Targets moving the other way (3.3 last 3 vs 4.7 before).",
+    "Outdoor game \u2014 check wind/rain before kickoff.",
+    "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
+   ],
+   "tested_record": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven"
+  },
+  {
+   "player": "Jaylen Warren",
+   "team": "PIT",
+   "line": 16.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "side": "OVER",
+   "odds": -135,
+   "breakeven": 0.574,
+   "typical": 30.5,
+   "gap": 0.848,
+   "score": 50,
+   "grade": "D",
+   "why": [
+    "Typical game 30 yds vs line 16.5 (+85%) over his last 8 games.",
+    "Team underdog by 4.5 \u2014 no blowout run-the-clock risk.",
+    "Price -135 needs 57.4% to break even."
+   ],
+   "watch": [
+    "Targets moving the other way (3.7 last 3 vs 4.9 before).",
+    "Outdoor game \u2014 check wind/rain before kickoff.",
+    "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
+   ],
+   "tested_record": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven"
+  },
+  {
+   "player": "Adam Trautman",
+   "team": "DEN",
+   "line": 3.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "grade": "PASS",
+   "score": null,
+   "side": null,
+   "typical": 5.5,
+   "why": [
+    "His typical game (6 yds) is within 15% of the line (3.5) \u2014 no clear lean (needs 15% and 8+ yards)."
+   ],
+   "watch": []
+  },
+  {
+   "player": "Courtland Sutton",
+   "team": "DEN",
+   "line": 26.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "grade": "PASS",
+   "score": null,
+   "side": null,
+   "typical": 32.0,
+   "why": [
+    "His typical game (32 yds) is within 15% of the line (26.5) \u2014 no clear lean (needs 15% and 8+ yards)."
+   ],
+   "watch": []
+  },
+  {
+   "player": "Germie Bernard",
+   "team": "PIT",
+   "line": 22.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "grade": "PASS",
+   "score": null,
+   "side": null,
+   "typical": 28.5,
+   "why": [
+    "His typical game (28 yds) is within 15% of the line (22.5) \u2014 no clear lean (needs 15% and 8+ yards)."
+   ],
+   "watch": []
+  },
+  {
+   "player": "Jonah Coleman",
+   "team": "DEN",
+   "line": 20.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "grade": "PASS",
+   "score": null,
+   "side": null,
+   "typical": 18.5,
+   "why": [
+    "His typical game (18 yds) is within 15% of the line (20.5) \u2014 no clear lean (needs 15% and 8+ yards)."
+   ],
+   "watch": []
+  },
+  {
+   "player": "Marvin Mims Jr.",
+   "team": "DEN",
+   "line": 7.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "grade": "PASS",
+   "score": null,
+   "side": null,
+   "typical": 10.0,
+   "why": [
+    "His typical game (10 yds) is within 15% of the line (7.5) \u2014 no clear lean (needs 15% and 8+ yards)."
+   ],
+   "watch": []
+  },
+  {
+   "player": "Max Hurleman",
+   "team": "PIT",
+   "line": 3.5,
+   "book": "fanduel (no BetMGM price)",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "grade": "PASS",
+   "score": null,
+   "side": null,
+   "why": [
+    "Only 1 earlier games \u2014 not enough history to judge."
+   ],
+   "watch": []
+  },
+  {
+   "player": "Michael Pittman Jr.",
+   "team": null,
+   "line": 11.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "grade": "PASS",
+   "score": null,
+   "side": null,
+   "why": [
+    "Only 0 earlier games \u2014 not enough history to judge."
+   ],
+   "watch": []
+  },
+  {
+   "player": "Rico Dowdle",
+   "team": "PIT",
+   "line": 8.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "grade": "PASS",
+   "score": null,
+   "side": null,
+   "typical": 9.0,
+   "why": [
+    "His typical game (9 yds) is within 15% of the line (8.5) \u2014 no clear lean (needs 15% and 8+ yards)."
+   ],
+   "watch": []
+  },
+  {
+   "player": "Troy Franklin",
+   "team": "DEN",
+   "line": 3.5,
+   "book": "BetMGM",
+   "captured": "2026-11-27T08:05:52.621Z",
+   "grade": "PASS",
+   "score": null,
+   "side": null,
+   "typical": 9.5,
+   "why": [
+    "His typical game (10 yds) is within 15% of the line (3.5) \u2014 no clear lean (needs 15% and 8+ yards)."
+   ],
+   "watch": []
+  }
+ ]
+}
