@@ -14,6 +14,7 @@
       $('lab-body').innerHTML = window.BL.results.renderLab(data);
       window.BL.games.startWeather(data, document);
       if (window.BL.live) window.BL.live.start(data, document); // live score + weather written by Claude (published app only)
+      if (window.BL.news) window.BL.news.start(data, document); // NFL news written by Claude (published app only)
     }
     // The Lab tab is just for Nebula: it appears only after opening the app with #lab at the end of the link.
     // (Hidden, not secret: this is a plain file, so don't put anything private in it.)

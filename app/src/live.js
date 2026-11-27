@@ -148,6 +148,16 @@
     });
   }
 
+  // The shared database, asked for once and shared with news.js. Null when there isn't one.
+  var dbPromise;
+  function getDb() {
+    if (dbPromise !== undefined) return dbPromise;
+    var p = null;
+    try { p = typeof window !== 'undefined' && window.claude && typeof window.claude.use === 'function' ? window.claude.use('db') : null; } catch (e) { p = null; }
+    dbPromise = p && typeof p.then === 'function' ? p : null;
+    return dbPromise;
+  }
+
   // Subscribes once. Never blocks first paint: the db promise can take up to ~10 s, or resolve null.
   function start(data, doc) {
     var screen = doc.getElementById('games-list');
@@ -160,9 +170,8 @@
     });
     var docs = {};
     function draw() { try { render(doc, games, docs, Date.now()); } catch (e) { /* never break the app */ } }
-    var p;
-    try { p = window.claude && typeof window.claude.use === 'function' ? window.claude.use('db') : null; } catch (e) { p = null; }
-    if (!p || typeof p.then !== 'function') return;
+    var p = getDb();
+    if (!p) return;
     p.then(function (db) {
       if (!db) return;
       db.collection('live').onSnapshot(function (snap) {
@@ -174,5 +183,5 @@
     }).catch(function () {});
   }
 
-  return { start: start, weatherSentence: weatherSentence, agoText: agoText, isStale: isStale, isBadWeather: isBadWeather, badWeatherNotes: badWeatherNotes, safeUrl: safeUrl, STALE_MIN: STALE_MIN };
+  return { start: start, getDb: getDb, weatherSentence: weatherSentence, agoText: agoText, isStale: isStale, isBadWeather: isBadWeather, badWeatherNotes: badWeatherNotes, safeUrl: safeUrl, STALE_MIN: STALE_MIN };
 });
