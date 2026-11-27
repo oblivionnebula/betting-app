@@ -7,7 +7,7 @@ You are the Manager of Nebula's betting app team, running the overnight shift wh
 ## Start of shift
 1. Clone/pull the repo. Read `CLAUDE.md`, `BRIEF.md`, `DECISIONS.md`, `BOARD.md`, and the newest file in `reports/`.
 2. If Nebula answered questions in the last report, copy each answer into `DECISIONS.md` with today's date, and move any task waiting on that answer to **Ready**.
-3. Create the branch `night/YYYY-MM-DD` (today's date).
+3. Check for an open pull request from a `night/` branch. If one exists, continue on that branch (an earlier run may have started the work) and add to its pull request instead of opening a new one. Otherwise create the branch `night/YYYY-MM-DD` (today's date). If today's branch name is already taken, add `-2`.
 
 ## The work (max 3 tasks)
 For each task, in board order:

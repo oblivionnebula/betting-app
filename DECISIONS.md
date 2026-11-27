@@ -5,3 +5,9 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 | Date | Decision |
 |------|----------|
 | 2026-11-27 | The team works only on `night/` branches; Nebula merges. Sample data only — no real money or sportsbook connections. |
+| 2026-11-27 | Blueprint "For the Streets – Betting Lab" adopted as `BRIEF.md`. Landing screen is **Best Props**. |
+| 2026-11-27 | Prototype `betting-lab-v14.html` is **not in the repo**. Build from BRIEF.md; if Nebula attaches it later, keep an untouched copy under `prototype/` and inspect it before changing the interface. |
+| 2026-11-27 | Repo was empty (README only), so the builder picks the simplest web stack that gives a working preview and tests. |
+| 2026-11-27 | **EndzoneAPI: zero calls** by any agent. The only allowed call is one `list_teams` (`division: "AFC West"`) when Nebula explicitly asks to verify the connection — report result/error and stop. Working budget assumption: 500 credits/month. Never store keys, tokens, or credential URLs anywhere. |
+| 2026-11-27 | The automated research task from ChatGPT stays in ChatGPT. Start with manual JSON import; automated refresh decided after the data source is verified (T5). |
+| 2026-11-27 | Nebula's side stays in Claude and GitHub's web interface only — no Terminal, commands, or installs on her Mac. Every report must give her a way to try the app without running anything. |
