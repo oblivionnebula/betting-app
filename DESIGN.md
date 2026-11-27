@@ -17,3 +17,16 @@ Goal: looks like a carefully made sports-desk app, not an AI demo. No gradients,
 - "?" = round 44px button → bottom sheet: THE EVERYDAY STORY · ON THIS SCREEN · one-line rule (+ "Video explainer coming soon")
 - Every screen shows data status plainly: DEMO / sportsbook / capture time
 - Voice: Anissa is learning out loud — "I'm not a sports girl. I'm learning this out loud, and every pick shows my work."
+
+## Rules added 2026-11-27 (Nebula)
+
+- **Odds always come with their percentage.** Anywhere American odds appear, show the break-even % right next to it (e.g. `−115 53.5%`, blue). Applies to cards, game lines, parlays, practice bets and results.
+- **Odds calculator on every screen.** Round `%` button fixed bottom-right (above the tab bar). Opens a sheet: inputs Odds (accepts −, – or − signs and +) and Stake; outputs Must win (break-even %), Profit if it hits, Total back, plus one plain-English sentence. Invalid odds → friendly message.
+- **Break-even "?" uses this exact explanation** (Nebula approved):
+  - Story: You and a friend flip coins. Every loss you pay her $110, every win she pays you $100. Win exactly half and you still lose money. To come out even you must win a little more than half: 52.4% of the time.
+  - On this screen: The odds are the cost of the bet; break-even turns that cost into a percentage.
+  - Table: −110 = risk $110 to win $100 → 52.4% · −115 = risk $115 to win $100 → 53.5% · +120 = risk $100 to win $120 → 45.5%
+  - Example: 10 bets at −110, $110 each: win 5, lose 5 → +$500 −$550 = down $50. Win 6, lose 4 → +$600 −$440 = up $160.
+  - Rule: Break-even is the passing grade. Only interested if you believe it hits more often than that.
+- **Hit rate "?"**: hit rate is what happened (the past); break-even is the price. Want the first comfortably above the second, over lots of games, not just 5.
+- **Pass "?"**: like judging a TV deal from another store's flyer from yesterday. No fresh BetMGM price → no verdict. Pass ≠ bad bet; it means "can't judge right now."

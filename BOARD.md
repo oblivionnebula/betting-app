@@ -13,7 +13,7 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
    - Break-even math tests: -110 ≈ 52.38%, +120 ≈ 45.45%; push handling explained
    - Checks: alternate book never labeled BetMGM; demo never labeled live; no projection → no made-up edge; historical hit rate never shown as win probability
    - **"?" help bubbles** (BRIEF §8) on the Best Props card terms: line, American odds, break-even, push, Pass. Format: everyday example → what it means here → one-line rule. Build it as a reusable component every later screen uses.
-   - Follow `DESIGN.md` (colors, type, layout, "?" sheet pattern)
+   - Follow `DESIGN.md` (colors, type, layout, "?" sheet pattern), including: break-even % next to every price, the `%` odds calculator on every screen, and the approved break-even / hit rate / Pass explanations
    - Narrow mobile viewport + keyboard checks
    - Document the freshness (stale) rule for Nebula's review
    - Stack suggestion (planner may refine): a static site with no build step (plain HTML/CSS/JS) so Nebula can try it by downloading `index.html` from GitHub and opening it in her browser — no Terminal. Logic in plain JS modules tested with Node's built-in test runner (`node --test`).
