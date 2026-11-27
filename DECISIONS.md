@@ -33,3 +33,7 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 ## 2026-11-27 ~3:30am — Design v3 "Sharp Fintech Dark" (Nebula's spec)
 - New colors, fonts (Plus Jakarta Sans / Inter / JetBrains Mono, bundled so the app still works offline) and a 4-tab nav: Learn, Calculators, Glossary, Progress.
 - Manager decisions while Nebula slept (please confirm): Learn = Games | Props; Calculators = odds/stake sliders + break-even cheat sheet + parlay builder; Progress = Results | Backtest; ? and % moved to the top-right header so they don't cover numbers.
+
+## 2026-11-27 (~2:30pm PT, Nebula live)
+- Live score/weather + NFL news added to the app. Inside the private Claude link, Claude refreshes them through the app's shared database (hourly scheduled task, web search only, zero EndzoneAPI calls).
+- **Nebula chose a public GitHub Pages site** in a separate public repo holding only the built app, so it updates itself: ESPN's free scoreboard every 30s during games (quarter + time left), Open-Meteo weather, news from news.json. Public build = `node app/build.js --public` (prices left out by default; `--with-prices` keeps them) — Nebula is deciding on prices after the data-rights check.
