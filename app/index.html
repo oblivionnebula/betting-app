@@ -560,6 +560,11 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .slip-add.side-add.is-in { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
 .side-name { font-weight: 600; overflow-wrap: anywhere; }
 .side-win { font-size: 14px; color: inherit; }
+/* Sportsbook notation under the plain lines (Nebula, 2026-11-28): "DEN −4.5  −118". pre-wrap keeps the two spaces and still wraps. */
+.side-book { font-size: 12px; color: var(--text-secondary); white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 2px; }
+.slip-add.side-add.is-in .side-book { color: inherit; }
+.q-label .term.q-tag { margin-left: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; vertical-align: 1px; }
+.book-legend { margin: 0; }
 .side-plus { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; border: 1px solid #33405A; font: 600 16px/1 var(--font-body); }
 .pick-matchup { margin: 0 0 2px; }
@@ -3058,13 +3063,32 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   // One side of a plain row: "Steelers · $10 wins $4.88 +". Tapping it adds that line to the practice slip (slip-ui.js).
   // Only lines with a valid price get a button.
   function sideBtn(g, market, side, text, o, isPick) {
-    var leg = slip ? slip.lineLeg(g, market, side) : null, win = plain.winOn10(o);
-    var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$10 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>');
+    var leg = slip ? slip.lineLeg(g, market, side) : null, win = plain.winOn10(o), book = bookLine(g, market, side);
+    var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$10 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>') +
+      (book ? '<span class="side-book num">' + esc(book) + '</span>' : '');
     if (!leg || !win) return '<span class="side-add is-off">' + inner + '</span>';
     return '<button type="button" class="slip-add side-add' + (isPick ? ' is-pick' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
       ' aria-label="Add ' + esc(leg.label) + ' to slip">' + inner + '<span class="side-plus" aria-hidden="true">+</span></button>';
   }
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? odds.formatOdds(n).replace(/\d.*$/, '') + Math.abs(n) : 'PK'; }
+  // The same bet the way a sportsbook app writes it (Nebula, 2026-11-28): "DEN −248", "DEN −4.5  −118", "O 37.5  −101".
+  // Built only from the line and American odds in the data. '' when there is nothing to show.
+  function bookLine(g, market, side) {
+    function px(o) { return odds.isValidAmericanOdds(o) ? odds.formatOdds(o) : ''; }
+    function join(a, b) { return b ? a + '  ' + b : a; }
+    var home = side === 'HOME';
+    if (market === 'moneyline') { var m = px(home ? g.homeML : g.awayML); return m ? (home ? g.home : g.away) + ' ' + m : ''; }
+    if (market === 'spread') {
+      if (g.spread === null || g.spread === undefined) return '';
+      return join((home ? g.home : g.away) + ' ' + signed(home ? -g.spread : g.spread), px(home ? g.homeSpreadOdds : g.awaySpreadOdds));
+    }
+    if (market === 'total') {
+      if (g.total === null || g.total === undefined) return '';
+      return join((side === 'OVER' ? 'O ' : 'U ') + g.total, px(side === 'OVER' ? g.overOdds : g.underOdds));
+    }
+    return '';
+  }
+  function qTag(key, text) { return ' ' + term(key, text, 'q-tag'); }
 
   // ---- Our practice picks (game-line model v1, unproven) ----
   var TESTED = { spread: 'Game-line model v1: spread', total: 'Game-line model v1: total', ml: 'Game-line model v1: moneyline' };
@@ -3166,14 +3190,14 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function plainRows(g) {
     var a = nick(g.awayName), hn = nick(g.homeName), h = '';
     function q(label, left, right) { return '<div class="plain-row"><p class="q-label">' + label + '</p><div class="q-sides">' + left + right + '</div></div>'; }
-    if (g.awayML && g.homeML) h += q('Who wins?', sideBtn(g, 'moneyline', 'AWAY', a, g.awayML, isPickSide(g, 'ml', 'AWAY')), sideBtn(g, 'moneyline', 'HOME', hn, g.homeML, isPickSide(g, 'ml', 'HOME')));
+    if (g.awayML && g.homeML) h += q('Who wins?' + qTag('moneyline', 'Moneyline'), sideBtn(g, 'moneyline', 'AWAY', a, g.awayML, isPickSide(g, 'ml', 'AWAY')), sideBtn(g, 'moneyline', 'HOME', hn, g.homeML, isPickSide(g, 'ml', 'HOME')));
     if (g.spread !== null && g.spread !== undefined) {
-      h += q(g.spread === 0 ? 'Who wins? (' + term('spread', 'spread') + ')' : 'Win by ' + plain.winBy(g.spread) + '+? (' + term('spread', 'spread') + ')',
+      h += q((g.spread === 0 ? 'Who wins?' : 'Win by ' + plain.winBy(g.spread) + '+?') + qTag('spread', 'Spread'),
         sideBtn(g, 'spread', 'AWAY', plain.spreadSide(a, g.spread), g.awaySpreadOdds, isPickSide(g, 'spread', 'AWAY')),
         sideBtn(g, 'spread', 'HOME', plain.spreadSide(hn, -g.spread), g.homeSpreadOdds, isPickSide(g, 'spread', 'HOME')));
     }
     if (g.total !== null && g.total !== undefined) {
-      h += q(term('total', 'Total points') + ': more or less than <span class="num">' + esc(g.total) + '</span>?',
+      h += q('Total points: more or less than <span class="num">' + esc(g.total) + '</span>?' + qTag('total', 'Total (Over/Under)'),
         sideBtn(g, 'total', 'OVER', 'More', g.overOdds, isPickSide(g, 'total', 'OVER')), sideBtn(g, 'total', 'UNDER', 'Less', g.underOdds, isPickSide(g, 'total', 'UNDER')));
     }
     return h;
@@ -3188,7 +3212,9 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     h += '<p class="wx-short" data-wx-short="' + esc(g.id) + '" hidden></p>';
     h += plainRows(g);
     // Everything the card showed before, unchanged, behind "Show me more".
-    var d = '<div class="card-top"><span class="small">' + esc(whenText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
+    var d = render.learnBox('<p class="book-legend">' + term('minus-odds', '−', 'num') + ' means favorite: risk more to win $100. ' +
+      term('plus-odds', '+', 'num') + ' means underdog: $100 wins this much.</p>', 'What this means', 'learn-line');
+    d += '<div class="card-top"><span class="small">' + esc(whenText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
     d += '<p class="small">' + esc(g.awayName) + ' @ ' + esc(g.homeName) + '</p>';
     if (g.awayQB || g.homeQB) d += '<p class="small">Starting ' + term('qb', 'QBs') + ': ' + esc(g.awayQB || '?') + ' · ' + esc(g.homeQB || '?') + '</p>';
     d += picksStrip(g);
@@ -3284,7 +3310,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   }
 
   // lean/grade/TESTED are shared with Our Picks (picks.js) so both screens mark the same picks the same way.
-  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, shortWhen: shortWhen, plainRows: plainRows, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
+  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, shortWhen: shortWhen, plainRows: plainRows, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });
 
 // ---- live.js ----

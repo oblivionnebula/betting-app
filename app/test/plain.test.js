@@ -98,6 +98,28 @@ test('Our Picks: plain pick text and a reason of 12 words or fewer', () => {
   }));
 });
 
+test('bookLine: the same bet in sportsbook notation, from the data', () => {
+  const g = { away: 'DEN', home: 'PIT', spread: -4.5, awaySpreadOdds: -118, homeSpreadOdds: -102, total: 37.5, overOdds: -101, underOdds: -119, awayML: -248, homeML: 205 };
+  assert.equal(games.bookLine(g, 'moneyline', 'AWAY'), 'DEN −248', 'favorite');
+  assert.equal(games.bookLine(g, 'moneyline', 'HOME'), 'PIT +205', 'underdog');
+  assert.equal(P.winOn10(-248), '$4.03'); // the plain line next to "DEN −248"
+  assert.equal(P.winOn10(205), '$20.50');
+  assert.equal(games.bookLine(g, 'spread', 'AWAY'), 'DEN −4.5  −118');
+  assert.equal(games.bookLine(g, 'spread', 'HOME'), 'PIT +4.5  −102');
+  assert.equal(games.bookLine(g, 'total', 'OVER'), 'O 37.5  −101');
+  assert.equal(games.bookLine(g, 'total', 'UNDER'), 'U 37.5  −119');
+  assert.equal(games.bookLine({ ...g, spread: 0 }, 'spread', 'HOME'), 'PIT PK  −102');
+  assert.equal(games.bookLine({ ...g, overOdds: null }, 'total', 'OVER'), 'O 37.5', 'line without a price');
+  assert.equal(games.bookLine({ ...g, homeML: null }, 'moneyline', 'HOME'), '');
+  assert.equal(games.bookLine({ ...g, total: null }, 'total', 'OVER'), '');
+  // On the card: sportsbook names as tags, plain lines kept, notation added.
+  const html = games.plainRows({ ...g, id: 'x', awayName: 'Denver Broncos', homeName: 'Pittsburgh Steelers' });
+  assert.match(html, /Who wins\? <button[^>]*q-tag[^>]*data-term="moneyline">Moneyline</);
+  assert.match(html, /Win by 5\+\? <button[^>]*data-term="spread">Spread</);
+  assert.match(html, /than <span class="num">37\.5<\/span>\? <button[^>]*data-term="total">Total \(Over\/Under\)</);
+  assert.match(html, /Broncos<\/span><span class="side-win">\$10 wins <b class="num">\$4\.03<\/b><\/span><span class="side-book num">DEN −248</);
+});
+
 // ---- Browser, 390px ----
 test('browser 390px: Props first card is a plain question with YES/NO rows; Show me more reveals the price and %', { skip }, async () => {
   const browser = await playwright.chromium.launch();
@@ -141,18 +163,19 @@ test('browser 390px: Props first card is a plain question with YES/NO rows; Show
     await btn.click();
     assert.equal(await card.locator('.more').isHidden(), true);
 
-    // Games: plain rows, no odds or % until Show me more.
+    // Games: plain rows plus the sportsbook way of writing each side; no % or grades until Show me more.
     await page.click('.seg[data-tab="games"]');
     const game = page.locator('.game-card[data-game="2026_12_DEN_PIT"]');
     const gt = await game.innerText();
     assert.match(gt, /Broncos @ Steelers · \w{3} \d{1,2}:\d{2}[ap]m/);
-    assert.match(gt, /Who wins\?[\s\S]*Broncos\s*\$10 wins \$4\.03[\s\S]*Steelers\s*\$10 wins \$20\.50/);
-    assert.match(gt, /Win by 5\+\? \(spread\)[\s\S]*Broncos win by 5\+[\s\S]*Steelers win or lose by 4 or less/);
-    assert.match(gt, /Total points: more or less than 37\.5\?[\s\S]*More[\s\S]*Less/);
-    assert.doesNotMatch(gt, /%|[−+]\d{3}|Grade|Evidence/);
+    assert.match(gt, /Who wins\?\s*Moneyline[\s\S]*Broncos\s*\$10 wins \$4\.03\s*DEN −248[\s\S]*Steelers\s*\$10 wins \$20\.50\s*PIT \+205/);
+    assert.match(gt, /Win by 5\+\?\s*Spread[\s\S]*Broncos win by 5\+\s*\$10 wins \$8\.47\s*DEN −4\.5  −118[\s\S]*Steelers win or lose by 4 or less\s*\$10 wins \$9\.80\s*PIT \+4\.5  −102/);
+    assert.match(gt, /Total points: more or less than 37\.5\?\s*Total \(Over\/Under\)[\s\S]*More\s*\$10 wins \$9\.90\s*O 37\.5  −101[\s\S]*Less\s*\$10 wins \$8\.40\s*U 37\.5  −119/);
+    assert.doesNotMatch(gt, /\(spread\)|%|Grade|Evidence/);
     await game.locator(':scope > .more-btn').click();
     assert.match(await game.innerText(), /−248\s+71\.3%/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), 'no sideways scroll');
+    assert.ok(await game.evaluate((el) => [...el.querySelectorAll('.side-add')].every((b) => b.scrollWidth <= b.clientWidth)), 'side buttons do not overflow');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });

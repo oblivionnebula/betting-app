@@ -542,6 +542,11 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .slip-add.side-add.is-in { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
 .side-name { font-weight: 600; overflow-wrap: anywhere; }
 .side-win { font-size: 14px; color: inherit; }
+/* Sportsbook notation under the plain lines (Nebula, 2026-11-28): "DEN −4.5  −118". pre-wrap keeps the two spaces and still wraps. */
+.side-book { font-size: 12px; color: var(--text-secondary); white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 2px; }
+.slip-add.side-add.is-in .side-book { color: inherit; }
+.q-label .term.q-tag { margin-left: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.02em; vertical-align: 1px; }
+.book-legend { margin: 0; }
 .side-plus { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; border: 1px solid #33405A; font: 600 16px/1 var(--font-body); }
 .pick-matchup { margin: 0 0 2px; }
