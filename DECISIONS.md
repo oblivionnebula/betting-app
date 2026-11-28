@@ -53,3 +53,7 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 
 ## 2026-11-28 — Education roadmap
 - 2026-11-28 — Nebula uploaded '12 Improvements' blueprint; adopted as the education roadmap; first 6 tasks Ready. Spec: `docs/specs/improvements-12.md`; tasks E1–E6 on `BOARD.md`. AI tutor still needs Nebula's OK (T13); MMA/UFC is later.
+
+## 2026-11-28 (Nebula live) — Font and public prices
+- Headlines switch to **Anton** (bold, condensed, "street"); Inter stays for body text, JetBrains Mono for numbers. Plus Jakarta Sans removed.
+- **Public site includes prices** (Nebula's call, accepting the data-rights risk): build it with `node app/build.js --public --with-prices`.
