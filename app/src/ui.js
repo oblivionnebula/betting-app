@@ -106,6 +106,13 @@
     fill(oi); fill(si);
     document.querySelectorAll('#be-table tr[data-odds]').forEach(function (tr) { tr.classList.toggle('on', +tr.getAttribute('data-odds') === odds); });
   }
+  // Puts the odds slider on a given price (e.g. +150 from Learn's "Try the calculator"). Ignored if the slider has no such stop.
+  function setSliderOdds(odds) {
+    var oi = $('#sl-odds'), i = SLIDER_ODDS.indexOf(odds);
+    if (!oi || i < 0) return;
+    oi.value = i;
+    updateSliders();
+  }
   function initSliders() {
     var oi = $('#sl-odds');
     if (!oi) return;
@@ -324,6 +331,12 @@
     if (t.matches('.more-btn')) return BL.render.toggleMore(t, document);
     if (t.matches('.intro-toggle')) return toggleIntro(t);
     if (t.matches('.tab, .seg')) return selectTab(t.getAttribute('data-tab'));
+    if (t.matches('.brand-link')) return selectTab('learn');
+    if (t.matches('[data-go-tab]')) {
+      selectTab(t.getAttribute('data-go-tab'));
+      if (t.hasAttribute('data-odds')) setSliderOdds(Number(t.getAttribute('data-odds')));
+      return;
+    }
     if (t.matches('.expand')) {
       var open = t.getAttribute('aria-expanded') === 'true';
       t.setAttribute('aria-expanded', String(!open));

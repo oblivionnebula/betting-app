@@ -109,9 +109,32 @@
   // ---- HTML ----
   function total() { return content.LESSONS.length + content.COMING_SOON.length; }
 
+  // "Understand the odds": three cards and a calculator example above the lesson list (Nebula 2026-11-28 brand v1 mockup).
+  // Each card links to lesson 1 ([data-lesson-link]) or the Calculators tab ([data-go-tab], handled in ui.js).
+  var HERO_CARDS = [
+    { title: 'Read the odds', lines: ['Know what positive and negative odds mean.', 'See how odds show potential profit and risk.', 'Build confidence reading common odds formats.'],
+      link: '<button type="button" class="link-btn" data-lesson-link="american-odds">Lesson 1: Reading American odds</button>' },
+    { title: 'Find implied probability', lines: ['Turn American odds into a probability.', 'See the real chance of an outcome in percent form.', 'Use probability to compare prices.'],
+      link: '<button type="button" class="link-btn" data-go-tab="calculators">Open Calculators</button>' },
+    { title: 'Understand risk', lines: ['Know how much to risk on a practice bet.', 'See how risk and reward work together.', 'Make more consistent, long-term decisions.'],
+      link: '<button type="button" class="link-btn" data-go-tab="calculators">Open Calculators</button>' }
+  ];
+  function heroHtml() {
+    var h = '<div class="odds-hero"><h3 class="hero-title">Understand the odds</h3><p class="hero-sub">Learn how odds, probability, and risk work.</p><ul class="hero-cards">';
+    HERO_CARDS.forEach(function (c) {
+      h += '<li class="hero-card"><h4>' + esc(c.title) + '</h4><ul>' + c.lines.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' + c.link + '</li>';
+    });
+    h += '</ul><div class="calc-ex"><p class="eyebrow">Calculator example</p>' +
+      '<p class="calc-ex-row"><span class="calc-ex-odds">+150</span><span class="calc-ex-arrow" aria-hidden="true">→</span>' +
+      '<span class="visually-hidden">means</span><span class="calc-ex-pct"><b>40%</b> implied probability</span></p>' +
+      '<p class="calc-ex-text">At <span class="num">+150</span>, you\'d need to win <span class="num">40%</span> of the time to ' + render.term('break-even', 'break even') + '.</p>' +
+      '<button type="button" class="btn btn-primary" data-go-tab="calculators" data-odds="150">Try the calculator</button></div></div>';
+    return h;
+  }
+
   function listHtml(progress) {
     var done = content.LESSONS.filter(function (l) { return progress.get(l.id) && progress.get(l.id).done; }).length;
-    var h = '<div class="course-head"><h3 class="course-title">Betting 101</h3>' +
+    var h = heroHtml() + '<div class="course-head"><h3 class="course-title">Betting 101</h3>' +
       '<p class="small">Short lessons for total beginners, in order. Done so far: <span class="num">' + done + '</span> of <span class="num">' + content.LESSONS.length + '</span> (more coming soon).</p></div>';
     h += '<ol class="lesson-list">';
     content.LESSONS.forEach(function (l, i) {
@@ -204,9 +227,10 @@
       if (f) f.focus();
     }
     doc.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-lesson-open], [data-lesson-back], [data-choice], [data-quiz-next]');
+      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-choice], [data-quiz-next]');
       if (!t || !body.contains(t)) return;
       if (t.hasAttribute('data-lesson-open')) return open(t.getAttribute('data-lesson-open'));
+      if (t.hasAttribute('data-lesson-link')) return open(t.getAttribute('data-lesson-link')); // the "Read the odds" card
       if (t.hasAttribute('data-lesson-back')) return showList(s && s.id);
       if (!s) return;
       var l = lessonById(s.id);

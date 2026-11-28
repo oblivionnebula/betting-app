@@ -165,7 +165,7 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     // Simple view: plain pick, a confidence word and one reason. No grade, score or % until "Show me more".
     const plainText = await first.innerText();
     // One pick per card: the pick and its grade line are on the card, once, outside Show me more.
-    // The pick line shows in capitals (Anton headline, CSS only), so match either case.
+    // Match either case so a future headline style can't break this.
     assert.equal((plainText.match(/Our practice pick/gi) || []).length, 1);
     assert.match(plainText, /Our practice pick: \S/i);
     assert.doesNotMatch(plainText, /Our pick\b/);

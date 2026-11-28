@@ -24,9 +24,9 @@ function safeInline(s) { return s.replace(/</g, '\\u003c'); }
 
 // Bundled fonts (SIL Open Font License, see fonts/OFL.txt): inlined so the app needs no internet.
 const FONTS = [
-  ['Inter', 400, 'inter-latin-400-normal.woff2'], ['Inter', 500, 'inter-latin-500-normal.woff2'], ['Inter', 600, 'inter-latin-600-normal.woff2'],
-  ['JetBrains Mono', 500, 'jetbrains-mono-latin-500-normal.woff2'], ['JetBrains Mono', 600, 'jetbrains-mono-latin-600-normal.woff2'], ['JetBrains Mono', 700, 'jetbrains-mono-latin-700-normal.woff2'],
-  ['Anton', 400, 'anton-latin-400-normal.woff2'],
+  ['Inter', 400, 'inter-latin-400-normal.woff2'], ['Inter', 600, 'inter-latin-600-normal.woff2'],
+  ['Inter', 700, 'inter-latin-700-normal.woff2'], ['Inter', 800, 'inter-latin-800-normal.woff2'],
+  ['Barlow Condensed', 800, 'barlow-condensed-latin-800-normal.woff2'],
 ];
 function fontFaces() {
   return FONTS.map(([family, weight, file]) => "@font-face{font-family:'" + family + "';font-style:normal;font-weight:" + weight +
