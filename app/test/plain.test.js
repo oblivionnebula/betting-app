@@ -260,7 +260,8 @@ test('browser 390px: Props first card is a plain question with YES/NO rows; Show
     await page.click('.seg[data-tab="games"]');
     const game = page.locator('.game-card[data-game="2026_12_DEN_PIT"]');
     const gt = await game.innerText();
-    assert.match(gt, /Broncos @ Steelers · \w{3}, \w{3} \d{1,2} · \d{1,2}:\d{2} [AP]M P[SD]T/);
+    // The title shows in capitals (Anton headline, CSS only); the words underneath stay as written.
+    assert.match(await game.locator('.game-title').textContent(), /Broncos @ Steelers · \w{3}, \w{3} \d{1,2} · \d{1,2}:\d{2} [AP]M P[SD]T/);
     assert.match(gt, /Who wins\?\s*Moneyline[\s\S]*Broncos\s*\$100 wins \$40\.32\s*DEN −248[\s\S]*Steelers\s*\$100 wins \$205\s*PIT \+205/);
     assert.match(gt, /Win by 5\+\?\s*Spread[\s\S]*Broncos win by 5\+\s*\$100 wins \$84\.75\s*DEN −4\.5  −118[\s\S]*Steelers win or lose by 4 or less\s*\$100 wins \$98\.04\s*PIT \+4\.5  −102/);
     assert.match(gt, /Total points: more or less than 37\.5\?\s*Total \(Over\/Under\)[\s\S]*More\s*\$100 wins \$99\.01\s*O 37\.5  −101[\s\S]*Less\s*\$100 wins \$84\.03\s*U 37\.5  −119/);

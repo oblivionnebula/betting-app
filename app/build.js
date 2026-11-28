@@ -26,7 +26,7 @@ function safeInline(s) { return s.replace(/</g, '\\u003c'); }
 const FONTS = [
   ['Inter', 400, 'inter-latin-400-normal.woff2'], ['Inter', 500, 'inter-latin-500-normal.woff2'], ['Inter', 600, 'inter-latin-600-normal.woff2'],
   ['JetBrains Mono', 500, 'jetbrains-mono-latin-500-normal.woff2'], ['JetBrains Mono', 600, 'jetbrains-mono-latin-600-normal.woff2'], ['JetBrains Mono', 700, 'jetbrains-mono-latin-700-normal.woff2'],
-  ['Plus Jakarta Sans', 600, 'plus-jakarta-sans-latin-600-normal.woff2'], ['Plus Jakarta Sans', 700, 'plus-jakarta-sans-latin-700-normal.woff2'], ['Plus Jakarta Sans', 800, 'plus-jakarta-sans-latin-800-normal.woff2'],
+  ['Anton', 400, 'anton-latin-400-normal.woff2'],
 ];
 function fontFaces() {
   return FONTS.map(([family, weight, file]) => "@font-face{font-family:'" + family + "';font-style:normal;font-weight:" + weight +

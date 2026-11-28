@@ -503,19 +503,19 @@ test('Design v3: Glossary lists every word, search filters, tap opens the sheet 
   await context.close();
 });
 
-test('Design v3: fonts are bundled and used (headings Jakarta, body Inter, numbers JetBrains Mono)', { skip }, async () => {
+test('Design v3: fonts are bundled and used (headings Anton, body Inter, numbers JetBrains Mono)', { skip }, async () => {
   const { page, context } = await openPage({ stayHome: true });
   await page.evaluate(() => document.fonts.ready);
   const f = await page.evaluate(() => ({
     h: getComputedStyle(document.querySelector('.group-head h1')).fontFamily,
     body: getComputedStyle(document.body).fontFamily,
-    jakarta: document.fonts.check('700 20px "Plus Jakarta Sans"'),
+    anton: document.fonts.check('400 20px Anton'),
     inter: document.fonts.check('400 16px Inter'),
     mono: document.fonts.check('600 16px "JetBrains Mono"'),
     bg: getComputedStyle(document.body).backgroundColor,
   }));
-  assert.match(f.h, /Plus Jakarta Sans/); assert.match(f.body, /^Inter|"Inter"/);
-  assert.ok(f.jakarta && f.inter && f.mono, JSON.stringify(f));
+  assert.match(f.h, /Anton/); assert.match(f.body, /^Inter|"Inter"/);
+  assert.ok(f.anton && f.inter && f.mono, JSON.stringify(f));
   assert.equal(f.bg, 'rgb(10, 10, 10)');
   await context.close();
 });

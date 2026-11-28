@@ -197,7 +197,7 @@
     c.width = W * k; c.height = H * k;
     var x = c.getContext('2d');
     x.scale(k, k);
-    var HEAD = "'Plus Jakarta Sans', sans-serif", BODY = "'Inter', sans-serif", MONO = "'JetBrains Mono', monospace";
+    var HEAD = "'Anton', Impact, sans-serif", BODY = "'Inter', sans-serif", MONO = "'JetBrains Mono', monospace";
     x.fillStyle = '#0A0A0A'; x.fillRect(0, 0, W, H);
     x.fillStyle = '#161616'; x.strokeStyle = '#2A2A2A'; x.lineWidth = 1;
     x.beginPath();
@@ -206,12 +206,12 @@
     var L = 52, R = W - 52, y = 74;
     function text(s, px, font, color, align) { x.font = font; x.fillStyle = color; x.textAlign = align || 'left'; x.fillText(s, px, y); }
     function rule() { x.fillStyle = '#2A2A2A'; x.fillRect(L, y, R - L, 1); }
-    text(S.BRAND, L, '700 17px ' + HEAD, '#F2F2F2'); y += 44;
-    text('PRACTICE TICKET', L, '800 34px ' + HEAD, '#F2F2F2'); y += 34;
+    text(S.BRAND, L, '400 18px ' + HEAD, '#F2F2F2'); y += 44;
+    text('PRACTICE TICKET', L, '400 36px ' + HEAD, '#F2F2F2'); y += 34;
     text('No. ' + t.no, L, '600 16px ' + MONO, '#A3A3A3'); y += 26;
     text(S.whenText(t.createdAt), L, '400 16px ' + BODY, '#A3A3A3'); y += 24;
     rule(); y += 36;
-    text(S.typeText(t), L, '700 20px ' + HEAD, '#F2F2F2'); y += 18;
+    text(S.typeText(t), L, '400 21px ' + HEAD, '#F2F2F2'); y += 18;
     t.legs.forEach(function (l) {
       y += 32;
       var o = fmtOdds(l.odds), p = pct(BL.odds.breakEven(l.odds));
@@ -234,7 +234,7 @@
     // Watermark across the whole ticket.
     x.save();
     x.translate(W / 2, H / 2); x.rotate(-Math.atan2(H - 80, W - 80) * 0.75);
-    x.font = '800 46px ' + HEAD; x.fillStyle = 'rgba(244, 63, 94, 0.22)'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.font = '400 46px ' + HEAD; x.fillStyle = 'rgba(244, 63, 94, 0.22)'; x.textAlign = 'center'; x.textBaseline = 'middle';
     x.fillText(S.WATERMARK, 0, 0);
     x.restore();
   }
