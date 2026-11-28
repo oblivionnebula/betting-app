@@ -101,38 +101,53 @@
     box.appendChild(bulletList(doc, items, 'news-bullets'));
     return box;
   }
-  // v2: short bullets, no paragraphs (Nebula, 2026-11-27: news was too wordy for beginners).
+  // Team codes only (DEN · PIT), right on the card. What it means for each team is in Show me more.
+  function teamCodes(doc, s) {
+    var ul = el(doc, 'ul', 'news-tchips');
+    ul.setAttribute('aria-label', 'Teams it affects');
+    s.teams.forEach(function (t) { ul.appendChild(el(doc, 'li', 'news-tchip')).appendChild(el(doc, 'b', 'num', t.code)); });
+    return ul;
+  }
+  function teamEffects(doc, s) {
+    var withFx = s.teams.filter(function (t) { return t.effect; });
+    if (!withFx.length) return null;
+    var ul = el(doc, 'ul', 'news-effects');
+    withFx.forEach(function (t) {
+      var li = el(doc, 'li');
+      li.appendChild(el(doc, 'b', 'num', t.code));
+      li.appendChild(doc.createTextNode(' · '));
+      li.appendChild(el(doc, 'span', 'small', t.effect));
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  // Card = headline + one "So what?" line (+ team codes). Everything else under "Show me more" (Nebula, 2026-11-28).
   function storyCardV2(doc, s, now) {
     var card = el(doc, 'article', 'card news-card news-v2');
+    if (s.headline) card.appendChild(el(doc, 'h3', 'news-head', s.headline));
+    if (s.slip_impact.length) card.appendChild(el(doc, 'p', 'news-sowhat', 'So what? ' + s.slip_impact[0]));
+    if (s.teams.length) card.appendChild(teamCodes(doc, s));
+    var m = view.moreNodes(doc, view.moreId('n-' + s.id)), d = m.box;
     var top = el(doc, 'div', 'news-top');
     if (s.category) top.appendChild(el(doc, 'span', pillClass(s.category), CATEGORIES[s.category]));
     if (s.importance === 'big') top.appendChild(el(doc, 'span', 'news-big', 'BIG'));
-    if (top.childNodes.length) card.appendChild(top);
-    if (s.headline) card.appendChild(el(doc, 'h3', 'news-head', s.headline));
+    if (top.childNodes.length) d.appendChild(top);
     if (s.who) {
       var who = el(doc, 'p', 'news-wholine');
       who.appendChild(el(doc, 'span', 'muted', '\uD83D\uDC64 Who '));
       who.appendChild(doc.createTextNode(s.who));
-      card.appendChild(who);
+      d.appendChild(who);
     }
     if (s.what.length) {
-      card.appendChild(el(doc, 'p', 'news-label', 'What happened'));
-      card.appendChild(bulletList(doc, s.what, 'news-bullets'));
+      d.appendChild(el(doc, 'p', 'news-label', 'What happened'));
+      d.appendChild(bulletList(doc, s.what, 'news-bullets'));
     }
-    if (s.slip_impact.length) card.appendChild(slipBox(doc, s.slip_impact));
-    if (s.teams.length) {
-      var ul = el(doc, 'ul', 'news-tchips');
-      ul.setAttribute('aria-label', 'Teams it affects');
-      s.teams.forEach(function (t) {
-        var li = el(doc, 'li', 'news-tchip');
-        li.appendChild(el(doc, 'b', 'num', t.code));
-        if (t.effect) { li.appendChild(doc.createTextNode(' · ')); li.appendChild(el(doc, 'span', 'small', t.effect)); }
-        ul.appendChild(li);
-      });
-      card.appendChild(ul);
-    }
+    if (s.slip_impact.length) d.appendChild(slipBox(doc, s.slip_impact));
+    var fx = teamEffects(doc, s);
+    if (fx) d.appendChild(fx);
     var foot = footer(doc, s, now, '');
-    if (foot) card.appendChild(foot);
+    if (foot) d.appendChild(foot);
+    card.appendChild(m.button); card.appendChild(d);
     return card;
   }
   // Compact form for Our Picks: headline + what it means for your slip.
@@ -148,11 +163,13 @@
   function storyCard(doc, s, now) {
     if (isV2(s)) return storyCardV2(doc, s, now);
     var card = el(doc, 'article', 'card news-card');
-    if (s.category) card.appendChild(el(doc, 'span', pillClass(s.category), CATEGORIES[s.category]));
     if (s.headline) card.appendChild(el(doc, 'h3', 'news-head', s.headline));
-    if (s.summary) card.appendChild(el(doc, 'p', 'news-sum', s.summary));
+    if (s.teams.length) card.appendChild(teamCodes(doc, s));
+    var m = view.moreNodes(doc, view.moreId('n-' + s.id)), d = m.box;
+    if (s.category) d.appendChild(el(doc, 'span', pillClass(s.category), CATEGORIES[s.category]));
+    if (s.summary) d.appendChild(el(doc, 'p', 'news-sum', s.summary));
     if (s.teams.length) {
-      card.appendChild(el(doc, 'p', 'news-who small', 'Who it affects:'));
+      d.appendChild(el(doc, 'p', 'news-who small', 'Who it affects:'));
       var ul = el(doc, 'ul', 'news-teams');
       s.teams.forEach(function (t) {
         var li = el(doc, 'li');
@@ -160,7 +177,7 @@
         if (t.effect) li.appendChild(el(doc, 'span', '', t.effect));
         ul.appendChild(li);
       });
-      card.appendChild(ul);
+      d.appendChild(ul);
     }
     var bits = [], ago = live.agoText(s.published_at, now);
     var foot = el(doc, 'p', 'news-foot small muted');
@@ -171,7 +188,8 @@
       bits.push(a);
     } else if (s.source) bits.push(doc.createTextNode(s.source));
     bits.forEach(function (b, i) { if (i) foot.appendChild(doc.createTextNode(' · ')); foot.appendChild(b); });
-    if (bits.length) card.appendChild(foot);
+    if (bits.length) d.appendChild(foot);
+    card.appendChild(m.button); card.appendChild(d);
     return card;
   }
 

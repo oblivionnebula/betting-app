@@ -76,11 +76,17 @@ test('browser: fake database shows the LIVE strip, Live now row and hides the fa
     assert.match(text, /LIVE/);
     assert.match(text, /DEN 17 – 21 PIT/);
     assert.match(text, /2nd · 4:13/);
-    assert.match(text, /<b>Light rain<\/b> \(65%\)/); // shown as text, not HTML
-    assert.match(text, /Strong wind/);
-    assert.match(text, /Updated 25 min ago by Claude · Sample/);
     assert.match(text, /May be out of date/);
-    assert.equal(await strip.locator('a').count(), 0, 'non-https link is not linked');
+    // Weather and the source moved into the card's "Show me more" (simple view, 2026-11-28).
+    const card = page.locator('.game-card[data-game="2026_12_DEN_PIT"]');
+    assert.doesNotMatch(text, /Light rain|Updated 25 min ago/);
+    await card.locator(':scope > .more-btn').click();
+    const extra = card.locator('.more .live-extra');
+    const xt = await extra.innerText();
+    assert.match(xt, /<b>Light rain<\/b> \(65%\)/); // shown as text, not HTML
+    assert.match(xt, /Strong wind/);
+    assert.match(xt, /Updated 25 min ago by Claude · Sample/);
+    assert.equal(await extra.locator('a').count(), 0, 'non-https link is not linked');
     await page.waitForTimeout(300);
     assert.equal(await page.locator('.game-card[data-game="2026_12_DEN_PIT"] .weather').isVisible(), false);
     assert.equal(await page.locator('.game-card[data-game="2026_12_NO_CIN"] .live-strip').count(), 0);

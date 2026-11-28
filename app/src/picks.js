@@ -2,13 +2,14 @@
 // The picks are exactly the ones outlined on the Games cards (games.js lean/grade, game-line model v1). Nothing new is modeled here.
 // Practice only: "+ Add to slip" uses the same practice slip as the Games cards (slip-ui.js). News text goes on screen with textContent only (news.js).
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'), require('./render.js'), require('./slip.js'), require('./games.js'), require('./news.js'), require('./live.js'));
-  else { root.BL = root.BL || {}; root.BL.picks = factory(root.BL.odds, root.BL.render, root.BL.slip, root.BL.games, root.BL.news, root.BL.live); }
-})(this, function (odds, render, slip, games, news, live) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'), require('./render.js'), require('./slip.js'), require('./games.js'), require('./news.js'), require('./live.js'), require('./plain.js'));
+  else { root.BL = root.BL || {}; root.BL.picks = factory(root.BL.odds, root.BL.render, root.BL.slip, root.BL.games, root.BL.news, root.BL.live, root.BL.plain); }
+})(this, function (odds, render, slip, games, news, live, plain) {
   'use strict';
   var esc = render.esc, term = render.term;
   var MARKETS = [{ k: 'spread', slip: 'spread' }, { k: 'total', slip: 'total' }, { k: 'ml', slip: 'moneyline' }];
-  var MAX = 5, NEWS_PER_GAME = 3, GAME_MS = 270 * 60000; // a game counts as live for 4 h 30 after kickoff (same as weather)
+  var MAX = 5, NEWS_PER_GAME = 3, NEWS_LINES = 2, REASON_WORDS = 12, GAME_MS = 270 * 60000; // a game counts as live for 4 h 30 after kickoff (same as weather)
+  var HONEST = 'Practice picks. Not proven yet — learn with them, don\'t bet with them.';
   var RESULT = { won: 'Won', lost: 'Lost', push: 'Push' };
 
   // ---- Pure helpers (unit tested) ----
@@ -60,6 +61,23 @@
     if (p.market === 'spread') return name + ' ' + games.signed(p.side === 'HOME' ? -g.spread : g.spread);
     return (p.side === 'OVER' ? 'Over ' : 'Under ') + g.total + ' total points';
   }
+  function lineOf(p) { var g = p.g; return p.side === 'HOME' ? -g.spread : g.spread; }
+  // Plain words for the big line: "Steelers win", "Broncos win by 5+", "More than 37.5 total points".
+  function plainPick(p) {
+    var g = p.g, name = nickname(p.side === 'HOME' ? g.homeName : g.awayName);
+    if (p.market === 'ml') return name + ' win';
+    if (p.market === 'spread') return plain.spreadSide(name, lineOf(p));
+    return (p.side === 'OVER' ? 'More than ' : 'Fewer than ') + g.total + ' total points';
+  }
+  // One short reason (12 words max) from the model's own numbers. The full why is in Show me more.
+  function pickReason(p) {
+    var g = p.g, L = g.leans || {}, name = nickname(p.side === 'HOME' ? g.homeName : g.awayName), t;
+    if (p.market === 'total' && typeof L.projTotal === 'number') t = 'We expect about ' + Math.round(L.projTotal) + ' points, ' + (p.side === 'OVER' ? 'more' : 'fewer') + ' than the ' + g.total + ' line.';
+    else if (p.market === 'ml') t = 'We think the ' + name + ' win more often than the price says.';
+    else if (p.market === 'spread') t = lineOf(p) < 0 ? 'We think the ' + name + ' win by more than expected.' : 'We think this game is closer than the line says.';
+    else t = '';
+    return plain.shortText(t, REASON_WORDS);
+  }
   function leg(p) { return slip.lineLeg(p.g, p.slipMarket, p.side); }
   // The market's view from the price: the implied % (= break-even %). Never called a chance to win.
   function marketText(o) {
@@ -96,25 +114,31 @@
   function cardHtml(p, data, now, ff) {
     var g = p.g, final = ff(g.id), over = isOver(g, now, ff), l = leg(p), store = typeof window !== 'undefined' && window.BL ? window.BL.slipStore : null;
     var h = '<article class="card pick-card" data-pick-game="' + esc(g.id) + '">';
-    h += '<p class="small pick-when">' + esc(whenText(g.kickoff)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') + '</p>';
-    h += '<h3 class="pick-game">' + esc(g.awayName) + ' <span class="muted">@</span> ' + esc(g.homeName) + '</h3>';
-    h += '<p class="pick-line"><span class="pick-badge">Our pick</span><b>' + esc(pickText(p)) + '</b></p>';
-    h += '<p class="small pick-grade">' + term('evidence-score', 'Grade ' + p.grade + ' · Evidence score ' + p.score + '/100') + '</p>';
+    h += '<p class="small pick-matchup">' + esc(nickname(g.awayName)) + ' @ ' + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') + '</p>';
+    h += '<p class="pick-big">Our pick: <b>' + esc(plainPick(p)) + '</b></p>';
+    h += '<p class="pick-conf">Our confidence: <b>' + esc(plain.confidenceWord(p.grade)) + '</b></p>';
+    var why = pickReason(p);
+    if (why) h += '<p class="pick-reason">' + esc(why) + '</p>';
     if (final) {
       var r = resultOf(p, final);
       h += '<p class="pick-result"><span class="chip st-' + r + '">' + RESULT[r] + '</span> <span class="num">Final: ' + esc(g.away) + ' ' + final.away + ', ' + esc(g.home) + ' ' + final.home + '</span></p>';
-    } else if (over) {
-      h += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
-    } else if (l) {
-      h += render.learnBox('<p>' + esc(marketText(l.odds)) + '</p>', 'What the market thinks');
     }
-    var tested = testedText(p.market, data.backtests);
-    if (tested) h += '<p class="tested">' + esc(tested) + ' Not proven yet, so practice only.</p>';
     if (!final && !over && l) {
       h += '<button type="button" class="slip-add pick-add' + (store && store.has(l.key) ? ' is-in' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + p.slipMarket +
         '" data-slip-side="' + p.side + '" aria-label="Add to slip: ' + esc(l.label) + '">+ Add to slip</button>';
     }
-    h += '<div class="pick-news"><p class="news-label">News for this game</p><div class="pick-news-list" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div></div>';
+    h += '<div class="pick-news-lines" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div>';
+    // Everything the card showed before, behind "Show me more".
+    var d = '<p class="small pick-when">' + esc(whenText(g.kickoff)) + '</p>';
+    d += '<h3 class="pick-game">' + esc(g.awayName) + ' <span class="muted">@</span> ' + esc(g.homeName) + '</h3>';
+    d += '<p class="pick-line"><span class="pick-badge">Our pick</span><b>' + esc(pickText(p)) + '</b></p>';
+    d += '<p class="small pick-grade">' + term('evidence-score', 'Grade ' + p.grade + ' · Evidence score ' + p.score + '/100') + '</p>';
+    if (!final && over) d += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
+    else if (!final && l) d += render.learnBox('<p>' + esc(marketText(l.odds)) + '</p>', 'What the market thinks');
+    var tested = testedText(p.market, data.backtests);
+    if (tested) d += '<p class="tested">' + esc(tested) + ' Not proven yet, so practice only.</p>';
+    d += '<div class="pick-news"><p class="news-label">News for this game</p><div class="pick-news-list" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div></div>';
+    h += render.moreHtml(render.moreId('pk-' + g.id + '-' + p.market), d);
     return h + '</article>';
   }
 
@@ -127,14 +151,25 @@
       if (!mine.length) { var p = doc.createElement('p'); p.className = 'small muted pick-nonews'; p.textContent = 'No big news for these teams.'; box.appendChild(p); return; }
       mine.forEach(function (s) { box.appendChild(news.compactCard(doc, s, now)); });
     });
+    // On the card itself: one line per story, headline only, 2 at most.
+    doc.querySelectorAll('.pick-news-lines').forEach(function (box) {
+      box.textContent = '';
+      news.forGame(list, box.getAttribute('data-away'), box.getAttribute('data-home')).slice(0, NEWS_LINES).forEach(function (s) {
+        if (!s.headline) return;
+        var p = doc.createElement('p'); p.className = 'pick-news-line';
+        var b = doc.createElement('b'); b.textContent = 'News: ';
+        p.appendChild(b); p.appendChild(doc.createTextNode(s.headline));
+        box.appendChild(p);
+      });
+    });
   }
 
   function render_(doc, data, now) {
     var body = doc.getElementById('picks-body');
     if (!body) return [];
     var ff = finalFor(data), picks = topPicks(data.upcoming || [], now, ff);
-    var h = render.learnBox('<p>These are practice picks from our model. It\'s not proven yet. Use them to learn, not to bet.</p>' +
-      '<p>Best ' + term('evidence-score', 'Evidence score') + ' first. Each pick shows how that kind of pick did in testing.</p>', 'Learning moment', 'picks-honest');
+    var h = '<p class="learn learn-line picks-honest" role="note">\uD83E\uDDE0 ' + esc(HONEST) + '</p>';
+    h += render.moreHtml(render.moreId('picks-head'), '<p class="small">Best ' + term('evidence-score', 'Evidence score') + ' first. Each pick shows how that kind of pick did in testing.</p>');
     if (!picks.length) h += '<p class="muted">No picks this week yet.</p>';
     picks.forEach(function (p) { h += cardHtml(p, data, now, ff); });
     body.innerHTML = h; // our own data, escaped; news goes in below with textContent only
@@ -157,5 +192,5 @@
   }
 
   return { start: start, topPicks: topPicks, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, nickname: nickname,
-    marketText: marketText, resultOf: resultOf, testedText: testedText, MAX: MAX };
+    marketText: marketText, plainPick: plainPick, pickReason: pickReason, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
 });

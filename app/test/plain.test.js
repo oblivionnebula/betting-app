@@ -1,0 +1,150 @@
+// Simple view (Nebula, 2026-11-28): "$10 wins $X", chance words, confidence words, plain prop questions,
+// and "Show me more" on every card. Run: node --test
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('path');
+const { pathToFileURL } = require('url');
+const P = require('../src/plain.js');
+const games = require('../src/games.js');
+const picks = require('../src/picks.js');
+
+let playwright = null;
+try { playwright = require('playwright'); } catch (e) { playwright = null; }
+const skip = playwright ? false : 'playwright not available';
+const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+
+test('winOn10: profit on a $10 bet, 2 decimals, ".00" dropped', () => {
+  assert.equal(P.winOn10(-115), '$8.70');
+  assert.equal(P.winOn10(425), '$42.50');
+  assert.equal(P.winOn10(-120), '$8.33');
+  assert.equal(P.winOn10(-111), '$9.01');
+  assert.equal(P.winOn10(205), '$20.50');
+  assert.equal(P.winOn10(100), '$10');
+  assert.equal(P.winOn10(-200), '$5');
+  assert.equal(P.winOn10(15000), '$1,500');
+  [null, undefined, 0, 50, -99, 'x', 110.5].forEach((o) => assert.equal(P.winOn10(o), null, String(o)));
+});
+
+test('chanceWord boundaries', () => {
+  const cases = [[0.95, 'Very likely'], [0.70, 'Very likely'], [0.6999, 'Likely'], [0.55, 'Likely'], [0.5499, 'Coin flip'], [0.5, 'Coin flip'],
+    [0.45, 'Coin flip'], [0.4499, 'Less likely'], [0.30, 'Less likely'], [0.2999, 'Long shot'], [0.15, 'Long shot'], [0.1499, 'Big long shot'], [0.01, 'Big long shot']];
+  cases.forEach(([p, w]) => assert.equal(P.chanceWord(p), w, String(p)));
+  assert.equal(P.chanceWord(NaN), '');
+  assert.equal(P.chanceOfOdds(-115), 'Coin flip'); // 53.5%
+  assert.equal(P.chanceOfOdds(425), 'Long shot'); // 19.0%
+  assert.equal(P.chanceOfOdds(-248), 'Very likely'); // 71.3%
+  assert.equal(P.chanceOfOdds(null), '');
+});
+
+test('confidenceWord: never "High" (the model is unproven)', () => {
+  assert.equal(P.confidenceWord('A'), 'Medium');
+  assert.equal(P.confidenceWord('B'), 'Medium');
+  assert.equal(P.confidenceWord('C'), 'Low');
+  assert.equal(P.confidenceWord('D'), 'Very low');
+  assert.equal(P.confidenceWord('F'), 'Very low');
+  assert.equal(P.confidenceWord('PASS'), 'No pick');
+  assert.equal(P.confidenceWord(undefined), 'No pick');
+  ['A', 'B', 'C', 'D', 'F', 'PASS'].forEach((g) => assert.doesNotMatch(P.confidenceWord(g), /High/));
+});
+
+test('prop question for each stat type, line rounded down', () => {
+  assert.equal(P.propQuestion('player_reception_yds', 'Jaylen Waddle', 42.5), 'Will Jaylen Waddle catch for more than 42 yards?');
+  assert.equal(P.propQuestion('player_anytime_td', 'DK Metcalf', null), 'Will DK Metcalf score a touchdown?');
+  assert.equal(P.propQuestion('player_receptions', 'Courtland Sutton', 2.5), 'Will Courtland Sutton catch more than 2 passes?');
+  assert.equal(P.propQuestion('player_receptions', 'A', 1.5), 'Will A catch more than 1 pass?');
+  assert.equal(P.propQuestion('player_receptions', 'A', 0.5), 'Will A catch at least 1 pass?');
+  assert.equal(P.propQuestion('player_pass_yds', 'Bo Nix', 203.5), 'Will Bo Nix throw for more than 203 yards?');
+  assert.equal(P.propQuestion('player_rush_yds', 'Jonah Coleman', 74.5), 'Will Jonah Coleman run for more than 74 yards?');
+  assert.equal(P.propQuestion('player_rush_yds', 'A', 74), 'Will A run for more than 74 yards?', 'whole lines stay as they are');
+  assert.equal(P.propQuestion('player_pass_tds', 'A', 1.5), null, 'unknown type');
+  assert.equal(P.propQuestion('player_pass_yds', 'A', null), null, 'no line');
+});
+
+test('spread and total in words; short reason; bad-weather line', () => {
+  assert.equal(P.spreadSide('Broncos', -4.5), 'Broncos win by 5+');
+  assert.equal(P.spreadSide('Steelers', 4.5), 'Steelers win or lose by 4 or less');
+  assert.equal(P.spreadSide('Rams', -3), 'Rams win by 4+');
+  assert.equal(P.spreadSide('Bears', 3), 'Bears win or lose by 2 or less');
+  assert.equal(P.spreadSide('Jets', 0.5), 'Jets win');
+  assert.equal(P.spreadSide('Jets', 0), 'Jets win');
+  assert.equal(P.winBy(-4.5), 5);
+  assert.equal(P.shortText('one two three', 12), 'one two three');
+  assert.equal(P.shortText('a b c d e f g h i j k l m n', 12), 'a b c d e f g h i j k l…');
+  assert.equal(P.badWeatherLine({ rain: true, wind: true }), '\u{1F327}️ Rain + wind — usually fewer points');
+  assert.equal(P.badWeatherLine({ wind: true }), 'Strong wind — usually fewer points');
+  assert.equal(P.badWeatherLine({ cold: true }), 'Freezing cold — usually fewer points');
+  assert.equal(P.badWeatherLine({}), '');
+  assert.deepEqual(games.weatherFlags({ temp: 40, wind: 16, gust: 20, rainChance: 70 }), { rain: true, wind: true, cold: false });
+});
+
+test('Our Picks: plain pick text and a reason of 12 words or fewer', () => {
+  const g = { awayName: 'Denver Broncos', homeName: 'Pittsburgh Steelers', spread: -4.5, total: 37.5, leans: { projTotal: 44 } };
+  assert.equal(picks.plainPick({ g, market: 'ml', side: 'HOME' }), 'Steelers win');
+  assert.equal(picks.plainPick({ g, market: 'spread', side: 'AWAY' }), 'Broncos win by 5+');
+  assert.equal(picks.plainPick({ g, market: 'spread', side: 'HOME' }), 'Steelers win or lose by 4 or less');
+  assert.equal(picks.plainPick({ g, market: 'total', side: 'OVER' }), 'More than 37.5 total points');
+  assert.equal(picks.pickReason({ g, market: 'total', side: 'OVER' }), 'We expect about 44 points, more than the 37.5 line.');
+  ['ml', 'spread', 'total'].forEach((m) => ['HOME', 'AWAY', 'OVER'].forEach((side) => {
+    assert.ok(picks.pickReason({ g, market: m, side }).split(/\s+/).length <= 12);
+  }));
+});
+
+// ---- Browser, 390px ----
+test('browser 390px: Props first card is a plain question with YES/NO rows; Show me more reveals the price and %', { skip }, async () => {
+  const browser = await playwright.chromium.launch();
+  try {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await context.route('**/*', (r) => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));
+    await context.addInitScript(() => { localStorage.setItem('bl-age-ok', 'yes'); });
+    const page = await context.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto(FILE_URL);
+    await page.click('.seg[data-tab="props"]');
+    const card = page.locator('#real-props article.card').first();
+    const text = await card.innerText();
+    assert.match(text, /^Will Bo Nix throw for more than 203 yards\?/);
+    assert.match(text, /YES →\s*bet \$10, win \$8\.70\s*Coin flip/);
+    assert.match(text, /NO →\s*bet \$10, win \$8\.70\s*Coin flip/);
+    assert.match(text, /Bet YES or NO on one player's number\./);
+    assert.match(text, /Show me more ▾/);
+    assert.doesNotMatch(text, /−1|%|Grade|BetMGM|captured/i);
+    const btn = card.locator('.more-btn');
+    assert.equal(await btn.getAttribute('aria-expanded'), 'false');
+    assert.ok((await btn.boundingBox()).height >= 44);
+    // The anytime TD card has only a YES row; only the first card has the 🧠 line.
+    const td = page.locator('#real-props article.card', { hasText: 'DK Metcalf' });
+    assert.match(await td.innerText(), /^Will DK Metcalf score a touchdown\?/);
+    assert.equal(await td.locator('.yn-row').count(), 1);
+    assert.equal(await page.locator('#real-props .learn-line').count(), 1);
+
+    await btn.click();
+    assert.equal(await btn.getAttribute('aria-expanded'), 'true');
+    assert.match(await btn.innerText(), /Show less/);
+    const open = await card.innerText();
+    assert.match(open, /−115/);
+    assert.match(open, /53\.5%/);
+    assert.match(open, /The price:/);
+    // Remembered for the visit: switching tabs and back keeps it open.
+    await page.click('.seg[data-tab="games"]');
+    await page.click('.seg[data-tab="props"]');
+    assert.equal(await card.locator('.more-btn').getAttribute('aria-expanded'), 'true');
+    await btn.click();
+    assert.equal(await card.locator('.more').isHidden(), true);
+
+    // Games: plain rows, no odds or % until Show me more.
+    await page.click('.seg[data-tab="games"]');
+    const game = page.locator('.game-card[data-game="2026_12_DEN_PIT"]');
+    const gt = await game.innerText();
+    assert.match(gt, /Broncos @ Steelers · \w{3} \d{1,2}:\d{2}[ap]m/);
+    assert.match(gt, /Who wins\?[\s\S]*Broncos\s*\$10 wins \$4\.03[\s\S]*Steelers\s*\$10 wins \$20\.50/);
+    assert.match(gt, /Win by 5\+\? \(spread\)[\s\S]*Broncos win by 5\+[\s\S]*Steelers win or lose by 4 or less/);
+    assert.match(gt, /Total points: more or less than 37\.5\?[\s\S]*More[\s\S]*Less/);
+    assert.doesNotMatch(gt, /%|[−+]\d{3}|Grade|Evidence/);
+    await game.locator(':scope > .more-btn').click();
+    assert.match(await game.innerText(), /−248\s+71\.3%/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), 'no sideways scroll');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});

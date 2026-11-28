@@ -3,12 +3,12 @@
 // Every sentence is generated from the card's own data. Pure functions (no DOM), so tests can check the words.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory(require('./odds.js'), require('./render.js'));
+    module.exports = factory(require('./odds.js'), require('./render.js'), require('./plain.js'));
   } else {
     root.BL = root.BL || {};
-    root.BL.propsReal = factory(root.BL.odds, root.BL.render);
+    root.BL.propsReal = factory(root.BL.odds, root.BL.render, root.BL.plain);
   }
-})(this, function (odds, render) {
+})(this, function (odds, render, plain) {
   'use strict';
   var esc = render.esc, term = render.term;
 
@@ -84,14 +84,22 @@
     return '<span class="side-price">' + term('over-under', word) + ' ' + render.priceHtml(o, odds.breakEven(o)) + '</span>';
   }
 
-  function cardHtml(p, i, rp) {
-    var t = TYPES[p.market], s = sentences(p, i === 0), g = p.graded, id = 'rp-' + i;
+  // Collapsed card: "YES → bet $10, win $8.33" + a chance word. Odds and % stay in Show me more.
+  function sideRow(word, o) {
+    var win = plain.winOn10(o);
+    if (!win) return '';
+    return '<p class="yn-row"><span class="yn-side">' + word + ' \u2192</span> <span>bet $10, win <b class="num">' + esc(win) + '</b></span>' +
+      '<span class="chance">' + esc(plain.chanceOfOdds(o)) + '</span></p>';
+  }
+
+  // Everything the card showed before (price, %, grade, why/watch-out, the 🧠 breakdown), now behind "Show me more".
+  function detailHtml(p, i, rp) {
+    var t = TYPES[p.market], s = sentences(p, i === 0), g = p.graded;
     var chip = g
       ? '<span class="chip chip-look">' + term('evidence-score', 'Grade ' + g.grade + (g.score !== null && g.score !== undefined ? ' · ' + g.score + '/100' : ''), 'on-chip') + '</span>'
       : '<span class="chip chip-wait">Learning example — not graded</span>';
-    var h = '<article class="card prop-real" id="' + id + '" aria-labelledby="' + id + '-name">';
-    h += '<div class="card-top"><span class="small">' + esc(rp.game) + ' · ' + esc(rp.day) + '</span>' + chip + '</div>';
-    h += '<h2 class="player" id="' + id + '-name">' + esc(p.player) + '</h2>';
+    var h = '<div class="card-top"><span class="small">' + esc(rp.game) + ' · ' + esc(rp.day) + '</span>' + chip + '</div>';
+    h += '<p class="player">' + esc(p.player) + '</p>';
     h += '<p class="market">' + term(t.term, t.label) + (t.yesNo ? '' : ' · ' + term('line', String(p.line), 'num big')) + '</p>';
     h += '<div class="price">' + (t.yesNo ? sidePrice('Yes', p.over) : sidePrice('Over', p.over) + sidePrice('Under', p.under)) +
       ' <span class="book">' + term('sportsbook', p.book) + '</span></div>';
@@ -101,18 +109,29 @@
       if (g.watch && g.watch.length) h += '<ul class="watch">' + g.watch.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>';
       if (g.tested) h += '<p class="small">' + esc(g.tested) + '</p>';
     }
-    return h + breakdownHtml(s) + '</article>';
+    return h + breakdownHtml(s);
   }
+
+  function cardHtml(p, i, rp) {
+    var t = TYPES[p.market], id = 'rp-' + i;
+    var h = '<article class="card prop-real" id="' + id + '" aria-labelledby="' + id + '-name">';
+    h += '<h2 class="plain-q" id="' + id + '-name">' + esc(plain.propQuestion(p.market, p.player, p.line)) + '</h2>';
+    var rows = sideRow('YES', p.over) + (t.yesNo ? '' : sideRow('NO', p.under));
+    h += rows || '<p class="small muted">No price for this one yet.</p>';
+    if (i === 0) h += '<p class="learn learn-line" role="note">\uD83E\uDDE0 ' + esc(FIRST_TIP) + '</p>';
+    return h + render.moreHtml(render.moreId(id), detailHtml(p, i, rp)) + '</article>';
+  }
+  var FIRST_TIP = 'Bet YES or NO on one player\'s number.';
 
   // rp = window.BL_DATA.realProps
   function renderRealProps(rp) {
     var shown = rp.props.filter(function (p) { return TYPES[p.market]; });
-    var h = '<p class="real-head">Real props from ' + esc(rp.game) + ' (' + esc(rp.day) + ') · BetMGM prices captured <span class="num">' +
-      esc(render.formatWhen(rp.captured, 'America/New_York')) + '</span></p>';
-    h += '<p class="small">Prices are a snapshot from before kickoff and may have changed since. Real players, real prices, no bets.</p>';
-    h += whatIsHtml();
+    var h = '<p class="real-head">Real players from ' + esc(rp.game) + ' (' + esc(rp.day) + '). Practice only.</p>';
+    var more = '<p class="small">BetMGM prices captured <span class="num">' + esc(render.formatWhen(rp.captured, 'America/New_York')) + '</span>. ' +
+      'Prices are a snapshot from before kickoff and may have changed since. Real players, real prices, no bets.</p>' + whatIsHtml();
+    h += render.moreHtml(render.moreId('rp-head'), more);
     return h + shown.map(function (p, i) { return cardHtml(p, i, rp); }).join('');
   }
 
-  return { TYPES: TYPES, RULE: RULE, WHAT_IS: WHAT_IS, priceSentence: priceSentence, sentences: sentences, renderRealProps: renderRealProps };
+  return { TYPES: TYPES, RULE: RULE, FIRST_TIP: FIRST_TIP, WHAT_IS: WHAT_IS, priceSentence: priceSentence, sentences: sentences, renderRealProps: renderRealProps };
 });

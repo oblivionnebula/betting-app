@@ -298,6 +298,7 @@
       return;
     }
     if (t.matches('[data-open-calc]')) { sheet.history.push({ type: 'calc' }); renderSheet(); return; }
+    if (t.matches('.more-btn')) return BL.render.toggleMore(t, document);
     if (t.matches('.tab, .seg')) return selectTab(t.getAttribute('data-tab'));
     if (t.matches('.expand')) {
       var open = t.getAttribute('aria-expanded') === 'true';

@@ -8,6 +8,7 @@ const os = require('os');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const parlay = require('../src/parlay.js');
+const plain = require('../src/plain.js');
 
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
@@ -47,8 +48,8 @@ test('slip: add 2 lines from a game card -> slip -> parlay odds -> ticket with w
   const adds = await card(page).locator('.slip-add').evaluateAll((bs) => bs.map((b) => {
     const r = b.getBoundingClientRect(); return { label: b.getAttribute('aria-label'), w: r.width, h: r.height };
   }));
-  assert.deepEqual(adds.map((a) => a.label), ['Add DEN −4.5 to slip', 'Add PIT +4.5 to slip', 'Add Over 37.5 to slip', 'Add Under 37.5 to slip',
-    'Add DEN ML to slip', 'Add PIT ML to slip']);
+  assert.deepEqual(adds.map((a) => a.label), ['Add DEN ML to slip', 'Add PIT ML to slip', 'Add DEN −4.5 to slip', 'Add PIT +4.5 to slip',
+    'Add Over 37.5 to slip', 'Add Under 37.5 to slip']);
   assert.ok(adds.every((a) => a.w >= 44 && a.h >= 44), JSON.stringify(adds));
 
   await card(page).getByLabel('Add PIT +4.5 to slip').click();
@@ -71,6 +72,13 @@ test('slip: add 2 lines from a game card -> slip -> parlay odds -> ticket with w
   assert.equal(await sheet.locator('.slip-legs .leg').count(), 2);
   await page.click('.mode-btn[data-mode="parlay"]');
   const expected = parlay.calculateParlay([{ odds: -102 }, { odds: -101 }], '10');
+  // Simple view: "Bet $10 → could win $X" + a chance word; combined odds and % only after "Show me more".
+  const plainOut = await page.innerText('#slip-out');
+  assert.ok(plainOut.includes('Bet $10 → could win ' + plain.money(expected.profit)), plainOut);
+  assert.ok(plainOut.includes('Chance: ' + plain.chanceWord(expected.breakEven)), plainOut);
+  assert.doesNotMatch(plainOut, /%|Combined odds/);
+  assert.doesNotMatch(await sheet.locator('.slip-legs').innerText(), /%|[−+]\d{3}/);
+  await page.click('#slip-out .more-btn');
   const out = await page.innerText('#slip-out');
   assert.ok(out.includes(parlay.formatAmerican(expected.american)), out);
   assert.ok(out.includes((expected.breakEven * 100).toFixed(2) + '%'), out);

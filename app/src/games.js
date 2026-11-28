@@ -1,9 +1,9 @@
 // Games tab: real games with spread, total and moneyline (consensus lines from free nflverse data),
 // each price with its break-even %, plus automatic live weather from Open-Meteo for outdoor stadiums.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'), require('./slip'));
-  else { root.BL = root.BL || {}; root.BL.games = factory(root.BL.odds, root.BL.render, root.BL.slip); }
-})(this, function (odds, render, slip) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'), require('./slip'), require('./plain'));
+  else { root.BL = root.BL || {}; root.BL.games = factory(root.BL.odds, root.BL.render, root.BL.slip, root.BL.plain); }
+})(this, function (odds, render, slip, plain) {
   'use strict';
   var esc = render.esc, term = render.term;
   var WEATHER_HOST = 'https://api.open-meteo.com/v1/forecast';
@@ -13,12 +13,14 @@
     return term(o < 0 ? 'minus-odds' : 'plus-odds', odds.formatOdds(o), 'num odds') + ' ' +
       term('break-even', odds.formatPct(odds.breakEven(o)), 'num be');
   }
-  // "+" next to a line: adds it to the practice slip (slip-ui.js). Only lines with a valid price get one.
-  function addBtn(g, market, side) {
-    var leg = slip ? slip.lineLeg(g, market, side) : null;
-    if (!leg) return '';
-    return '<button type="button" class="slip-add" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
-      ' aria-label="Add ' + esc(leg.label) + ' to slip">+</button>';
+  // One side of a plain row: "Steelers · $10 wins $4.88 +". Tapping it adds that line to the practice slip (slip-ui.js).
+  // Only lines with a valid price get a button.
+  function sideBtn(g, market, side, text, o, isPick) {
+    var leg = slip ? slip.lineLeg(g, market, side) : null, win = plain.winOn10(o);
+    var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$10 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>');
+    if (!leg || !win) return '<span class="side-add is-off">' + inner + '</span>';
+    return '<button type="button" class="slip-add side-add' + (isPick ? ' is-pick' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
+      ' aria-label="Add ' + esc(leg.label) + ' to slip">' + inner + '<span class="side-plus" aria-hidden="true">+</span></button>';
   }
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? odds.formatOdds(n).replace(/\d.*$/, '') + Math.abs(n) : 'PK'; }
 
@@ -53,8 +55,8 @@
   function spreadRows(g) {
     if (g.spread === null || g.spread === undefined) return '<p class="small muted">Spread not posted yet.</p>';
     var homeLine = -g.spread, awayLine = g.spread, l = lean(g, 'spread');
-    var h = row(l && l.side === 'AWAY', esc(g.awayName) + ' <span class="num">' + signed(awayLine) + '</span>', price(g.awaySpreadOdds) + addBtn(g, 'spread', 'AWAY')) +
-      row(l && l.side === 'HOME', esc(g.homeName) + ' <span class="num">' + signed(homeLine) + '</span>', price(g.homeSpreadOdds) + addBtn(g, 'spread', 'HOME'));
+    var h = row(l && l.side === 'AWAY', esc(g.awayName) + ' <span class="num">' + signed(awayLine) + '</span>', price(g.awaySpreadOdds)) +
+      row(l && l.side === 'HOME', esc(g.homeName) + ' <span class="num">' + signed(homeLine) + '</span>', price(g.homeSpreadOdds));
     if (!g.leans) return h;
     var pm = g.leans.projMargin, ours = (pm >= 0 ? g.homeName : g.awayName) + ' by ' + pts(pm), line = (g.spread >= 0 ? g.homeName : g.awayName) + ' by ' + pts(g.spread);
     var text = l
@@ -65,8 +67,8 @@
   function totalRows(g) {
     if (g.total === null || g.total === undefined) return '<p class="small muted">Total not posted yet.</p>';
     var l = lean(g, 'total');
-    var h = row(l && l.side === 'OVER', 'Over <span class="num">' + g.total + '</span>', price(g.overOdds) + addBtn(g, 'total', 'OVER')) +
-      row(l && l.side === 'UNDER', 'Under <span class="num">' + g.total + '</span>', price(g.underOdds) + addBtn(g, 'total', 'UNDER'));
+    var h = row(l && l.side === 'OVER', 'Over <span class="num">' + g.total + '</span>', price(g.overOdds)) +
+      row(l && l.side === 'UNDER', 'Under <span class="num">' + g.total + '</span>', price(g.underOdds));
     if (!g.leans || g.leans.projTotal === null || g.leans.projTotal === undefined) return h;
     var pt = g.leans.projTotal;
     var text = l
@@ -78,8 +80,8 @@
     if (!g.awayML || !g.homeML) return '<p class="small muted">Moneyline not posted yet.</p>';
     var fav = g.awayML < g.homeML ? 'away' : 'home', l = lean(g, 'ml');
     function tag(side) { return side === fav ? ' <span class="small">(' + term('favorite', 'favorite') + ')</span>' : ' <span class="small">(' + term('underdog', 'underdog') + ')</span>'; }
-    var h = row(l && l.side === 'AWAY', esc(g.awayName) + tag('away'), price(g.awayML) + addBtn(g, 'moneyline', 'AWAY')) +
-      row(l && l.side === 'HOME', esc(g.homeName) + tag('home'), price(g.homeML) + addBtn(g, 'moneyline', 'HOME'));
+    var h = row(l && l.side === 'AWAY', esc(g.awayName) + tag('away'), price(g.awayML)) +
+      row(l && l.side === 'HOME', esc(g.homeName) + tag('home'), price(g.homeML));
     if (!g.leans || g.leans.modelHomeWin === null || g.leans.modelHomeWin === undefined) return h;
     var mh = g.leans.modelHomeWin, fh = g.leans.marketHomeWin;
     var text;
@@ -109,27 +111,59 @@
   }
   function isIndoors(g) { return g.roof === 'dome' || g.roof === 'closed'; }
 
+  function nick(name) { var w = String(name || '').trim().split(/\s+/); return w[w.length - 1] || ''; }
+  // "Sun 1:00pm" in this device's time zone.
+  function shortWhen(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var day = d.toLocaleDateString('en-US', { weekday: 'short' });
+    return day + ' ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\s?([AP])M$/i, function (m, x) { return x.toLowerCase() + 'm'; });
+  }
+  function isPickSide(g, market, side) { var l = lean(g, market); return !!(l && l.side === side); }
+  // The three plain questions. Odds, %, grades and the why live in Show me more.
+  function plainRows(g) {
+    var a = nick(g.awayName), hn = nick(g.homeName), h = '';
+    function q(label, left, right) { return '<div class="plain-row"><p class="q-label">' + label + '</p><div class="q-sides">' + left + right + '</div></div>'; }
+    if (g.awayML && g.homeML) h += q('Who wins?', sideBtn(g, 'moneyline', 'AWAY', a, g.awayML, isPickSide(g, 'ml', 'AWAY')), sideBtn(g, 'moneyline', 'HOME', hn, g.homeML, isPickSide(g, 'ml', 'HOME')));
+    if (g.spread !== null && g.spread !== undefined) {
+      h += q(g.spread === 0 ? 'Who wins? (' + term('spread', 'spread') + ')' : 'Win by ' + plain.winBy(g.spread) + '+? (' + term('spread', 'spread') + ')',
+        sideBtn(g, 'spread', 'AWAY', plain.spreadSide(a, g.spread), g.awaySpreadOdds, isPickSide(g, 'spread', 'AWAY')),
+        sideBtn(g, 'spread', 'HOME', plain.spreadSide(hn, -g.spread), g.homeSpreadOdds, isPickSide(g, 'spread', 'HOME')));
+    }
+    if (g.total !== null && g.total !== undefined) {
+      h += q(term('total', 'Total points') + ': more or less than <span class="num">' + esc(g.total) + '</span>?',
+        sideBtn(g, 'total', 'OVER', 'More', g.overOdds, isPickSide(g, 'total', 'OVER')), sideBtn(g, 'total', 'UNDER', 'Less', g.underOdds, isPickSide(g, 'total', 'UNDER')));
+    }
+    return h;
+  }
+
   function gameCard(g) {
     var h = '<article class="card game-card" data-game="' + esc(g.id) + '">';
-    h += '<div class="card-top"><span class="small">' + esc(whenText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
-    h += '<h2 class="game-title">' + esc(g.awayName) + ' <span class="muted">@</span> ' + esc(g.homeName) + '</h2>';
-    if (g.awayQB || g.homeQB) h += '<p class="small">Starting ' + term('qb', 'QBs') + ': ' + esc(g.awayQB || '?') + ' · ' + esc(g.homeQB || '?') + '</p>';
+    h += '<h2 class="game-title">' + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(shortWhen(g.kickoff)) + '</span></h2>';
     if (g.final) {
       h += '<p class="final num">Final: ' + esc(g.awayName) + ' ' + g.final.away + ', ' + esc(g.homeName) + ' ' + g.final.home + '</p>';
     }
-    h += picksStrip(g);
-    h += '<div class="weather" data-weather="' + esc(g.id) + '">' + (isIndoors(g) ? '<span class="small">Indoors (' + esc(g.stadium || 'dome') + '), so weather doesn\'t matter.</span>' : '<span class="small muted">Loading the stadium forecast…</span>') + '</div>';
-    h += '<h3 class="eyebrow">' + term('spread', 'Spread') + '</h3>' + spreadRows(g);
-    h += '<h3 class="eyebrow">' + term('total', 'Total (over/under)') + '</h3>' + totalRows(g);
-    h += '<h3 class="eyebrow">' + term('moneyline', 'Moneyline') + '</h3>' + mlRows(g);
+    h += '<p class="wx-short" data-wx-short="' + esc(g.id) + '" hidden></p>';
+    h += plainRows(g);
+    // Everything the card showed before, unchanged, behind "Show me more".
+    var d = '<div class="card-top"><span class="small">' + esc(whenText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
+    d += '<p class="small">' + esc(g.awayName) + ' @ ' + esc(g.homeName) + '</p>';
+    if (g.awayQB || g.homeQB) d += '<p class="small">Starting ' + term('qb', 'QBs') + ': ' + esc(g.awayQB || '?') + ' · ' + esc(g.homeQB || '?') + '</p>';
+    d += picksStrip(g);
+    d += '<div class="weather" data-weather="' + esc(g.id) + '">' + (isIndoors(g) ? '<span class="small">Indoors (' + esc(g.stadium || 'dome') + '), so weather doesn\'t matter.</span>' : '<span class="small muted">Loading the stadium forecast…</span>') + '</div>';
+    d += '<h3 class="eyebrow">' + term('spread', 'Spread') + '</h3>' + spreadRows(g);
+    d += '<h3 class="eyebrow">' + term('total', 'Total (over/under)') + '</h3>' + totalRows(g);
+    d += '<h3 class="eyebrow">' + term('moneyline', 'Moneyline') + '</h3>' + mlRows(g);
+    h += render.moreHtml(render.moreId('g-' + g.id), d);
     h += '</article>';
     return h;
   }
 
   function renderGames(data) {
     (data.backtests || []).forEach(function (b) { Object.keys(TESTED).forEach(function (k) { if (b.name === TESTED[k]) testedRecords[k] = b; }); });
-    var h = '<div class="honest"><p><b>Our picks are outlined in blue</b>, with the why under each one. They come from our first game model, which has <b>not</b> beaten the sportsbooks in testing yet. Use them to practice and learn, not to bet real money.</p></div>';
-    h += render.learnBox('<p>' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. Blue % = how often that side must win to ' + term('break-even', 'break even') + '.</p>', 'What this means');
+    var h = '<p class="intro">Tap a side to practice. Blue = our pick.</p>';
+    h += render.moreHtml(render.moreId('games-head'), '<div class="honest"><p><b>Our picks are outlined in blue</b>, with the why under each one. They come from our first game model, which has <b>not</b> beaten the sportsbooks in testing yet. Use them to practice and learn, not to bet real money.</p></div>' +
+      render.learnBox('<p>' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. Blue % = how often that side must win to ' + term('break-even', 'break even') + '.</p>', 'What this means'));
     var day = '';
     data.upcoming.forEach(function (g) {
       var d = new Date(g.kickoff).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
@@ -155,6 +189,8 @@
     if (w.temp <= 32) warn.push('Freezing cold usually means lower scoring.');
     return { text: bits.join(', '), warn: warn };
   }
+  // Same limits as the warnings above.
+  function weatherFlags(w) { return { rain: w.rainChance >= 50, wind: Math.round(w.wind) >= 15 || Math.round(w.gust || 0) >= 25, cold: w.temp <= 32 }; }
   function weatherHtml(w, fetchedAt, roof, playing) {
     var d = describeWeather(w);
     var h = '<span class="small">' + term('weather', playing ? 'Forecast now' : 'Kickoff forecast') + ': <strong>' + esc(d.text) + '</strong>' + (roof === 'unknown' ? ' (retractable roof: may be closed)' : '') + '</span>';
@@ -192,6 +228,8 @@
         var playing = isPlaying(g, Date.now());
         var w = pickHour(json, playing ? new Date().toISOString() : g.kickoff);
         if (w) { latest[g.id] = w; try { doc.dispatchEvent(new Event('bl-weather')); } catch (e) { /* older browser */ } }
+        var short = doc.querySelector('[data-wx-short="' + g.id + '"]'), line = w ? plain.badWeatherLine(weatherFlags(w)) : '';
+        if (short) { short.textContent = line; short.hidden = !line; }
         el.innerHTML = w ? weatherHtml(w, new Date(), g.roof, playing) : '<span class="small muted">Forecast not available yet. It will refresh automatically.</span>';
       }).catch(function () { el.innerHTML = '<span class="small muted wx-fail">Live forecast couldn\'t load here (no internet, or a preview that blocks it). It loads by itself when the app is opened in a regular browser, and keeps retrying every 30 minutes.</span>'; });
     });
@@ -204,5 +242,5 @@
   }
 
   // lean/grade/TESTED are shared with Our Picks (picks.js) so both screens mark the same picks the same way.
-  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
+  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, shortWhen: shortWhen, plainRows: plainRows, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });

@@ -182,6 +182,8 @@
     if (top.childNodes.length) box.appendChild(top);
     var p = periodText(d);
     if (p) box.appendChild(el(doc, 'p', d.feed ? 'live-period live-big num' : 'live-period small num', p));
+    // Weather and sources are details: they go in the card's "Show me more" (render below).
+    var extra = el(doc, 'div', 'live-extra');
     var w = d.weather, ws = weatherSentence(w);
     if (ws) {
       var wl = el(doc, 'p', 'live-wx small');
@@ -189,7 +191,7 @@
       wl.appendChild(el(doc, 'strong', '', ws));
       var notes = badWeatherNotes(w, g.indoors);
       if (notes.length) wl.appendChild(el(doc, 'span', 'miss', ' ' + notes.join(' ')));
-      box.appendChild(wl);
+      extra.appendChild(wl);
     }
     var foot = el(doc, 'p', 'live-foot small muted');
     if (d.feed) foot.appendChild(doc.createTextNode('Live · updates every ' + (opts.fast ? '30s' : '10 min') + ' · source ESPN'));
@@ -203,10 +205,10 @@
       var wsrc = sourceLink(doc, str(w.source), safeUrl(w.source_url));
       if (wsrc) { foot.appendChild(doc.createTextNode(' · Weather: ')); foot.appendChild(wsrc); }
     }
-    box.appendChild(foot);
+    extra.appendChild(foot);
     if (opts.error) box.appendChild(el(doc, 'p', 'live-retry small muted', 'Couldn\'t refresh — retrying'));
     if (isStale(d, now)) box.appendChild(el(doc, 'p', 'live-stale warn', 'May be out of date'));
-    return { box: box, hasWeather: !!ws };
+    return { box: box, extra: extra, hasWeather: !!ws };
   }
 
   function render(doc, games, docs, now, opts) {
@@ -214,13 +216,16 @@
     games.forEach(function (g) {
       var card = doc.querySelector('.game-card[data-game="' + g.id + '"]');
       if (!card) return;
-      var old = card.querySelector(':scope > .live-strip');
+      var old = card.querySelector(':scope > .live-strip'), oldX = card.querySelector('.live-extra');
       if (old) old.remove();
+      if (oldX) oldX.remove();
       var d = clean(docs[g.id]);
       card.classList.remove('live-wx', 'live-fc');
       if (!d) return;
       var s = buildStrip(doc, d, g, now, opts);
       card.insertBefore(s.box, card.firstChild);
+      var more = card.querySelector(':scope > .more');
+      if (more) more.insertBefore(s.extra, more.firstChild); else s.box.appendChild(s.extra);
       if (s.hasWeather) card.classList.add(d.weather.forecast ? 'live-fc' : 'live-wx'); // live-fc: the forecast moved into the strip
       if (d.status === 'live' || d.status === 'half') playing.push({ g: g, d: d, card: card });
     });

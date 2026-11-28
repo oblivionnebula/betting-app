@@ -103,7 +103,12 @@ test('browser: fake database fills News; no HTML injection; game-card link filte
     assert.equal(heads.length, 2);
     assert.match(heads[0], /<img src=x onerror=/, 'shown as text, sorted by rank');
     assert.equal(await page.locator('#news-body img').count(), 0);
-    const first = await page.locator('.news-card').first().innerText();
+    // Simple view: headline (+ team codes) on the card; the rest behind "Show me more".
+    const card1 = page.locator('.news-card').first();
+    assert.doesNotMatch(await card1.innerText(), /Who it affects:|Published|Sample Wire/);
+    await card1.locator('.more-btn').click();
+    assert.equal(await card1.locator('.more-btn').getAttribute('aria-expanded'), 'true');
+    const first = await card1.innerText();
     assert.match(first, /QB/);
     assert.match(first, /Who it affects:/);
     assert.match(first, /PIT\s*Backup Mason Rudolph starts at QB\./);

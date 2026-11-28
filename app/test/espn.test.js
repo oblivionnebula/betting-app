@@ -183,7 +183,11 @@ test('browser (public site): ESPN score with quarter and time left, news.json, P
     assert.match(text, /LIVE/);
     assert.match(text, /DEN 17 – 21 PIT/);
     assert.equal(await strip.locator('.live-big').innerText(), 'Q3 · 8:42 left');
-    assert.match(text, /Live · updates every (30s|10 min) · source ESPN/);
+    // Weather and the source sit in the card's "Show me more" (simple view, 2026-11-28).
+    const card = page.locator('.game-card[data-game="2026_12_DEN_PIT"]');
+    assert.doesNotMatch(text, /source ESPN/);
+    await card.locator(':scope > .more-btn').click();
+    assert.match(await card.locator('.more .live-extra').innerText(), /Live · updates every (30s|10 min) · source ESPN/);
     assert.match(await page.locator('.game-card[data-game="2026_12_NO_CIN"] .live-strip').innerText(), /HALF[\s\S]*Halftime/);
     assert.match(await page.locator('.game-card[data-game="2026_12_NYJ_MIA"] .live-strip').innerText(), /End of Q3/);
     assert.ok(await page.locator('#live-now .live-now-item').count() >= 2);

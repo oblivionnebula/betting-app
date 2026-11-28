@@ -48,6 +48,34 @@
     return '<div class="learn' + (cls ? ' ' + cls : '') + '" role="note"><p class="learn-label">\uD83E\uDDE0 ' + esc(label || 'Learning moment') + '</p>' + bodyHtml + '</div>';
   }
 
+  // "Show me more ▾" (Nebula, 2026-11-28): the card shows the plain version; every detail sits behind this tap.
+  // Which ones are open is remembered for this visit only, so redraws (news, live scores) don't close them.
+  var MORE = 'Show me more ▾', LESS = 'Show less ▴', opened = {};
+  function moreId(s) { return 'more-' + String(s).replace(/[^A-Za-z0-9_-]/g, '-'); }
+  function isOpen(id) { return opened[id] === true; }
+  function setOpen(id, open) { opened[id] = !!open; }
+  function moreHtml(id, bodyHtml) {
+    var open = isOpen(id);
+    return '<button type="button" class="more-btn" aria-expanded="' + open + '" aria-controls="' + esc(id) + '">' + (open ? LESS : MORE) + '</button>' +
+      '<div class="more" id="' + esc(id) + '"' + (open ? '' : ' hidden') + '>' + bodyHtml + '</div>';
+  }
+  // Same thing built with DOM nodes (news.js puts untrusted text in with textContent only). Returns { button, box }.
+  function moreNodes(doc, id) {
+    var open = isOpen(id), b = doc.createElement('button'), box = doc.createElement('div');
+    b.type = 'button'; b.className = 'more-btn'; b.setAttribute('aria-expanded', String(open)); b.setAttribute('aria-controls', id);
+    b.textContent = open ? LESS : MORE;
+    box.className = 'more'; box.id = id; box.hidden = !open;
+    return { button: b, box: box };
+  }
+  // Called by ui.js when a "Show me more" button is tapped.
+  function toggleMore(btn, doc) {
+    var id = btn.getAttribute('aria-controls'), open = btn.getAttribute('aria-expanded') !== 'true', box = doc.getElementById(id);
+    setOpen(id, open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? LESS : MORE;
+    if (box) box.hidden = !open;
+  }
+
   // Data-status bar shown at the top of every screen.
   // opts.builtInDemo: the bundled demo (frozen clock). Pasted data always uses the device clock.
   function renderStatus(snapshot, opts) {
@@ -223,6 +251,7 @@
 
   return {
     esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen, learnBox: learnBox, priceHtml: priceHtml,
+    moreId: moreId, moreHtml: moreHtml, moreNodes: moreNodes, toggleMore: toggleMore, isOpen: isOpen, setOpen: setOpen, MORE: MORE, LESS: LESS,
     renderStatus: renderStatus, renderCard: renderCard, renderCards: renderCards, renderDetail: renderDetail,
     renderHelpEntry: renderHelpEntry, renderWordsList: renderWordsList
   };

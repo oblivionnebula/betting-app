@@ -126,10 +126,18 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     assert.ok(await page.locator('#screen-picks').isVisible(), 'Learn opens on Our Picks');
     assert.equal(await page.locator('.seg[data-tab="picks"]').getAttribute('aria-current'), 'page');
     const body = page.locator('#picks-body');
-    assert.match(await body.locator('.learn').first().innerText(), /These are practice picks from our model\. It's not proven yet\. Use them to learn, not to bet\./);
+    assert.equal((await body.locator('.learn').first().innerText()).trim(), '\u{1F9E0} Practice picks. Not proven yet — learn with them, don\'t bet with them.');
     const n = await page.locator('.pick-card').count();
     assert.ok(n >= 1 && n <= 5, 'shows 1–5 picks: ' + n);
     const first = page.locator('.pick-card').first();
+    // Simple view: plain pick, a confidence word and one reason. No grade, score or % until "Show me more".
+    const plainText = await first.innerText();
+    assert.match(plainText, /Our pick: \S/);
+    assert.match(plainText, /Our confidence: (Medium|Low|Very low|No pick)\b/);
+    assert.doesNotMatch(plainText, /High|Grade|Evidence score|%|[−+]\d{3}/);
+    assert.equal(await first.locator('.pick-reason').count(), 1);
+    assert.ok((await first.locator('.pick-reason').innerText()).split(/\s+/).length <= 12);
+    await first.locator('.more-btn').click();
     const text = await first.innerText();
     assert.match(text, /OUR PICK/i);
     assert.match(text, /Grade [BC] · Evidence score \d+\/100/);
@@ -140,6 +148,8 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     // News arrives: the first pick shows the v2 story in compact form; the ZZ story shows on no pick.
     await first.locator('.news-compact').waitFor();
     assert.match(await first.locator('.news-compact').innerText(), /Big QB news <img[\s\S]*This team may score less\./);
+    assert.equal((await first.locator('.pick-news-line').innerText()).trim(), 'News: Big QB news <img src=x onerror="window.__xss=1">');
+    assert.ok(await first.locator('.pick-news-lines .pick-news-line').count() <= 2);
     assert.equal(await body.locator('img').count(), 0);
     assert.doesNotMatch(await body.innerText(), /Old-style story/);
     if (n > 1) assert.ok(await body.locator('.pick-nonews, .news-compact').count() >= n);
@@ -158,6 +168,12 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     await page.click('.seg[data-tab="news"]');
     const v2 = page.locator('.news-card.news-v2');
     assert.equal(await v2.count(), 1);
+    // Collapsed: headline + one "So what?" line (+ team codes) only.
+    const collapsed = await v2.innerText();
+    assert.match(collapsed, /Big QB news/);
+    assert.match(collapsed, /So what\? This team may score less\./);
+    assert.doesNotMatch(collapsed, /Who|What happened|Unders get more interesting|Sample Wire|BIG/);
+    await v2.locator('.more-btn').click();
     const v2text = await v2.innerText();
     assert.match(v2text, /BIG/);
     assert.match(v2text, /Who\s*Their starting QB/);

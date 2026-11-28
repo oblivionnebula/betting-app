@@ -96,7 +96,8 @@ test('real props come from the snapshot (BetMGM) and grades only where the grade
     else assert.ok(!(p.market === 'player_reception_yds' && g && g.grade !== 'PASS'), p.player + ' should carry its grade');
   });
   const html = P.renderRealProps(rp);
-  assert.match(html, /Real props from Broncos @ Steelers \(Fri Nov 27\) · BetMGM prices captured <span class="num">Fri, Nov 27, 3:05\sAM EST<\/span>/);
+  assert.match(html, /Real players from Broncos @ Steelers \(Fri Nov 27\)\. Practice only\./);
+  assert.match(html, /BetMGM prices captured <span class="num">Fri, Nov 27, 3:05\sAM EST<\/span>/);
   assert.equal((html.match(/Learning example — not graded/g) || []).length, rp.props.filter((p) => !p.graded).length);
 });
 
@@ -135,15 +136,18 @@ test('browser: Props opens on real players, every card has a 🧠 learning box; 
   await page.click('.seg[data-tab="props"]');
   const text = await page.locator('#screen-props').innerText();
   assert.doesNotMatch(text, /Example WR|Jordan Vale/);
-  ['Bo Nix', 'Jonah Coleman', 'DK Metcalf', 'Real props from Broncos @ Steelers', 'What\'s a prop?'].forEach((t) => assert.ok(text.includes(t), t));
+  ['Bo Nix', 'Jonah Coleman', 'DK Metcalf', 'Real players from Broncos @ Steelers'].forEach((t) => assert.ok(text.includes(t), t));
   const cards = page.locator('#real-props article.card');
   assert.equal(await cards.count(), DATA.realProps.props.length);
   for (let i = 0; i < await cards.count(); i++) {
-    const box = cards.nth(i).locator('.learn');
+    await cards.nth(i).locator('.more-btn').click(); // the 🧠 breakdown sits in "Show me more"
+    const box = cards.nth(i).locator('.prop-learn');
     assert.equal(await box.count(), 1);
     assert.ok((await box.innerText()).includes(BRAIN), 'card ' + i);
     assert.match(await box.innerText(), /In plain English:.*\n?.*The price:/s);
   }
+  await page.locator('#real-props > .more-btn').click();
+  assert.match(await page.locator('#real-props').innerText(), /What's a prop\?/);
   assert.equal((await page.locator('#real-props .learn', { hasText: 'Why .5?' }).count()), 1);
   assert.equal(await page.locator('#first-tip.learn').count(), 1);
   assert.ok((await page.locator('#first-tip').innerText()).includes(BRAIN));

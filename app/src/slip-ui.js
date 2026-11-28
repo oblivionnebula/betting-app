@@ -69,9 +69,27 @@
   // ---- Slip sheet ----
   function mode() { return store.legs.length < 2 ? 'singles' : store.mode; }
 
+  // Plain view first ("Bet $10 → could win $X" + a chance word); combined odds, % and the math sit in "Show me more".
   function slipOutHtml() {
     var m = mode(), r = S.slipResult(store.legs, m, store.stake);
     if (!r.ok) return '<p class="import-msg error">' + esc(r.error) + '</p>';
+    var top = m === 'parlay'
+      ? '<p class="slip-plain">Bet <b class="num">' + esc(BL.plain.money(r.stake)) + '</b> \u2192 could win <b class="num">' + esc(BL.plain.money(r.profit)) + '</b></p>' +
+        '<p class="slip-chance">Chance: <b>' + esc(BL.plain.chanceWord(r.breakEven)) + '</b> (all ' + store.legs.length + ' must win)</p>'
+      : '<p class="slip-plain">Bet <b class="num">' + esc(BL.plain.money(r.stake)) + '</b> on each \u2192 could win <b class="num">' + esc(BL.plain.money(r.profit)) + '</b> if all win</p>';
+    var legOdds = '<p class="small">Each leg\'s price:</p><ul class="plain small slip-leg-odds">' + store.legs.map(function (l) {
+      return '<li>' + esc(l.label) + ': ' + oddsWithPct(l.odds) + '</li>';
+    }).join('') + '</ul>';
+    var warn = '';
+    if (m === 'parlay' && r.sameGame.length) {
+      warn = '<div class="warn-box" role="note"><p><b>' + term('correlation', 'Same-game legs') + '</b>: ' +
+        r.sameGame.map(function (g) { return esc(g.game) + ' (' + g.count + ' legs)'; }).join(', ') + '</p>' +
+        '<p>' + esc(BL.parlayView.CORRELATION_WARNING) + '</p></div>';
+    }
+    return top + warn + BL.render.moreHtml(BL.render.moreId('slip-details'), slipDetailHtml(m, r) + legOdds);
+  }
+
+  function slipDetailHtml(m, r) {
     var h = '';
     if (m === 'parlay') {
       h += '<dl class="calc-results slip-results">' +
@@ -81,11 +99,6 @@
         '<div><dt>Profit</dt><dd class="num">' + money(r.profit) + '</dd></div></dl>';
       h += '<p>All ' + store.legs.length + ' legs must win. Risk <span class="num">' + money(r.stake) + '</span> (pretend) to get back <span class="num">' +
         money(r.total) + '</span>. It needs to hit more than <span class="num">' + pct(r.breakEven, 2) + '</span> of the time to break even.</p>';
-      if (r.sameGame.length) {
-        h += '<div class="warn-box" role="note"><p><b>' + term('correlation', 'Same-game legs') + '</b>: ' +
-          r.sameGame.map(function (g) { return esc(g.game) + ' (' + g.count + ' legs)'; }).join(', ') + '</p>' +
-          '<p>' + esc(BL.parlayView.CORRELATION_WARNING) + '</p></div>';
-      }
       return h;
     }
     h += '<ul class="slip-singles">' + store.legs.map(function (l, i) {
@@ -105,7 +118,7 @@
     if (!n) return h + '<p class="empty">Your slip is empty. Tap + next to any line on Learn → Games.</p>';
     h += '<ol class="legs slip-legs">' + legs.map(function (l) {
       return '<li class="leg"><p class="leg-title">' + esc(l.label) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
-        '<div class="slip-leg-row"><p class="price">' + oddsWithPct(l.odds) + '</p>' +
+        '<div class="slip-leg-row"><p class="price">$10 wins <b class="num">' + esc(BL.plain.winOn10(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
         '<button type="button" class="btn btn-ghost slip-remove" data-leg="' + esc(l.id) + '" aria-label="Remove ' + esc(l.label) + '">Remove</button></div></li>';
     }).join('') + '</ol>';
     h += '<div class="seg-row" role="group" aria-label="Bet type">' +

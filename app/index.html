@@ -524,6 +524,45 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .prop-real .chip { white-space: normal; }
 .side-price { display: inline-flex; align-items: baseline; gap: 6px; }
 .real-head { font-weight: 600; margin: 8px 0 2px; }
+
+/* Simple view (Nebula, 2026-11-28): one plain question per card, "$10 wins $X", words not %, details behind "Show me more". */
+.more-btn { display: flex; align-items: center; min-height: 44px; padding: 0 2px; margin: 6px 0 0; background: none; border: 0;
+  color: var(--accent-link); font: 600 15px var(--font-body); cursor: pointer; }
+.more-btn:hover { text-decoration: underline; }
+.more { border-top: 1px solid var(--border-subtle); margin-top: 4px; padding-top: 12px; }
+.intro { color: var(--text-secondary); font-size: 15px; margin: 8px 0 0; }
+.learn.learn-line { padding: 10px 14px; margin: 10px 0 0; font-size: 15px; color: var(--learn-text); }
+.plain-q { font: 700 21px/1.3 var(--font-heading); letter-spacing: -0.02em; margin: 0 0 10px; }
+.yn-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 17px; margin: 0 0 6px; }
+.yn-side { font-weight: 700; min-width: 58px; }
+.yn-row b { font-size: 18px; }
+.chance { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+  color: var(--text-secondary); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.game-when { color: var(--text-secondary); font-weight: 600; font-size: 16px; }
+.wx-short { margin: 0 0 6px; color: var(--status-loss); font-size: 15px; }
+.plain-row { margin: 10px 0 0; }
+.q-label { font-weight: 600; font-size: 16px; margin: 0 0 6px; }
+.q-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.slip-add.side-add, .side-add { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2px;
+  width: auto; height: auto; min-height: 56px; flex: none; border-radius: var(--radius-sm); padding: 8px 36px 8px 10px; text-align: left;
+  border: 1px solid var(--border-subtle); background: var(--bg-elevated); color: var(--text-primary); font: 500 14px/1.3 var(--font-body); }
+.side-add.is-off { color: var(--text-secondary); }
+.slip-add.side-add.is-pick { border: 1.5px solid var(--accent-primary); background: var(--accent-primary-soft); }
+.slip-add.side-add.is-in { background: var(--accent-primary); border-color: var(--accent-primary); color: #fff; }
+.side-name { font-weight: 600; overflow-wrap: anywhere; }
+.side-win { font-size: 14px; color: inherit; }
+.side-plus { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; border: 1px solid #33405A; font: 600 16px/1 var(--font-body); }
+.pick-matchup { margin: 0 0 2px; }
+.pick-big { font: 700 21px/1.3 var(--font-heading); letter-spacing: -0.02em; margin: 0 0 6px; }
+.pick-conf, .pick-reason { font-size: 16px; margin: 0 0 4px; }
+.pick-reason { color: var(--text-secondary); }
+.pick-news-line { font-size: 15px; margin: 6px 0 0; }
+.news-sowhat { font-size: 16px; margin: 4px 0 0; }
+.news-effects { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 4px; font-size: 14px; }
+.slip-plain { font-size: 18px; margin: 4px 0; }
+.slip-chance { font-size: 16px; }
+.slip-leg-odds { margin: 4px 0 0; padding-left: 18px; }
 </style>
 </head>
 <body>
@@ -547,12 +586,12 @@ body.sheet-open .slip-dock { visibility: hidden; }
 </header>
 
 <main id="main">
-  <div class="group-head" data-group="learn"><h1>Learn</h1><p class="lede">Real games and props, with every word explained.</p>
+  <div class="group-head" data-group="learn"><h1>Learn</h1><p class="lede">Real games, in plain words.</p>
     <div class="seg-row" role="group" aria-label="Learn"><button type="button" class="seg" data-tab="picks" hidden>Our Picks</button><button type="button" class="seg" data-tab="games">Games</button><button type="button" class="seg" data-tab="props">Props</button><button type="button" class="seg" data-tab="news" hidden>News</button></div></div>
-  <div class="group-head" data-group="calculators" hidden><h1>Calculators</h1><p class="lede">See what a price needs to win and what it pays. Practice only.</p></div>
-  <div class="group-head" data-group="glossary" hidden><h1>Glossary</h1><p class="lede">Every betting word in plain English. Tap one for the full story.</p></div>
-  <div class="group-head" data-group="lab" hidden><h1>Lab</h1><p class="lede">Just for you: every backtest, by season, and how close we are to the goal.</p></div>
-  <div class="group-head" data-group="progress" hidden><h1>Progress</h1><p class="lede">Our honest track record: every pick and every test, wins and losses.</p>
+  <div class="group-head" data-group="calculators" hidden><h1>Calculators</h1><p class="lede">What a bet costs and pays. Practice only.</p></div>
+  <div class="group-head" data-group="glossary" hidden><h1>Glossary</h1><p class="lede">Every betting word, in plain English.</p></div>
+  <div class="group-head" data-group="lab" hidden><h1>Lab</h1><p class="lede">Every backtest, by season.</p></div>
+  <div class="group-head" data-group="progress" hidden><h1>Progress</h1><p class="lede">Our honest record: wins and losses.</p>
     <div class="seg-row" role="group" aria-label="Progress"><button type="button" class="seg" data-tab="results">Results</button><button type="button" class="seg" data-tab="backtest">Backtest</button><button type="button" class="seg" data-tab="tickets">Tickets</button></div></div>
   <div id="status" class="status-wrap"></div>
 
@@ -561,7 +600,7 @@ body.sheet-open .slip-dock { visibility: hidden; }
 
     <div id="first-tip" class="learn" role="note" hidden>
       <p class="learn-label">🧠 Learning moment</p>
-      <p>New to betting? Hover over or tap any underlined word to see what it means, or tap the ? in the corner to ask anything.</p>
+      <p>New here? Tap any underlined word to learn it.</p>
       <button type="button" id="tip-ok" class="btn btn-secondary">Got it</button>
     </div>
 
@@ -777,6 +816,85 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     formatPct: formatPct,
     formatMoney: formatMoney
   };
+});
+
+// ---- plain.js ----
+// Plain words for people brand new to sports (Nebula, 2026-11-28): "$10 wins $X" instead of odds,
+// words instead of percentages, one plain question per prop. Pure functions, unit tested.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'));
+  else { root.BL = root.BL || {}; root.BL.plain = factory(root.BL.odds); }
+})(this, function (odds) {
+  'use strict';
+
+  // $8.70, $42.50, $10, $1,250.50 (2 decimals, ".00" dropped).
+  function money(n) {
+    var parts = (Math.round(n * 100) / 100).toFixed(2).split('.');
+    return '$' + parts[0].replace(/\B(?=(\d{3})+$)/g, ',') + (parts[1] === '00' ? '' : '.' + parts[1]);
+  }
+  // Profit on a $10 bet: −115 → "$8.70", +425 → "$42.50". Null for a missing or invalid price.
+  function winOn10(o) {
+    if (!odds.isValidAmericanOdds(o)) return null;
+    return money(odds.profit(o, 10));
+  }
+
+  // From an implied / break-even probability (0..1). Never a promise, just the price in words.
+  function chanceWord(p) {
+    if (typeof p !== 'number' || !isFinite(p)) return '';
+    if (p >= 0.70) return 'Very likely';
+    if (p >= 0.55) return 'Likely';
+    if (p >= 0.45) return 'Coin flip';
+    if (p >= 0.30) return 'Less likely';
+    if (p >= 0.15) return 'Long shot';
+    return 'Big long shot';
+  }
+  function chanceOfOdds(o) { return odds.isValidAmericanOdds(o) ? chanceWord(odds.breakEven(o)) : ''; }
+
+  // Never "High": the model is unproven.
+  var CONFIDENCE = { A: 'Medium', B: 'Medium', C: 'Low', D: 'Very low', F: 'Very low', PASS: 'No pick' };
+  function confidenceWord(grade) { return CONFIDENCE[String(grade || '').toUpperCase()] || 'No pick'; }
+
+  // One plain question per prop. The line is rounded DOWN (42.5 → "more than 42"), which reads the same for a .5 line.
+  function propQuestion(market, player, line) {
+    var n = Math.floor(Number(line));
+    if (market === 'player_anytime_td') return 'Will ' + player + ' score a touchdown?';
+    if (line === null || line === undefined || !isFinite(n)) return null;
+    if (market === 'player_reception_yds') return 'Will ' + player + ' catch for more than ' + n + ' yards?';
+    if (market === 'player_receptions') return n < 1 ? 'Will ' + player + ' catch at least 1 pass?' : 'Will ' + player + ' catch more than ' + n + ' pass' + (n === 1 ? '' : 'es') + '?';
+    if (market === 'player_pass_yds') return 'Will ' + player + ' throw for more than ' + n + ' yards?';
+    if (market === 'player_rush_yds') return 'Will ' + player + ' run for more than ' + n + ' yards?';
+    return null;
+  }
+
+  // Spread side in words. line = that team's line (−4.5 = favored by 4.5). "Broncos by 5+" / "Steelers win or lose by 4 or less".
+  function spreadSide(name, line) {
+    if (typeof line !== 'number' || !isFinite(line) || line === 0) return name + ' win';
+    if (line < 0) return name + ' win by ' + (Math.floor(-line) + 1) + '+';
+    var n = Math.ceil(line) - 1;
+    return n < 1 ? name + ' win' : name + ' win or lose by ' + n + ' or less';
+  }
+  // How many points the favorite must win by: 4.5 → 5, 3 → 4.
+  function winBy(spread) { return Math.floor(Math.abs(spread)) + 1; }
+
+  // Short words, no more than n of them, "…" when cut.
+  function shortText(text, n) {
+    var w = String(text || '').trim().split(/\s+/).filter(Boolean);
+    return w.length <= n ? w.join(' ') : w.slice(0, n).join(' ').replace(/[.,;:—–-]+$/, '') + '…';
+  }
+
+  // One short line, only when the weather is bad: "🌧️ Rain + wind — usually fewer points".
+  function badWeatherLine(f) {
+    if (!f) return '';
+    var bits = [];
+    if (f.rain) bits.push('Rain');
+    if (f.wind) bits.push(bits.length ? 'wind' : 'Strong wind');
+    if (f.cold) bits.push(bits.length ? 'cold' : 'Freezing cold');
+    if (!bits.length) return '';
+    return (f.rain ? '🌧️ ' : '') + bits.join(' + ') + ' — usually fewer points';
+  }
+
+  return { money: money, winOn10: winOn10, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, confidenceWord: confidenceWord,
+    propQuestion: propQuestion, spreadSide: spreadSide, winBy: winBy, shortText: shortText, badWeatherLine: badWeatherLine };
 });
 
 // ---- grading.js ----
@@ -1509,6 +1627,34 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     return '<div class="learn' + (cls ? ' ' + cls : '') + '" role="note"><p class="learn-label">\uD83E\uDDE0 ' + esc(label || 'Learning moment') + '</p>' + bodyHtml + '</div>';
   }
 
+  // "Show me more ▾" (Nebula, 2026-11-28): the card shows the plain version; every detail sits behind this tap.
+  // Which ones are open is remembered for this visit only, so redraws (news, live scores) don't close them.
+  var MORE = 'Show me more ▾', LESS = 'Show less ▴', opened = {};
+  function moreId(s) { return 'more-' + String(s).replace(/[^A-Za-z0-9_-]/g, '-'); }
+  function isOpen(id) { return opened[id] === true; }
+  function setOpen(id, open) { opened[id] = !!open; }
+  function moreHtml(id, bodyHtml) {
+    var open = isOpen(id);
+    return '<button type="button" class="more-btn" aria-expanded="' + open + '" aria-controls="' + esc(id) + '">' + (open ? LESS : MORE) + '</button>' +
+      '<div class="more" id="' + esc(id) + '"' + (open ? '' : ' hidden') + '>' + bodyHtml + '</div>';
+  }
+  // Same thing built with DOM nodes (news.js puts untrusted text in with textContent only). Returns { button, box }.
+  function moreNodes(doc, id) {
+    var open = isOpen(id), b = doc.createElement('button'), box = doc.createElement('div');
+    b.type = 'button'; b.className = 'more-btn'; b.setAttribute('aria-expanded', String(open)); b.setAttribute('aria-controls', id);
+    b.textContent = open ? LESS : MORE;
+    box.className = 'more'; box.id = id; box.hidden = !open;
+    return { button: b, box: box };
+  }
+  // Called by ui.js when a "Show me more" button is tapped.
+  function toggleMore(btn, doc) {
+    var id = btn.getAttribute('aria-controls'), open = btn.getAttribute('aria-expanded') !== 'true', box = doc.getElementById(id);
+    setOpen(id, open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? LESS : MORE;
+    if (box) box.hidden = !open;
+  }
+
   // Data-status bar shown at the top of every screen.
   // opts.builtInDemo: the bundled demo (frozen clock). Pasted data always uses the device clock.
   function renderStatus(snapshot, opts) {
@@ -1684,6 +1830,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 
   return {
     esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen, learnBox: learnBox, priceHtml: priceHtml,
+    moreId: moreId, moreHtml: moreHtml, moreNodes: moreNodes, toggleMore: toggleMore, isOpen: isOpen, setOpen: setOpen, MORE: MORE, LESS: LESS,
     renderStatus: renderStatus, renderCard: renderCard, renderCards: renderCards, renderDetail: renderDetail,
     renderHelpEntry: renderHelpEntry, renderWordsList: renderWordsList
   };
@@ -1695,12 +1842,12 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 // Every sentence is generated from the card's own data. Pure functions (no DOM), so tests can check the words.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory(require('./odds.js'), require('./render.js'));
+    module.exports = factory(require('./odds.js'), require('./render.js'), require('./plain.js'));
   } else {
     root.BL = root.BL || {};
-    root.BL.propsReal = factory(root.BL.odds, root.BL.render);
+    root.BL.propsReal = factory(root.BL.odds, root.BL.render, root.BL.plain);
   }
-})(this, function (odds, render) {
+})(this, function (odds, render, plain) {
   'use strict';
   var esc = render.esc, term = render.term;
 
@@ -1776,14 +1923,22 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     return '<span class="side-price">' + term('over-under', word) + ' ' + render.priceHtml(o, odds.breakEven(o)) + '</span>';
   }
 
-  function cardHtml(p, i, rp) {
-    var t = TYPES[p.market], s = sentences(p, i === 0), g = p.graded, id = 'rp-' + i;
+  // Collapsed card: "YES → bet $10, win $8.33" + a chance word. Odds and % stay in Show me more.
+  function sideRow(word, o) {
+    var win = plain.winOn10(o);
+    if (!win) return '';
+    return '<p class="yn-row"><span class="yn-side">' + word + ' \u2192</span> <span>bet $10, win <b class="num">' + esc(win) + '</b></span>' +
+      '<span class="chance">' + esc(plain.chanceOfOdds(o)) + '</span></p>';
+  }
+
+  // Everything the card showed before (price, %, grade, why/watch-out, the 🧠 breakdown), now behind "Show me more".
+  function detailHtml(p, i, rp) {
+    var t = TYPES[p.market], s = sentences(p, i === 0), g = p.graded;
     var chip = g
       ? '<span class="chip chip-look">' + term('evidence-score', 'Grade ' + g.grade + (g.score !== null && g.score !== undefined ? ' · ' + g.score + '/100' : ''), 'on-chip') + '</span>'
       : '<span class="chip chip-wait">Learning example — not graded</span>';
-    var h = '<article class="card prop-real" id="' + id + '" aria-labelledby="' + id + '-name">';
-    h += '<div class="card-top"><span class="small">' + esc(rp.game) + ' · ' + esc(rp.day) + '</span>' + chip + '</div>';
-    h += '<h2 class="player" id="' + id + '-name">' + esc(p.player) + '</h2>';
+    var h = '<div class="card-top"><span class="small">' + esc(rp.game) + ' · ' + esc(rp.day) + '</span>' + chip + '</div>';
+    h += '<p class="player">' + esc(p.player) + '</p>';
     h += '<p class="market">' + term(t.term, t.label) + (t.yesNo ? '' : ' · ' + term('line', String(p.line), 'num big')) + '</p>';
     h += '<div class="price">' + (t.yesNo ? sidePrice('Yes', p.over) : sidePrice('Over', p.over) + sidePrice('Under', p.under)) +
       ' <span class="book">' + term('sportsbook', p.book) + '</span></div>';
@@ -1793,20 +1948,31 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       if (g.watch && g.watch.length) h += '<ul class="watch">' + g.watch.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>';
       if (g.tested) h += '<p class="small">' + esc(g.tested) + '</p>';
     }
-    return h + breakdownHtml(s) + '</article>';
+    return h + breakdownHtml(s);
   }
+
+  function cardHtml(p, i, rp) {
+    var t = TYPES[p.market], id = 'rp-' + i;
+    var h = '<article class="card prop-real" id="' + id + '" aria-labelledby="' + id + '-name">';
+    h += '<h2 class="plain-q" id="' + id + '-name">' + esc(plain.propQuestion(p.market, p.player, p.line)) + '</h2>';
+    var rows = sideRow('YES', p.over) + (t.yesNo ? '' : sideRow('NO', p.under));
+    h += rows || '<p class="small muted">No price for this one yet.</p>';
+    if (i === 0) h += '<p class="learn learn-line" role="note">\uD83E\uDDE0 ' + esc(FIRST_TIP) + '</p>';
+    return h + render.moreHtml(render.moreId(id), detailHtml(p, i, rp)) + '</article>';
+  }
+  var FIRST_TIP = 'Bet YES or NO on one player\'s number.';
 
   // rp = window.BL_DATA.realProps
   function renderRealProps(rp) {
     var shown = rp.props.filter(function (p) { return TYPES[p.market]; });
-    var h = '<p class="real-head">Real props from ' + esc(rp.game) + ' (' + esc(rp.day) + ') · BetMGM prices captured <span class="num">' +
-      esc(render.formatWhen(rp.captured, 'America/New_York')) + '</span></p>';
-    h += '<p class="small">Prices are a snapshot from before kickoff and may have changed since. Real players, real prices, no bets.</p>';
-    h += whatIsHtml();
+    var h = '<p class="real-head">Real players from ' + esc(rp.game) + ' (' + esc(rp.day) + '). Practice only.</p>';
+    var more = '<p class="small">BetMGM prices captured <span class="num">' + esc(render.formatWhen(rp.captured, 'America/New_York')) + '</span>. ' +
+      'Prices are a snapshot from before kickoff and may have changed since. Real players, real prices, no bets.</p>' + whatIsHtml();
+    h += render.moreHtml(render.moreId('rp-head'), more);
     return h + shown.map(function (p, i) { return cardHtml(p, i, rp); }).join('');
   }
 
-  return { TYPES: TYPES, RULE: RULE, WHAT_IS: WHAT_IS, priceSentence: priceSentence, sentences: sentences, renderRealProps: renderRealProps };
+  return { TYPES: TYPES, RULE: RULE, FIRST_TIP: FIRST_TIP, WHAT_IS: WHAT_IS, priceSentence: priceSentence, sentences: sentences, renderRealProps: renderRealProps };
 });
 
 // ---- parlay.js ----
@@ -2610,6 +2776,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       return;
     }
     if (t.matches('[data-open-calc]')) { sheet.history.push({ type: 'calc' }); renderSheet(); return; }
+    if (t.matches('.more-btn')) return BL.render.toggleMore(t, document);
     if (t.matches('.tab, .seg')) return selectTab(t.getAttribute('data-tab'));
     if (t.matches('.expand')) {
       var open = t.getAttribute('aria-expanded') === 'true';
@@ -2792,9 +2959,9 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 // Games tab: real games with spread, total and moneyline (consensus lines from free nflverse data),
 // each price with its break-even %, plus automatic live weather from Open-Meteo for outdoor stadiums.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'), require('./slip'));
-  else { root.BL = root.BL || {}; root.BL.games = factory(root.BL.odds, root.BL.render, root.BL.slip); }
-})(this, function (odds, render, slip) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'), require('./slip'), require('./plain'));
+  else { root.BL = root.BL || {}; root.BL.games = factory(root.BL.odds, root.BL.render, root.BL.slip, root.BL.plain); }
+})(this, function (odds, render, slip, plain) {
   'use strict';
   var esc = render.esc, term = render.term;
   var WEATHER_HOST = 'https://api.open-meteo.com/v1/forecast';
@@ -2804,12 +2971,14 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     return term(o < 0 ? 'minus-odds' : 'plus-odds', odds.formatOdds(o), 'num odds') + ' ' +
       term('break-even', odds.formatPct(odds.breakEven(o)), 'num be');
   }
-  // "+" next to a line: adds it to the practice slip (slip-ui.js). Only lines with a valid price get one.
-  function addBtn(g, market, side) {
-    var leg = slip ? slip.lineLeg(g, market, side) : null;
-    if (!leg) return '';
-    return '<button type="button" class="slip-add" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
-      ' aria-label="Add ' + esc(leg.label) + ' to slip">+</button>';
+  // One side of a plain row: "Steelers · $10 wins $4.88 +". Tapping it adds that line to the practice slip (slip-ui.js).
+  // Only lines with a valid price get a button.
+  function sideBtn(g, market, side, text, o, isPick) {
+    var leg = slip ? slip.lineLeg(g, market, side) : null, win = plain.winOn10(o);
+    var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$10 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>');
+    if (!leg || !win) return '<span class="side-add is-off">' + inner + '</span>';
+    return '<button type="button" class="slip-add side-add' + (isPick ? ' is-pick' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
+      ' aria-label="Add ' + esc(leg.label) + ' to slip">' + inner + '<span class="side-plus" aria-hidden="true">+</span></button>';
   }
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? odds.formatOdds(n).replace(/\d.*$/, '') + Math.abs(n) : 'PK'; }
 
@@ -2844,8 +3013,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function spreadRows(g) {
     if (g.spread === null || g.spread === undefined) return '<p class="small muted">Spread not posted yet.</p>';
     var homeLine = -g.spread, awayLine = g.spread, l = lean(g, 'spread');
-    var h = row(l && l.side === 'AWAY', esc(g.awayName) + ' <span class="num">' + signed(awayLine) + '</span>', price(g.awaySpreadOdds) + addBtn(g, 'spread', 'AWAY')) +
-      row(l && l.side === 'HOME', esc(g.homeName) + ' <span class="num">' + signed(homeLine) + '</span>', price(g.homeSpreadOdds) + addBtn(g, 'spread', 'HOME'));
+    var h = row(l && l.side === 'AWAY', esc(g.awayName) + ' <span class="num">' + signed(awayLine) + '</span>', price(g.awaySpreadOdds)) +
+      row(l && l.side === 'HOME', esc(g.homeName) + ' <span class="num">' + signed(homeLine) + '</span>', price(g.homeSpreadOdds));
     if (!g.leans) return h;
     var pm = g.leans.projMargin, ours = (pm >= 0 ? g.homeName : g.awayName) + ' by ' + pts(pm), line = (g.spread >= 0 ? g.homeName : g.awayName) + ' by ' + pts(g.spread);
     var text = l
@@ -2856,8 +3025,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function totalRows(g) {
     if (g.total === null || g.total === undefined) return '<p class="small muted">Total not posted yet.</p>';
     var l = lean(g, 'total');
-    var h = row(l && l.side === 'OVER', 'Over <span class="num">' + g.total + '</span>', price(g.overOdds) + addBtn(g, 'total', 'OVER')) +
-      row(l && l.side === 'UNDER', 'Under <span class="num">' + g.total + '</span>', price(g.underOdds) + addBtn(g, 'total', 'UNDER'));
+    var h = row(l && l.side === 'OVER', 'Over <span class="num">' + g.total + '</span>', price(g.overOdds)) +
+      row(l && l.side === 'UNDER', 'Under <span class="num">' + g.total + '</span>', price(g.underOdds));
     if (!g.leans || g.leans.projTotal === null || g.leans.projTotal === undefined) return h;
     var pt = g.leans.projTotal;
     var text = l
@@ -2869,8 +3038,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (!g.awayML || !g.homeML) return '<p class="small muted">Moneyline not posted yet.</p>';
     var fav = g.awayML < g.homeML ? 'away' : 'home', l = lean(g, 'ml');
     function tag(side) { return side === fav ? ' <span class="small">(' + term('favorite', 'favorite') + ')</span>' : ' <span class="small">(' + term('underdog', 'underdog') + ')</span>'; }
-    var h = row(l && l.side === 'AWAY', esc(g.awayName) + tag('away'), price(g.awayML) + addBtn(g, 'moneyline', 'AWAY')) +
-      row(l && l.side === 'HOME', esc(g.homeName) + tag('home'), price(g.homeML) + addBtn(g, 'moneyline', 'HOME'));
+    var h = row(l && l.side === 'AWAY', esc(g.awayName) + tag('away'), price(g.awayML)) +
+      row(l && l.side === 'HOME', esc(g.homeName) + tag('home'), price(g.homeML));
     if (!g.leans || g.leans.modelHomeWin === null || g.leans.modelHomeWin === undefined) return h;
     var mh = g.leans.modelHomeWin, fh = g.leans.marketHomeWin;
     var text;
@@ -2900,27 +3069,59 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   }
   function isIndoors(g) { return g.roof === 'dome' || g.roof === 'closed'; }
 
+  function nick(name) { var w = String(name || '').trim().split(/\s+/); return w[w.length - 1] || ''; }
+  // "Sun 1:00pm" in this device's time zone.
+  function shortWhen(iso) {
+    var d = new Date(iso);
+    if (isNaN(d)) return '';
+    var day = d.toLocaleDateString('en-US', { weekday: 'short' });
+    return day + ' ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\s?([AP])M$/i, function (m, x) { return x.toLowerCase() + 'm'; });
+  }
+  function isPickSide(g, market, side) { var l = lean(g, market); return !!(l && l.side === side); }
+  // The three plain questions. Odds, %, grades and the why live in Show me more.
+  function plainRows(g) {
+    var a = nick(g.awayName), hn = nick(g.homeName), h = '';
+    function q(label, left, right) { return '<div class="plain-row"><p class="q-label">' + label + '</p><div class="q-sides">' + left + right + '</div></div>'; }
+    if (g.awayML && g.homeML) h += q('Who wins?', sideBtn(g, 'moneyline', 'AWAY', a, g.awayML, isPickSide(g, 'ml', 'AWAY')), sideBtn(g, 'moneyline', 'HOME', hn, g.homeML, isPickSide(g, 'ml', 'HOME')));
+    if (g.spread !== null && g.spread !== undefined) {
+      h += q(g.spread === 0 ? 'Who wins? (' + term('spread', 'spread') + ')' : 'Win by ' + plain.winBy(g.spread) + '+? (' + term('spread', 'spread') + ')',
+        sideBtn(g, 'spread', 'AWAY', plain.spreadSide(a, g.spread), g.awaySpreadOdds, isPickSide(g, 'spread', 'AWAY')),
+        sideBtn(g, 'spread', 'HOME', plain.spreadSide(hn, -g.spread), g.homeSpreadOdds, isPickSide(g, 'spread', 'HOME')));
+    }
+    if (g.total !== null && g.total !== undefined) {
+      h += q(term('total', 'Total points') + ': more or less than <span class="num">' + esc(g.total) + '</span>?',
+        sideBtn(g, 'total', 'OVER', 'More', g.overOdds, isPickSide(g, 'total', 'OVER')), sideBtn(g, 'total', 'UNDER', 'Less', g.underOdds, isPickSide(g, 'total', 'UNDER')));
+    }
+    return h;
+  }
+
   function gameCard(g) {
     var h = '<article class="card game-card" data-game="' + esc(g.id) + '">';
-    h += '<div class="card-top"><span class="small">' + esc(whenText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
-    h += '<h2 class="game-title">' + esc(g.awayName) + ' <span class="muted">@</span> ' + esc(g.homeName) + '</h2>';
-    if (g.awayQB || g.homeQB) h += '<p class="small">Starting ' + term('qb', 'QBs') + ': ' + esc(g.awayQB || '?') + ' · ' + esc(g.homeQB || '?') + '</p>';
+    h += '<h2 class="game-title">' + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(shortWhen(g.kickoff)) + '</span></h2>';
     if (g.final) {
       h += '<p class="final num">Final: ' + esc(g.awayName) + ' ' + g.final.away + ', ' + esc(g.homeName) + ' ' + g.final.home + '</p>';
     }
-    h += picksStrip(g);
-    h += '<div class="weather" data-weather="' + esc(g.id) + '">' + (isIndoors(g) ? '<span class="small">Indoors (' + esc(g.stadium || 'dome') + '), so weather doesn\'t matter.</span>' : '<span class="small muted">Loading the stadium forecast…</span>') + '</div>';
-    h += '<h3 class="eyebrow">' + term('spread', 'Spread') + '</h3>' + spreadRows(g);
-    h += '<h3 class="eyebrow">' + term('total', 'Total (over/under)') + '</h3>' + totalRows(g);
-    h += '<h3 class="eyebrow">' + term('moneyline', 'Moneyline') + '</h3>' + mlRows(g);
+    h += '<p class="wx-short" data-wx-short="' + esc(g.id) + '" hidden></p>';
+    h += plainRows(g);
+    // Everything the card showed before, unchanged, behind "Show me more".
+    var d = '<div class="card-top"><span class="small">' + esc(whenText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
+    d += '<p class="small">' + esc(g.awayName) + ' @ ' + esc(g.homeName) + '</p>';
+    if (g.awayQB || g.homeQB) d += '<p class="small">Starting ' + term('qb', 'QBs') + ': ' + esc(g.awayQB || '?') + ' · ' + esc(g.homeQB || '?') + '</p>';
+    d += picksStrip(g);
+    d += '<div class="weather" data-weather="' + esc(g.id) + '">' + (isIndoors(g) ? '<span class="small">Indoors (' + esc(g.stadium || 'dome') + '), so weather doesn\'t matter.</span>' : '<span class="small muted">Loading the stadium forecast…</span>') + '</div>';
+    d += '<h3 class="eyebrow">' + term('spread', 'Spread') + '</h3>' + spreadRows(g);
+    d += '<h3 class="eyebrow">' + term('total', 'Total (over/under)') + '</h3>' + totalRows(g);
+    d += '<h3 class="eyebrow">' + term('moneyline', 'Moneyline') + '</h3>' + mlRows(g);
+    h += render.moreHtml(render.moreId('g-' + g.id), d);
     h += '</article>';
     return h;
   }
 
   function renderGames(data) {
     (data.backtests || []).forEach(function (b) { Object.keys(TESTED).forEach(function (k) { if (b.name === TESTED[k]) testedRecords[k] = b; }); });
-    var h = '<div class="honest"><p><b>Our picks are outlined in blue</b>, with the why under each one. They come from our first game model, which has <b>not</b> beaten the sportsbooks in testing yet. Use them to practice and learn, not to bet real money.</p></div>';
-    h += render.learnBox('<p>' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. Blue % = how often that side must win to ' + term('break-even', 'break even') + '.</p>', 'What this means');
+    var h = '<p class="intro">Tap a side to practice. Blue = our pick.</p>';
+    h += render.moreHtml(render.moreId('games-head'), '<div class="honest"><p><b>Our picks are outlined in blue</b>, with the why under each one. They come from our first game model, which has <b>not</b> beaten the sportsbooks in testing yet. Use them to practice and learn, not to bet real money.</p></div>' +
+      render.learnBox('<p>' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. Blue % = how often that side must win to ' + term('break-even', 'break even') + '.</p>', 'What this means'));
     var day = '';
     data.upcoming.forEach(function (g) {
       var d = new Date(g.kickoff).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
@@ -2946,6 +3147,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (w.temp <= 32) warn.push('Freezing cold usually means lower scoring.');
     return { text: bits.join(', '), warn: warn };
   }
+  // Same limits as the warnings above.
+  function weatherFlags(w) { return { rain: w.rainChance >= 50, wind: Math.round(w.wind) >= 15 || Math.round(w.gust || 0) >= 25, cold: w.temp <= 32 }; }
   function weatherHtml(w, fetchedAt, roof, playing) {
     var d = describeWeather(w);
     var h = '<span class="small">' + term('weather', playing ? 'Forecast now' : 'Kickoff forecast') + ': <strong>' + esc(d.text) + '</strong>' + (roof === 'unknown' ? ' (retractable roof: may be closed)' : '') + '</span>';
@@ -2983,6 +3186,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         var playing = isPlaying(g, Date.now());
         var w = pickHour(json, playing ? new Date().toISOString() : g.kickoff);
         if (w) { latest[g.id] = w; try { doc.dispatchEvent(new Event('bl-weather')); } catch (e) { /* older browser */ } }
+        var short = doc.querySelector('[data-wx-short="' + g.id + '"]'), line = w ? plain.badWeatherLine(weatherFlags(w)) : '';
+        if (short) { short.textContent = line; short.hidden = !line; }
         el.innerHTML = w ? weatherHtml(w, new Date(), g.roof, playing) : '<span class="small muted">Forecast not available yet. It will refresh automatically.</span>';
       }).catch(function () { el.innerHTML = '<span class="small muted wx-fail">Live forecast couldn\'t load here (no internet, or a preview that blocks it). It loads by itself when the app is opened in a regular browser, and keeps retrying every 30 minutes.</span>'; });
     });
@@ -2995,7 +3200,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   }
 
   // lean/grade/TESTED are shared with Our Picks (picks.js) so both screens mark the same picks the same way.
-  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
+  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, shortWhen: shortWhen, plainRows: plainRows, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });
 
 // ---- live.js ----
@@ -3183,6 +3388,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (top.childNodes.length) box.appendChild(top);
     var p = periodText(d);
     if (p) box.appendChild(el(doc, 'p', d.feed ? 'live-period live-big num' : 'live-period small num', p));
+    // Weather and sources are details: they go in the card's "Show me more" (render below).
+    var extra = el(doc, 'div', 'live-extra');
     var w = d.weather, ws = weatherSentence(w);
     if (ws) {
       var wl = el(doc, 'p', 'live-wx small');
@@ -3190,7 +3397,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       wl.appendChild(el(doc, 'strong', '', ws));
       var notes = badWeatherNotes(w, g.indoors);
       if (notes.length) wl.appendChild(el(doc, 'span', 'miss', ' ' + notes.join(' ')));
-      box.appendChild(wl);
+      extra.appendChild(wl);
     }
     var foot = el(doc, 'p', 'live-foot small muted');
     if (d.feed) foot.appendChild(doc.createTextNode('Live · updates every ' + (opts.fast ? '30s' : '10 min') + ' · source ESPN'));
@@ -3204,10 +3411,10 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       var wsrc = sourceLink(doc, str(w.source), safeUrl(w.source_url));
       if (wsrc) { foot.appendChild(doc.createTextNode(' · Weather: ')); foot.appendChild(wsrc); }
     }
-    box.appendChild(foot);
+    extra.appendChild(foot);
     if (opts.error) box.appendChild(el(doc, 'p', 'live-retry small muted', 'Couldn\'t refresh — retrying'));
     if (isStale(d, now)) box.appendChild(el(doc, 'p', 'live-stale warn', 'May be out of date'));
-    return { box: box, hasWeather: !!ws };
+    return { box: box, extra: extra, hasWeather: !!ws };
   }
 
   function render(doc, games, docs, now, opts) {
@@ -3215,13 +3422,16 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     games.forEach(function (g) {
       var card = doc.querySelector('.game-card[data-game="' + g.id + '"]');
       if (!card) return;
-      var old = card.querySelector(':scope > .live-strip');
+      var old = card.querySelector(':scope > .live-strip'), oldX = card.querySelector('.live-extra');
       if (old) old.remove();
+      if (oldX) oldX.remove();
       var d = clean(docs[g.id]);
       card.classList.remove('live-wx', 'live-fc');
       if (!d) return;
       var s = buildStrip(doc, d, g, now, opts);
       card.insertBefore(s.box, card.firstChild);
+      var more = card.querySelector(':scope > .more');
+      if (more) more.insertBefore(s.extra, more.firstChild); else s.box.appendChild(s.extra);
       if (s.hasWeather) card.classList.add(d.weather.forecast ? 'live-fc' : 'live-wx'); // live-fc: the forecast moved into the strip
       if (d.status === 'live' || d.status === 'half') playing.push({ g: g, d: d, card: card });
     });
@@ -3434,38 +3644,53 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     box.appendChild(bulletList(doc, items, 'news-bullets'));
     return box;
   }
-  // v2: short bullets, no paragraphs (Nebula, 2026-11-27: news was too wordy for beginners).
+  // Team codes only (DEN · PIT), right on the card. What it means for each team is in Show me more.
+  function teamCodes(doc, s) {
+    var ul = el(doc, 'ul', 'news-tchips');
+    ul.setAttribute('aria-label', 'Teams it affects');
+    s.teams.forEach(function (t) { ul.appendChild(el(doc, 'li', 'news-tchip')).appendChild(el(doc, 'b', 'num', t.code)); });
+    return ul;
+  }
+  function teamEffects(doc, s) {
+    var withFx = s.teams.filter(function (t) { return t.effect; });
+    if (!withFx.length) return null;
+    var ul = el(doc, 'ul', 'news-effects');
+    withFx.forEach(function (t) {
+      var li = el(doc, 'li');
+      li.appendChild(el(doc, 'b', 'num', t.code));
+      li.appendChild(doc.createTextNode(' · '));
+      li.appendChild(el(doc, 'span', 'small', t.effect));
+      ul.appendChild(li);
+    });
+    return ul;
+  }
+  // Card = headline + one "So what?" line (+ team codes). Everything else under "Show me more" (Nebula, 2026-11-28).
   function storyCardV2(doc, s, now) {
     var card = el(doc, 'article', 'card news-card news-v2');
+    if (s.headline) card.appendChild(el(doc, 'h3', 'news-head', s.headline));
+    if (s.slip_impact.length) card.appendChild(el(doc, 'p', 'news-sowhat', 'So what? ' + s.slip_impact[0]));
+    if (s.teams.length) card.appendChild(teamCodes(doc, s));
+    var m = view.moreNodes(doc, view.moreId('n-' + s.id)), d = m.box;
     var top = el(doc, 'div', 'news-top');
     if (s.category) top.appendChild(el(doc, 'span', pillClass(s.category), CATEGORIES[s.category]));
     if (s.importance === 'big') top.appendChild(el(doc, 'span', 'news-big', 'BIG'));
-    if (top.childNodes.length) card.appendChild(top);
-    if (s.headline) card.appendChild(el(doc, 'h3', 'news-head', s.headline));
+    if (top.childNodes.length) d.appendChild(top);
     if (s.who) {
       var who = el(doc, 'p', 'news-wholine');
       who.appendChild(el(doc, 'span', 'muted', '\uD83D\uDC64 Who '));
       who.appendChild(doc.createTextNode(s.who));
-      card.appendChild(who);
+      d.appendChild(who);
     }
     if (s.what.length) {
-      card.appendChild(el(doc, 'p', 'news-label', 'What happened'));
-      card.appendChild(bulletList(doc, s.what, 'news-bullets'));
+      d.appendChild(el(doc, 'p', 'news-label', 'What happened'));
+      d.appendChild(bulletList(doc, s.what, 'news-bullets'));
     }
-    if (s.slip_impact.length) card.appendChild(slipBox(doc, s.slip_impact));
-    if (s.teams.length) {
-      var ul = el(doc, 'ul', 'news-tchips');
-      ul.setAttribute('aria-label', 'Teams it affects');
-      s.teams.forEach(function (t) {
-        var li = el(doc, 'li', 'news-tchip');
-        li.appendChild(el(doc, 'b', 'num', t.code));
-        if (t.effect) { li.appendChild(doc.createTextNode(' · ')); li.appendChild(el(doc, 'span', 'small', t.effect)); }
-        ul.appendChild(li);
-      });
-      card.appendChild(ul);
-    }
+    if (s.slip_impact.length) d.appendChild(slipBox(doc, s.slip_impact));
+    var fx = teamEffects(doc, s);
+    if (fx) d.appendChild(fx);
     var foot = footer(doc, s, now, '');
-    if (foot) card.appendChild(foot);
+    if (foot) d.appendChild(foot);
+    card.appendChild(m.button); card.appendChild(d);
     return card;
   }
   // Compact form for Our Picks: headline + what it means for your slip.
@@ -3481,11 +3706,13 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function storyCard(doc, s, now) {
     if (isV2(s)) return storyCardV2(doc, s, now);
     var card = el(doc, 'article', 'card news-card');
-    if (s.category) card.appendChild(el(doc, 'span', pillClass(s.category), CATEGORIES[s.category]));
     if (s.headline) card.appendChild(el(doc, 'h3', 'news-head', s.headline));
-    if (s.summary) card.appendChild(el(doc, 'p', 'news-sum', s.summary));
+    if (s.teams.length) card.appendChild(teamCodes(doc, s));
+    var m = view.moreNodes(doc, view.moreId('n-' + s.id)), d = m.box;
+    if (s.category) d.appendChild(el(doc, 'span', pillClass(s.category), CATEGORIES[s.category]));
+    if (s.summary) d.appendChild(el(doc, 'p', 'news-sum', s.summary));
     if (s.teams.length) {
-      card.appendChild(el(doc, 'p', 'news-who small', 'Who it affects:'));
+      d.appendChild(el(doc, 'p', 'news-who small', 'Who it affects:'));
       var ul = el(doc, 'ul', 'news-teams');
       s.teams.forEach(function (t) {
         var li = el(doc, 'li');
@@ -3493,7 +3720,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         if (t.effect) li.appendChild(el(doc, 'span', '', t.effect));
         ul.appendChild(li);
       });
-      card.appendChild(ul);
+      d.appendChild(ul);
     }
     var bits = [], ago = live.agoText(s.published_at, now);
     var foot = el(doc, 'p', 'news-foot small muted');
@@ -3504,7 +3731,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       bits.push(a);
     } else if (s.source) bits.push(doc.createTextNode(s.source));
     bits.forEach(function (b, i) { if (i) foot.appendChild(doc.createTextNode(' · ')); foot.appendChild(b); });
-    if (bits.length) card.appendChild(foot);
+    if (bits.length) d.appendChild(foot);
+    card.appendChild(m.button); card.appendChild(d);
     return card;
   }
 
@@ -3631,13 +3859,14 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 // The picks are exactly the ones outlined on the Games cards (games.js lean/grade, game-line model v1). Nothing new is modeled here.
 // Practice only: "+ Add to slip" uses the same practice slip as the Games cards (slip-ui.js). News text goes on screen with textContent only (news.js).
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'), require('./render.js'), require('./slip.js'), require('./games.js'), require('./news.js'), require('./live.js'));
-  else { root.BL = root.BL || {}; root.BL.picks = factory(root.BL.odds, root.BL.render, root.BL.slip, root.BL.games, root.BL.news, root.BL.live); }
-})(this, function (odds, render, slip, games, news, live) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'), require('./render.js'), require('./slip.js'), require('./games.js'), require('./news.js'), require('./live.js'), require('./plain.js'));
+  else { root.BL = root.BL || {}; root.BL.picks = factory(root.BL.odds, root.BL.render, root.BL.slip, root.BL.games, root.BL.news, root.BL.live, root.BL.plain); }
+})(this, function (odds, render, slip, games, news, live, plain) {
   'use strict';
   var esc = render.esc, term = render.term;
   var MARKETS = [{ k: 'spread', slip: 'spread' }, { k: 'total', slip: 'total' }, { k: 'ml', slip: 'moneyline' }];
-  var MAX = 5, NEWS_PER_GAME = 3, GAME_MS = 270 * 60000; // a game counts as live for 4 h 30 after kickoff (same as weather)
+  var MAX = 5, NEWS_PER_GAME = 3, NEWS_LINES = 2, REASON_WORDS = 12, GAME_MS = 270 * 60000; // a game counts as live for 4 h 30 after kickoff (same as weather)
+  var HONEST = 'Practice picks. Not proven yet — learn with them, don\'t bet with them.';
   var RESULT = { won: 'Won', lost: 'Lost', push: 'Push' };
 
   // ---- Pure helpers (unit tested) ----
@@ -3689,6 +3918,23 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (p.market === 'spread') return name + ' ' + games.signed(p.side === 'HOME' ? -g.spread : g.spread);
     return (p.side === 'OVER' ? 'Over ' : 'Under ') + g.total + ' total points';
   }
+  function lineOf(p) { var g = p.g; return p.side === 'HOME' ? -g.spread : g.spread; }
+  // Plain words for the big line: "Steelers win", "Broncos win by 5+", "More than 37.5 total points".
+  function plainPick(p) {
+    var g = p.g, name = nickname(p.side === 'HOME' ? g.homeName : g.awayName);
+    if (p.market === 'ml') return name + ' win';
+    if (p.market === 'spread') return plain.spreadSide(name, lineOf(p));
+    return (p.side === 'OVER' ? 'More than ' : 'Fewer than ') + g.total + ' total points';
+  }
+  // One short reason (12 words max) from the model's own numbers. The full why is in Show me more.
+  function pickReason(p) {
+    var g = p.g, L = g.leans || {}, name = nickname(p.side === 'HOME' ? g.homeName : g.awayName), t;
+    if (p.market === 'total' && typeof L.projTotal === 'number') t = 'We expect about ' + Math.round(L.projTotal) + ' points, ' + (p.side === 'OVER' ? 'more' : 'fewer') + ' than the ' + g.total + ' line.';
+    else if (p.market === 'ml') t = 'We think the ' + name + ' win more often than the price says.';
+    else if (p.market === 'spread') t = lineOf(p) < 0 ? 'We think the ' + name + ' win by more than expected.' : 'We think this game is closer than the line says.';
+    else t = '';
+    return plain.shortText(t, REASON_WORDS);
+  }
   function leg(p) { return slip.lineLeg(p.g, p.slipMarket, p.side); }
   // The market's view from the price: the implied % (= break-even %). Never called a chance to win.
   function marketText(o) {
@@ -3725,25 +3971,31 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function cardHtml(p, data, now, ff) {
     var g = p.g, final = ff(g.id), over = isOver(g, now, ff), l = leg(p), store = typeof window !== 'undefined' && window.BL ? window.BL.slipStore : null;
     var h = '<article class="card pick-card" data-pick-game="' + esc(g.id) + '">';
-    h += '<p class="small pick-when">' + esc(whenText(g.kickoff)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') + '</p>';
-    h += '<h3 class="pick-game">' + esc(g.awayName) + ' <span class="muted">@</span> ' + esc(g.homeName) + '</h3>';
-    h += '<p class="pick-line"><span class="pick-badge">Our pick</span><b>' + esc(pickText(p)) + '</b></p>';
-    h += '<p class="small pick-grade">' + term('evidence-score', 'Grade ' + p.grade + ' · Evidence score ' + p.score + '/100') + '</p>';
+    h += '<p class="small pick-matchup">' + esc(nickname(g.awayName)) + ' @ ' + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') + '</p>';
+    h += '<p class="pick-big">Our pick: <b>' + esc(plainPick(p)) + '</b></p>';
+    h += '<p class="pick-conf">Our confidence: <b>' + esc(plain.confidenceWord(p.grade)) + '</b></p>';
+    var why = pickReason(p);
+    if (why) h += '<p class="pick-reason">' + esc(why) + '</p>';
     if (final) {
       var r = resultOf(p, final);
       h += '<p class="pick-result"><span class="chip st-' + r + '">' + RESULT[r] + '</span> <span class="num">Final: ' + esc(g.away) + ' ' + final.away + ', ' + esc(g.home) + ' ' + final.home + '</span></p>';
-    } else if (over) {
-      h += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
-    } else if (l) {
-      h += render.learnBox('<p>' + esc(marketText(l.odds)) + '</p>', 'What the market thinks');
     }
-    var tested = testedText(p.market, data.backtests);
-    if (tested) h += '<p class="tested">' + esc(tested) + ' Not proven yet, so practice only.</p>';
     if (!final && !over && l) {
       h += '<button type="button" class="slip-add pick-add' + (store && store.has(l.key) ? ' is-in' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + p.slipMarket +
         '" data-slip-side="' + p.side + '" aria-label="Add to slip: ' + esc(l.label) + '">+ Add to slip</button>';
     }
-    h += '<div class="pick-news"><p class="news-label">News for this game</p><div class="pick-news-list" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div></div>';
+    h += '<div class="pick-news-lines" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div>';
+    // Everything the card showed before, behind "Show me more".
+    var d = '<p class="small pick-when">' + esc(whenText(g.kickoff)) + '</p>';
+    d += '<h3 class="pick-game">' + esc(g.awayName) + ' <span class="muted">@</span> ' + esc(g.homeName) + '</h3>';
+    d += '<p class="pick-line"><span class="pick-badge">Our pick</span><b>' + esc(pickText(p)) + '</b></p>';
+    d += '<p class="small pick-grade">' + term('evidence-score', 'Grade ' + p.grade + ' · Evidence score ' + p.score + '/100') + '</p>';
+    if (!final && over) d += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
+    else if (!final && l) d += render.learnBox('<p>' + esc(marketText(l.odds)) + '</p>', 'What the market thinks');
+    var tested = testedText(p.market, data.backtests);
+    if (tested) d += '<p class="tested">' + esc(tested) + ' Not proven yet, so practice only.</p>';
+    d += '<div class="pick-news"><p class="news-label">News for this game</p><div class="pick-news-list" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div></div>';
+    h += render.moreHtml(render.moreId('pk-' + g.id + '-' + p.market), d);
     return h + '</article>';
   }
 
@@ -3756,14 +4008,25 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       if (!mine.length) { var p = doc.createElement('p'); p.className = 'small muted pick-nonews'; p.textContent = 'No big news for these teams.'; box.appendChild(p); return; }
       mine.forEach(function (s) { box.appendChild(news.compactCard(doc, s, now)); });
     });
+    // On the card itself: one line per story, headline only, 2 at most.
+    doc.querySelectorAll('.pick-news-lines').forEach(function (box) {
+      box.textContent = '';
+      news.forGame(list, box.getAttribute('data-away'), box.getAttribute('data-home')).slice(0, NEWS_LINES).forEach(function (s) {
+        if (!s.headline) return;
+        var p = doc.createElement('p'); p.className = 'pick-news-line';
+        var b = doc.createElement('b'); b.textContent = 'News: ';
+        p.appendChild(b); p.appendChild(doc.createTextNode(s.headline));
+        box.appendChild(p);
+      });
+    });
   }
 
   function render_(doc, data, now) {
     var body = doc.getElementById('picks-body');
     if (!body) return [];
     var ff = finalFor(data), picks = topPicks(data.upcoming || [], now, ff);
-    var h = render.learnBox('<p>These are practice picks from our model. It\'s not proven yet. Use them to learn, not to bet.</p>' +
-      '<p>Best ' + term('evidence-score', 'Evidence score') + ' first. Each pick shows how that kind of pick did in testing.</p>', 'Learning moment', 'picks-honest');
+    var h = '<p class="learn learn-line picks-honest" role="note">\uD83E\uDDE0 ' + esc(HONEST) + '</p>';
+    h += render.moreHtml(render.moreId('picks-head'), '<p class="small">Best ' + term('evidence-score', 'Evidence score') + ' first. Each pick shows how that kind of pick did in testing.</p>');
     if (!picks.length) h += '<p class="muted">No picks this week yet.</p>';
     picks.forEach(function (p) { h += cardHtml(p, data, now, ff); });
     body.innerHTML = h; // our own data, escaped; news goes in below with textContent only
@@ -3786,7 +4049,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   }
 
   return { start: start, topPicks: topPicks, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, nickname: nickname,
-    marketText: marketText, resultOf: resultOf, testedText: testedText, MAX: MAX };
+    marketText: marketText, plainPick: plainPick, pickReason: pickReason, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
 });
 
 // ---- results.js ----
@@ -3959,9 +4222,27 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   // ---- Slip sheet ----
   function mode() { return store.legs.length < 2 ? 'singles' : store.mode; }
 
+  // Plain view first ("Bet $10 → could win $X" + a chance word); combined odds, % and the math sit in "Show me more".
   function slipOutHtml() {
     var m = mode(), r = S.slipResult(store.legs, m, store.stake);
     if (!r.ok) return '<p class="import-msg error">' + esc(r.error) + '</p>';
+    var top = m === 'parlay'
+      ? '<p class="slip-plain">Bet <b class="num">' + esc(BL.plain.money(r.stake)) + '</b> \u2192 could win <b class="num">' + esc(BL.plain.money(r.profit)) + '</b></p>' +
+        '<p class="slip-chance">Chance: <b>' + esc(BL.plain.chanceWord(r.breakEven)) + '</b> (all ' + store.legs.length + ' must win)</p>'
+      : '<p class="slip-plain">Bet <b class="num">' + esc(BL.plain.money(r.stake)) + '</b> on each \u2192 could win <b class="num">' + esc(BL.plain.money(r.profit)) + '</b> if all win</p>';
+    var legOdds = '<p class="small">Each leg\'s price:</p><ul class="plain small slip-leg-odds">' + store.legs.map(function (l) {
+      return '<li>' + esc(l.label) + ': ' + oddsWithPct(l.odds) + '</li>';
+    }).join('') + '</ul>';
+    var warn = '';
+    if (m === 'parlay' && r.sameGame.length) {
+      warn = '<div class="warn-box" role="note"><p><b>' + term('correlation', 'Same-game legs') + '</b>: ' +
+        r.sameGame.map(function (g) { return esc(g.game) + ' (' + g.count + ' legs)'; }).join(', ') + '</p>' +
+        '<p>' + esc(BL.parlayView.CORRELATION_WARNING) + '</p></div>';
+    }
+    return top + warn + BL.render.moreHtml(BL.render.moreId('slip-details'), slipDetailHtml(m, r) + legOdds);
+  }
+
+  function slipDetailHtml(m, r) {
     var h = '';
     if (m === 'parlay') {
       h += '<dl class="calc-results slip-results">' +
@@ -3971,11 +4252,6 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         '<div><dt>Profit</dt><dd class="num">' + money(r.profit) + '</dd></div></dl>';
       h += '<p>All ' + store.legs.length + ' legs must win. Risk <span class="num">' + money(r.stake) + '</span> (pretend) to get back <span class="num">' +
         money(r.total) + '</span>. It needs to hit more than <span class="num">' + pct(r.breakEven, 2) + '</span> of the time to break even.</p>';
-      if (r.sameGame.length) {
-        h += '<div class="warn-box" role="note"><p><b>' + term('correlation', 'Same-game legs') + '</b>: ' +
-          r.sameGame.map(function (g) { return esc(g.game) + ' (' + g.count + ' legs)'; }).join(', ') + '</p>' +
-          '<p>' + esc(BL.parlayView.CORRELATION_WARNING) + '</p></div>';
-      }
       return h;
     }
     h += '<ul class="slip-singles">' + store.legs.map(function (l, i) {
@@ -3995,7 +4271,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (!n) return h + '<p class="empty">Your slip is empty. Tap + next to any line on Learn → Games.</p>';
     h += '<ol class="legs slip-legs">' + legs.map(function (l) {
       return '<li class="leg"><p class="leg-title">' + esc(l.label) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
-        '<div class="slip-leg-row"><p class="price">' + oddsWithPct(l.odds) + '</p>' +
+        '<div class="slip-leg-row"><p class="price">$10 wins <b class="num">' + esc(BL.plain.winOn10(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
         '<button type="button" class="btn btn-ghost slip-remove" data-leg="' + esc(l.id) + '" aria-label="Remove ' + esc(l.label) + '">Remove</button></div></li>';
     }).join('') + '</ol>';
     h += '<div class="seg-row" role="group" aria-label="Bet type">' +
