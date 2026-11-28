@@ -2,9 +2,9 @@
 // The picks are exactly the ones outlined on the Games cards (games.js lean/grade, game-line model v1). Nothing new is modeled here.
 // Practice only: "+ Add to slip" uses the same practice slip as the Games cards (slip-ui.js). News text goes on screen with textContent only (news.js).
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'), require('./render.js'), require('./slip.js'), require('./games.js'), require('./news.js'), require('./live.js'), require('./plain.js'));
-  else { root.BL = root.BL || {}; root.BL.picks = factory(root.BL.odds, root.BL.render, root.BL.slip, root.BL.games, root.BL.news, root.BL.live, root.BL.plain); }
-})(this, function (odds, render, slip, games, news, live, plain) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'), require('./render.js'), require('./slip.js'), require('./games.js'), require('./news.js'), require('./live.js'), require('./plain.js'), require('./teams.js'));
+  else { root.BL = root.BL || {}; root.BL.picks = factory(root.BL.odds, root.BL.render, root.BL.slip, root.BL.games, root.BL.news, root.BL.live, root.BL.plain, root.BL.teams); }
+})(this, function (odds, render, slip, games, news, live, plain, teams) {
   'use strict';
   var esc = render.esc, term = render.term;
   var MARKETS = [{ k: 'spread', slip: 'spread' }, { k: 'total', slip: 'total' }, { k: 'ml', slip: 'moneyline' }];
@@ -114,7 +114,7 @@
   function cardHtml(p, data, now, ff) {
     var g = p.g, final = ff(g.id), over = isOver(g, now, ff), l = leg(p), store = typeof window !== 'undefined' && window.BL ? window.BL.slipStore : null;
     var h = '<article class="card pick-card" data-pick-game="' + esc(g.id) + '">';
-    h += '<p class="small pick-matchup">' + esc(nickname(g.awayName)) + ' @ ' + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') + '</p>';
+    h += '<p class="small pick-matchup">' + teams.badgeHtml(g.away) + esc(nickname(g.awayName)) + ' @ ' + teams.badgeHtml(g.home) + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') + '</p>';
     h += '<p class="pick-big">Our pick: <b>' + esc(plainPick(p)) + '</b></p>';
     h += '<p class="pick-conf">Our confidence: <b>' + esc(plain.confidenceWord(p.grade)) + '</b></p>';
     if (!plain.MODEL_PROVEN) h += '<p class="small muted pick-conf-note">' + esc(plain.CONFIDENCE_NOTE) + '</p>';
@@ -122,7 +122,7 @@
     if (why) h += '<p class="pick-reason">' + esc(why) + '</p>';
     if (final) {
       var r = resultOf(p, final);
-      h += '<p class="pick-result"><span class="chip st-' + r + '">' + RESULT[r] + '</span> <span class="num">Final: ' + esc(g.away) + ' ' + final.away + ', ' + esc(g.home) + ' ' + final.home + '</span></p>';
+      h += '<p class="pick-result"><span class="chip st-' + r + '">' + RESULT[r] + '</span> <span class="num">Final: ' + teams.badgeHtml(g.away, { text: true }) + ' ' + final.away + ', ' + teams.badgeHtml(g.home, { text: true }) + ' ' + final.home + '</span></p>';
     }
     if (!final && !over && l) {
       h += '<button type="button" class="slip-add pick-add' + (store && store.has(l.key) ? ' is-in' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + p.slipMarket +
@@ -131,7 +131,7 @@
     h += '<div class="pick-news-lines" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div>';
     // Everything the card showed before, behind "Show me more".
     var d = '<p class="small pick-when">' + esc(whenText(g.kickoff)) + '</p>';
-    d += '<h3 class="pick-game">' + esc(g.awayName) + ' <span class="muted">@</span> ' + esc(g.homeName) + '</h3>';
+    d += '<h3 class="pick-game">' + teams.badgeHtml(g.away) + esc(g.awayName) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(g.homeName) + '</h3>';
     d += '<p class="pick-line"><span class="pick-badge">Our pick</span><b>' + esc(pickText(p)) + '</b></p>';
     d += '<p class="small pick-grade">' + term('evidence-score', 'Grade ' + p.grade + ' · Evidence score ' + p.score + '/100') + '</p>';
     if (!final && over) d += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';

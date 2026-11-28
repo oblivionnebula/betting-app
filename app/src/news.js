@@ -3,9 +3,9 @@
 // No database (public site, downloaded file): reads ./news.json from the same site every 10 min; if there is none, News stays hidden.
 // Values from the database are untrusted: they go on screen with textContent only, links only if they are https links.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./live.js'), require('./render.js'));
-  else { root.BL = root.BL || {}; root.BL.news = factory(root.BL.live, root.BL.render); }
-})(this, function (live, view) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./live.js'), require('./render.js'), require('./teams.js'));
+  else { root.BL = root.BL || {}; root.BL.news = factory(root.BL.live, root.BL.render, root.BL.teams); }
+})(this, function (live, view, teams) {
   'use strict';
   var CATEGORIES = { injury: 'Injury', qb: 'QB', trade: 'Trade', coaching: 'Coaching', suspension: 'Suspension', weather: 'Weather', other: 'Other' };
   var ROSE = { injury: 1, suspension: 1 }, BLUE = { qb: 1, coaching: 1, trade: 1 };
@@ -75,6 +75,10 @@
     if (text !== undefined && text !== null) e.textContent = String(text);
     return e;
   }
+  // A team code as a team-color badge (the code stays as the text). Falls back to plain text.
+  function codeBadge(doc, code, cls) { return teams.badgeEl(doc, code, { text: true }) || el(doc, 'b', cls || 'num', code); }
+  // "Mason Rudolph" (a name) gets an initials avatar in his team's colors; "Their starting QB" doesn't.
+  function looksLikeName(x) { return /^[A-Z][A-Za-z.'-]*( [A-Z][A-Za-z.'-]*){1,3}$/.test(x); }
   function pillClass(cat) { return 'news-cat' + (ROSE[cat] ? ' is-rose' : BLUE[cat] ? ' is-blue' : ''); }
 
   function bulletList(doc, items, cls) {
@@ -105,7 +109,7 @@
   function teamCodes(doc, s) {
     var ul = el(doc, 'ul', 'news-tchips');
     ul.setAttribute('aria-label', 'Teams it affects');
-    s.teams.forEach(function (t) { ul.appendChild(el(doc, 'li', 'news-tchip')).appendChild(el(doc, 'b', 'num', t.code)); });
+    s.teams.forEach(function (t) { ul.appendChild(el(doc, 'li', 'news-tchip')).appendChild(codeBadge(doc, t.code)); });
     return ul;
   }
   function teamEffects(doc, s) {
@@ -114,7 +118,7 @@
     var ul = el(doc, 'ul', 'news-effects');
     withFx.forEach(function (t) {
       var li = el(doc, 'li');
-      li.appendChild(el(doc, 'b', 'num', t.code));
+      li.appendChild(codeBadge(doc, t.code));
       li.appendChild(doc.createTextNode(' · '));
       li.appendChild(el(doc, 'span', 'small', t.effect));
       ul.appendChild(li);
@@ -135,6 +139,7 @@
     if (s.who) {
       var who = el(doc, 'p', 'news-wholine');
       who.appendChild(el(doc, 'span', 'muted', '\uD83D\uDC64 Who '));
+      if (looksLikeName(s.who)) who.appendChild(teams.avatarEl(doc, s.who, s.teams.length ? s.teams[0].code : ''));
       who.appendChild(doc.createTextNode(s.who));
       d.appendChild(who);
     }
@@ -173,7 +178,7 @@
       var ul = el(doc, 'ul', 'news-teams');
       s.teams.forEach(function (t) {
         var li = el(doc, 'li');
-        li.appendChild(el(doc, 'span', 'num news-code', t.code));
+        li.appendChild(codeBadge(doc, t.code, 'num news-code'));
         if (t.effect) li.appendChild(el(doc, 'span', '', t.effect));
         ul.appendChild(li);
       });
@@ -206,7 +211,10 @@
       var row = el(doc, 'div', 'news-chips');
       row.setAttribute('role', 'group'); row.setAttribute('aria-label', 'Filter news by team');
       ['ALL'].concat(chips).forEach(function (c) {
-        var b = el(doc, 'button', 'news-chip' + (c === 'ALL' ? '' : ' num'), c === 'ALL' ? 'All' : c);
+        var b = el(doc, 'button', 'news-chip' + (c === 'ALL' ? '' : ' num'), c === 'ALL' ? 'All' : null);
+        if (c !== 'ALL') { // two-color team dot + the code as the button's own text
+          b.appendChild(teams.dotEl(doc, c)); b.appendChild(doc.createTextNode(c)); b.setAttribute('aria-label', teams.get(c).name + ' (' + c + ')');
+        }
         b.type = 'button';
         var on = c === 'ALL' ? state.filter.length === 0 : state.filter.indexOf(c) >= 0;
         b.setAttribute('aria-pressed', String(on));

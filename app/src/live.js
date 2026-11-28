@@ -4,9 +4,9 @@
 // Public site (no database): the free ESPN scoreboard (no key) instead, every 30 s around games, else every 10 min.
 // Values from the database or ESPN are untrusted: they go on screen with textContent only.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory();
-  else { root.BL = root.BL || {}; root.BL.live = factory(); }
-})(this, function () {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./teams.js'));
+  else { root.BL = root.BL || {}; root.BL.live = factory(root.BL.teams); }
+})(this, function (teams) {
   'use strict';
   var STALE_MIN = 20;
   var STATUS = { pre: 'NOT STARTED', live: 'LIVE', half: 'HALF', final: 'FINAL' };
@@ -170,6 +170,17 @@
     if (d.away_score === null && d.home_score === null) return '';
     return g.away + ' ' + (d.away_score === null ? '–' : d.away_score) + ' – ' + (d.home_score === null ? '–' : d.home_score) + ' ' + g.home;
   }
+  // Score with team badges: [DEN] 17 – 21 [PIT]. The badges hold the codes as text, so it still reads "DEN 17 – 21 PIT".
+  function scoreEl(doc, cls, d, g) {
+    var sc = scoreText(d, g), box = el(doc, 'span', cls);
+    if (!sc) { box.textContent = g.away + ' @ ' + g.home; return box; }
+    var a = teams && teams.badgeEl(doc, g.away, { text: true }), h = teams && teams.badgeEl(doc, g.home, { text: true });
+    if (!a || !h) { box.textContent = sc; return box; }
+    box.appendChild(a);
+    box.appendChild(doc.createTextNode(sc.slice(g.away.length, sc.length - g.home.length)));
+    box.appendChild(h);
+    return box;
+  }
   function periodText(d) { return [d.period, d.clock].filter(Boolean).join(' · '); }
 
   function buildStrip(doc, d, g, now, opts) {
@@ -178,7 +189,7 @@
     var top = el(doc, 'div', 'live-top');
     if (d.status) top.appendChild(el(doc, 'span', 'live-pill' + (d.status === 'live' ? ' is-live' : ''), STATUS[d.status]));
     var sc = scoreText(d, g);
-    if (sc) top.appendChild(el(doc, 'span', 'live-score num', sc));
+    if (sc) top.appendChild(scoreEl(doc, 'live-score num', d, g));
     if (top.childNodes.length) box.appendChild(top);
     var p = periodText(d);
     if (p) box.appendChild(el(doc, 'p', d.feed ? 'live-period live-big num' : 'live-period small num', p));
@@ -239,7 +250,7 @@
       var b = el(doc, 'button', 'live-now-item');
       b.type = 'button';
       b.appendChild(el(doc, 'span', 'live-pill' + (x.d.status === 'live' ? ' is-live' : ''), STATUS[x.d.status]));
-      b.appendChild(el(doc, 'span', 'num', scoreText(x.d, x.g) || (x.g.away + ' @ ' + x.g.home)));
+      b.appendChild(scoreEl(doc, 'num', x.d, x.g));
       var p = periodText(x.d);
       if (p) b.appendChild(el(doc, 'span', 'small num', p));
       b.addEventListener('click', function () { x.card.scrollIntoView({ behavior: 'smooth', block: 'start' }); });

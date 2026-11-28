@@ -1,8 +1,8 @@
 // Results and Backtest tabs: our real, honest track record and every test we've run.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'));
-  else { root.BL = root.BL || {}; root.BL.results = factory(root.BL.odds, root.BL.render); }
-})(this, function (odds, render) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'), require('./teams'));
+  else { root.BL = root.BL || {}; root.BL.results = factory(root.BL.odds, root.BL.render, root.BL.teams); }
+})(this, function (odds, render, teams) {
   'use strict';
   var esc = render.esc, term = render.term;
 
@@ -24,7 +24,7 @@
     h += '<h2 class="eyebrow">Locked before kickoff · ' + esc(R.forward.length ? R.forward[0].game : '') + '</h2>';
     h += '<p class="small">Receiving yards, locked at 2:45am PT on Nov 27. ' + term('evidence-score', 'Grades') + ' are capped at B until the rule is proven.</p>';
     R.forward.forEach(function (p) {
-      h += '<article class="card"><div class="card-top"><span class="small">' + esc(p.team || '') + '</span>' + chip('Waiting for the final') + '</div>' +
+      h += '<article class="card"><div class="card-top"><span class="small">' + teams.badgeHtml(p.team) + esc(p.team ? teams.get(p.team).name : '') + '</span>' + chip('Waiting for the final') + '</div>' +
         '<h3 class="pick-title">' + esc(p.player) + ': ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
         '<p class="small">' + term('evidence-score', 'Grade ' + p.grade + ' · ' + p.score + '/100') + '</p>' +
         '<ul class="why">' + p.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
@@ -35,7 +35,7 @@
     h += '<p class="small">Graded as if before kickoff (only earlier games used), then compared with what happened. Record: <strong class="num">' + won + '–' + (lb.length - won) + '</strong>.</p>';
     lb.forEach(function (p) {
       h += '<article class="card"><div class="card-top"><span class="small">' + esc(p.game) + '</span>' + chip(p.result) + '</div>' +
-        '<h3 class="pick-title">' + esc(p.player) + ' (' + esc(p.team) + '): ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
+        '<h3 class="pick-title">' + teams.badgeHtml(teams.codeOf(p.team)) + esc(p.player) + ' (' + esc(p.team) + '): ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
         '<p class="small">Grade ' + esc(p.grade) + ' · actual <strong class="num">' + p.actual + ' yards</strong></p><p class="small">' + esc(p.note) + '</p></article>';
     });
 

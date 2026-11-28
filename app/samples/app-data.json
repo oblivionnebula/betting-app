@@ -2257,6 +2257,7 @@
   "props": [
    {
     "player": "Bo Nix",
+    "team": "DEN",
     "market": "player_pass_yds",
     "line": 203.5,
     "over": -115,
@@ -2266,6 +2267,7 @@
    },
    {
     "player": "Jonah Coleman",
+    "team": "DEN",
     "market": "player_rush_yds",
     "line": 74.5,
     "over": -115,
@@ -2275,6 +2277,7 @@
    },
    {
     "player": "Jaylen Waddle",
+    "team": "DEN",
     "market": "player_reception_yds",
     "line": 42.5,
     "over": -120,
@@ -2300,6 +2303,7 @@
    },
    {
     "player": "Darnell Washington",
+    "team": "PIT",
     "market": "player_reception_yds",
     "line": 15.5,
     "over": -115,
@@ -2325,6 +2329,7 @@
    },
    {
     "player": "Courtland Sutton",
+    "team": "DEN",
     "market": "player_receptions",
     "line": 2.5,
     "over": -135,
@@ -2334,6 +2339,7 @@
    },
    {
     "player": "DK Metcalf",
+    "team": "PIT",
     "market": "player_anytime_td",
     "line": null,
     "over": 425,

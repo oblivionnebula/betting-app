@@ -1,9 +1,9 @@
 // Games tab: real games with spread, total and moneyline (consensus lines from free nflverse data),
 // each price with its break-even %, plus automatic live weather from Open-Meteo for outdoor stadiums.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'), require('./slip'), require('./plain'));
-  else { root.BL = root.BL || {}; root.BL.games = factory(root.BL.odds, root.BL.render, root.BL.slip, root.BL.plain); }
-})(this, function (odds, render, slip, plain) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'), require('./slip'), require('./plain'), require('./teams'));
+  else { root.BL = root.BL || {}; root.BL.games = factory(root.BL.odds, root.BL.render, root.BL.slip, root.BL.plain, root.BL.teams); }
+})(this, function (odds, render, slip, plain, teams) {
   'use strict';
   var esc = render.esc, term = render.term;
   var WEATHER_HOST = 'https://api.open-meteo.com/v1/forecast';
@@ -157,10 +157,10 @@
   }
 
   function gameCard(g) {
-    var h = '<article class="card game-card" data-game="' + esc(g.id) + '">';
-    h += '<h2 class="game-title">' + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(shortWhen(g.kickoff)) + '</span></h2>';
+    var h = '<article class="card game-card" data-game="' + esc(g.id) + '">' + teams.edgeHtml(g.away, g.home);
+    h += '<h2 class="game-title">' + teams.badgeHtml(g.away) + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(shortWhen(g.kickoff)) + '</span></h2>';
     if (g.final) {
-      h += '<p class="final num">Final: ' + esc(g.awayName) + ' ' + g.final.away + ', ' + esc(g.homeName) + ' ' + g.final.home + '</p>';
+      h += '<p class="final num">Final: ' + teams.badgeHtml(g.away) + esc(g.awayName) + ' ' + g.final.away + ', ' + teams.badgeHtml(g.home) + esc(g.homeName) + ' ' + g.final.home + '</p>';
     }
     h += '<p class="wx-short" data-wx-short="' + esc(g.id) + '" hidden></p>';
     h += plainRows(g);
@@ -168,7 +168,7 @@
     var d = render.learnBox('<p class="book-legend">' + term('minus-odds', '−', 'num') + ' means favorite: risk more to win $100. ' +
       term('plus-odds', '+', 'num') + ' means underdog: $100 wins this much.</p>', 'What this means', 'learn-line');
     d += '<div class="card-top"><span class="small">' + esc(whenText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
-    d += '<p class="small">' + esc(g.awayName) + ' @ ' + esc(g.homeName) + '</p>';
+    d += '<p class="small">' + teams.badgeHtml(g.away) + esc(g.awayName) + ' @ ' + teams.badgeHtml(g.home) + esc(g.homeName) + '</p>';
     if (g.awayQB || g.homeQB) d += '<p class="small">Starting ' + term('qb', 'QBs') + ': ' + esc(g.awayQB || '?') + ' · ' + esc(g.homeQB || '?') + '</p>';
     d += picksStrip(g);
     d += '<div class="weather" data-weather="' + esc(g.id) + '">' + (isIndoors(g) ? '<span class="small">Indoors (' + esc(g.stadium || 'dome') + '), so weather doesn\'t matter.</span>' : '<span class="small muted">Loading the stadium forecast…</span>') + '</div>';
@@ -193,7 +193,7 @@
     });
     h += '<h2 class="day-head">Last week\'s finals</h2>';
     h += '<ul class="finals">' + data.lastweek.slice().reverse().map(function (g) {
-      return '<li><span>' + esc(g.awayName) + ' <span class="num">' + g.final.away + '</span> @ ' + esc(g.homeName) + ' <span class="num">' + g.final.home + '</span></span></li>';
+      return '<li><span>' + teams.badgeHtml(g.away) + esc(g.awayName) + ' <span class="num">' + g.final.away + '</span> @ ' + teams.badgeHtml(g.home) + esc(g.homeName) + ' <span class="num">' + g.final.home + '</span></span></li>';
     }).join('') + '</ul>';
     return h;
   }

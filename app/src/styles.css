@@ -559,3 +559,22 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .slip-plain { font-size: 18px; margin: 4px 0; }
 .slip-chance { font-size: 16px; }
 .slip-leg-odds { margin: 4px 0 0; padding-left: 18px; }
+/* Team badges and player avatars (teams.js). Original shapes only: no team logos, no photos.
+   Colors come inline from teams.js; text is white or black, picked for 4.5:1+ contrast. */
+.tbadge { display: inline-flex; align-items: center; justify-content: center; min-width: 32px; height: 20px; padding: 0 4px;
+  border: 2px solid; border-radius: 6px; font: 700 10px/1 var(--font-mono); letter-spacing: 0; vertical-align: 2px; flex-shrink: 0; white-space: nowrap; }
+.tbadge[data-code]::before { content: attr(data-code); }
+.tbadge[data-code] { margin-right: 5px; } /* sits before a team name */
+.live-score .tbadge, .live-now-item .tbadge { height: 22px; font-size: 11px; vertical-align: 3px; }
+.tdot { display: inline-block; width: 12px; height: 12px; border: 3px solid; border-radius: 50%; margin-right: 6px; vertical-align: -1px; pointer-events: none; }
+.news-tchip { display: inline-flex; padding: 0; border: 0; background: none; }
+.pavatar { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border: 2px solid; border-radius: 50%;
+  font: 700 12px/1 var(--font-body); flex-shrink: 0; }
+.pavatar::before { content: attr(data-initials); }
+.prop-who { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-weight: 600; font-size: 15px; }
+.prop-who .tbadge { margin: 0; }
+.news-wholine { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+/* Thin two-color edge on game cards: away team left, home team right. */
+.game-card { position: relative; overflow: hidden; }
+.team-edge { position: absolute; left: 0; right: 0; top: 0; height: 3px; display: flex; pointer-events: none; }
+.team-edge i { flex: 1; }

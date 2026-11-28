@@ -117,7 +117,7 @@
     var h = '<h2 class="sheet-title" id="sheet-title">Your practice slip</h2><p class="small">Simulated. No real bets, no money, no sportsbook.</p>';
     if (!n) return h + '<p class="empty">Your slip is empty. Tap + next to any line on Learn → Games.</p>';
     h += '<ol class="legs slip-legs">' + legs.map(function (l) {
-      return '<li class="leg"><p class="leg-title">' + esc(l.label) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
+      return '<li class="leg"><p class="leg-title">' + legLabel(l) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
         '<div class="slip-leg-row"><p class="price">$10 wins <b class="num">' + esc(BL.plain.winOn10(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
         '<button type="button" class="btn btn-ghost slip-remove" data-leg="' + esc(l.id) + '" aria-label="Remove ' + esc(l.label) + '">Remove</button></div></li>';
     }).join('') + '</ol>';
@@ -135,6 +135,12 @@
     return h;
   }
 
+  // "DEN −4.5" with the team code as a team-color badge (same text). Labels without a team stay plain.
+  function legLabel(l) {
+    var t = typeof l.team === 'string' ? l.team : '', b = t && BL.teams ? BL.teams.badgeHtml(t, { text: true }) : '';
+    return b && l.label.indexOf(t + ' ') === 0 ? b + esc(l.label.slice(t.length)) : esc(l.label);
+  }
+
   // ---- The practice ticket (this app's own look; not any sportsbook's) ----
   function ticketHtml(t) {
     var h = '<article class="ticket" aria-label="Practice ticket ' + esc(t.no) + '">';
@@ -143,7 +149,7 @@
     h += '<p class="ticket-meta"><span class="num">No. ' + esc(t.no) + '</span><br>' + esc(S.whenText(t.createdAt)) + '</p>';
     h += '<p class="ticket-type">' + esc(S.typeText(t)) + '</p>';
     h += '<ol class="ticket-legs">' + t.legs.map(function (l) {
-      return '<li><span class="tl-label">' + esc(l.label) + '</span>' + (l.game ? '<span class="small">' + esc(l.game) + '</span>' : '') +
+      return '<li><span class="tl-label">' + legLabel(l) + '</span>' + (l.game ? '<span class="small">' + esc(l.game) + '</span>' : '') +
         '<span class="tl-odds">' + plainOdds(l.odds) + '</span></li>';
     }).join('') + '</ol>';
     h += '<dl class="ticket-sum">' +
@@ -333,7 +339,7 @@
     h += '<p class="small">' + esc(S.whenText(t.createdAt)) + ' · ' + esc(S.typeText(t)) + '</p>';
     h += '<ol class="tk-legs">' + t.legs.map(function (l, i) {
       var r = g.results[i], manual = !l.gameId || l.market === 'prop';
-      var li = '<li><div class="tk-leg-top"><span class="tk-leg-label">' + esc(l.label) + '</span><span class="chip st-' + r + '">' + STATUS[r] + '</span></div>' +
+      var li = '<li><div class="tk-leg-top"><span class="tk-leg-label">' + legLabel(l) + '</span><span class="chip st-' + r + '">' + STATUS[r] + '</span></div>' +
         '<p class="small">' + (l.game ? esc(l.game) + ' · ' : '') + plainOdds(l.odds) + '</p>';
       if (manual) {
         li += '<div class="tk-grade-row" role="group" aria-label="Result for ' + esc(l.label) + '">' + ['won', 'lost', 'push'].map(function (x) {
