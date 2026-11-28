@@ -1,7 +1,8 @@
 // Learn > Start here > Betting 101: the lessons, as plain data (docs/specs/improvements-12.md, E1).
 // Nebula's decision (2026-11-28): nine short lessons, NO quizzes. Each lesson = a short plain-words
 // explanation (explain[]), one example with made-up prices on $100 bets (example), and a one-line rule.
-// Readable in about 2 minutes. `video` is for a future explainer video (null until one exists).
+// Readable in about 2 minutes. `video` = the lesson's 1-minute video (Nebula approved 2026-11-28), shown after the rule;
+// files live in app/videos/ next to index.html (relative paths only, never base64).
 // No HTML in here. Two small marks are turned into the app's look by lesson-view.js:
 //   [[key|words]] -> an underlined glossary word (key = a glossary.js entry), [[key]] uses the entry's own name.
 //   Odds, $ amounts and % are shown in the number font automatically.
@@ -45,7 +46,7 @@
         ]
       },
       rule: 'Minus = what you risk to win $100. Plus = what $100 wins.',
-      video: null
+      video: { src: 'videos/lesson-1.mp4', poster: 'videos/lesson-1.jpg', seconds: 54.0 }
     },
 
     // 2 ---------------------------------------------------------------------------------------
@@ -72,7 +73,7 @@
         ]
       },
       rule: 'Favorite = more likely to win, not a better bet.',
-      video: null
+      video: { src: 'videos/lesson-2.mp4', poster: 'videos/lesson-2.jpg', seconds: 54.2 }
     },
 
     // 3 ---------------------------------------------------------------------------------------
@@ -100,7 +101,7 @@
         ]
       },
       rule: 'Spread = who wins after the head start. Total = both scores added up.',
-      video: null
+      video: { src: 'videos/lesson-3.mp4', poster: 'videos/lesson-3.jpg', seconds: 57.5 }
     },
 
     // 4 ---------------------------------------------------------------------------------------
@@ -128,7 +129,7 @@
         ]
       },
       rule: 'A prop is a bet on one detail; a short streak is not proof.',
-      video: null
+      video: { src: 'videos/lesson-4.mp4', poster: 'videos/lesson-4.jpg', seconds: 54.7 }
     },
 
     // 5 ---------------------------------------------------------------------------------------
@@ -159,7 +160,7 @@
         ]
       },
       rule: 'Every leg must win, and every leg adds to the book\'s edge.',
-      video: null
+      video: { src: 'videos/lesson-5.mp4', poster: 'videos/lesson-5.jpg', seconds: 59.8 }
     },
 
     // 6 ---------------------------------------------------------------------------------------
@@ -186,7 +187,7 @@
         ]
       },
       rule: 'Both sides add up to more than 100%. The extra is the vig, and you pay it.',
-      video: null
+      video: { src: 'videos/lesson-6.mp4', poster: 'videos/lesson-6.jpg', seconds: 58.3 }
     },
 
     // 7 ---------------------------------------------------------------------------------------
@@ -213,7 +214,7 @@
         ]
       },
       rule: 'Bet a flat, small amount you can afford to lose, and never chase.',
-      video: null
+      video: { src: 'videos/lesson-7.mp4', poster: 'videos/lesson-7.jpg', seconds: 57.6 }
     },
 
     // 8 ---------------------------------------------------------------------------------------
@@ -241,7 +242,7 @@
         ]
       },
       rule: 'Same bet, different price: the better price lowers the bar you need to clear.',
-      video: null
+      video: { src: 'videos/lesson-8.mp4', poster: 'videos/lesson-8.jpg', seconds: 56.1 }
     },
 
     // 9 ---------------------------------------------------------------------------------------
@@ -271,7 +272,7 @@
         ]
       },
       rule: 'Estimate first, compare with break-even second, and remember your estimate can be wrong.',
-      video: null
+      video: { src: 'videos/lesson-9.mp4', poster: 'videos/lesson-9.jpg', seconds: 59.9 }
     }
   ];
 

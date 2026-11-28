@@ -675,8 +675,14 @@ button.lesson-row:hover { border-color: var(--border-strong); }
 .lesson-lines { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
 /* Lesson text: plain bullets with lime markers (li::marker), then the example card, then the lime-bordered rule. */
 .lesson-explain { margin: 10px 0 14px; padding-left: 20px; display: grid; gap: 8px; font-size: 16px; line-height: 1.5; }
-.lesson-video { margin: 8px 0 12px; }
-.lesson-video video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+/* The lesson video comes after the rule: a lime label, then a 9:16 box as wide as the column, capped at 70vh so it fits a phone. */
+.lesson-video { margin: 16px 0 12px; }
+.lesson-video[hidden] { display: none; }
+.lesson-video .lesson-video-label { color: var(--accent-primary); margin: 0 0 8px; }
+.lesson-video-box { width: min(100%, calc(70vh * 9 / 16)); aspect-ratio: 9 / 16; margin: 0 auto; overflow: hidden;
+  background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
+.lesson-video video { display: block; width: 100%; height: 100%; object-fit: contain; background: var(--bg-elevated); }
+.chip-video { margin-left: 6px; padding: 1px 8px; font-size: 11px; background: var(--accent-primary-soft); color: var(--accent-primary); }
 .lesson-rule { margin: 12px 0; padding: 14px 16px; border: 2px solid var(--accent-primary); background: var(--accent-primary-soft); border-radius: var(--radius-sm); }
 .lesson-rule-text { margin: 0; font-weight: 700; font-size: 17px; line-height: 1.4; }
 .lesson-end { margin-top: 14px; }
@@ -4651,7 +4657,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 // Learn > Start here > Betting 101: the lessons, as plain data (docs/specs/improvements-12.md, E1).
 // Nebula's decision (2026-11-28): nine short lessons, NO quizzes. Each lesson = a short plain-words
 // explanation (explain[]), one example with made-up prices on $100 bets (example), and a one-line rule.
-// Readable in about 2 minutes. `video` is for a future explainer video (null until one exists).
+// Readable in about 2 minutes. `video` = the lesson's 1-minute video (Nebula approved 2026-11-28), shown after the rule;
+// files live in app/videos/ next to index.html (relative paths only, never base64).
 // No HTML in here. Two small marks are turned into the app's look by lesson-view.js:
 //   [[key|words]] -> an underlined glossary word (key = a glossary.js entry), [[key]] uses the entry's own name.
 //   Odds, $ amounts and % are shown in the number font automatically.
@@ -4695,7 +4702,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Minus = what you risk to win $100. Plus = what $100 wins.',
-      video: null
+      video: { src: 'videos/lesson-1.mp4', poster: 'videos/lesson-1.jpg', seconds: 54.0 }
     },
 
     // 2 ---------------------------------------------------------------------------------------
@@ -4722,7 +4729,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Favorite = more likely to win, not a better bet.',
-      video: null
+      video: { src: 'videos/lesson-2.mp4', poster: 'videos/lesson-2.jpg', seconds: 54.2 }
     },
 
     // 3 ---------------------------------------------------------------------------------------
@@ -4750,7 +4757,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Spread = who wins after the head start. Total = both scores added up.',
-      video: null
+      video: { src: 'videos/lesson-3.mp4', poster: 'videos/lesson-3.jpg', seconds: 57.5 }
     },
 
     // 4 ---------------------------------------------------------------------------------------
@@ -4778,7 +4785,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'A prop is a bet on one detail; a short streak is not proof.',
-      video: null
+      video: { src: 'videos/lesson-4.mp4', poster: 'videos/lesson-4.jpg', seconds: 54.7 }
     },
 
     // 5 ---------------------------------------------------------------------------------------
@@ -4809,7 +4816,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Every leg must win, and every leg adds to the book\'s edge.',
-      video: null
+      video: { src: 'videos/lesson-5.mp4', poster: 'videos/lesson-5.jpg', seconds: 59.8 }
     },
 
     // 6 ---------------------------------------------------------------------------------------
@@ -4836,7 +4843,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Both sides add up to more than 100%. The extra is the vig, and you pay it.',
-      video: null
+      video: { src: 'videos/lesson-6.mp4', poster: 'videos/lesson-6.jpg', seconds: 58.3 }
     },
 
     // 7 ---------------------------------------------------------------------------------------
@@ -4863,7 +4870,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Bet a flat, small amount you can afford to lose, and never chase.',
-      video: null
+      video: { src: 'videos/lesson-7.mp4', poster: 'videos/lesson-7.jpg', seconds: 57.6 }
     },
 
     // 8 ---------------------------------------------------------------------------------------
@@ -4891,7 +4898,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Same bet, different price: the better price lowers the bar you need to clear.',
-      video: null
+      video: { src: 'videos/lesson-8.mp4', poster: 'videos/lesson-8.jpg', seconds: 56.1 }
     },
 
     // 9 ---------------------------------------------------------------------------------------
@@ -4921,7 +4928,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Estimate first, compare with break-even second, and remember your estimate can be wrong.',
-      video: null
+      video: { src: 'videos/lesson-9.mp4', poster: 'videos/lesson-9.jpg', seconds: 59.9 }
     }
   ];
 
@@ -5067,18 +5074,21 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       var st = progress.get(l.id);
       h += '<li><button type="button" class="lesson-row" data-lesson-open="' + esc(l.id) + '">' +
         '<span class="lesson-n num">' + (i + 1) + '</span><span class="lesson-main"><b>' + esc(l.title) + '</b>' +
-        '<span class="small"><span class="num">' + l.minutes + '</span> min</span></span>' +
+        '<span class="small"><span class="num">' + l.minutes + '</span> min' +
+        (videoOf(l) ? ' <span class="chip chip-video"><span aria-hidden="true">▶</span> video</span>' : '') + '</span></span>' +
         '<span class="chip lesson-status ' + (st && st.done ? 'chip-look' : 'chip-wait') + '">' + esc(statusText(st)) + '</span></button></li>';
     });
     return h + '</ol><p class="small muted">Learning only. No lesson tells you what to bet.</p>';
   }
 
-  // The video slot sits above the text, only when the lesson has a video (none yet: every `video` is null).
+  // "A written-out lesson and then the video" (Nebula 2026-11-28): the video box sits after the rule, only when the lesson has one.
+  // Files are separate (app/videos/, relative paths). If the file can't load, start() hides the whole box.
   function videoHtml(l) {
     var v = videoOf(l);
     if (!v) return '';
-    return '<div class="lesson-video"><video controls playsinline preload="none"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') +
-      ' src="' + esc(v.src) + '" aria-label="' + esc('Video: ' + l.title) + '"></video></div>';
+    return '<div class="lesson-video"><p class="eyebrow lesson-video-label">Watch the 1-minute video</p>' +
+      '<div class="lesson-video-box"><video controls playsinline preload="none"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') +
+      ' src="' + esc(v.src) + '" aria-label="' + esc('Video: ' + l.title) + '"></video></div></div>';
   }
 
   // s = { done, saved } for the open lesson.
@@ -5089,11 +5099,11 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       '<div class="bar" role="progressbar" aria-labelledby="lp-label" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + (i + 1) + '">' +
       '<span style="width:' + Math.round((i + 1) / n * 100) + '%"></span></div></div>';
     h += '<h3 class="lesson-title" id="lesson-title" tabindex="-1">' + esc(l.title) + '</h3>';
-    h += videoHtml(l);
     h += '<ul class="lesson-explain">' + l.explain.map(function (p) { return '<li>' + inline(p) + '</li>'; }).join('') + '</ul>';
     h += '<div class="card lesson-example"><p class="eyebrow">Example — made-up prices</p><p class="lesson-ex-title"><b>' + esc(l.example.title) + '</b></p>' +
       '<ul class="lesson-lines">' + l.example.lines.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="lesson-rule"><p class="eyebrow">Rule to remember</p><p class="lesson-rule-text">' + inline(l.rule) + '</p></div>';
+    h += videoHtml(l);
     h += '<div class="lesson-end" id="lesson-end">' + endHtml(l, s) + '</div>';
     return h;
   }
@@ -5133,6 +5143,17 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       body.innerHTML = lessonHtml(l, s);
       var t = doc.getElementById('lesson-title');
       if (t) { t.focus(); t.scrollIntoView({ block: 'start' }); }
+      watchVideo();
+    }
+    // A video (or its poster picture) that fails to load hides its whole box, so nothing broken shows
+    // (e.g. when index.html was downloaded on its own, without the videos folder).
+    function watchVideo() {
+      var box = body.querySelector('.lesson-video'), video = box && box.querySelector('video');
+      if (!video) return;
+      function hide() { box.hidden = true; }
+      video.addEventListener('error', hide);
+      var poster = video.getAttribute('poster');
+      if (poster && typeof Image === 'function') { var img = new Image(); img.onerror = hide; img.src = poster; }
     }
     function markDone() {
       if (!s || s.done) return;

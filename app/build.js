@@ -4,6 +4,7 @@
 // Usage: node app/build.js                          -> app/index.html
 //        node app/build.js --public                 -> dist/public/index.html, real sportsbook prop prices removed
 //        node app/build.js --public --with-prices   -> dist/public/index.html, prices kept
+// Lesson videos stay separate files (app/videos/, never inlined); --public copies them to dist/public/videos/.
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -13,6 +14,7 @@ const OUT = path.join(__dirname, 'index.html');
 const DEMO = path.join(__dirname, 'samples', 'demo-snapshot.json');
 const DATA = path.join(__dirname, 'samples', 'app-data.json');
 const PUBLIC_OUT = path.join(__dirname, '..', 'dist', 'public', 'index.html');
+const VIDEOS = path.join(__dirname, 'videos');
 
 // Order matters: each module may use the ones before it via window.BL.
 const SCRIPTS = ['odds.js', 'teams.js', 'plain.js', 'grading.js', 'sportsbook.js', 'freshness.js', 'schema.js', 'glossary.js', 'cards.js', 'render.js', 'props-real.js', 'parlay.js', 'parlay-view.js', 'slip.js', 'ui.js', 'practice.js', 'games.js', 'live.js', 'news.js', 'picks.js', 'lessons.js', 'lesson-view.js', 'results.js', 'slip-ui.js', 'screens.js'];
@@ -71,7 +73,9 @@ if (require.main === module) {
   const out = isPublic ? PUBLIC_OUT : OUT;
   fs.mkdirSync(path.dirname(out), { recursive: true });
   fs.writeFileSync(out, buildHtml({ public: isPublic, prices: args.includes('--with-prices') }));
+  // The private build keeps app/index.html and app/videos/ side by side; the public site gets its own copy.
+  if (isPublic && fs.existsSync(VIDEOS)) fs.cpSync(VIDEOS, path.join(path.dirname(out), 'videos'), { recursive: true });
   console.log('Built ' + path.relative(process.cwd(), out) + (isPublic ? (args.includes('--with-prices') ? ' (public, with prices)' : ' (public, without prices)') : ''));
 }
 
-module.exports = { buildHtml, withoutPrices, OUT, PUBLIC_OUT };
+module.exports = { buildHtml, withoutPrices, OUT, PUBLIC_OUT, VIDEOS };

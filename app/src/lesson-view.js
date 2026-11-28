@@ -132,18 +132,21 @@
       var st = progress.get(l.id);
       h += '<li><button type="button" class="lesson-row" data-lesson-open="' + esc(l.id) + '">' +
         '<span class="lesson-n num">' + (i + 1) + '</span><span class="lesson-main"><b>' + esc(l.title) + '</b>' +
-        '<span class="small"><span class="num">' + l.minutes + '</span> min</span></span>' +
+        '<span class="small"><span class="num">' + l.minutes + '</span> min' +
+        (videoOf(l) ? ' <span class="chip chip-video"><span aria-hidden="true">▶</span> video</span>' : '') + '</span></span>' +
         '<span class="chip lesson-status ' + (st && st.done ? 'chip-look' : 'chip-wait') + '">' + esc(statusText(st)) + '</span></button></li>';
     });
     return h + '</ol><p class="small muted">Learning only. No lesson tells you what to bet.</p>';
   }
 
-  // The video slot sits above the text, only when the lesson has a video (none yet: every `video` is null).
+  // "A written-out lesson and then the video" (Nebula 2026-11-28): the video box sits after the rule, only when the lesson has one.
+  // Files are separate (app/videos/, relative paths). If the file can't load, start() hides the whole box.
   function videoHtml(l) {
     var v = videoOf(l);
     if (!v) return '';
-    return '<div class="lesson-video"><video controls playsinline preload="none"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') +
-      ' src="' + esc(v.src) + '" aria-label="' + esc('Video: ' + l.title) + '"></video></div>';
+    return '<div class="lesson-video"><p class="eyebrow lesson-video-label">Watch the 1-minute video</p>' +
+      '<div class="lesson-video-box"><video controls playsinline preload="none"' + (v.poster ? ' poster="' + esc(v.poster) + '"' : '') +
+      ' src="' + esc(v.src) + '" aria-label="' + esc('Video: ' + l.title) + '"></video></div></div>';
   }
 
   // s = { done, saved } for the open lesson.
@@ -154,11 +157,11 @@
       '<div class="bar" role="progressbar" aria-labelledby="lp-label" aria-valuemin="0" aria-valuemax="' + n + '" aria-valuenow="' + (i + 1) + '">' +
       '<span style="width:' + Math.round((i + 1) / n * 100) + '%"></span></div></div>';
     h += '<h3 class="lesson-title" id="lesson-title" tabindex="-1">' + esc(l.title) + '</h3>';
-    h += videoHtml(l);
     h += '<ul class="lesson-explain">' + l.explain.map(function (p) { return '<li>' + inline(p) + '</li>'; }).join('') + '</ul>';
     h += '<div class="card lesson-example"><p class="eyebrow">Example — made-up prices</p><p class="lesson-ex-title"><b>' + esc(l.example.title) + '</b></p>' +
       '<ul class="lesson-lines">' + l.example.lines.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="lesson-rule"><p class="eyebrow">Rule to remember</p><p class="lesson-rule-text">' + inline(l.rule) + '</p></div>';
+    h += videoHtml(l);
     h += '<div class="lesson-end" id="lesson-end">' + endHtml(l, s) + '</div>';
     return h;
   }
@@ -198,6 +201,17 @@
       body.innerHTML = lessonHtml(l, s);
       var t = doc.getElementById('lesson-title');
       if (t) { t.focus(); t.scrollIntoView({ block: 'start' }); }
+      watchVideo();
+    }
+    // A video (or its poster picture) that fails to load hides its whole box, so nothing broken shows
+    // (e.g. when index.html was downloaded on its own, without the videos folder).
+    function watchVideo() {
+      var box = body.querySelector('.lesson-video'), video = box && box.querySelector('video');
+      if (!video) return;
+      function hide() { box.hidden = true; }
+      video.addEventListener('error', hide);
+      var poster = video.getAttribute('poster');
+      if (poster && typeof Image === 'function') { var img = new Image(); img.onerror = hide; img.src = poster; }
     }
     function markDone() {
       if (!s || s.done) return;

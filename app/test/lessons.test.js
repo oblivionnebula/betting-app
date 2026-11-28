@@ -4,6 +4,7 @@
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
+const fs = require('fs');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const odds = require('../src/odds.js');
@@ -30,12 +31,24 @@ test('all nine lessons are valid data with no quizzes, and every glossary word e
     assert.deepEqual(V.checkLesson(l), [], l.id);
     assert.equal(l.quiz, undefined, l.id + ': no quiz');
     assert.equal(l.exercise, undefined, l.id + ': no exercise');
-    assert.equal(l.video, null, l.id + ': no video yet');
+    assert.ok(V.videoOf(l), l.id + ': has a video');
     V.termsIn(l).forEach((k) => assert.ok(glossary.TERMS[k], l.id + ': unknown glossary word ' + k));
     assert.doesNotMatch(JSON.stringify(l), /<[a-z/]/i, l.id + ': lesson data has no HTML');
     assert.doesNotMatch(JSON.stringify(l), /bet this|lock|guarantee|sure thing|can't lose/i, l.id + ': education only');
   });
   assert.ok(new Set(LESSONS.map((l) => l.id)).size === LESSONS.length, 'ids are unique');
+});
+
+test('every lesson video and poster is a real file in app/videos (relative path, about a minute long)', () => {
+  LESSONS.forEach((l, i) => {
+    const n = i + 1;
+    assert.deepEqual(l.video, { src: 'videos/lesson-' + n + '.mp4', poster: 'videos/lesson-' + n + '.jpg', seconds: l.video.seconds }, l.id);
+    assert.ok(l.video.seconds >= 30 && l.video.seconds <= 60, l.id + ': 30-60 s');
+    [l.video.src, l.video.poster].forEach((p) => {
+      const file = path.join(__dirname, '..', p);
+      assert.ok(fs.existsSync(file) && fs.statSync(file).size > 1000, 'missing ' + p);
+    });
+  });
 });
 
 test('checkLesson catches broken lesson data', () => {
@@ -57,6 +70,14 @@ test('inline text: glossary marks become underlined words, numbers get the numbe
   assert.match(h, /<span class="num">52\.4%<\/span>/);
   assert.match(h, /&lt;b&gt;/);
   assert.match(V.inline('[[juice]]'), />Juice<\/button>/, 'no label = the glossary name');
+});
+
+test('public build copies the videos folder next to dist/public/index.html; nothing is inlined', () => {
+  const { buildHtml, PUBLIC_OUT } = require('../build.js');
+  const r = require('child_process').spawnSync(process.execPath, [path.join(__dirname, '..', 'build.js'), '--public', '--with-prices'], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  LESSONS.forEach((l) => assert.ok(fs.existsSync(path.join(path.dirname(PUBLIC_OUT), l.video.src)), 'copied ' + l.video.src));
+  assert.doesNotMatch(buildHtml(), /data:video|base64,AAAA/, 'videos are not inlined');
 });
 
 // ---- Lesson 1 content: every number matches odds.js ----
@@ -120,6 +141,7 @@ test('list: all nine clickable, Not started / Done, no scores and no Coming soon
   assert.equal((h.match(/>Not started</g) || []).length, 8);
   assert.doesNotMatch(h, /Coming soon|\d\/\d|quiz/i);
   // Learning Center cards: lesson 1, lesson 6, lesson 7.
+  assert.equal((h.match(/class="chip chip-video"><span aria-hidden="true">▶<\/span> video</g) || []).length, 9, 'video chip on every row');
   assert.deepEqual([...h.matchAll(/data-lesson-link="([^"]+)"/g)].map((m) => m[1]), ['american-odds', 'implied-vig', 'bankroll']);
   assert.match(h, /data-go-tab="calculators" data-odds="150">Try the calculator/);
 });
@@ -134,10 +156,11 @@ test('lesson screen: progress, explanation, example, rule, end buttons; video sl
   assert.match(h, /data-lesson-done>Mark as done/);
   assert.match(h, /data-lesson-next="spreads-totals">Next lesson/);
   assert.match(h, /data-lesson-back>Back to Betting 101/);
-  assert.doesNotMatch(h, /<video|lesson-video|quiz|Try it/i, 'no video slot when video is null; no quiz');
-  const withVideo = V.lessonHtml(Object.assign({}, l2, { video: { src: 'videos/moneyline.mp4', poster: 'videos/moneyline.jpg' } }), { done: false });
-  assert.match(withVideo, /<div class="lesson-video"><video controls playsinline preload="none" poster="videos\/moneyline\.jpg" src="videos\/moneyline\.mp4"/);
-  assert.ok(withVideo.indexOf('lesson-video') < withVideo.indexOf('lesson-explain'), 'video above the text');
+  assert.doesNotMatch(h, /quiz|Try it/i, 'no quiz');
+  assert.match(h, /<div class="lesson-video"><p class="eyebrow lesson-video-label">Watch the 1-minute video<\/p><div class="lesson-video-box"><video controls playsinline preload="none" poster="videos\/lesson-2\.jpg" src="videos\/lesson-2\.mp4"/);
+  ['lesson-explain', 'lesson-example', 'lesson-rule'].forEach((c) => assert.ok(h.indexOf('class="' + c) < h.indexOf('lesson-video'), 'video after ' + c));
+  assert.ok(h.indexOf('lesson-video') < h.indexOf('lesson-end'), 'video before the end buttons');
+  assert.doesNotMatch(V.lessonHtml(Object.assign({}, l2, { video: null }), { done: false }), /<video|lesson-video/, 'no video slot when video is null');
   const last = V.endHtml(LESSONS[8], { done: true, saved: true });
   assert.doesNotMatch(last, /Next lesson|Mark as done/);
   assert.match(last, /Done\.<\/b> Saved on this device/);
@@ -183,7 +206,17 @@ test('browser: Start here lists nine lessons; Mark as done and Next lesson save 
     assert.ok(await page.locator('.lesson-explain .term[data-term="minus-odds"]').isVisible(), 'glossary words underlined');
     assert.equal(await page.$eval('.lesson-explain li', (e) => getComputedStyle(e, '::marker').color), 'rgb(163, 255, 18)', 'lime bullets');
     assert.equal(await page.$eval('.lesson-rule', (e) => getComputedStyle(e).borderTopColor), 'rgb(163, 255, 18)', 'lime-bordered rule');
-    assert.equal(await page.locator('.lesson-video, video').count(), 0, 'no video slot when video is null');
+    // The video comes after the written lesson, with its poster, fitting the phone; a failed load hides the box.
+    const vid = page.locator('.lesson-video video');
+    assert.equal(await vid.getAttribute('poster'), 'videos/lesson-1.jpg');
+    assert.equal(await vid.getAttribute('preload'), 'none');
+    assert.ok(await page.$eval('.lesson-rule', (r) => !!(r.compareDocumentPosition(document.querySelector('.lesson-video')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'video after the rule box');
+    assert.equal(await page.$eval('.lesson-video-label', (e) => getComputedStyle(e).color), 'rgb(163, 255, 18)', 'lime label');
+    const vb = await page.locator('.lesson-video-box').boundingBox();
+    assert.ok(vb.width <= 390 && vb.height <= 844 * 0.7 + 1 && Math.abs(vb.width / vb.height - 9 / 16) < 0.02, '9:16, fits the phone: ' + JSON.stringify(vb));
+    assert.ok(await page.locator('.lesson-video').isVisible());
+    await page.$eval('.lesson-video video', (v) => { v.preload = 'auto'; v.src = 'videos/no-such-file.mp4'; v.load(); });
+    await page.locator('.lesson-video').waitFor({ state: 'hidden' });
     await page.click('[data-lesson-done]');
     assert.match(await page.textContent('#lesson-end'), /Done\.[\s\S]*Saved on this device/);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), 'fits 390 wide');
