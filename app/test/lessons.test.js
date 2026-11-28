@@ -1,4 +1,4 @@
-// Learn > Start here: Betting 101 (nine short lessons, no quizzes; Nebula 2026-11-28).
+// Learn > Start here: Betting 101 (nine short lessons, no quizzes; Nebula 2026-11-28), then Expected value (E3, tests in ev.test.js).
 // Lesson data shape, glossary words, lesson 1 numbers vs odds.js, Done saved per device, storage blocked, video slot.
 // Run: node --test
 'use strict';
@@ -24,8 +24,9 @@ function fakeStorage(start) {
 const blocked = () => { throw new Error('blocked'); };
 
 // ---- Lesson data ----
-test('all nine lessons are valid data with no quizzes, and every glossary word exists', () => {
-  assert.equal(LESSONS.length, 9);
+test('all ten lessons are valid data with no quizzes, and every glossary word exists', () => {
+  assert.equal(LESSONS.length, 10);
+  assert.equal(LESSONS[9].id, 'expected-value', 'Expected value comes after the nine');
   LESSONS.forEach((l) => {
     assert.deepEqual(V.checkLesson(l), [], l.id);
     assert.equal(l.quiz, undefined, l.id + ': no quiz');
@@ -112,12 +113,12 @@ test('storage blocked: nothing throws, Done lasts for the visit only', () => {
 });
 
 // ---- Screens ----
-test('list: all nine clickable, Not started / Done, no scores and no Coming soon', () => {
+test('list: all ten clickable, Not started / Done, no scores and no Coming soon', () => {
   const p = V.createProgress(() => fakeStorage({ 'bl.learn.v1': JSON.stringify({ lessons: { moneyline: { done: true, best: 3, total: 4 } } }) }));
   const h = V.listHtml(p);
-  assert.equal((h.match(/class="lesson-row" data-lesson-open=/g) || []).length, 9);
+  assert.equal((h.match(/class="lesson-row" data-lesson-open=/g) || []).length, 10);
   assert.equal((h.match(/>Done</g) || []).length, 1);
-  assert.equal((h.match(/>Not started</g) || []).length, 8);
+  assert.equal((h.match(/>Not started</g) || []).length, 9);
   assert.doesNotMatch(h, /Coming soon|\d\/\d|quiz/i);
   // Learning Center cards: lesson 1, lesson 6, lesson 7.
   assert.deepEqual([...h.matchAll(/data-lesson-link="([^"]+)"/g)].map((m) => m[1]), ['american-odds', 'implied-vig', 'bankroll']);
@@ -127,7 +128,7 @@ test('list: all nine clickable, Not started / Done, no scores and no Coming soon
 test('lesson screen: progress, explanation, example, rule, end buttons; video slot only when set', () => {
   const l2 = LESSONS[1];
   const h = V.lessonHtml(l2, { done: false });
-  assert.match(h, /Lesson <span class="num">2<\/span> of <span class="num">9<\/span>/);
+  assert.match(h, /Lesson <span class="num">2<\/span> of <span class="num">10<\/span>/);
   assert.match(h, /<ul class="lesson-explain">(<li>[\s\S]*?<\/li>){4}<\/ul>/);
   assert.match(h, /Example — made-up prices/);
   assert.match(h, /Rule to remember<\/p><p class="lesson-rule-text">Favorite = more likely to win, not a better bet\.<\/p>/);
@@ -138,7 +139,7 @@ test('lesson screen: progress, explanation, example, rule, end buttons; video sl
   const withVideo = V.lessonHtml(Object.assign({}, l2, { video: { src: 'videos/moneyline.mp4', poster: 'videos/moneyline.jpg' } }), { done: false });
   assert.match(withVideo, /<div class="lesson-video"><video controls playsinline preload="none" poster="videos\/moneyline\.jpg" src="videos\/moneyline\.mp4"/);
   assert.ok(withVideo.indexOf('lesson-video') < withVideo.indexOf('lesson-explain'), 'video above the text');
-  const last = V.endHtml(LESSONS[8], { done: true, saved: true });
+  const last = V.endHtml(LESSONS[LESSONS.length - 1], { done: true, saved: true });
   assert.doesNotMatch(last, /Next lesson|Mark as done/);
   assert.match(last, /Done\.<\/b> Saved on this device/);
   assert.match(V.endHtml(L1, { done: true, saved: false }), /lasts until you close the page/);
@@ -156,7 +157,7 @@ async function setup(browser, init) {
   return { context, page, errors };
 }
 
-test('browser: Start here lists nine lessons; Mark as done and Next lesson save Done; survives reload', { skip }, async () => {
+test('browser: Start here lists ten lessons; Mark as done and Next lesson save Done; survives reload', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors } = await setup(browser, () => {
@@ -172,14 +173,14 @@ test('browser: Start here lists nine lessons; Mark as done and Next lesson save 
     assert.equal(segs[0], 'Start here');
     await page.click('.seg[data-tab="start"]');
     assert.doesNotMatch(await page.textContent('#intro-start-list'), /with a quiz/);
-    assert.equal(await page.locator('.lesson-row[data-lesson-open]').count(), 9);
+    assert.equal(await page.locator('.lesson-row[data-lesson-open]').count(), 10);
     assert.equal(await page.locator('.is-soon').count(), 0);
     assert.match(await page.locator('[data-lesson-open="props"]').innerText(), /Done$/, 'old quiz save migrated');
     const row = page.locator('[data-lesson-open="american-odds"]');
     assert.match(await row.innerText(), /Reading American odds[\s\S]*2\s*min[\s\S]*Not started/);
     assert.ok((await row.boundingBox()).height >= 44);
     await row.click();
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 1 of 9/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 1 of 10/);
     assert.ok(await page.locator('.lesson-explain .term[data-term="minus-odds"]').isVisible(), 'glossary words underlined');
     assert.equal(await page.$eval('.lesson-explain li', (e) => getComputedStyle(e, '::marker').color), 'rgb(163, 255, 18)', 'lime bullets');
     assert.equal(await page.$eval('.lesson-rule', (e) => getComputedStyle(e).borderTopColor), 'rgb(163, 255, 18)', 'lime-bordered rule');
@@ -189,7 +190,7 @@ test('browser: Start here lists nine lessons; Mark as done and Next lesson save 
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), 'fits 390 wide');
     assert.ok(await page.locator('.rg-footer').innerText().then((t) => /1-800-GAMBLER/.test(t)), 'footer stays');
     await page.click('[data-lesson-next="moneyline"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 2 of 9/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 2 of 10/);
     await page.click('[data-lesson-next="spreads-totals"]'); // reaching Next marks lesson 2 done
     await page.click('#lesson-end [data-lesson-back]');
     assert.match(await page.locator('[data-lesson-open="american-odds"]').innerText(), /Done$/);
@@ -201,10 +202,10 @@ test('browser: Start here lists nine lessons; Mark as done and Next lesson save 
     assert.match(await page.locator('[data-lesson-open="moneyline"]').innerText(), /Done$/, 'kept after reload');
     // Learning Center cards: lesson 6 and lesson 7.
     await page.click('.hero-card [data-lesson-link="implied-vig"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 6 of 9/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 6 of 10/);
     await page.click('.lesson-back');
     await page.click('.hero-card [data-lesson-link="bankroll"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 7 of 9/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 7 of 10/);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });

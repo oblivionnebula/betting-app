@@ -668,6 +668,15 @@ button.lesson-row:hover { border-color: var(--border-strong); }
 .lesson-done { margin: 0 0 4px; }
 .lesson-done:focus { outline: none; }
 .lesson-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+/* Expected value lesson (E3): calculator + simulate buttons. Readouts reuse the slider .readout tiles. */
+.ev-tool { margin: 12px 0; }
+.ev-tool > .eyebrow:first-child { margin-top: 0; }
+.ev-readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 10px; }
+.ev-readout dd { font-size: clamp(15px, 4.4vw, 20px); white-space: normal; }
+.ev-verdict { margin: 0 0 8px; }
+.ev-sims { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.ev-sims .btn { flex: 1 1 auto; }
+.ev-sim-result .btn { margin: 10px 0 4px; }
 
 /* Learn > Start here: "Understand the odds" (Nebula 2026-11-28 brand v1 mockup). Three cards on desktop, stacked on phones.
    On wide screens the block is wider than the 560px column so three cards fit. */

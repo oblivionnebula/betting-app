@@ -683,6 +683,15 @@ button.lesson-row:hover { border-color: var(--border-strong); }
 .lesson-done { margin: 0 0 4px; }
 .lesson-done:focus { outline: none; }
 .lesson-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+/* Expected value lesson (E3): calculator + simulate buttons. Readouts reuse the slider .readout tiles. */
+.ev-tool { margin: 12px 0; }
+.ev-tool > .eyebrow:first-child { margin-top: 0; }
+.ev-readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 10px; }
+.ev-readout dd { font-size: clamp(15px, 4.4vw, 20px); white-space: normal; }
+.ev-verdict { margin: 0 0 8px; }
+.ev-sims { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.ev-sims .btn { flex: 1 1 auto; }
+.ev-sim-result .btn { margin: 10px 0 4px; }
 
 /* Learn > Start here: "Understand the odds" (Nebula 2026-11-28 brand v1 mockup). Three cards on desktop, stacked on phones.
    On wide screens the block is wider than the 560px column so three cards fit. */
@@ -777,7 +786,7 @@ button.lesson-row:hover { border-color: var(--border-strong); }
   <section class="screen" id="screen-start" data-group="learn" aria-labelledby="start-title" hidden><h2 class="screen-title" id="start-title">Learning Center</h2>
     <aside class="page-intro" data-intro="start" aria-labelledby="intro-start-t">
       <div class="page-intro-head"><p class="page-intro-title" id="intro-start-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-start-list">Hide</button></div>
-      <ul class="page-intro-list" id="intro-start-list"><li>Betting 101: nine short lessons for total beginners, in order, about 2 minutes each.</li><li>Lesson 1 teaches how to read <button type="button" class="term" data-term="odds">odds</button>. No quizzes, just one rule.</li><li>Progress saves on this device only. Learning only, no bets.</li></ul>
+      <ul class="page-intro-list" id="intro-start-list"><li>Betting 101: nine short beginner lessons, then Expected value with a calculator.</li><li>Lesson 1 teaches how to read <button type="button" class="term" data-term="odds">odds</button>. No quizzes, just one rule.</li><li>Progress saves on this device only. Learning only, no bets.</li></ul>
     </aside><div id="start-body"></div></section>
   <section class="screen" id="screen-picks" data-group="learn" aria-labelledby="picks-title" hidden><h2 class="screen-title" id="picks-title">Our Picks</h2>
     <aside class="page-intro" data-intro="picks" aria-labelledby="intro-picks-t">
@@ -4652,6 +4661,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 // Nebula's decision (2026-11-28): nine short lessons, NO quizzes. Each lesson = a short plain-words
 // explanation (explain[]), one example with made-up prices on $100 bets (example), and a one-line rule.
 // Readable in about 2 minutes. `video` is for a future explainer video (null until one exists).
+// After the nine, an "Expected value" lesson (spec E3) in the same format, plus `tool: 'ev'` = the EV calculator.
 // No HTML in here. Two small marks are turned into the app's look by lesson-view.js:
 //   [[key|words]] -> an underlined glossary word (key = a glossary.js entry), [[key]] uses the entry's own name.
 //   Odds, $ amounts and % are shown in the number font automatically.
@@ -4922,6 +4932,37 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       },
       rule: 'Estimate first, compare with break-even second, and remember your estimate can be wrong.',
       video: null
+    },
+
+    // Expected value (spec E3) ---------------------------------------------------------------
+    // Listed after the nine Betting 101 lessons. `tool: 'ev'` adds the EV calculator + simulator (ev.js) below the example.
+    // −110 on $100: profit 90.91; BE 52.38% → 52.4%. Made-up estimate 55%: gap 55 − 52.4 = 2.6 points
+    // EV = 0.55 × 90.91 − 0.45 × 100 = 50.00 − 45.00 = +$5.00 per bet → about +$500 per 100 bets
+    //   at 52%: 0.52 × 90.91 − 0.48 × 100 = 47.27 − 48.00 = −$0.73
+    //   at 58%: 0.58 × 90.91 − 0.42 × 100 = 52.73 − 42.00 = +$10.73
+    {
+      id: 'expected-value',
+      title: 'Expected value',
+      minutes: 3,
+      explain: [
+        'Expected value (EV) is the average result of a bet if you could make it again and again. It starts from your own estimate of how often the bet wins.',
+        'Compare your estimate with the price\'s [[break-even|break-even]] %. Above break-even is +EV: over many bets like it, you\'d expect to come out ahead. Below is −EV: you\'d expect to lose.',
+        'EV per bet = chance it wins × profit − chance it loses × [[stake|stake]].',
+        'A winning bet can be a bad decision, and a losing bet can be a good one. A −EV bet still wins sometimes; a +EV bet still loses often.',
+        'That\'s why one result proves nothing. Only many bets show whether your estimates were any good, and your estimate is a guess that can be wrong.'
+      ],
+      example: {
+        title: 'A made-up bet at −110, $100 stake, and a made-up estimate of 55%',
+        lines: [
+          '−110 needs 52.4% to break even. The 55% guess is 2.6 points above it.',
+          'EV: 0.55 × $90.91 − 0.45 × $100 = $50.00 − $45.00 = about +$5.00 per bet.',
+          'Over 100 bets like it, that averages about +$500. Any single bet still either wins $90.91 or loses $100.',
+          'Off by 3 points? At 52% the EV is −$0.73; at 58% it\'s +$10.73.'
+        ]
+      },
+      rule: 'Judge a bet by its price and your estimate, not by one result.',
+      tool: 'ev',
+      video: null
     }
   ];
 
@@ -4932,6 +4973,97 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   return { LESSONS: LESSONS, COMING_SOON: COMING_SOON };
 });
 
+// ---- ev.js ----
+// Expected value (EV) math and a repeatable practice simulation, for the "Expected value" lesson (spec E3).
+// Pure functions only (no page code): tested with node --test. Math comes from odds.js.
+// The win % is always the user's own estimate, never a fact: every result sentence says so.
+// Simulations play made-up bets with a seeded random generator, so the same seed always gives the same result.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'));
+  else { root.BL = root.BL || {}; root.BL.ev = factory(root.BL.odds); }
+})(this, function (odds) {
+  'use strict';
+
+  var MINUS = '−';
+  var SHIFT = 3; // "If you're off by 3 points"
+  var PCT_ERROR = 'Your estimated win % needs to be a number from 1 to 99, like 55.';
+  var SIM_SIZES = [100, 500, 1000];
+
+  // Average result of one bet: chance it wins × profit − chance it loses × stake. p is 0..1.
+  function expectedValue(o, stake, p) {
+    return p * odds.profit(o, stake) - (1 - p) * stake;
+  }
+
+  // "55", "55%", "55.5" -> 0.55 / 0.555. Must be more than 0 and less than 100. Returns null otherwise.
+  function parsePct(text) {
+    var s = String(text == null ? '' : text).replace(/[%\s]/g, '');
+    if (!/^\d+(\.\d+)?$/.test(s)) return null;
+    var n = Number(s);
+    return n > 0 && n < 100 ? n / 100 : null;
+  }
+
+  // Whole-dollar-and-cents money with commas and a sign: +$5.00, −$0.73, $0.00.
+  function signedMoney(n) {
+    var r = Math.round(n * 100) / 100;
+    if (r === 0) return '$0.00';
+    var parts = Math.abs(r).toFixed(2).split('.');
+    return (r < 0 ? MINUS : '+') + '$' + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + parts[1];
+  }
+
+  // The calculator: text inputs in, numbers and plain sentences (or one friendly error) out.
+  function calculate(oddsText, stakeText, pctText) {
+    var o = odds.parseAmericanOdds(oddsText);
+    if (o === null) return { ok: false, error: odds.ODDS_ERROR };
+    var stake = odds.parseStake(stakeText);
+    if (stake === null) return { ok: false, error: odds.STAKE_ERROR };
+    var p = parsePct(pctText);
+    if (p === null) return { ok: false, error: PCT_ERROR };
+    var be = odds.breakEven(o), perBet = expectedValue(o, stake, p);
+    var lowP = Math.max(0, p - SHIFT / 100), highP = Math.min(1, p + SHIFT / 100);
+    var low = expectedValue(o, stake, lowP), high = expectedValue(o, stake, highP);
+    var pctTxt = Math.round(p * 1000) / 10 + '%', gap = Math.round((p - be) * 1000) / 10;
+    var verdict = gap > 0 ? 'At your ' + pctTxt + ' guess, this bet is +EV: ' + gap.toFixed(1) + ' points above its ' + odds.formatPct(be) + ' break-even.'
+      : gap < 0 ? 'At your ' + pctTxt + ' guess, this bet is −EV: ' + Math.abs(gap).toFixed(1) + ' points below its ' + odds.formatPct(be) + ' break-even.'
+      : 'At your ' + pctTxt + ' guess, this bet is right at its ' + odds.formatPct(be) + ' break-even.';
+    return {
+      ok: true, odds: o, stake: stake, p: p, breakEven: be,
+      perBet: perBet, per100: perBet * 100, low: low, high: high,
+      verdict: verdict,
+      uncertainty: 'Your % is an estimate. If you\'re off by 3 points, the EV becomes ' + signedMoney(low) + ' to ' + signedMoney(high) + ' per bet.'
+    };
+  }
+
+  // Seeded random numbers 0..1 (mulberry32). Same seed -> same sequence, so tests are repeatable.
+  function rng(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  // Longest run of losses in a list of results (true = win, false = loss).
+  function worstLosingStreak(results) {
+    var worst = 0, run = 0;
+    results.forEach(function (won) { run = won ? 0 : run + 1; if (run > worst) worst = run; });
+    return worst;
+  }
+
+  // Plays n made-up bets that each win with chance p. Returns the totals (no real money, nothing saved).
+  function simulate(o, stake, p, n, seed) {
+    var next = rng(seed), win = odds.profit(o, stake), results = [], wins = 0;
+    for (var i = 0; i < n; i++) { var w = next() < p; results.push(w); if (w) wins++; }
+    return { bets: n, wins: wins, losses: n - wins, winPct: n ? wins / n : 0,
+      profit: wins * win - (n - wins) * stake, worstStreak: worstLosingStreak(results), seed: seed };
+  }
+
+  return { SHIFT: SHIFT, PCT_ERROR: PCT_ERROR, SIM_SIZES: SIM_SIZES, expectedValue: expectedValue, parsePct: parsePct,
+    signedMoney: signedMoney, calculate: calculate, rng: rng, worstLosingStreak: worstLosingStreak, simulate: simulate };
+});
+
 // ---- lesson-view.js ----
 // Learn > Start here: the Betting 101 list and the one lesson screen every lesson uses (spec E1).
 // Lesson content is plain data in lessons.js; this file checks, saves and draws it.
@@ -4939,9 +5071,9 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 // if the browser blocks storage, progress is kept in memory for this visit and nothing breaks.
 // Education only: progress is just Done / Not started per lesson, never bets, stakes or wins.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'));
-  else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons); }
-})(this, function (render, glossary, content) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'), require('./ev.js'));
+  else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons, root.BL.ev); }
+})(this, function (render, glossary, content, ev) {
   'use strict';
   var esc = render.esc;
   var KEY = 'bl.learn.v1';
@@ -4983,6 +5115,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (!l.example || !l.example.title || !Array.isArray(l.example.lines) || !l.example.lines.length) e.push(l.id + ': example needs a title and lines');
     if (typeof l.rule !== 'string' || !l.rule) e.push(l.id + ': needs a one-line rule');
     if (l.video != null && !videoOf(l)) e.push(l.id + ': video needs a src (or null)');
+    if (l.tool != null && l.tool !== 'ev') e.push(l.id + ': unknown tool ' + l.tool);
     return e;
   }
 
@@ -5061,7 +5194,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function listHtml(progress) {
     var done = content.LESSONS.filter(function (l) { return progress.get(l.id) && progress.get(l.id).done; }).length;
     var h = heroHtml() + '<div class="course-head"><h3 class="course-title">Betting 101</h3>' +
-      '<p class="small">Nine short lessons for total beginners, in order. Done so far: <span class="num">' + done + '</span> of <span class="num">' + content.LESSONS.length + '</span>.</p></div>';
+      '<p class="small">Short lessons for total beginners, in order. Done so far: <span class="num">' + done + '</span> of <span class="num">' + content.LESSONS.length + '</span>.</p></div>';
     h += '<ol class="lesson-list">';
     content.LESSONS.forEach(function (l, i) {
       var st = progress.get(l.id);
@@ -5093,6 +5226,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     h += '<ul class="lesson-explain">' + l.explain.map(function (p) { return '<li>' + inline(p) + '</li>'; }).join('') + '</ul>';
     h += '<div class="card lesson-example"><p class="eyebrow">Example — made-up prices</p><p class="lesson-ex-title"><b>' + esc(l.example.title) + '</b></p>' +
       '<ul class="lesson-lines">' + l.example.lines.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
+    if (l.tool === 'ev') h += evToolHtml();
     h += '<div class="lesson-rule"><p class="eyebrow">Rule to remember</p><p class="lesson-rule-text">' + inline(l.rule) + '</p></div>';
     h += '<div class="lesson-end" id="lesson-end">' + endHtml(l, s) + '</div>';
     return h;
@@ -5108,9 +5242,51 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     }
     h += '<div class="lesson-actions">' + (next ? '<button type="button" class="btn btn-primary" data-lesson-next="' + esc(next.id) + '">Next lesson</button>' : '') +
       '<button type="button" class="btn ' + (next ? 'btn-secondary' : 'btn-primary') + '" data-lesson-back>Back to Betting 101</button></div>';
-    if (!next) h += '<p class="small muted">That\'s all nine. Nice work.</p>';
+    if (!next) h += '<p class="small muted">That\'s every lesson. Nice work.</p>';
     return h;
   }
+
+  // ---- Expected value lesson: calculator + simulator (spec E3). Math in ev.js; pretend bets only. ----
+  function evToolHtml() {
+    var sims = ev.SIM_SIZES.map(function (n) {
+      return '<button type="button" class="btn btn-secondary" data-ev-sim="' + n + '">Simulate ' + n.toLocaleString('en-US') + '</button>';
+    }).join('');
+    return '<div class="card ev-tool" id="ev-tool"><p class="eyebrow">Try it: EV calculator</p>' +
+      '<div class="field"><label for="ev-odds">Odds</label><input id="ev-odds" type="text" inputmode="text" autocomplete="off" placeholder="-110"></div>' +
+      '<div class="field"><label for="ev-stake">Stake ($)</label><input id="ev-stake" type="text" inputmode="decimal" autocomplete="off" value="100"></div>' +
+      '<div class="field"><label for="ev-pct">Your estimated win %</label><input id="ev-pct" type="text" inputmode="decimal" autocomplete="off" placeholder="55" aria-describedby="ev-pct-note">' +
+      '<p class="small muted" id="ev-pct-note">This is your guess, not a fact. It can be wrong.</p></div>' +
+      '<div id="ev-out" aria-live="polite">' + evResultHtml(null) + '</div>' +
+      '<p class="eyebrow">Simulate many bets</p><div class="ev-sims">' + sims + '</div>' +
+      '<div id="ev-sim-out" aria-live="polite"></div>' +
+      '<p class="small muted">Pretend money only. Nothing here places a bet.</p></div>';
+  }
+
+  // r = ev.calculate(...) result, or null before anything is typed.
+  function evResultHtml(r) {
+    if (!r) return '<p class="small muted">Type the odds and your estimated win % to see the EV.</p>';
+    if (!r.ok) return '<p class="import-msg error">' + esc(r.error) + '</p>';
+    return '<dl class="readout ev-readout"><div><dt>EV per bet</dt><dd>' + esc(ev.signedMoney(r.perBet)) + '</dd></div>' +
+      '<div><dt>EV per 100 bets</dt><dd>' + esc(ev.signedMoney(r.per100)) + '</dd></div>' +
+      '<div><dt>Break-even</dt><dd class="be">' + esc(formatPct(r.breakEven)) + '</dd></div></dl>' +
+      '<p class="ev-verdict">' + inline(r.verdict) + '</p>' +
+      '<p class="learn learn-line ev-uncertainty" role="note">🧠 ' + inline(r.uncertainty) + '</p>';
+  }
+  function formatPct(p) { return (p * 100).toFixed(1) + '%'; }
+
+  // sim = ev.simulate(...) result; r = the calculator result it used.
+  function evSimHtml(sim, r) {
+    var pct = Math.round(r.p * 1000) / 10 + '%';
+    return '<div class="ev-sim-result"><p><b>' + sim.bets.toLocaleString('en-US') + ' made-up bets</b> at ' + inline(oddsText(r.odds)) + ', ' +
+      inline('$' + r.stake.toFixed(2)) + ' each, each winning ' + inline(pct) + ' of the time.</p>' +
+      '<dl class="readout ev-readout"><div><dt>Final profit</dt><dd class="' + (sim.profit >= 0 ? 'win' : 'loss') + '">' + esc(ev.signedMoney(sim.profit)) + '</dd></div>' +
+      '<div><dt>Win %</dt><dd>' + esc(formatPct(sim.winPct)) + '</dd></div>' +
+      '<div><dt>Worst losing streak</dt><dd>' + sim.worstStreak + ' in a row</dd></div></dl>' +
+      '<p class="learn learn-line" role="note">🧠 ' + inline('Your ' + pct + ' is a guess, not a fact. This simulation pretends it\'s exactly right; if the real chance is lower, real results would be worse.') + '</p>' +
+      '<button type="button" class="btn btn-primary" data-ev-again="' + sim.bets + '">Run again</button>' +
+      '<p class="small muted">Each run is a new random draw, so the result changes even with the same %. That swing is variance.</p></div>';
+  }
+  function oddsText(o) { return o < 0 ? '−' + Math.abs(o) : '+' + o; }
 
   // ---- DOM ----
   function start(doc, getStorage) {
@@ -5139,13 +5315,45 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       s.done = true;
       s.saved = progress.markDone(s.id);
     }
+    // EV calculator: recalculates as you type. Simulations use a new seed each run, so "Run again" shows a different outcome.
+    var seed = (Date.now() >>> 0) || 1, lastSim = null;
+    function evInputs() {
+      var v = function (id) { var el = doc.getElementById(id); return el ? el.value : ''; };
+      return { odds: v('ev-odds'), stake: v('ev-stake'), pct: v('ev-pct') };
+    }
+    function evCalc() {
+      var i = evInputs();
+      return i.odds.trim() === '' && i.pct.trim() === '' ? null : ev.calculate(i.odds, i.stake, i.pct);
+    }
+    function runSim(n, again) {
+      var out = doc.getElementById('ev-sim-out');
+      if (!out) return;
+      var i = evInputs(), r = ev.calculate(i.odds, i.stake, i.pct);
+      if (!r.ok) { out.innerHTML = '<p class="import-msg error">' + esc(r.error) + '</p>'; return; }
+      var sim;
+      for (var k = 0; k < 20; k++) { // a new draw; skip one that looks identical to the last, so the change is visible
+        seed = (seed + 1) >>> 0;
+        sim = ev.simulate(r.odds, r.stake, r.p, n, seed);
+        if (!lastSim || lastSim.bets !== n || lastSim.profit !== sim.profit || lastSim.worstStreak !== sim.worstStreak) break;
+      }
+      lastSim = sim;
+      out.innerHTML = evSimHtml(sim, r);
+      if (again) out.querySelector('[data-ev-again]').focus(); // the old button was replaced: keep keyboard focus here
+    }
+    doc.addEventListener('input', function (e) {
+      if (!e.target || !/^ev-(odds|stake|pct)$/.test(e.target.id) || !body.contains(e.target)) return;
+      doc.getElementById('ev-out').innerHTML = evResultHtml(evCalc());
+      doc.getElementById('ev-sim-out').innerHTML = ''; // old simulation no longer matches the inputs
+      lastSim = null;
+    });
     doc.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next]');
+      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again]');
       if (!t || !body.contains(t)) return;
       if (t.hasAttribute('data-lesson-open')) return open(t.getAttribute('data-lesson-open'));
       if (t.hasAttribute('data-lesson-link')) return open(t.getAttribute('data-lesson-link')); // the "Understand the odds" cards
       if (t.hasAttribute('data-lesson-back')) return showList(s && s.id);
       if (t.hasAttribute('data-lesson-next')) { markDone(); return open(t.getAttribute('data-lesson-next')); } // reaching Next = finished this one
+      if (t.hasAttribute('data-ev-sim') || t.hasAttribute('data-ev-again')) return runSim(Number(t.getAttribute('data-ev-sim') || t.getAttribute('data-ev-again')), t.hasAttribute('data-ev-again'));
       if (t.hasAttribute('data-lesson-done') && s) {
         markDone();
         var end = doc.getElementById('lesson-end');
@@ -5159,7 +5367,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   }
 
   return { KEY: KEY, inline: inline, termsIn: termsIn, checkLesson: checkLesson, videoOf: videoOf, recordDone: recordDone, statusText: statusText,
-    createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, endHtml: endHtml, start: start };
+    createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, start: start };
 });
 
 // ---- results.js ----

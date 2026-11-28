@@ -4,9 +4,9 @@
 // if the browser blocks storage, progress is kept in memory for this visit and nothing breaks.
 // Education only: progress is just Done / Not started per lesson, never bets, stakes or wins.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'));
-  else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons); }
-})(this, function (render, glossary, content) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'), require('./ev.js'));
+  else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons, root.BL.ev); }
+})(this, function (render, glossary, content, ev) {
   'use strict';
   var esc = render.esc;
   var KEY = 'bl.learn.v1';
@@ -48,6 +48,7 @@
     if (!l.example || !l.example.title || !Array.isArray(l.example.lines) || !l.example.lines.length) e.push(l.id + ': example needs a title and lines');
     if (typeof l.rule !== 'string' || !l.rule) e.push(l.id + ': needs a one-line rule');
     if (l.video != null && !videoOf(l)) e.push(l.id + ': video needs a src (or null)');
+    if (l.tool != null && l.tool !== 'ev') e.push(l.id + ': unknown tool ' + l.tool);
     return e;
   }
 
@@ -126,7 +127,7 @@
   function listHtml(progress) {
     var done = content.LESSONS.filter(function (l) { return progress.get(l.id) && progress.get(l.id).done; }).length;
     var h = heroHtml() + '<div class="course-head"><h3 class="course-title">Betting 101</h3>' +
-      '<p class="small">Nine short lessons for total beginners, in order. Done so far: <span class="num">' + done + '</span> of <span class="num">' + content.LESSONS.length + '</span>.</p></div>';
+      '<p class="small">Short lessons for total beginners, in order. Done so far: <span class="num">' + done + '</span> of <span class="num">' + content.LESSONS.length + '</span>.</p></div>';
     h += '<ol class="lesson-list">';
     content.LESSONS.forEach(function (l, i) {
       var st = progress.get(l.id);
@@ -158,6 +159,7 @@
     h += '<ul class="lesson-explain">' + l.explain.map(function (p) { return '<li>' + inline(p) + '</li>'; }).join('') + '</ul>';
     h += '<div class="card lesson-example"><p class="eyebrow">Example — made-up prices</p><p class="lesson-ex-title"><b>' + esc(l.example.title) + '</b></p>' +
       '<ul class="lesson-lines">' + l.example.lines.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
+    if (l.tool === 'ev') h += evToolHtml();
     h += '<div class="lesson-rule"><p class="eyebrow">Rule to remember</p><p class="lesson-rule-text">' + inline(l.rule) + '</p></div>';
     h += '<div class="lesson-end" id="lesson-end">' + endHtml(l, s) + '</div>';
     return h;
@@ -173,9 +175,51 @@
     }
     h += '<div class="lesson-actions">' + (next ? '<button type="button" class="btn btn-primary" data-lesson-next="' + esc(next.id) + '">Next lesson</button>' : '') +
       '<button type="button" class="btn ' + (next ? 'btn-secondary' : 'btn-primary') + '" data-lesson-back>Back to Betting 101</button></div>';
-    if (!next) h += '<p class="small muted">That\'s all nine. Nice work.</p>';
+    if (!next) h += '<p class="small muted">That\'s every lesson. Nice work.</p>';
     return h;
   }
+
+  // ---- Expected value lesson: calculator + simulator (spec E3). Math in ev.js; pretend bets only. ----
+  function evToolHtml() {
+    var sims = ev.SIM_SIZES.map(function (n) {
+      return '<button type="button" class="btn btn-secondary" data-ev-sim="' + n + '">Simulate ' + n.toLocaleString('en-US') + '</button>';
+    }).join('');
+    return '<div class="card ev-tool" id="ev-tool"><p class="eyebrow">Try it: EV calculator</p>' +
+      '<div class="field"><label for="ev-odds">Odds</label><input id="ev-odds" type="text" inputmode="text" autocomplete="off" placeholder="-110"></div>' +
+      '<div class="field"><label for="ev-stake">Stake ($)</label><input id="ev-stake" type="text" inputmode="decimal" autocomplete="off" value="100"></div>' +
+      '<div class="field"><label for="ev-pct">Your estimated win %</label><input id="ev-pct" type="text" inputmode="decimal" autocomplete="off" placeholder="55" aria-describedby="ev-pct-note">' +
+      '<p class="small muted" id="ev-pct-note">This is your guess, not a fact. It can be wrong.</p></div>' +
+      '<div id="ev-out" aria-live="polite">' + evResultHtml(null) + '</div>' +
+      '<p class="eyebrow">Simulate many bets</p><div class="ev-sims">' + sims + '</div>' +
+      '<div id="ev-sim-out" aria-live="polite"></div>' +
+      '<p class="small muted">Pretend money only. Nothing here places a bet.</p></div>';
+  }
+
+  // r = ev.calculate(...) result, or null before anything is typed.
+  function evResultHtml(r) {
+    if (!r) return '<p class="small muted">Type the odds and your estimated win % to see the EV.</p>';
+    if (!r.ok) return '<p class="import-msg error">' + esc(r.error) + '</p>';
+    return '<dl class="readout ev-readout"><div><dt>EV per bet</dt><dd>' + esc(ev.signedMoney(r.perBet)) + '</dd></div>' +
+      '<div><dt>EV per 100 bets</dt><dd>' + esc(ev.signedMoney(r.per100)) + '</dd></div>' +
+      '<div><dt>Break-even</dt><dd class="be">' + esc(formatPct(r.breakEven)) + '</dd></div></dl>' +
+      '<p class="ev-verdict">' + inline(r.verdict) + '</p>' +
+      '<p class="learn learn-line ev-uncertainty" role="note">🧠 ' + inline(r.uncertainty) + '</p>';
+  }
+  function formatPct(p) { return (p * 100).toFixed(1) + '%'; }
+
+  // sim = ev.simulate(...) result; r = the calculator result it used.
+  function evSimHtml(sim, r) {
+    var pct = Math.round(r.p * 1000) / 10 + '%';
+    return '<div class="ev-sim-result"><p><b>' + sim.bets.toLocaleString('en-US') + ' made-up bets</b> at ' + inline(oddsText(r.odds)) + ', ' +
+      inline('$' + r.stake.toFixed(2)) + ' each, each winning ' + inline(pct) + ' of the time.</p>' +
+      '<dl class="readout ev-readout"><div><dt>Final profit</dt><dd class="' + (sim.profit >= 0 ? 'win' : 'loss') + '">' + esc(ev.signedMoney(sim.profit)) + '</dd></div>' +
+      '<div><dt>Win %</dt><dd>' + esc(formatPct(sim.winPct)) + '</dd></div>' +
+      '<div><dt>Worst losing streak</dt><dd>' + sim.worstStreak + ' in a row</dd></div></dl>' +
+      '<p class="learn learn-line" role="note">🧠 ' + inline('Your ' + pct + ' is a guess, not a fact. This simulation pretends it\'s exactly right; if the real chance is lower, real results would be worse.') + '</p>' +
+      '<button type="button" class="btn btn-primary" data-ev-again="' + sim.bets + '">Run again</button>' +
+      '<p class="small muted">Each run is a new random draw, so the result changes even with the same %. That swing is variance.</p></div>';
+  }
+  function oddsText(o) { return o < 0 ? '−' + Math.abs(o) : '+' + o; }
 
   // ---- DOM ----
   function start(doc, getStorage) {
@@ -204,13 +248,45 @@
       s.done = true;
       s.saved = progress.markDone(s.id);
     }
+    // EV calculator: recalculates as you type. Simulations use a new seed each run, so "Run again" shows a different outcome.
+    var seed = (Date.now() >>> 0) || 1, lastSim = null;
+    function evInputs() {
+      var v = function (id) { var el = doc.getElementById(id); return el ? el.value : ''; };
+      return { odds: v('ev-odds'), stake: v('ev-stake'), pct: v('ev-pct') };
+    }
+    function evCalc() {
+      var i = evInputs();
+      return i.odds.trim() === '' && i.pct.trim() === '' ? null : ev.calculate(i.odds, i.stake, i.pct);
+    }
+    function runSim(n, again) {
+      var out = doc.getElementById('ev-sim-out');
+      if (!out) return;
+      var i = evInputs(), r = ev.calculate(i.odds, i.stake, i.pct);
+      if (!r.ok) { out.innerHTML = '<p class="import-msg error">' + esc(r.error) + '</p>'; return; }
+      var sim;
+      for (var k = 0; k < 20; k++) { // a new draw; skip one that looks identical to the last, so the change is visible
+        seed = (seed + 1) >>> 0;
+        sim = ev.simulate(r.odds, r.stake, r.p, n, seed);
+        if (!lastSim || lastSim.bets !== n || lastSim.profit !== sim.profit || lastSim.worstStreak !== sim.worstStreak) break;
+      }
+      lastSim = sim;
+      out.innerHTML = evSimHtml(sim, r);
+      if (again) out.querySelector('[data-ev-again]').focus(); // the old button was replaced: keep keyboard focus here
+    }
+    doc.addEventListener('input', function (e) {
+      if (!e.target || !/^ev-(odds|stake|pct)$/.test(e.target.id) || !body.contains(e.target)) return;
+      doc.getElementById('ev-out').innerHTML = evResultHtml(evCalc());
+      doc.getElementById('ev-sim-out').innerHTML = ''; // old simulation no longer matches the inputs
+      lastSim = null;
+    });
     doc.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next]');
+      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again]');
       if (!t || !body.contains(t)) return;
       if (t.hasAttribute('data-lesson-open')) return open(t.getAttribute('data-lesson-open'));
       if (t.hasAttribute('data-lesson-link')) return open(t.getAttribute('data-lesson-link')); // the "Understand the odds" cards
       if (t.hasAttribute('data-lesson-back')) return showList(s && s.id);
       if (t.hasAttribute('data-lesson-next')) { markDone(); return open(t.getAttribute('data-lesson-next')); } // reaching Next = finished this one
+      if (t.hasAttribute('data-ev-sim') || t.hasAttribute('data-ev-again')) return runSim(Number(t.getAttribute('data-ev-sim') || t.getAttribute('data-ev-again')), t.hasAttribute('data-ev-again'));
       if (t.hasAttribute('data-lesson-done') && s) {
         markDone();
         var end = doc.getElementById('lesson-end');
@@ -224,5 +300,5 @@
   }
 
   return { KEY: KEY, inline: inline, termsIn: termsIn, checkLesson: checkLesson, videoOf: videoOf, recordDone: recordDone, statusText: statusText,
-    createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, endHtml: endHtml, start: start };
+    createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, start: start };
 });
