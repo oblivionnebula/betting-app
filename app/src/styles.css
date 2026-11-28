@@ -674,6 +674,34 @@ button.lesson-row:hover { border-color: var(--border-strong); }
 .lesson-done { margin: 0 0 4px; }
 .lesson-done:focus { outline: none; }
 .lesson-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+/* Expected value lesson (E3): calculator + simulate buttons. Readouts reuse the slider .readout tiles. */
+.ev-tool { margin: 12px 0; }
+.ev-tool > .eyebrow:first-child { margin-top: 0; }
+.ev-readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 10px; }
+.ev-readout dd { font-size: clamp(15px, 4.4vw, 20px); white-space: normal; }
+.ev-verdict { margin: 0 0 8px; }
+.ev-sims { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.ev-sims .btn { flex: 1 1 auto; }
+.ev-sim-result .btn { margin: 10px 0 4px; }
+
+/* Calculators > Compare two prices (E5). Table reuses the cheat sheet's .be-table. */
+.compare-prices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 10px; }
+#cmp-a, #cmp-b, #cmp-pct { font-family: var(--font-mono); }
+#cmp-type { width: 100%; min-height: 44px; background: var(--bg-canvas); color: var(--text-primary); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); padding: 10px 12px; font: 16px/1.4 var(--font-body); }
+#cmp-type:focus { border-color: var(--accent-primary); outline: none; box-shadow: 0 0 0 3px var(--accent-primary-soft); }
+input[aria-invalid="true"] { border-color: var(--status-loss); }
+.compare-table th[scope="row"] { font: 400 14px var(--font-body); letter-spacing: 0; text-transform: none; color: var(--text-primary);
+  border-top: 1px solid var(--border-subtle); padding: 10px 4px; }
+.compare-table th[scope="row"] .term { min-height: 44px; display: inline-flex; align-items: center; }
+.compare-odds { display: block; font: 800 16px var(--font-mono); font-variant-numeric: tabular-nums; color: var(--text-primary); letter-spacing: 0; }
+.compare-best { display: inline-block; margin-top: 4px; padding: 2px 8px; border-radius: 999px; background: var(--accent-primary); color: #0A0A0A;
+  font: 700 11px var(--font-body); letter-spacing: 0.02em; text-transform: none; white-space: nowrap; }
+.compare-table td.be { color: var(--accent-primary); }
+/* Very large odds (e.g. +999999999999999) wrap inside the card instead of pushing the page sideways. */
+.compare-table { table-layout: fixed; }
+.compare-table th, .compare-table td, .compare-odds { overflow-wrap: anywhere; word-break: break-word; }
+.compare-verdict { font-weight: 600; margin: 12px 0 8px; }
 
 /* Learn > Start here: "Understand the odds" (Nebula 2026-11-28 brand v1 mockup). Three cards on desktop, stacked on phones.
    On wide screens the block is wider than the 560px column so three cards fit. */

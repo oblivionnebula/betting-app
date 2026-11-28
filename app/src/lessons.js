@@ -2,7 +2,8 @@
 // Nebula's decision (2026-11-28): nine short lessons, NO quizzes. Each lesson = a short plain-words
 // explanation (explain[]), one example with made-up prices on $100 bets (example), and a one-line rule.
 // Readable in about 2 minutes. `video` = the lesson's 1-minute video (Nebula approved 2026-11-28), shown after the rule;
-// files live in app/videos/ next to index.html (relative paths only, never base64).
+// files live in app/videos/ next to index.html (relative paths only, never base64). null = no video yet.
+// After the nine, an "Expected value" lesson (spec E3) in the same format, plus `tool: 'ev'` = the EV calculator.
 // No HTML in here. Two small marks are turned into the app's look by lesson-view.js:
 //   [[key|words]] -> an underlined glossary word (key = a glossary.js entry), [[key]] uses the entry's own name.
 //   Odds, $ amounts and % are shown in the number font automatically.
@@ -273,6 +274,37 @@
       },
       rule: 'Estimate first, compare with break-even second, and remember your estimate can be wrong.',
       video: { src: 'videos/lesson-9.mp4', poster: 'videos/lesson-9.jpg', seconds: 59.9 }
+    },
+
+    // Expected value (spec E3) ---------------------------------------------------------------
+    // Listed after the nine Betting 101 lessons. `tool: 'ev'` adds the EV calculator + simulator (ev.js) below the example.
+    // −110 on $100: profit 90.91; BE 52.38% → 52.4%. Made-up estimate 55%: gap 55 − 52.4 = 2.6 points
+    // EV = 0.55 × 90.91 − 0.45 × 100 = 50.00 − 45.00 = +$5.00 per bet → about +$500 per 100 bets
+    //   at 52%: 0.52 × 90.91 − 0.48 × 100 = 47.27 − 48.00 = −$0.73
+    //   at 58%: 0.58 × 90.91 − 0.42 × 100 = 52.73 − 42.00 = +$10.73
+    {
+      id: 'expected-value',
+      title: 'Expected value',
+      minutes: 3,
+      explain: [
+        '[[ev|Expected value]] (EV) is the average result of a bet if you could make it again and again. It starts from your own estimate of how often the bet wins.',
+        'Compare your estimate with the price\'s [[break-even|break-even]] %. Above break-even is +EV: over many bets like it, you\'d expect to come out ahead. Below is −EV: you\'d expect to lose.',
+        'EV per bet = chance it wins × profit − chance it loses × [[stake|stake]].',
+        'A winning bet can be a bad decision, and a losing bet can be a good one. A −EV bet still wins sometimes; a +EV bet still loses often.',
+        'That\'s why one result proves nothing. Only many bets show whether your estimates were any good, and your estimate is a guess that can be wrong.'
+      ],
+      example: {
+        title: 'A made-up bet at −110, $100 stake, and a made-up estimate of 55%',
+        lines: [
+          '−110 needs 52.4% to break even. The 55% guess is 2.6 points above it.',
+          'EV: 0.55 × $90.91 − 0.45 × $100 = $50.00 − $45.00 = about +$5.00 per bet.',
+          'Over 100 bets like it, that averages about +$500. Any single bet still either wins $90.91 or loses $100.',
+          'Off by 3 points? At 52% the EV is −$0.73; at 58% it\'s +$10.73.'
+        ]
+      },
+      rule: 'Judge a bet by its price and your estimate, not by one result.',
+      tool: 'ev',
+      video: null
     }
   ];
 

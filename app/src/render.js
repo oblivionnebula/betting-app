@@ -260,7 +260,15 @@
     b += '<h3 class="eyebrow">On this screen</h3><p>' + esc(t.screen) + '</p>';
     b += '<p class="rule">' + esc(t.rule) + '</p>';
     h += learnBox(b);
+    if (t.technical) h += '<h3 class="eyebrow">The exact meaning</h3><p class="gloss-technical">' + esc(t.technical) + '</p>';
+    if (t.misconception) h += '<h3 class="eyebrow">Common mix-up</h3><p class="gloss-mixup">' + esc(t.misconception) + '</p>';
     if (t.formula) h += '<p class="formula-label">The math</p><code class="formula">' + esc(t.formula) + '</code>';
+    var related = (t.related || []).filter(function (k) { return glossary.TERMS[k]; });
+    if (related.length) {
+      h += '<h3 class="eyebrow">Related words</h3><ul class="words gloss-related">' + related.map(function (k) {
+        return '<li><button type="button" class="word" data-open-term="' + k + '">' + esc(glossary.TERMS[k].term) + '</button></li>';
+      }).join('') + '</ul>';
+    }
     h += '<p class="small muted">Video explainer coming soon</p>';
     return h;
   }
