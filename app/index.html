@@ -366,6 +366,9 @@ body.menu-open { overflow: hidden; }
 .menu-main { border: 1px solid var(--accent-border-soft); background: var(--accent-primary-soft); color: var(--text-primary); padding: 14px 12px; font-size: 17px; }
 .menu-main .menu-icon { color: var(--accent-primary); width: 26px; height: 26px; flex-basis: 26px; }
 .menu-sub { font: 400 13px/1.35 var(--font-body); color: var(--text-secondary); margin-top: 2px; }
+.menu-text { flex: 1; }
+.menu-count { flex-shrink: 0; min-width: 26px; height: 26px; padding: 0 8px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-primary); color: var(--accent-on); font: 700 13px var(--font-body); font-variant-numeric: tabular-nums; }
 .menu-soon { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; color: var(--text-muted); font: 600 15px/1.3 var(--font-body); }
 .menu-soon .menu-label { flex: 1; min-width: 0; }
 .menu-chip { flex-shrink: 0; font: 600 11px var(--font-body); letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; background: var(--bg-elevated);
@@ -602,8 +605,13 @@ body.sheet-open .slip-dock { visibility: hidden; }
   width: auto; height: auto; min-height: 56px; flex: none; border-radius: var(--radius-sm); padding: 8px 36px 8px 10px; text-align: left;
   border: 1px solid var(--border-subtle); background: var(--bg-elevated); color: var(--text-primary); font: 400 14px/1.3 var(--font-body); }
 .side-add.is-off { color: var(--text-secondary); }
-.slip-add.side-add.is-pick { border: 1.5px solid var(--accent-primary); background: var(--accent-primary-soft); }
 .slip-add.side-add.is-in { background: var(--accent-primary); border-color: var(--accent-primary); color: var(--accent-on); }
+/* Our practice pick = 2px lime outline + "OUR PICK" tag (Nebula, 2026-11-28). In your slip = lime fill. Both = fill plus an outer lime ring. */
+.slip-add.side-add.is-pick { border: 2px solid var(--accent-primary); padding: 7px 35px 7px 9px; }
+.slip-add.side-add.is-pick.is-in { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+.pick-tag { display: inline-block; font: 700 10px/1.2 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-on);
+  background: var(--accent-primary); border-radius: 4px; padding: 2px 5px; margin-bottom: 2px; }
+.slip-add.side-add.is-in .pick-tag { background: var(--accent-on); color: var(--accent-primary); }
 .side-name { font-weight: 600; overflow-wrap: anywhere; }
 .side-win { font-size: 14px; color: inherit; }
 /* Sportsbook notation under the plain lines (Nebula, 2026-11-28): "DEN −4.5  −118". pre-wrap keeps the two spaces and still wraps. */
@@ -616,6 +624,8 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .pick-matchup { margin: 0 0 2px; }
 .pick-big { font: 700 23px/1.25 var(--font-heading); letter-spacing: -0.01em; margin: 0 0 6px; }
 .pick-big b { font-weight: 800; }
+/* Our Picks: the pick line itself gets the same lime as the Games outline (Nebula, 2026-11-28). */
+.pick-big.pick-ours { border-left: 4px solid var(--accent-primary); background: var(--accent-primary-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 8px 12px; }
 .pick-conf, .pick-reason { font-size: 16px; margin: 0 0 4px; }
 .pick-reason { color: var(--text-secondary); }
 .pick-news-line { font-size: 15px; margin: 6px 0 0; }
@@ -864,10 +874,10 @@ button.lesson-row:hover { border-color: var(--border-strong); }
       <div class="page-intro-head"><p class="page-intro-title" id="intro-backtest-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-backtest-list">Hide</button></div>
       <ul class="page-intro-list" id="intro-backtest-list"><li>Every rule we tested on past games, including the ones that failed.</li><li>Compare Win % with what the price needs to <button type="button" class="term" data-term="break-even">break even</button>.</li><li>Tip: a few good weeks can be luck. Look for lots of bets.</li></ul>
     </aside><div id="backtest-list"></div></section>
-  <section class="screen" id="screen-tickets" data-group="progress" aria-labelledby="tickets-title" hidden><h2 class="screen-title" id="tickets-title">My practice tickets</h2>
+  <section class="screen" id="screen-tickets" data-group="progress" aria-labelledby="tickets-title" hidden><h2 class="screen-title" id="tickets-title">My Practice Bets</h2>
     <aside class="page-intro" data-intro="tickets" aria-labelledby="intro-tickets-t">
       <div class="page-intro-head"><p class="page-intro-title" id="intro-tickets-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-tickets-list">Hide</button></div>
-      <ul class="page-intro-list" id="intro-tickets-list"><li>Practice tickets you saved from your slip, with pretend money.</li><li>Add lines with + on Games, then tap Save to My tickets.</li><li>Tickets grade themselves once the games are final.</li></ul>
+      <ul class="page-intro-list" id="intro-tickets-list"><li>Practice tickets you saved from your slip, with pretend money.</li><li>Add lines with + on Games, then tap Save to My Practice Bets.</li><li>Tickets grade themselves once the games are final.</li></ul>
     </aside>
     <p class="small">Pretend money only. Nothing here is a real bet.</p><div id="tickets-body"></div></section>
   <section class="screen" id="screen-lab" data-group="lab" aria-labelledby="lab-title" hidden><h2 class="screen-title visually-hidden" id="lab-title">Backtest lab</h2>
@@ -2987,13 +2997,15 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       { area: 'start', label: 'Learning Center', sub: 'Understand the odds + Betting 101', main: true, icon: '<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5"/><path d="M22 9.5v5"/>' },
       { area: 'glossary', label: 'Glossary', icon: '<path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11"/>' }] },
     { title: 'Practice', items: [
+      // Bet Slip opens the practice slip sheet (slip-ui.js); the badge is its number of legs (Nebula, 2026-11-28).
+      { area: 'slip', label: 'Bet Slip', sub: 'Your picks · pretend money', count: true, icon: '<path d="M6 3.5h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/>' },
+      { area: 'tickets', label: 'My Practice Bets', sub: 'Tickets you saved', icon: '<path d="M3.5 6.5h17v3.5a2 2 0 0 0 0 4v3.5h-17V14a2 2 0 0 0 0-4z"/><path d="M14.5 7v2M14.5 11v2M14.5 15v2"/>' },
       { area: 'picks', label: 'Our Picks', showIf: '.seg[data-tab="picks"]', icon: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01" stroke-width="3"/>' },
       { area: 'games', label: 'Games', icon: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.5"/>' },
       { area: 'props', label: 'Props', icon: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 3.8-6 7-6s6 2 7 6"/>' },
       { area: 'news', label: 'News', showIf: '.seg[data-tab="news"]', icon: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>' },
       { area: 'parlay', label: 'Parlay Builder', icon: '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><path d="m7.8 7 8.4 4M16.2 13l-8.4 4"/>' },
-      { area: 'calc', label: 'Odds Calculator', icon: '<path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>' },
-      { area: 'tickets', label: 'My Tickets', icon: '<path d="M3.5 6.5h17v3.5a2 2 0 0 0 0 4v3.5h-17V14a2 2 0 0 0 0-4z"/><path d="M14.5 7v2M14.5 11v2M14.5 15v2"/>' }] },
+      { area: 'calc', label: 'Odds Calculator', icon: '<path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>' }] },
     { title: 'Track', items: [
       { area: 'results', label: 'Results', icon: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>' },
       { area: 'backtest', label: 'Backtest', icon: '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4h4"/><path d="M12 8v4l3 2"/>' },
@@ -3007,7 +3019,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     var h = MENU.map(function (g, gi) {
       return '<p class="menu-group" id="menu-g' + gi + '">' + g.title + '</p><ul class="menu-list" aria-labelledby="menu-g' + gi + '">' + g.items.map(function (it) {
         return '<li><button type="button" class="menu-item' + (it.main ? ' menu-main' : '') + '" data-menu-go="' + it.area + '">' + icon(it.icon) +
-          '<span class="menu-text"><span class="menu-label">' + it.label + '</span>' + (it.sub ? '<span class="menu-sub">' + it.sub + '</span>' : '') + '</span></button></li>';
+          '<span class="menu-text"><span class="menu-label">' + it.label + '</span>' + (it.sub ? '<span class="menu-sub">' + it.sub + '</span>' : '') + '</span>' +
+          (it.count ? '<span class="menu-count num" data-menu-count></span>' : '') + '</button></li>';
       }).join('') + '</ul>';
     }).join('');
     return h + '<p class="menu-group" id="menu-gsoon">Coming soon</p><ul class="menu-list menu-soon-list" aria-labelledby="menu-gsoon">' + MENU_SOON.map(function (t) {
@@ -3023,6 +3036,9 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       b.parentNode.hidden = !!it.showIf && (!src || src.hidden);
       if (it.area === currentArea) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     }); });
+    var n = BL.slipStore ? BL.slipStore.legs.length : 0, slipBtn = $('[data-menu-go="slip"]', nav);
+    $('[data-menu-count]', nav).textContent = String(n);
+    slipBtn.setAttribute('aria-label', 'Bet Slip, ' + n + (n === 1 ? ' practice leg' : ' practice legs'));
     hideTip();
     menuReturn = $('#menu-btn');
     $('#menu-backdrop').hidden = false;
@@ -3041,6 +3057,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   }
   function goArea(area) {
     closeMenu();
+    if (area === 'slip') return openSheet({ type: 'slip' }, $('#menu-btn'));
     if (area === 'calc') return selectTab('calculators');
     selectTab(area === 'parlay' ? 'practice' : area);
     if (area === 'parlay') {
@@ -3510,8 +3527,9 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$100 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>') +
       (book ? '<span class="side-book num">' + esc(book) + '</span>' : '');
     if (!leg || !win) return '<span class="side-add is-off">' + inner + '</span>';
+    // Our practice pick: lime outline + "OUR PICK" tag (Nebula, 2026-11-28). Lime fill (.is-in) still means "in your slip".
     return '<button type="button" class="slip-add side-add' + (isPick ? ' is-pick' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
-      ' aria-label="Add ' + esc(leg.label) + ' to slip">' + inner + '<span class="side-plus" aria-hidden="true">+</span></button>';
+      ' aria-label="' + (isPick ? 'Our practice pick. ' : '') + 'Add ' + esc(leg.label) + ' to slip">' + (isPick ? '<span class="pick-tag" aria-hidden="true">Our pick</span>' : '') + inner + '<span class="side-plus" aria-hidden="true">+</span></button>';
   }
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? odds.formatOdds(n).replace(/\d.*$/, '') + Math.abs(n) : 'PK'; }
   // The same bet the way a sportsbook app writes it (Nebula, 2026-11-28): "DEN −248", "DEN −4.5  −118", "O 37.5  −101".
@@ -3667,8 +3685,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 
   function renderGames(data) {
     (data.backtests || []).forEach(function (b) { Object.keys(TESTED).forEach(function (k) { if (b.name === TESTED[k]) testedRecords[k] = b; }); });
-    var h = '<p class="intro">Tap a side to practice. Blue = our pick.</p>';
-    h += render.moreHtml(render.moreId('games-head'), '<div class="honest"><p><b>Our picks are outlined in white</b>, with the why under each one. They come from our first game model, which has <b>not</b> beaten the sportsbooks in testing yet. Use them to practice and learn, not to bet real money.</p></div>' +
+    var h = '<p class="intro">Tap a side to practice. Green outline = our pick.</p>';
+    h += render.moreHtml(render.moreId('games-head'), '<div class="honest"><p><b>Our picks are outlined in green</b>, with the why under each one. They come from our first game model, which has <b>not</b> beaten the sportsbooks in testing yet. Use them to practice and learn, not to bet real money.</p></div>' +
       render.learnBox('<p>' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. Blue % = how often that side must win to ' + term('break-even', 'break even') + '.</p>', 'What this means'));
     var day = '';
     data.upcoming.forEach(function (g) {
@@ -4552,7 +4570,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     var h = '<article class="card pick-card" data-pick-game="' + esc(g.id) + '">';
     h += '<p class="small pick-matchup">' + teams.badgeHtml(g.away) + esc(nickname(g.awayName)) + ' @ ' + teams.badgeHtml(g.home) + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') +
       ' <span class="pick-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></p>';
-    h += '<p class="pick-big">Our practice pick: <b>' + esc(plainPick(p)) + '</b></p>';
+    h += '<p class="pick-big pick-ours">Our practice pick: <b>' + esc(plainPick(p)) + '</b></p>';
     h += '<p class="small pick-grade">' + term('model-lean', gradeText(p)) + '</p>';
     var c = chanceOf(p);
     if (c) h += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
@@ -5181,7 +5199,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function slipHtml() {
     var legs = store.legs, n = legs.length, m = mode();
     var h = '<h2 class="sheet-title" id="sheet-title">Your practice slip</h2><p class="small">Simulated. No real bets, no money, no sportsbook.</p>';
-    if (!n) return h + '<p class="empty">Your slip is empty. Tap + next to any line on Learn → Games.</p>';
+    if (!n) return h + '<p class="empty slip-empty">Your slip is empty. Tap + on any game to add a practice pick.</p>';
     h += '<ol class="legs slip-legs">' + legs.map(function (l) {
       return '<li class="leg"><p class="leg-title">' + legLabel(l) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
         '<div class="slip-leg-row"><p class="price">$100 wins <b class="num">' + esc(BL.plain.winOn(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
@@ -5230,7 +5248,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function ticketSheetHtml(view) {
     return '<h2 class="sheet-title" id="sheet-title">Your practice ticket</h2>' + ticketHtml(view.ticket) +
       '<div class="slip-actions">' +
-      '<button type="button" id="tk-save" class="btn btn-primary"' + (view.saved ? ' disabled' : '') + '>' + (view.saved ? 'Saved to My tickets' : 'Save to My tickets') + '</button>' +
+      '<button type="button" id="tk-save" class="btn btn-primary"' + (view.saved ? ' disabled' : '') + '>' + (view.saved ? 'Saved to My Practice Bets' : 'Save to My Practice Bets') + '</button>' +
       '<button type="button" id="tk-image" class="btn btn-secondary">Save image</button>' +
       '<button type="button" id="tk-copy" class="btn btn-secondary">Copy as text</button></div>' +
       '<p id="tk-msg" class="import-msg" role="status" aria-live="polite"></p><div id="tk-image-box"></div>';
@@ -5247,8 +5265,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     tickets.push(view.ticket);
     persist();
     view.saved = true;
-    var b = $('#tk-save'); b.disabled = true; b.textContent = 'Saved to My tickets';
-    $('#tk-msg').textContent = stored ? 'Saved. Find it in Progress → Tickets.' : 'Saved for this visit (this browser won\'t let the app keep it after you close the page). Find it in Progress → Tickets.';
+    var b = $('#tk-save'); b.disabled = true; b.textContent = 'Saved to My Practice Bets';
+    $('#tk-msg').textContent = stored ? 'Saved. Find it in the ≡ menu → My Practice Bets.' : 'Saved for this visit (this browser won\'t let the app keep it after you close the page). Find it in the ≡ menu → My Practice Bets.';
     renderTickets();
   }
 
@@ -5435,7 +5453,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     regrade();
     var h = tallyHtml(S.tally(tickets, finalFor, new Date()));
     if (!stored) h += '<p class="small">This browser won\'t let the app save, so tickets last until you close this page.</p>';
-    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My tickets".</p>';
+    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My Practice Bets".</p>';
     h += S.newestFirst(tickets).map(ticketItemHtml).join('');
     box.innerHTML = h;
   }

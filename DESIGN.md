@@ -6,7 +6,8 @@
 - Hairline 1px borders, no heavy shadows. Cards: 16px radius, 18px padding.
 - Navigation: 4 tabs with icons: Learn (Games | Props) · Calculators (sliders, break-even cheat sheet, parlay builder) · Glossary · Progress (Results | Backtest). Active #F2F2F2, inactive #A3A3A3.
 - Tapping a word opens the bottom sheet: definition, everyday story, on-screen meaning, the math in mono, one-line rule.
-- ? and % live top-right in the sticky header (every screen).
+- ?, % and ≡ live top-right in the sticky header (every screen), in that order. ≡ opens the menu (Nebula, 2026-11-28): a panel that slides in from the right listing every area in groups (Learn · Practice · Track · Coming soon). Practice starts with Bet Slip (opens the practice slip; lime badge = number of legs; empty state "Your slip is empty. Tap + on any game to add a practice pick.") and My Practice Bets (saved practice tickets; the screen's title too. The Progress segment stays "Tickets" because the longer name wraps at 390px). Everything there is pretend money.
+- Our practice pick (Nebula, 2026-11-28): on Games, the pick's button has a 2px lime outline and a small "OUR PICK" tag (black on lime, Inter 700). Lime fill (black text) means "in your slip"; a pick that's in the slip keeps an outer lime ring. On Our Picks, the "Our practice pick: …" line has a 4px lime left border on a soft lime band.
 - Green = win / why it hits. Rose = miss / why it misses / vig and warnings.
 
 ## Learning moments (Nebula, 2026-11-27)

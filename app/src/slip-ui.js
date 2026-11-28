@@ -115,7 +115,7 @@
   function slipHtml() {
     var legs = store.legs, n = legs.length, m = mode();
     var h = '<h2 class="sheet-title" id="sheet-title">Your practice slip</h2><p class="small">Simulated. No real bets, no money, no sportsbook.</p>';
-    if (!n) return h + '<p class="empty">Your slip is empty. Tap + next to any line on Learn → Games.</p>';
+    if (!n) return h + '<p class="empty slip-empty">Your slip is empty. Tap + on any game to add a practice pick.</p>';
     h += '<ol class="legs slip-legs">' + legs.map(function (l) {
       return '<li class="leg"><p class="leg-title">' + legLabel(l) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
         '<div class="slip-leg-row"><p class="price">$100 wins <b class="num">' + esc(BL.plain.winOn(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
@@ -164,7 +164,7 @@
   function ticketSheetHtml(view) {
     return '<h2 class="sheet-title" id="sheet-title">Your practice ticket</h2>' + ticketHtml(view.ticket) +
       '<div class="slip-actions">' +
-      '<button type="button" id="tk-save" class="btn btn-primary"' + (view.saved ? ' disabled' : '') + '>' + (view.saved ? 'Saved to My tickets' : 'Save to My tickets') + '</button>' +
+      '<button type="button" id="tk-save" class="btn btn-primary"' + (view.saved ? ' disabled' : '') + '>' + (view.saved ? 'Saved to My Practice Bets' : 'Save to My Practice Bets') + '</button>' +
       '<button type="button" id="tk-image" class="btn btn-secondary">Save image</button>' +
       '<button type="button" id="tk-copy" class="btn btn-secondary">Copy as text</button></div>' +
       '<p id="tk-msg" class="import-msg" role="status" aria-live="polite"></p><div id="tk-image-box"></div>';
@@ -181,8 +181,8 @@
     tickets.push(view.ticket);
     persist();
     view.saved = true;
-    var b = $('#tk-save'); b.disabled = true; b.textContent = 'Saved to My tickets';
-    $('#tk-msg').textContent = stored ? 'Saved. Find it in Progress → Tickets.' : 'Saved for this visit (this browser won\'t let the app keep it after you close the page). Find it in Progress → Tickets.';
+    var b = $('#tk-save'); b.disabled = true; b.textContent = 'Saved to My Practice Bets';
+    $('#tk-msg').textContent = stored ? 'Saved. Find it in the ≡ menu → My Practice Bets.' : 'Saved for this visit (this browser won\'t let the app keep it after you close the page). Find it in the ≡ menu → My Practice Bets.';
     renderTickets();
   }
 
@@ -369,7 +369,7 @@
     regrade();
     var h = tallyHtml(S.tally(tickets, finalFor, new Date()));
     if (!stored) h += '<p class="small">This browser won\'t let the app save, so tickets last until you close this page.</p>';
-    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My tickets".</p>';
+    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My Practice Bets".</p>';
     h += S.newestFirst(tickets).map(ticketItemHtml).join('');
     box.innerHTML = h;
   }

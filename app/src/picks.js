@@ -128,7 +128,7 @@
     var h = '<article class="card pick-card" data-pick-game="' + esc(g.id) + '">';
     h += '<p class="small pick-matchup">' + teams.badgeHtml(g.away) + esc(nickname(g.awayName)) + ' @ ' + teams.badgeHtml(g.home) + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') +
       ' <span class="pick-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></p>';
-    h += '<p class="pick-big">Our practice pick: <b>' + esc(plainPick(p)) + '</b></p>';
+    h += '<p class="pick-big pick-ours">Our practice pick: <b>' + esc(plainPick(p)) + '</b></p>';
     h += '<p class="small pick-grade">' + term('model-lean', gradeText(p)) + '</p>';
     var c = chanceOf(p);
     if (c) h += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
