@@ -50,3 +50,6 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 - 6 rules pre-registered before running (`backtests/round2_preregistration.md`); rain (#6) skipped because the Open-Meteo archive isn't approved. Bar: p < 0.00185 (27 tests counted), at least 6 of 10 test seasons positive, and still above break-even with the best season removed. Test window 2016–25, actual closing prices.
 - **None passed, and all lost money:** season overreaction 49.2%, big-win fade 50.6%, extreme-totals over 48.0%, new-QB underdog 51.2% (closest), EPA rating 50.8% on 1,072 bets, turnover luck 48.2%. Break-even is about 51.9%. Details: `backtests/round2_report.md`.
 - `MODEL_PROVEN` stays false. Next: forward paper-tracking with CLV. Prop line movement needs Nebula's OK for credits, and rain needs her OK for the archive. Closing-line game rules look efficient.
+
+## 2026-11-28 — Education roadmap
+- 2026-11-28 — Nebula uploaded '12 Improvements' blueprint; adopted as the education roadmap; first 6 tasks Ready. Spec: `docs/specs/improvements-12.md`; tasks E1–E6 on `BOARD.md`. AI tutor still needs Nebula's OK (T13); MMA/UFC is later.
