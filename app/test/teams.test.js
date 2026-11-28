@@ -43,7 +43,7 @@ test('badge HTML: team name for screen readers, code shown, unknown codes neutra
   assert.match(b, /data-code="DEN"/);
   assert.match(b, /background-color:#002244;border-color:#FB4F14;color:#FFFFFF/);
   assert.match(teams.badgeHtml('PIT', { text: true }), /aria-label="Pittsburgh Steelers"[^>]*>PIT<\/span>$/);
-  assert.match(teams.badgeHtml('XYZ', { text: true }), /aria-label="XYZ"[^>]*background-color:#1C2331[^>]*>XYZ</);
+  assert.match(teams.badgeHtml('XYZ', { text: true }), /aria-label="XYZ"[^>]*background-color:#1F1F1F[^>]*>XYZ</);
   assert.equal(teams.badgeHtml('<b>'), '');
   assert.equal(teams.badgeHtml(null), '');
   assert.equal(teams.initials('Bo Nix'), 'BN');

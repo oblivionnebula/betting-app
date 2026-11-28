@@ -172,7 +172,7 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     const gradeLine = first.locator(':scope > .pick-grade');
     assert.equal(await gradeLine.count(), 1);
     assert.match(await gradeLine.innerText(), /^Grade [BC] · model lean \d+\/100$/);
-    assert.equal(await gradeLine.locator('.term[data-term="evidence-score"]').count(), 1);
+    assert.equal(await gradeLine.locator('.term[data-term="model-lean"]').count(), 1);
     // Two honest lines: the market's chance (band + "about X in Y") and "Edge: not proven yet" with glossary words.
     assert.match(plainText, /Chance it hits: (High|Medium|Low) — about \d+ in \d+/);
     assert.doesNotMatch(plainText, /Our confidence/);

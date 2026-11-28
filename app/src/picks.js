@@ -129,7 +129,7 @@
     h += '<p class="small pick-matchup">' + teams.badgeHtml(g.away) + esc(nickname(g.awayName)) + ' @ ' + teams.badgeHtml(g.home) + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') +
       ' <span class="pick-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></p>';
     h += '<p class="pick-big">Our practice pick: <b>' + esc(plainPick(p)) + '</b></p>';
-    h += '<p class="small pick-grade">' + term('evidence-score', gradeText(p)) + '</p>';
+    h += '<p class="small pick-grade">' + term('model-lean', gradeText(p)) + '</p>';
     var c = chanceOf(p);
     if (c) h += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
     if (plain.edgeLine()) {
@@ -186,7 +186,7 @@
     if (!body) return [];
     var ff = finalFor(data), picks = topPicks(data.upcoming || [], now, ff);
     var h = '<p class="learn learn-line picks-honest" role="note">\uD83E\uDDE0 ' + esc(HONEST) + '</p>';
-    h += render.moreHtml(render.moreId('picks-head'), '<p class="small">Strongest ' + term('evidence-score', 'model lean') + ' first. Each pick shows how that kind of pick did in testing.</p>');
+    h += render.moreHtml(render.moreId('picks-head'), '<p class="small">Strongest ' + term('model-lean', 'model lean') + ' first. Each pick shows how that kind of pick did in testing.</p>');
     if (!picks.length) h += '<p class="muted">No picks this week yet.</p>';
     picks.forEach(function (p) { h += cardHtml(p, data, now, ff); });
     body.innerHTML = h; // our own data, escaped; news goes in below with textContent only

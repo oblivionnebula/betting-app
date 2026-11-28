@@ -28,8 +28,8 @@
     SF: ['San Francisco 49ers', '#AA0000', '#B3995D'], TB: ['Tampa Bay Buccaneers', '#A71930', '#322F2B'],
     TEN: ['Tennessee Titans', '#4495D2', '#D50A0A'], WAS: ['Washington Commanders', '#5A1414', '#FFB612']
   };
-  var NEUTRAL = ['', '#1C2331', '#64748B']; // unknown code: plain grey badge, code still readable
-  var SURFACE = '#141923'; // card background (DESIGN.md --bg-surface)
+  var NEUTRAL = ['', '#1F1F1F', '#737373']; // unknown code: plain grey badge, code still readable
+  var SURFACE = '#161616'; // card background (DESIGN.md --bg-surface)
   var BY_NAME = {};
   Object.keys(TEAMS).forEach(function (c) { BY_NAME[TEAMS[c][0].toLowerCase()] = c; });
 

@@ -447,7 +447,7 @@ test('Design v3: 4 tabs with icons and labels; segments switch Games/Props and R
   assert.ok(await page.locator('#screen-picks').isVisible(), 'opens on Learn > Our Picks when there are picks');
   assert.deepEqual(await page.$$eval('.seg-row[aria-label="Learn"] .seg:not([hidden])', (els) => els.map((e) => e.textContent)).then((x) => x.slice(0, 3)), ['Our Picks', 'Games', 'Props']);
   const active = await page.$eval('.tab[aria-current="page"]', (e) => getComputedStyle(e).color);
-  assert.equal(active, 'rgb(59, 130, 246)');
+  assert.equal(active, 'rgb(242, 242, 242)');
   await page.click('.seg[data-tab="props"]');
   assert.ok(await page.locator('#screen-props').isVisible());
   assert.ok(await page.locator('#screen-games').isHidden());
@@ -516,7 +516,7 @@ test('Design v3: fonts are bundled and used (headings Jakarta, body Inter, numbe
   }));
   assert.match(f.h, /Plus Jakarta Sans/); assert.match(f.body, /^Inter|"Inter"/);
   assert.ok(f.jakarta && f.inter && f.mono, JSON.stringify(f));
-  assert.equal(f.bg, 'rgb(11, 14, 20)');
+  assert.equal(f.bg, 'rgb(10, 10, 10)');
   await context.close();
 });
 
@@ -536,7 +536,7 @@ test('Games: our picks are outlined with a why box and an honest test record', {
   assert.match(await page.textContent('#screen-games'), /In testing this rule went/);
   assert.match(await page.textContent('#screen-games .honest'), /not/);
   const border = await page.$eval('#screen-games .bet-row.pick', (e) => getComputedStyle(e).borderTopColor);
-  assert.equal(border, 'rgb(59, 130, 246)');
+  assert.equal(border, 'rgb(242, 242, 242)');
   assert.deepEqual(errors, []);
   await context.close();
 });
