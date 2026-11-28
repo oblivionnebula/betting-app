@@ -334,10 +334,43 @@ input[type="range"]:focus-visible { outline: 2px solid var(--focus-ring); outlin
 #gloss-search { margin-top: 12px; }
 /* ? and % live in the top-right corner of a sticky header so they never cover numbers. */
 .topbar { position: sticky; top: 0; z-index: 15; background: rgba(10, 10, 10, 0.96); }
-.brand { min-height: 60px; display: flex; align-items: center; padding-right: 120px; }
-.fabs { top: 8px; bottom: auto; right: max(12px, calc((100vw - 560px) / 2 + 12px)); flex-direction: row; gap: 8px; z-index: 30; }
+.brand { min-height: 60px; display: flex; align-items: center; padding-right: 164px; }
+.fabs { top: 8px; bottom: auto; right: max(12px, calc((100vw - 560px) / 2 + 12px)); flex-direction: row; gap: 6px; z-index: 30; }
 .fab { width: 44px; height: 44px; font-size: 16px; }
 body.sheet-open .fabs { visibility: hidden; }
+/* Menu (Nebula 2026-11-28): ≡ at the far right of the header opens a full-height panel from the right. */
+.menu-btn { display: flex; align-items: center; justify-content: center; padding: 0; }
+.menu-btn svg { width: 22px; height: 22px; }
+body.menu-open { overflow: hidden; }
+.menu-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.72); }
+.menu-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(340px, 88vw); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg-canvas); border-left: 1px solid var(--border-subtle); padding: 8px 12px 24px;
+  transform: translateX(100%); transition: transform .2s ease; }
+.menu-backdrop.is-open .menu-panel { transform: none; }
+.menu-panel:focus { outline: none; }
+.menu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding-left: 6px; }
+.menu-title { font: 800 22px/1.2 var(--font-heading); }
+.menu-close { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-elevated);
+  color: var(--text-primary); font: 600 16px/1 var(--font-body); cursor: pointer; padding: 0; }
+.menu-close:hover { border-color: var(--accent-primary); }
+.menu-group { font: 600 11px var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 18px 6px 6px; }
+.menu-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.menu-item { position: relative; width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: left;
+  background: none; border: 0; border-radius: var(--radius-sm); color: var(--text-secondary); font: 600 16px/1.3 var(--font-body); cursor: pointer; }
+.menu-item:hover { background: var(--bg-surface); color: var(--text-primary); }
+.menu-item[aria-current="page"] { background: var(--bg-elevated); color: var(--text-primary); }
+.menu-item[aria-current="page"]::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--accent-primary); }
+.menu-item[aria-current="page"] .menu-icon { color: var(--accent-primary); }
+.menu-icon { width: 22px; height: 22px; flex: 0 0 22px; }
+.menu-text { display: flex; flex-direction: column; min-width: 0; }
+.menu-main { border: 1px solid var(--accent-border-soft); background: var(--accent-primary-soft); color: var(--text-primary); padding: 14px 12px; font-size: 17px; }
+.menu-main .menu-icon { color: var(--accent-primary); width: 26px; height: 26px; flex-basis: 26px; }
+.menu-sub { font: 400 13px/1.35 var(--font-body); color: var(--text-secondary); margin-top: 2px; }
+.menu-soon { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; color: var(--text-muted); font: 600 15px/1.3 var(--font-body); }
+.menu-soon .menu-label { flex: 1; min-width: 0; }
+.menu-chip { flex-shrink: 0; font: 600 11px var(--font-body); letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle); color: var(--text-secondary); }
+#screen-practice { scroll-margin-top: 72px; }
 
 /* Our practice picks: outlined so they're obvious */
 .bet-row.pick { border: 1.5px solid var(--accent-primary); background: var(--accent-primary-soft); border-radius: var(--radius-sm);
@@ -738,7 +771,7 @@ button.lesson-row:hover { border-color: var(--border-strong); }
     <p class="footnote">Educational research only. No bets are placed here.</p>
   </section>
 
-  <section class="screen" id="screen-start" data-group="learn" aria-labelledby="start-title" hidden><h2 class="screen-title" id="start-title">Start here</h2>
+  <section class="screen" id="screen-start" data-group="learn" aria-labelledby="start-title" hidden><h2 class="screen-title" id="start-title">Learning Center</h2>
     <aside class="page-intro" data-intro="start" aria-labelledby="intro-start-t">
       <div class="page-intro-head"><p class="page-intro-title" id="intro-start-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-start-list">Hide</button></div>
       <ul class="page-intro-list" id="intro-start-list"><li>Betting 101: short lessons for total beginners, in order.</li><li>Lesson 1 teaches how to read <button type="button" class="term" data-term="odds">odds</button>, with a quiz.</li><li>Progress saves on this device only. Learning only, no bets.</li></ul>
@@ -783,7 +816,7 @@ button.lesson-row:hover { border-color: var(--border-strong); }
   </section>
 
   <section class="screen" id="screen-practice" data-group="calculators" aria-labelledby="practice-title" hidden>
-    <h2 class="screen-title" id="practice-title">Parlay calculator — practice only, no real bets</h2>
+    <h2 class="screen-title" id="practice-title" tabindex="-1">Parlay calculator — practice only, no real bets</h2>
     <p class="small">Simulated. Nothing here places a bet or connects to a sportsbook.</p>
 
     <h2 class="eyebrow">Your legs</h2>
@@ -849,6 +882,15 @@ button.lesson-row:hover { border-color: var(--border-strong); }
 <div class="fabs">
   <button type="button" id="fab-help" class="fab" aria-label="Help: ask a question or look up a word">?</button>
   <button type="button" id="fab-calc" class="fab" aria-label="Odds calculator">%</button>
+  <button type="button" id="menu-btn" class="fab menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="menu-panel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+
+<!-- Menu (Nebula 2026-11-28): slide-in panel from the right. Items are drawn by ui.js (MENU). -->
+<div id="menu-backdrop" class="menu-backdrop" hidden>
+  <div id="menu-panel" class="menu-panel" role="dialog" aria-modal="true" aria-labelledby="menu-title" tabindex="-1">
+    <div class="menu-head"><h2 class="menu-title" id="menu-title">Menu</h2><button type="button" id="menu-close" class="menu-close" aria-label="Close menu">✕</button></div>
+    <nav id="menu-nav" aria-label="All areas"></nav>
+  </div>
 </div>
 
 <div class="slip-dock" id="slip-dock" hidden>
@@ -2931,7 +2973,80 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     });
     // The demo-data banner belongs to the Props screen only; everything else uses real data.
     $('#status').hidden = seg !== 'props';
+    currentArea = seg || (group === 'calculators' ? 'calc' : group);
     window.scrollTo(0, 0);
+  }
+
+  // ---------- Menu (≡, top right): every area of the app, grouped. Slides in from the right. ----------
+  // area = a screen/segment name for selectTab, plus 'calc' (Calculators) and 'parlay' (jumps to the parlay builder in Calculators).
+  // showIf = an element that must be visible for the item to show (Our Picks, News and Lab appear only when their tab does).
+  var currentArea = 'games';
+  function icon(d) { return '<svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>'; }
+  var MENU = [
+    { title: 'Learn', items: [
+      { area: 'start', label: 'Learning Center', sub: 'Understand the odds + Betting 101', main: true, icon: '<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5"/><path d="M22 9.5v5"/>' },
+      { area: 'glossary', label: 'Glossary', icon: '<path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11"/>' }] },
+    { title: 'Practice', items: [
+      { area: 'picks', label: 'Our Picks', showIf: '.seg[data-tab="picks"]', icon: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01" stroke-width="3"/>' },
+      { area: 'games', label: 'Games', icon: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.5"/>' },
+      { area: 'props', label: 'Props', icon: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 3.8-6 7-6s6 2 7 6"/>' },
+      { area: 'news', label: 'News', showIf: '.seg[data-tab="news"]', icon: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>' },
+      { area: 'parlay', label: 'Parlay Builder', icon: '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><path d="m7.8 7 8.4 4M16.2 13l-8.4 4"/>' },
+      { area: 'calc', label: 'Odds Calculator', icon: '<path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>' },
+      { area: 'tickets', label: 'My Tickets', icon: '<path d="M3.5 6.5h17v3.5a2 2 0 0 0 0 4v3.5h-17V14a2 2 0 0 0 0-4z"/><path d="M14.5 7v2M14.5 11v2M14.5 15v2"/>' }] },
+    { title: 'Track', items: [
+      { area: 'results', label: 'Results', icon: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>' },
+      { area: 'backtest', label: 'Backtest', icon: '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4h4"/><path d="M12 8v4l3 2"/>' },
+      { area: 'lab', label: 'Lab', showIf: '#tab-lab', icon: '<path d="M9 3h6M10 3v6l-5.5 9.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/><path d="M7.5 15h9"/>' }] }
+  ];
+  // Planned learning areas (docs/specs/improvements-12.md). Shown, not clickable.
+  var MENU_SOON = ['Expected Value Classroom', 'Mythbusters', 'Sportsbook Simulator', 'Bankroll Academy', 'Line Movement Academy'];
+  var menuReturn = null;
+
+  function menuHtml() {
+    var h = MENU.map(function (g, gi) {
+      return '<p class="menu-group" id="menu-g' + gi + '">' + g.title + '</p><ul class="menu-list" aria-labelledby="menu-g' + gi + '">' + g.items.map(function (it) {
+        return '<li><button type="button" class="menu-item' + (it.main ? ' menu-main' : '') + '" data-menu-go="' + it.area + '">' + icon(it.icon) +
+          '<span class="menu-text"><span class="menu-label">' + it.label + '</span>' + (it.sub ? '<span class="menu-sub">' + it.sub + '</span>' : '') + '</span></button></li>';
+      }).join('') + '</ul>';
+    }).join('');
+    return h + '<p class="menu-group" id="menu-gsoon">Coming soon</p><ul class="menu-list menu-soon-list" aria-labelledby="menu-gsoon">' + MENU_SOON.map(function (t) {
+      return '<li class="menu-soon">' + icon('<circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 2.5"/>') + '<span class="menu-label">' + t + '</span><span class="menu-chip">Soon</span></li>';
+    }).join('') + '</ul>';
+  }
+  function menuOpen() { return !$('#menu-backdrop').hidden; }
+  function openMenu() {
+    var nav = $('#menu-nav');
+    if (!nav.innerHTML) nav.innerHTML = menuHtml();
+    MENU.forEach(function (g) { g.items.forEach(function (it) {
+      var b = $('[data-menu-go="' + it.area + '"]', nav), src = it.showIf && $(it.showIf);
+      b.parentNode.hidden = !!it.showIf && (!src || src.hidden);
+      if (it.area === currentArea) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    }); });
+    hideTip();
+    menuReturn = $('#menu-btn');
+    $('#menu-backdrop').hidden = false;
+    void $('#menu-panel').offsetWidth; // start the slide-in from off-screen
+    $('#menu-backdrop').classList.add('is-open');
+    $('#menu-btn').setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-open');
+    $('#menu-panel').focus();
+  }
+  function closeMenu() {
+    $('#menu-backdrop').classList.remove('is-open');
+    $('#menu-backdrop').hidden = true;
+    $('#menu-btn').setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+    if (menuReturn) menuReturn.focus();
+  }
+  function goArea(area) {
+    closeMenu();
+    if (area === 'calc') return selectTab('calculators');
+    selectTab(area === 'parlay' ? 'practice' : area);
+    if (area === 'parlay') {
+      currentArea = 'parlay';
+      $('#screen-practice').scrollIntoView({ block: 'start' });
+    }
   }
 
   // ---------- Calculators tab: odds and stake sliders ----------
@@ -3179,6 +3294,9 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       return;
     }
     if (t.matches('[data-open-calc]')) { sheet.history.push({ type: 'calc' }); renderSheet(); return; }
+    if (t.id === 'menu-btn') return menuOpen() ? closeMenu() : openMenu();
+    if (t.id === 'menu-close') return closeMenu();
+    if (t.matches('[data-menu-go]')) return goArea(t.getAttribute('data-menu-go'));
     if (t.matches('.more-btn')) return BL.render.toggleMore(t, document);
     if (t.matches('.intro-toggle')) return toggleIntro(t);
     if (t.matches('.tab, .seg')) return selectTab(t.getAttribute('data-tab'));
@@ -3216,15 +3334,17 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function onKeydown(e) {
     if (e.key === 'Escape') {
       if (!$('#tooltip').hidden) { hideTip(); return; }
+      if (menuOpen()) { closeMenu(); return; }
       if (!$('#sheet-backdrop').hidden) closeSheet();
       return;
     }
-    // Keep Tab focus inside the open sheet.
-    if (e.key === 'Tab' && !$('#sheet-backdrop').hidden) {
-      var f = Array.prototype.filter.call($('#sheet').querySelectorAll('button, input, [tabindex="0"]'), function (x) { return !x.hidden && x.offsetParent !== null; });
+    // Keep Tab focus inside the open menu or sheet.
+    var box = menuOpen() ? $('#menu-panel') : !$('#sheet-backdrop').hidden ? $('#sheet') : null;
+    if (e.key === 'Tab' && box) {
+      var f = Array.prototype.filter.call(box.querySelectorAll('button, input, [tabindex="0"]'), function (x) { return !x.hidden && x.offsetParent !== null; });
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && (document.activeElement === first || document.activeElement === $('#sheet'))) { e.preventDefault(); last.focus(); }
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   }
@@ -3248,6 +3368,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       if (e.target.id === 'ask-form') { e.preventDefault(); answerAsk($('#ask-input').value); }
     });
     $('#sheet-backdrop').addEventListener('click', function (e) { if (e.target.id === 'sheet-backdrop') closeSheet(); });
+    $('#menu-backdrop').addEventListener('click', function (e) { if (e.target.id === 'menu-backdrop') closeMenu(); });
 
     var dismissed = false;
     try { dismissed = localStorage.getItem('fts-tip-dismissed') === '1'; } catch (err) { dismissed = false; }

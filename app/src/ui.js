@@ -80,7 +80,80 @@
     });
     // The demo-data banner belongs to the Props screen only; everything else uses real data.
     $('#status').hidden = seg !== 'props';
+    currentArea = seg || (group === 'calculators' ? 'calc' : group);
     window.scrollTo(0, 0);
+  }
+
+  // ---------- Menu (≡, top right): every area of the app, grouped. Slides in from the right. ----------
+  // area = a screen/segment name for selectTab, plus 'calc' (Calculators) and 'parlay' (jumps to the parlay builder in Calculators).
+  // showIf = an element that must be visible for the item to show (Our Picks, News and Lab appear only when their tab does).
+  var currentArea = 'games';
+  function icon(d) { return '<svg class="menu-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + d + '</svg>'; }
+  var MENU = [
+    { title: 'Learn', items: [
+      { area: 'start', label: 'Learning Center', sub: 'Understand the odds + Betting 101', main: true, icon: '<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5"/><path d="M22 9.5v5"/>' },
+      { area: 'glossary', label: 'Glossary', icon: '<path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11"/>' }] },
+    { title: 'Practice', items: [
+      { area: 'picks', label: 'Our Picks', showIf: '.seg[data-tab="picks"]', icon: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12h.01" stroke-width="3"/>' },
+      { area: 'games', label: 'Games', icon: '<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.5"/>' },
+      { area: 'props', label: 'Props', icon: '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 3.8-6 7-6s6 2 7 6"/>' },
+      { area: 'news', label: 'News', showIf: '.seg[data-tab="news"]', icon: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/>' },
+      { area: 'parlay', label: 'Parlay Builder', icon: '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><path d="m7.8 7 8.4 4M16.2 13l-8.4 4"/>' },
+      { area: 'calc', label: 'Odds Calculator', icon: '<path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>' },
+      { area: 'tickets', label: 'My Tickets', icon: '<path d="M3.5 6.5h17v3.5a2 2 0 0 0 0 4v3.5h-17V14a2 2 0 0 0 0-4z"/><path d="M14.5 7v2M14.5 11v2M14.5 15v2"/>' }] },
+    { title: 'Track', items: [
+      { area: 'results', label: 'Results', icon: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>' },
+      { area: 'backtest', label: 'Backtest', icon: '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4h4"/><path d="M12 8v4l3 2"/>' },
+      { area: 'lab', label: 'Lab', showIf: '#tab-lab', icon: '<path d="M9 3h6M10 3v6l-5.5 9.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/><path d="M7.5 15h9"/>' }] }
+  ];
+  // Planned learning areas (docs/specs/improvements-12.md). Shown, not clickable.
+  var MENU_SOON = ['Expected Value Classroom', 'Mythbusters', 'Sportsbook Simulator', 'Bankroll Academy', 'Line Movement Academy'];
+  var menuReturn = null;
+
+  function menuHtml() {
+    var h = MENU.map(function (g, gi) {
+      return '<p class="menu-group" id="menu-g' + gi + '">' + g.title + '</p><ul class="menu-list" aria-labelledby="menu-g' + gi + '">' + g.items.map(function (it) {
+        return '<li><button type="button" class="menu-item' + (it.main ? ' menu-main' : '') + '" data-menu-go="' + it.area + '">' + icon(it.icon) +
+          '<span class="menu-text"><span class="menu-label">' + it.label + '</span>' + (it.sub ? '<span class="menu-sub">' + it.sub + '</span>' : '') + '</span></button></li>';
+      }).join('') + '</ul>';
+    }).join('');
+    return h + '<p class="menu-group" id="menu-gsoon">Coming soon</p><ul class="menu-list menu-soon-list" aria-labelledby="menu-gsoon">' + MENU_SOON.map(function (t) {
+      return '<li class="menu-soon">' + icon('<circle cx="12" cy="12" r="8.5" stroke-dasharray="2.5 2.5"/>') + '<span class="menu-label">' + t + '</span><span class="menu-chip">Soon</span></li>';
+    }).join('') + '</ul>';
+  }
+  function menuOpen() { return !$('#menu-backdrop').hidden; }
+  function openMenu() {
+    var nav = $('#menu-nav');
+    if (!nav.innerHTML) nav.innerHTML = menuHtml();
+    MENU.forEach(function (g) { g.items.forEach(function (it) {
+      var b = $('[data-menu-go="' + it.area + '"]', nav), src = it.showIf && $(it.showIf);
+      b.parentNode.hidden = !!it.showIf && (!src || src.hidden);
+      if (it.area === currentArea) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    }); });
+    hideTip();
+    menuReturn = $('#menu-btn');
+    $('#menu-backdrop').hidden = false;
+    void $('#menu-panel').offsetWidth; // start the slide-in from off-screen
+    $('#menu-backdrop').classList.add('is-open');
+    $('#menu-btn').setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-open');
+    $('#menu-panel').focus();
+  }
+  function closeMenu() {
+    $('#menu-backdrop').classList.remove('is-open');
+    $('#menu-backdrop').hidden = true;
+    $('#menu-btn').setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+    if (menuReturn) menuReturn.focus();
+  }
+  function goArea(area) {
+    closeMenu();
+    if (area === 'calc') return selectTab('calculators');
+    selectTab(area === 'parlay' ? 'practice' : area);
+    if (area === 'parlay') {
+      currentArea = 'parlay';
+      $('#screen-practice').scrollIntoView({ block: 'start' });
+    }
   }
 
   // ---------- Calculators tab: odds and stake sliders ----------
@@ -328,6 +401,9 @@
       return;
     }
     if (t.matches('[data-open-calc]')) { sheet.history.push({ type: 'calc' }); renderSheet(); return; }
+    if (t.id === 'menu-btn') return menuOpen() ? closeMenu() : openMenu();
+    if (t.id === 'menu-close') return closeMenu();
+    if (t.matches('[data-menu-go]')) return goArea(t.getAttribute('data-menu-go'));
     if (t.matches('.more-btn')) return BL.render.toggleMore(t, document);
     if (t.matches('.intro-toggle')) return toggleIntro(t);
     if (t.matches('.tab, .seg')) return selectTab(t.getAttribute('data-tab'));
@@ -365,15 +441,17 @@
   function onKeydown(e) {
     if (e.key === 'Escape') {
       if (!$('#tooltip').hidden) { hideTip(); return; }
+      if (menuOpen()) { closeMenu(); return; }
       if (!$('#sheet-backdrop').hidden) closeSheet();
       return;
     }
-    // Keep Tab focus inside the open sheet.
-    if (e.key === 'Tab' && !$('#sheet-backdrop').hidden) {
-      var f = Array.prototype.filter.call($('#sheet').querySelectorAll('button, input, [tabindex="0"]'), function (x) { return !x.hidden && x.offsetParent !== null; });
+    // Keep Tab focus inside the open menu or sheet.
+    var box = menuOpen() ? $('#menu-panel') : !$('#sheet-backdrop').hidden ? $('#sheet') : null;
+    if (e.key === 'Tab' && box) {
+      var f = Array.prototype.filter.call(box.querySelectorAll('button, input, [tabindex="0"]'), function (x) { return !x.hidden && x.offsetParent !== null; });
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && (document.activeElement === first || document.activeElement === $('#sheet'))) { e.preventDefault(); last.focus(); }
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === box)) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   }
@@ -397,6 +475,7 @@
       if (e.target.id === 'ask-form') { e.preventDefault(); answerAsk($('#ask-input').value); }
     });
     $('#sheet-backdrop').addEventListener('click', function (e) { if (e.target.id === 'sheet-backdrop') closeSheet(); });
+    $('#menu-backdrop').addEventListener('click', function (e) { if (e.target.id === 'menu-backdrop') closeMenu(); });
 
     var dismissed = false;
     try { dismissed = localStorage.getItem('fts-tip-dismissed') === '1'; } catch (err) { dismissed = false; }

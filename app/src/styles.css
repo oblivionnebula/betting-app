@@ -319,10 +319,43 @@ input[type="range"]:focus-visible { outline: 2px solid var(--focus-ring); outlin
 #gloss-search { margin-top: 12px; }
 /* ? and % live in the top-right corner of a sticky header so they never cover numbers. */
 .topbar { position: sticky; top: 0; z-index: 15; background: rgba(10, 10, 10, 0.96); }
-.brand { min-height: 60px; display: flex; align-items: center; padding-right: 120px; }
-.fabs { top: 8px; bottom: auto; right: max(12px, calc((100vw - 560px) / 2 + 12px)); flex-direction: row; gap: 8px; z-index: 30; }
+.brand { min-height: 60px; display: flex; align-items: center; padding-right: 164px; }
+.fabs { top: 8px; bottom: auto; right: max(12px, calc((100vw - 560px) / 2 + 12px)); flex-direction: row; gap: 6px; z-index: 30; }
 .fab { width: 44px; height: 44px; font-size: 16px; }
 body.sheet-open .fabs { visibility: hidden; }
+/* Menu (Nebula 2026-11-28): ≡ at the far right of the header opens a full-height panel from the right. */
+.menu-btn { display: flex; align-items: center; justify-content: center; padding: 0; }
+.menu-btn svg { width: 22px; height: 22px; }
+body.menu-open { overflow: hidden; }
+.menu-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.72); }
+.menu-panel { position: absolute; top: 0; right: 0; bottom: 0; width: min(340px, 88vw); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--bg-canvas); border-left: 1px solid var(--border-subtle); padding: 8px 12px 24px;
+  transform: translateX(100%); transition: transform .2s ease; }
+.menu-backdrop.is-open .menu-panel { transform: none; }
+.menu-panel:focus { outline: none; }
+.menu-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding-left: 6px; }
+.menu-title { font: 800 22px/1.2 var(--font-heading); }
+.menu-close { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid var(--border-strong); background: var(--bg-elevated);
+  color: var(--text-primary); font: 600 16px/1 var(--font-body); cursor: pointer; padding: 0; }
+.menu-close:hover { border-color: var(--accent-primary); }
+.menu-group { font: 600 11px var(--font-body); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 18px 6px 6px; }
+.menu-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2px; }
+.menu-item { position: relative; width: 100%; min-height: 48px; display: flex; align-items: center; gap: 12px; padding: 10px 12px; text-align: left;
+  background: none; border: 0; border-radius: var(--radius-sm); color: var(--text-secondary); font: 600 16px/1.3 var(--font-body); cursor: pointer; }
+.menu-item:hover { background: var(--bg-surface); color: var(--text-primary); }
+.menu-item[aria-current="page"] { background: var(--bg-elevated); color: var(--text-primary); }
+.menu-item[aria-current="page"]::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 2px; background: var(--accent-primary); }
+.menu-item[aria-current="page"] .menu-icon { color: var(--accent-primary); }
+.menu-icon { width: 22px; height: 22px; flex: 0 0 22px; }
+.menu-text { display: flex; flex-direction: column; min-width: 0; }
+.menu-main { border: 1px solid var(--accent-border-soft); background: var(--accent-primary-soft); color: var(--text-primary); padding: 14px 12px; font-size: 17px; }
+.menu-main .menu-icon { color: var(--accent-primary); width: 26px; height: 26px; flex-basis: 26px; }
+.menu-sub { font: 400 13px/1.35 var(--font-body); color: var(--text-secondary); margin-top: 2px; }
+.menu-soon { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 8px 12px; color: var(--text-muted); font: 600 15px/1.3 var(--font-body); }
+.menu-soon .menu-label { flex: 1; min-width: 0; }
+.menu-chip { flex-shrink: 0; font: 600 11px var(--font-body); letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle); color: var(--text-secondary); }
+#screen-practice { scroll-margin-top: 72px; }
 
 /* Our practice picks: outlined so they're obvious */
 .bet-row.pick { border: 1.5px solid var(--accent-primary); background: var(--accent-primary-soft); border-radius: var(--radius-sm);
