@@ -63,3 +63,8 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 - **Lessons get an optional short quiz** at the end (people can skip it; "Done" doesn't require it). Replaces the earlier "no quizzes" choice.
 - **Keep teaching text short:** lesson explanations and quiz explanations as easy bullet points, not paragraphs.
 - Answers Q1/Q4 of report 2026-11-28 in spirit: Mythbusters may keep quick True/False taps (same "little quiz" idea), with bullet-point answers.
+
+## 2026-11-28 (~6am, Nebula live)
+- **Phone app first, website later.** Every screen is built and checked at phone width first; desktop layout is a later pass.
+- **Tonight's night shift empties the menu's "Coming soon" list:** wire Expected Value Classroom and Sportsbook Simulator to what's already built, then Mythbusters, Bankroll Academy, Line Movement Academy (optional quizzes, E24, stay queued).
+- Betting 101 lessons each end with a 1-minute video (woman's voice "af_heart", made in-house with Kokoro, free); written lesson first, then video.

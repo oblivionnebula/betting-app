@@ -5,7 +5,7 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 ## Waiting on Nebula
 - [ ] **Prototype baseline** — `betting-lab-v14.html` is not in the repo. If Nebula attaches it, preserve an untouched copy under `prototype/` and inspect it before changing the interface. Until then, build from BRIEF.md. (See DECISIONS.md.)
 - [ ] **E10 — Betting 101 lesson 10: decimal & fractional odds** — needs Q2 in `docs/specs/improvements-12.md`.
-- [ ] **E16 — Bankroll Management Academy** (blueprint #8): unit, flat betting, % bankroll, drawdowns/variance, risk of ruin, chasing losses; seeded staking simulation (flat 1% vs chasing). Needs Q4 (responsible-gambling wording).
+- (E16 Bankroll Academy moved to Ready, 2026-11-28 — Nebula asked for it tonight.)
 - [ ] **E19 — Learning dashboard** (blueprint #12): lessons done, quiz scores, mastered/needs practice, next lesson, learning-only badges. Needs Q1 + Q3.
 - [ ] **E20 — Homepage/navigation refresh**: what first-time visitors see. Needs Q1.
 - [ ] **E21 — Daily IQ challenge** and **E22 — Profiles/progress**: needs Q7 (per-device vs accounts).
@@ -14,8 +14,13 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 
 ## Ready
 **Education roadmap (blueprint "12 Improvements", 2026-11-28).** Spec: `docs/specs/improvements-12.md` — read its "Ground rules" and "Shared lesson framework" first. Practice/education only, made-up example prices, progress in `localStorage` key `bl.learn.v1` inside try/catch, no accounts.
+**TONIGHT (Nebula, 2026-11-28 ~6am): the phone app comes first, the website later.** Build and check every task at phone width (360–390px) first; desktop layout is a later pass. Goal for tonight: empty the menu's "Coming soon" list. Do these in order (up to the usual 3, more if time allows):
+E26. [ ] **Menu: open what's already built** — in the ≡ menu, "Expected Value Classroom" opens Betting 101 lesson 10 (EV calculator) and "Sportsbook Simulator" opens the Compare two prices card on Calculators; remove their "Soon" chips. Small change; do it first.
+E4. [ ] **Mythbusters** — see below; when built, the menu item opens it and its "Soon" chip goes.
+E16. [ ] **Bankroll Academy** (moved up from Waiting on Nebula by Nebula's "work on this tonight"): spec in `docs/specs/improvements-12.md` #8. For responsible-gambling wording, reuse the app's existing approved footer text ("21+… Gambling problem? Call 1-800-GAMBLER") until Nebula answers Q4; list it in the report as a question. Menu item opens it; "Soon" chip goes.
+E12. [ ] **Line Movement Academy** (moved up): spec #4 below. Menu item opens it; "Soon" chip goes.
 E24. [ ] **(TOP — Nebula 2026-11-28) Optional quiz + bullet-point lessons** — rewrite each Betting 101 lesson's explanation as 3–5 short bullets (same facts, fewer words; keep each lesson's Rule); add an optional "Quick quiz" (2–3 questions, one-line bullet "why") at the end of each lesson, skippable, best score saved in `bl.learn.v1`; "Mark as done" still works without the quiz.
-E4. [ ] **Mythbusters** — 7 cards with True/False taps, answer as 2–3 bullets (unblocked by Nebula's quiz decision).
+E4. [ ] **Mythbusters** — 7 cards with True/False taps, answer as 2–3 bullets (unblocked by Nebula's quiz decision). (Also listed under TONIGHT above.)
 E1. [x] **Betting 101 framework + lesson 1** — Done (merged, PR #9).
 E2. [x] **Betting 101 lessons 2–3** — **In review (PR #10, night/2026-11-28c).** Built in Nebula's live session together with lessons 4–9 (E7, E8) in the new no-quiz format.
 E3. [x] **EV Classroom** — **In review (PR #10).** "Expected value" is lesson 10 in Betting 101 (no-quiz format) with EV calculator (±3-point range) and seeded Simulate 100/500/1,000 + Run again. Acceptance check 3 passes.
