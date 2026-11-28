@@ -286,7 +286,7 @@
       title: 'Expected value',
       minutes: 3,
       explain: [
-        'Expected value (EV) is the average result of a bet if you could make it again and again. It starts from your own estimate of how often the bet wins.',
+        '[[ev|Expected value]] (EV) is the average result of a bet if you could make it again and again. It starts from your own estimate of how often the bet wins.',
         'Compare your estimate with the price\'s [[break-even|break-even]] %. Above break-even is +EV: over many bets like it, you\'d expect to come out ahead. Below is −EV: you\'d expect to lose.',
         'EV per bet = chance it wins × profit − chance it loses × [[stake|stake]].',
         'A winning bet can be a bad decision, and a losing bet can be a good one. A −EV bet still wins sometimes; a +EV bet still loses often.',

@@ -181,7 +181,7 @@ test('tester browser: 360px, huge odds, glossary term, no sideways scroll', { sk
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 360), 'fits 360 wide with ' + a + ' / ' + b);
     }
     await page.fill('#cmp-a', '-110'); await page.fill('#cmp-b', '+105'); await page.fill('#cmp-pct', '50');
-    await page.locator('#cmp-out .term').focus();
+    await page.locator('#cmp-out .term[data-term="break-even"]').focus();
     await page.keyboard.press('Enter');
     assert.equal(await page.locator('#sheet-backdrop').isVisible(), true, 'Break-even opens the glossary');
     assert.match(await page.locator('.rg-footer').innerText(), /1-800-GAMBLER/);

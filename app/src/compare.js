@@ -71,7 +71,7 @@
       '<table class="be-table compare-table"><thead><tr><th scope="col"><span class="visually-hidden">On $100</span></th>' + head + '</tr></thead><tbody>' +
       '<tr><th scope="row">Profit on $100</th>' + cells(function (x) { return odds.formatMoney(x.profit); }) + '</tr>' +
       '<tr><th scope="row">' + render.term('break-even', 'Break-even') + '</th>' + cells(function (x) { return odds.formatPct(x.breakEven); }, 'be') + '</tr>' +
-      '<tr><th scope="row">Estimated value per $100</th>' + cells(function (x) { return ev.signedMoney(x.value); }) + '</tr></tbody></table>' +
+      '<tr><th scope="row">' + render.term('ev', 'Estimated value per $100') + '</th>' + cells(function (x) { return ev.signedMoney(x.value); }) + '</tr></tbody></table>' +
       '<p class="compare-verdict">' + esc(r.verdict) + '</p>' +
       '<p class="learn learn-line" role="note">🧠 ' + esc(r.caveat) + '</p>';
   }
