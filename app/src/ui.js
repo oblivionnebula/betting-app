@@ -137,6 +137,29 @@
     $('#gloss-empty').hidden = shown.length > 0;
   }
 
+  // ---------- "What this page does" intros: Hide / Show intro, remembered per page ----------
+  var INTRO_KEY = 'fts-intro-hidden-';
+  function setIntro(box, open) {
+    var btn = $('.intro-toggle', box);
+    $('.page-intro-list', box).hidden = !open;
+    box.classList.toggle('is-closed', !open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Hide' : 'Show intro';
+  }
+  function toggleIntro(btn) {
+    var box = btn.closest('.page-intro');
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    setIntro(box, open);
+    try { if (open) localStorage.removeItem(INTRO_KEY + box.getAttribute('data-intro')); else localStorage.setItem(INTRO_KEY + box.getAttribute('data-intro'), '1'); } catch (err) { /* file:// may block storage */ }
+  }
+  function initIntros() {
+    document.querySelectorAll('.page-intro').forEach(function (box) {
+      var hidden = false;
+      try { hidden = localStorage.getItem(INTRO_KEY + box.getAttribute('data-intro')) === '1'; } catch (err) { hidden = false; }
+      setIntro(box, !hidden);
+    });
+  }
+
   // ---------- Copy takeaway ----------
   function copyFrom(button) {
     var el = document.getElementById(button.getAttribute('data-copy'));
@@ -299,6 +322,7 @@
     }
     if (t.matches('[data-open-calc]')) { sheet.history.push({ type: 'calc' }); renderSheet(); return; }
     if (t.matches('.more-btn')) return BL.render.toggleMore(t, document);
+    if (t.matches('.intro-toggle')) return toggleIntro(t);
     if (t.matches('.tab, .seg')) return selectTab(t.getAttribute('data-tab'));
     if (t.matches('.expand')) {
       var open = t.getAttribute('aria-expanded') === 'true';
@@ -364,6 +388,7 @@
     var dismissed = false;
     try { dismissed = localStorage.getItem('fts-tip-dismissed') === '1'; } catch (err) { dismissed = false; }
     $('#first-tip').hidden = dismissed;
+    initIntros();
     if (window.BL_PUBLIC && window.BL_PUBLIC.prices === false) {
       // Public version without prices: no price cards on open. The tip, the made-up demo (button) and every word's meaning stay.
       var note = document.createElement('p');

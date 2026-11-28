@@ -42,6 +42,10 @@
 
   <section class="screen" id="screen-props" data-group="learn" aria-labelledby="props-title" hidden>
     <h2 class="screen-title" id="props-title">Best Props</h2>
+    <aside class="page-intro" data-intro="props" aria-labelledby="intro-props-t">
+      <div class="page-intro-head"><p class="page-intro-title" id="intro-props-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-props-list">Hide</button></div>
+      <ul class="page-intro-list" id="intro-props-list"><li><button type="button" class="term" data-term="prop">Props</button> are bets on one player's stats, like receiving yards.</li><li>Tap Show me more to compare the <button type="button" class="term" data-term="line">line</button> with his recent games.</li><li>Prices were saved before kickoff and may be old. Demo cards are made up.</li></ul>
+    </aside>
 
     <div id="first-tip" class="learn" role="note" hidden>
       <p class="learn-label">🧠 Learning moment</p>
@@ -66,11 +70,27 @@
     <p class="footnote">Educational research only. No bets are placed here.</p>
   </section>
 
-  <section class="screen" id="screen-picks" data-group="learn" aria-labelledby="picks-title" hidden><h2 class="screen-title" id="picks-title">Our Picks</h2><div id="picks-body"></div></section>
-  <section class="screen" id="screen-games" data-group="learn" aria-labelledby="games-title"><h2 class="screen-title" id="games-title">Games</h2><div id="games-list"></div></section>
-  <section class="screen" id="screen-news" data-group="learn" aria-labelledby="news-title" hidden><h2 class="screen-title" id="news-title">NFL news</h2><div id="news-body"></div></section>
+  <section class="screen" id="screen-picks" data-group="learn" aria-labelledby="picks-title" hidden><h2 class="screen-title" id="picks-title">Our Picks</h2>
+    <aside class="page-intro" data-intro="picks" aria-labelledby="intro-picks-t">
+      <div class="page-intro-head"><p class="page-intro-title" id="intro-picks-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-picks-list">Hide</button></div>
+      <ul class="page-intro-list" id="intro-picks-list"><li>Our top practice picks for this week's games, best first.</li><li>Each shows a <button type="button" class="term" data-term="evidence-score">grade</button> and the news about that game.</li><li>For learning only. Our rules aren't proven yet, so no real money.</li></ul>
+    </aside><div id="picks-body"></div></section>
+  <section class="screen" id="screen-games" data-group="learn" aria-labelledby="games-title"><h2 class="screen-title" id="games-title">Games</h2>
+    <aside class="page-intro" data-intro="games" aria-labelledby="intro-games-t">
+      <div class="page-intro-head"><p class="page-intro-title" id="intro-games-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-games-list">Hide</button></div>
+      <ul class="page-intro-list" id="intro-games-list"><li>This week's NFL games and their <button type="button" class="term" data-term="line">betting lines</button>, in plain words.</li><li>Tap Show me more for the spread, total, weather and starting QBs.</li><li>Tip: the weather updates by itself, so there's nothing to check.</li></ul>
+    </aside><div id="games-list"></div></section>
+  <section class="screen" id="screen-news" data-group="learn" aria-labelledby="news-title" hidden><h2 class="screen-title" id="news-title">NFL news</h2>
+    <aside class="page-intro" data-intro="news" aria-labelledby="intro-news-t">
+      <div class="page-intro-head"><p class="page-intro-title" id="intro-news-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-news-list">Hide</button></div>
+      <ul class="page-intro-list" id="intro-news-list"><li>The biggest NFL stories that can change a game.</li><li>Injuries, quarterback changes, trades, coaching and weather. Tap a team to filter.</li><li>Tip: the <button type="button" class="term" data-term="line">line</button> usually moves fast once news breaks.</li></ul>
+    </aside><div id="news-body"></div></section>
   <section class="screen" id="screen-calc" data-group="calculators" aria-labelledby="calc-title" hidden>
     <h2 class="screen-title" id="calc-title">Odds &amp; break-even</h2>
+    <aside class="page-intro" data-intro="calc" aria-labelledby="intro-calc-t">
+      <div class="page-intro-head"><p class="page-intro-title" id="intro-calc-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-calc-list">Hide</button></div>
+      <ul class="page-intro-list" id="intro-calc-list"><li>See what a bet costs, what it pays, and the <button type="button" class="term" data-term="break-even">break-even</button> %.</li><li>Slide the odds and stake, or build a practice <button type="button" class="term" data-term="parlay">parlay</button> below.</li><li>Practice math only. Nothing here places a bet.</li></ul>
+    </aside>
     <p class="small">Slide the odds and the stake. Everything updates as you move.</p>
     <div class="card slider-card">
       <dl class="readout" aria-live="polite">
@@ -119,16 +139,36 @@
   </section>
   <section class="screen" id="screen-glossary" data-group="glossary" aria-labelledby="gloss-title" hidden>
     <h2 class="screen-title visually-hidden" id="gloss-title">All words</h2>
+    <aside class="page-intro" data-intro="glossary" aria-labelledby="intro-glossary-t">
+      <div class="page-intro-head"><p class="page-intro-title" id="intro-glossary-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-glossary-list">Hide</button></div>
+      <ul class="page-intro-list" id="intro-glossary-list"><li>Every betting word in this app, in plain English.</li><li>Search a word, then tap it for a short story and a rule.</li><li>Tip: tap any underlined word in the app to see its meaning.</li></ul>
+    </aside>
     <label for="gloss-search" class="visually-hidden">Search words</label>
     <input id="gloss-search" type="search" autocomplete="off" placeholder="Search: vig, push, spread…">
     <ul class="gloss-list" id="gloss-list"></ul>
     <p class="small" id="gloss-empty" hidden>No word matches that yet. Try the ? button to ask.</p>
   </section>
-  <section class="screen" id="screen-results" data-group="progress" aria-labelledby="results-title" hidden><h2 class="screen-title" id="results-title">Results</h2><div id="results-list"></div></section>
-  <section class="screen" id="screen-backtest" data-group="progress" aria-labelledby="backtest-title" hidden><h2 class="screen-title" id="backtest-title">Backtest</h2><div id="backtest-list"></div></section>
+  <section class="screen" id="screen-results" data-group="progress" aria-labelledby="results-title" hidden><h2 class="screen-title" id="results-title">Results</h2>
+    <aside class="page-intro" data-intro="results" aria-labelledby="intro-results-t">
+      <div class="page-intro-head"><p class="page-intro-title" id="intro-results-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-results-list">Hide</button></div>
+      <ul class="page-intro-list" id="intro-results-list"><li>Our practice picks, saved before kickoff and graded after.</li><li>Wins and losses both show, so you see our honest record.</li><li>Practice only: no real money was bet.</li></ul>
+    </aside><div id="results-list"></div></section>
+  <section class="screen" id="screen-backtest" data-group="progress" aria-labelledby="backtest-title" hidden><h2 class="screen-title" id="backtest-title">Backtest</h2>
+    <aside class="page-intro" data-intro="backtest" aria-labelledby="intro-backtest-t">
+      <div class="page-intro-head"><p class="page-intro-title" id="intro-backtest-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-backtest-list">Hide</button></div>
+      <ul class="page-intro-list" id="intro-backtest-list"><li>Every rule we tested on past games, including the ones that failed.</li><li>Compare Win % with what the price needs to <button type="button" class="term" data-term="break-even">break even</button>.</li><li>Tip: a few good weeks can be luck. Look for lots of bets.</li></ul>
+    </aside><div id="backtest-list"></div></section>
   <section class="screen" id="screen-tickets" data-group="progress" aria-labelledby="tickets-title" hidden><h2 class="screen-title" id="tickets-title">My practice tickets</h2>
+    <aside class="page-intro" data-intro="tickets" aria-labelledby="intro-tickets-t">
+      <div class="page-intro-head"><p class="page-intro-title" id="intro-tickets-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-tickets-list">Hide</button></div>
+      <ul class="page-intro-list" id="intro-tickets-list"><li>Practice tickets you saved from your slip, with pretend money.</li><li>Add lines with + on Games, then tap Save to My tickets.</li><li>Tickets grade themselves once the games are final.</li></ul>
+    </aside>
     <p class="small">Pretend money only. Nothing here is a real bet.</p><div id="tickets-body"></div></section>
-  <section class="screen" id="screen-lab" data-group="lab" aria-labelledby="lab-title" hidden><h2 class="screen-title visually-hidden" id="lab-title">Backtest lab</h2><div id="lab-body"></div></section>
+  <section class="screen" id="screen-lab" data-group="lab" aria-labelledby="lab-title" hidden><h2 class="screen-title visually-hidden" id="lab-title">Backtest lab</h2>
+    <aside class="page-intro" data-intro="lab" aria-labelledby="intro-lab-t">
+      <div class="page-intro-head"><p class="page-intro-title" id="intro-lab-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-lab-list">Hide</button></div>
+      <ul class="page-intro-list" id="intro-lab-list"><li>Owner's view: every test we've run and how close we are.</li><li>The goal bars show our best rule against the win % we need.</li><li>Tip: the button at the bottom hides the Lab on this device.</li></ul>
+    </aside><div id="lab-body"></div></section>
   <footer class="rg-footer"><p>Not a sportsbook. No bets, no money. For educational and entertainment use only — not betting advice. 21+. Gambling problem? Call <a href="tel:18004264537">1-800-GAMBLER</a>.</p>
     <button type="button" id="btn-disclaimer" class="link-btn">Disclaimer</button></footer>
 </main>

@@ -513,6 +513,15 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .more-btn:hover { text-decoration: underline; }
 .more { border-top: 1px solid var(--border-subtle); margin-top: 4px; padding-top: 12px; }
 .intro { color: var(--text-secondary); font-size: 15px; margin: 8px 0 0; }
+/* "What this page does" intro at the top of every page (Nebula, 2026-11-28). Quiet on purpose: surface card, hairline border. */
+.page-intro { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 4px 14px 10px; margin: 8px 0 12px; }
+.page-intro-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.page-intro-title { margin: 0; font: 600 14px/1.4 var(--font-heading); letter-spacing: -0.01em; color: var(--text-primary); }
+.intro-toggle { min-height: 44px; padding: 0 2px; background: none; border: 0; color: var(--accent-link); font: 600 13px var(--font-body); cursor: pointer; white-space: nowrap; }
+.intro-toggle:hover { text-decoration: underline; }
+.page-intro-list { margin: 0; padding-left: 18px; color: var(--text-secondary); font-size: 14px; line-height: 1.5; }
+.page-intro-list li + li { margin-top: 2px; }
+.page-intro.is-closed { padding-bottom: 4px; }
 .learn.learn-line { padding: 10px 14px; margin: 10px 0 0; font-size: 15px; color: var(--learn-text); }
 .plain-q { font: 700 21px/1.3 var(--font-heading); letter-spacing: -0.02em; margin: 0 0 10px; }
 .yn-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 17px; margin: 0 0 6px; }
