@@ -37,15 +37,23 @@ test('chanceWord boundaries', () => {
   assert.equal(P.chanceOfOdds(null), '');
 });
 
-test('confidenceWord: never "High" (the model is unproven)', () => {
-  assert.equal(P.confidenceWord('A'), 'Medium');
-  assert.equal(P.confidenceWord('B'), 'Medium');
-  assert.equal(P.confidenceWord('C'), 'Low');
-  assert.equal(P.confidenceWord('D'), 'Very low');
-  assert.equal(P.confidenceWord('F'), 'Very low');
+test('confidenceWord: "Low" for every graded pick while MODEL_PROVEN is false', () => {
+  assert.equal(P.MODEL_PROVEN, false);
+  assert.equal(P.CONFIDENCE_NOTE, 'Low until a model passes our tests.');
+  ['A', 'B', 'C', 'D', 'F', 'a'].forEach((g) => assert.equal(P.confidenceWord(g), 'Low'));
   assert.equal(P.confidenceWord('PASS'), 'No pick');
   assert.equal(P.confidenceWord(undefined), 'No pick');
-  ['A', 'B', 'C', 'D', 'F', 'PASS'].forEach((g) => assert.doesNotMatch(P.confidenceWord(g), /High/));
+  assert.equal(P.confidenceWord('Z'), 'No pick');
+});
+
+test('confidenceWord: once proven, graded words return; still never "High"', () => {
+  assert.equal(P.confidenceWord('A', true), 'Medium');
+  assert.equal(P.confidenceWord('B', true), 'Medium');
+  assert.equal(P.confidenceWord('C', true), 'Low');
+  assert.equal(P.confidenceWord('D', true), 'Very low');
+  assert.equal(P.confidenceWord('F', true), 'Very low');
+  assert.equal(P.confidenceWord('PASS', true), 'No pick');
+  ['A', 'B', 'C', 'D', 'F', 'PASS'].forEach((g) => [true, false].forEach((pr) => assert.doesNotMatch(P.confidenceWord(g, pr), /High/)));
 });
 
 test('prop question for each stat type, line rounded down', () => {

@@ -133,7 +133,9 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     // Simple view: plain pick, a confidence word and one reason. No grade, score or % until "Show me more".
     const plainText = await first.innerText();
     assert.match(plainText, /Our pick: \S/);
-    assert.match(plainText, /Our confidence: (Medium|Low|Very low|No pick)\b/);
+    assert.match(plainText, /Our confidence: (Low|No pick)\b/);
+    assert.doesNotMatch(plainText, /Our confidence: (Medium|Very low)/);
+    assert.equal((await first.locator('.pick-conf-note').innerText()).trim(), 'Low until a model passes our tests.');
     assert.doesNotMatch(plainText, /High|Grade|Evidence score|%|[−+]\d{3}/);
     assert.equal(await first.locator('.pick-reason').count(), 1);
     assert.ok((await first.locator('.pick-reason').innerText()).split(/\s+/).length <= 12);

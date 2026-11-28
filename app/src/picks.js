@@ -117,6 +117,7 @@
     h += '<p class="small pick-matchup">' + esc(nickname(g.awayName)) + ' @ ' + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') + '</p>';
     h += '<p class="pick-big">Our pick: <b>' + esc(plainPick(p)) + '</b></p>';
     h += '<p class="pick-conf">Our confidence: <b>' + esc(plain.confidenceWord(p.grade)) + '</b></p>';
+    if (!plain.MODEL_PROVEN) h += '<p class="small muted pick-conf-note">' + esc(plain.CONFIDENCE_NOTE) + '</p>';
     var why = pickReason(p);
     if (why) h += '<p class="pick-reason">' + esc(why) + '</p>';
     if (final) {

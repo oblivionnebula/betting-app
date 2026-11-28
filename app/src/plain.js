@@ -29,9 +29,18 @@
   }
   function chanceOfOdds(o) { return odds.isValidAmericanOdds(o) ? chanceWord(odds.breakEven(o)) : ''; }
 
-  // Never "High": the model is unproven.
+  // MODEL_PROVEN (Nebula, 2026-11-28): while false, every graded pick reads "Low" (the game-line model
+  // lost its pre-registered backtest: 42.7%–47.7%). Flip to true ONLY when DECISIONS.md records a model
+  // passing a pre-registered test. Even then, never "High".
+  var MODEL_PROVEN = false;
   var CONFIDENCE = { A: 'Medium', B: 'Medium', C: 'Low', D: 'Very low', F: 'Very low', PASS: 'No pick' };
-  function confidenceWord(grade) { return CONFIDENCE[String(grade || '').toUpperCase()] || 'No pick'; }
+  var CONFIDENCE_NOTE = 'Low until a model passes our tests.';
+  // proven defaults to MODEL_PROVEN; the argument exists so tests can check both states.
+  function confidenceWord(grade, proven) {
+    var word = CONFIDENCE[String(grade || '').toUpperCase()] || 'No pick';
+    if (proven === undefined) proven = MODEL_PROVEN;
+    return proven || word === 'No pick' ? word : 'Low';
+  }
 
   // One plain question per prop. The line is rounded DOWN (42.5 → "more than 42"), which reads the same for a .5 line.
   function propQuestion(market, player, line) {
@@ -73,5 +82,6 @@
   }
 
   return { money: money, winOn10: winOn10, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, confidenceWord: confidenceWord,
+    MODEL_PROVEN: MODEL_PROVEN, CONFIDENCE_NOTE: CONFIDENCE_NOTE,
     propQuestion: propQuestion, spreadSide: spreadSide, winBy: winBy, shortText: shortText, badWeatherLine: badWeatherLine };
 });
