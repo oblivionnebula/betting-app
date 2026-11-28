@@ -12,12 +12,12 @@
   'use strict';
 
   var STORE_KEY = 'fts.tickets.v1';
-  var MIN_STAKE = 1, MAX_STAKE = 1000, DEFAULT_STAKE = '10';
+  var MIN_STAKE = 1, MAX_STAKE = 1000, DEFAULT_STAKE = '100';
   var WEEK_BUDGET = { low: 50, high: 100 };
   var DUPLICATE = 'Already in your parlay slip.';
   var CONFLICT = 'Those two can\'t both win.';
   var TOO_MANY = 'A parlay here can have at most ' + parlay.MAX_LEGS + ' legs.';
-  var STAKE_ERROR = 'Stake needs to be between $1 and $1,000 (pretend money), like 10.';
+  var STAKE_ERROR = 'Stake needs to be between $1 and $1,000 (pretend money), like 100.';
   var HONEST = 'Every extra leg stacks the house edge — parlays usually cost more over time.';
   var WATERMARK = 'PRACTICE — NOT A REAL BET';
   var BRAND = 'FOR THE STREETS · BETTING LAB';

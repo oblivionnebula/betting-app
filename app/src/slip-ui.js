@@ -69,7 +69,7 @@
   // ---- Slip sheet ----
   function mode() { return store.legs.length < 2 ? 'singles' : store.mode; }
 
-  // Plain view first ("Bet $10 → could win $X" + a chance word); combined odds, % and the math sit in "Show me more".
+  // Plain view first ("Bet $100 → could win $X" + a chance word); combined odds, % and the math sit in "Show me more".
   function slipOutHtml() {
     var m = mode(), r = S.slipResult(store.legs, m, store.stake);
     if (!r.ok) return '<p class="import-msg error">' + esc(r.error) + '</p>';
@@ -118,7 +118,7 @@
     if (!n) return h + '<p class="empty">Your slip is empty. Tap + next to any line on Learn → Games.</p>';
     h += '<ol class="legs slip-legs">' + legs.map(function (l) {
       return '<li class="leg"><p class="leg-title">' + legLabel(l) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
-        '<div class="slip-leg-row"><p class="price">$10 wins <b class="num">' + esc(BL.plain.winOn10(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
+        '<div class="slip-leg-row"><p class="price">$100 wins <b class="num">' + esc(BL.plain.winOn(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
         '<button type="button" class="btn btn-ghost slip-remove" data-leg="' + esc(l.id) + '" aria-label="Remove ' + esc(l.label) + '">Remove</button></div></li>';
     }).join('') + '</ol>';
     h += '<div class="seg-row" role="group" aria-label="Bet type">' +

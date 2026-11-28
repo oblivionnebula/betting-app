@@ -1,4 +1,4 @@
-// Simple view (Nebula, 2026-11-28): "$10 wins $X", chance words, confidence words, plain prop questions,
+// Simple view (Nebula, 2026-11-28): "$100 wins $X", chance words, confidence words, plain prop questions,
 // and "Show me more" on every card. Run: node --test
 'use strict';
 const test = require('node:test');
@@ -14,16 +14,30 @@ try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
 
-test('winOn10: profit on a $10 bet, 2 decimals, ".00" dropped', () => {
-  assert.equal(P.winOn10(-115), '$8.70');
-  assert.equal(P.winOn10(425), '$42.50');
-  assert.equal(P.winOn10(-120), '$8.33');
-  assert.equal(P.winOn10(-111), '$9.01');
-  assert.equal(P.winOn10(205), '$20.50');
-  assert.equal(P.winOn10(100), '$10');
-  assert.equal(P.winOn10(-200), '$5');
-  assert.equal(P.winOn10(15000), '$1,500');
-  [null, undefined, 0, 50, -99, 'x', 110.5].forEach((o) => assert.equal(P.winOn10(o), null, String(o)));
+test('winOn: profit on a $100 bet by default, 2 decimals, ".00" dropped', () => {
+  assert.equal(P.STAKE, 100);
+  // Favorites (minus odds)
+  assert.equal(P.winOn(-248), '$40.32');
+  assert.equal(P.winOn(-115), '$86.96');
+  assert.equal(P.winOn(-120), '$83.33');
+  assert.equal(P.winOn(-111), '$90.09');
+  assert.equal(P.winOn(-200), '$50');
+  // Underdogs (plus odds)
+  assert.equal(P.winOn(205), '$205');
+  assert.equal(P.winOn(425), '$425');
+  assert.equal(P.winOn(15000), '$15,000');
+  // Even money
+  assert.equal(P.winOn(100), '$100');
+  assert.equal(P.winOn(-100), '$100');
+  [null, undefined, 0, 50, -99, 'x', 110.5].forEach((o) => assert.equal(P.winOn(o), null, String(o)));
+});
+
+test('winOn with a $10 stake (the moneyline "Same bet with $10" line)', () => {
+  assert.equal(P.winOn(205, 10), '$20.50');
+  assert.equal(P.winOn(-248, 10), '$4.03');
+  assert.equal(P.winOn(100, 10), '$10');
+  assert.equal(P.winOn(-115, 10), '$8.70');
+  assert.equal(P.winOn(null, 10), null);
 });
 
 test('chanceWord boundaries', () => {
@@ -127,6 +141,14 @@ test('glossary: Moneyline, Spread and Total point at the Games page; Edge has st
   ['story', 'screen', 'rule', 'short'].forEach((f) => assert.ok(G.edge[f], f));
 });
 
+test('glossary Moneyline: $100 example plus a short $10 version (14 words or fewer)', () => {
+  const ex = require('../src/glossary.js').TERMS.moneyline.example;
+  assert.match(ex, /\$100 wins \$205\./);
+  const ten = ex.slice(ex.indexOf('Same bet with $10'));
+  assert.equal(ten, 'Same bet with $10: $10 wins $20.50.');
+  assert.ok(ten.split(/\s+/).length <= 14);
+});
+
 test('prop question for each stat type, line rounded down', () => {
   assert.equal(P.propQuestion('player_reception_yds', 'Jaylen Waddle', 42.5), 'Will Jaylen Waddle catch for more than 42 yards?');
   assert.equal(P.propQuestion('player_anytime_td', 'DK Metcalf', null), 'Will DK Metcalf score a touchdown?');
@@ -173,8 +195,8 @@ test('bookLine: the same bet in sportsbook notation, from the data', () => {
   const g = { away: 'DEN', home: 'PIT', spread: -4.5, awaySpreadOdds: -118, homeSpreadOdds: -102, total: 37.5, overOdds: -101, underOdds: -119, awayML: -248, homeML: 205 };
   assert.equal(games.bookLine(g, 'moneyline', 'AWAY'), 'DEN −248', 'favorite');
   assert.equal(games.bookLine(g, 'moneyline', 'HOME'), 'PIT +205', 'underdog');
-  assert.equal(P.winOn10(-248), '$4.03'); // the plain line next to "DEN −248"
-  assert.equal(P.winOn10(205), '$20.50');
+  assert.equal(P.winOn(-248), '$40.32'); // the plain line next to "DEN −248"
+  assert.equal(P.winOn(205), '$205');
   assert.equal(games.bookLine(g, 'spread', 'AWAY'), 'DEN −4.5  −118');
   assert.equal(games.bookLine(g, 'spread', 'HOME'), 'PIT +4.5  −102');
   assert.equal(games.bookLine(g, 'total', 'OVER'), 'O 37.5  −101');
@@ -188,7 +210,7 @@ test('bookLine: the same bet in sportsbook notation, from the data', () => {
   assert.match(html, /Who wins\? <button[^>]*q-tag[^>]*data-term="moneyline">Moneyline</);
   assert.match(html, /Win by 5\+\? <button[^>]*data-term="spread">Spread</);
   assert.match(html, /than <span class="num">37\.5<\/span>\? <button[^>]*data-term="total">Total \(Over\/Under\)</);
-  assert.match(html, /Broncos<\/span><span class="side-win">\$10 wins <b class="num">\$4\.03<\/b><\/span><span class="side-book num">DEN −248</);
+  assert.match(html, /Broncos<\/span><span class="side-win">\$100 wins <b class="num">\$40\.32<\/b><\/span><span class="side-book num">DEN −248</);
 });
 
 // ---- Browser, 390px ----
@@ -206,8 +228,8 @@ test('browser 390px: Props first card is a plain question with YES/NO rows; Show
     const card = page.locator('#real-props article.card').first();
     const text = await card.innerText();
     assert.match(text, /^Will Bo Nix throw for more than 203 yards\?/);
-    assert.match(text, /YES →\s*bet \$10, win \$8\.70\s*Coin flip/);
-    assert.match(text, /NO →\s*bet \$10, win \$8\.70\s*Coin flip/);
+    assert.match(text, /YES →\s*bet \$100, win \$86\.96\s*Coin flip/);
+    assert.match(text, /NO →\s*bet \$100, win \$86\.96\s*Coin flip/);
     assert.match(text, /Bet YES or NO on one player's number\./);
     assert.match(text, /Show me more ▾/);
     assert.doesNotMatch(text, /−1|%|Grade|BetMGM|captured/i);
@@ -239,12 +261,14 @@ test('browser 390px: Props first card is a plain question with YES/NO rows; Show
     const game = page.locator('.game-card[data-game="2026_12_DEN_PIT"]');
     const gt = await game.innerText();
     assert.match(gt, /Broncos @ Steelers · \w{3} \d{1,2}:\d{2}[ap]m/);
-    assert.match(gt, /Who wins\?\s*Moneyline[\s\S]*Broncos\s*\$10 wins \$4\.03\s*DEN −248[\s\S]*Steelers\s*\$10 wins \$20\.50\s*PIT \+205/);
-    assert.match(gt, /Win by 5\+\?\s*Spread[\s\S]*Broncos win by 5\+\s*\$10 wins \$8\.47\s*DEN −4\.5  −118[\s\S]*Steelers win or lose by 4 or less\s*\$10 wins \$9\.80\s*PIT \+4\.5  −102/);
-    assert.match(gt, /Total points: more or less than 37\.5\?\s*Total \(Over\/Under\)[\s\S]*More\s*\$10 wins \$9\.90\s*O 37\.5  −101[\s\S]*Less\s*\$10 wins \$8\.40\s*U 37\.5  −119/);
+    assert.match(gt, /Who wins\?\s*Moneyline[\s\S]*Broncos\s*\$100 wins \$40\.32\s*DEN −248[\s\S]*Steelers\s*\$100 wins \$205\s*PIT \+205/);
+    assert.match(gt, /Win by 5\+\?\s*Spread[\s\S]*Broncos win by 5\+\s*\$100 wins \$84\.75\s*DEN −4\.5  −118[\s\S]*Steelers win or lose by 4 or less\s*\$100 wins \$98\.04\s*PIT \+4\.5  −102/);
+    assert.match(gt, /Total points: more or less than 37\.5\?\s*Total \(Over\/Under\)[\s\S]*More\s*\$100 wins \$99\.01\s*O 37\.5  −101[\s\S]*Less\s*\$100 wins \$84\.03\s*U 37\.5  −119/);
     assert.doesNotMatch(gt, /\(spread\)|%|Grade|Evidence/);
     await game.locator(':scope > .more-btn').click();
     assert.match(await game.innerText(), /−248\s+71\.3%/);
+    // The legend translates the moneyline back to $10, using the underdog's price.
+    assert.match(await game.locator('.learn-line').innerText(), /Same bet with \$10: \$10 wins \$20\.50\./);
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), 'no sideways scroll');
     assert.ok(await game.evaluate((el) => [...el.querySelectorAll('.side-add')].every((b) => b.scrollWidth <= b.clientWidth)), 'side buttons do not overflow');
     assert.deepEqual(errors, []);

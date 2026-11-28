@@ -71,10 +71,10 @@ test('slip: add 2 lines from a game card -> slip -> parlay odds -> ticket with w
   assert.match(await sheet.innerText(), /Your practice slip/);
   assert.equal(await sheet.locator('.slip-legs .leg').count(), 2);
   await page.click('.mode-btn[data-mode="parlay"]');
-  const expected = parlay.calculateParlay([{ odds: -102 }, { odds: -101 }], '10');
-  // Simple view: "Bet $10 → could win $X" + a chance word; combined odds and % only after "Show me more".
+  const expected = parlay.calculateParlay([{ odds: -102 }, { odds: -101 }], '100');
+  // Simple view: "Bet $100 → could win $X" + a chance word; combined odds and % only after "Show me more".
   const plainOut = await page.innerText('#slip-out');
-  assert.ok(plainOut.includes('Bet $10 → could win ' + plain.money(expected.profit)), plainOut);
+  assert.ok(plainOut.includes('Bet $100 → could win ' + plain.money(expected.profit)), plainOut);
   assert.ok(plainOut.includes('Chance: ' + plain.chanceWord(expected.breakEven)), plainOut);
   assert.doesNotMatch(plainOut, /%|Combined odds/);
   assert.doesNotMatch(await sheet.locator('.slip-legs').innerText(), /%|[−+]\d{3}/);
@@ -87,10 +87,10 @@ test('slip: add 2 lines from a game card -> slip -> parlay odds -> ticket with w
   assert.match(await sheet.innerText(), /Every extra leg stacks the house edge — parlays usually cost more over time\./);
   // Singles: per-leg profit + total.
   await page.click('.mode-btn[data-mode="singles"]');
-  assert.match(await page.innerText('#slip-out'), /\$9\.80[\s\S]*\$9\.90[\s\S]*Total\s+stake\s*\$20\.00/);
+  assert.match(await page.innerText('#slip-out'), /\$98\.04[\s\S]*\$99\.01[\s\S]*Total\s+stake\s*\$200\.00/);
   await page.fill('#slip-stake', '5000');
   assert.match(await page.innerText('#slip-out'), /between \$1 and \$1,000/);
-  await page.fill('#slip-stake', '10');
+  await page.fill('#slip-stake', '100');
   await page.click('.mode-btn[data-mode="parlay"]');
 
   await page.click('#slip-make');

@@ -118,6 +118,7 @@
     'moneyline': { term: 'Moneyline', aliases: ['ml'],
       short: 'A bet on who wins the game, nothing else.',
       story: 'Picking the winner of a race, no matter by how much.',
+      example: 'Steelers +205: $100 wins $205. Same bet with $10: $10 wins $20.50.',
       screen: 'On the Games page, "Who wins?" shows each team\'s moneyline price.',
       rule: 'Moneyline = just pick the winner.' },
     'spread': { term: 'Spread', aliases: ['point spread', '+3.5'],

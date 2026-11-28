@@ -13,11 +13,11 @@
     return term(o < 0 ? 'minus-odds' : 'plus-odds', odds.formatOdds(o), 'num odds') + ' ' +
       term('break-even', odds.formatPct(odds.breakEven(o)), 'num be');
   }
-  // One side of a plain row: "Steelers · $10 wins $4.88 +". Tapping it adds that line to the practice slip (slip-ui.js).
+  // One side of a plain row: "Steelers · $100 wins $205 +". Tapping it adds that line to the practice slip (slip-ui.js).
   // Only lines with a valid price get a button.
   function sideBtn(g, market, side, text, o, isPick) {
-    var leg = slip ? slip.lineLeg(g, market, side) : null, win = plain.winOn10(o), book = bookLine(g, market, side);
-    var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$10 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>') +
+    var leg = slip ? slip.lineLeg(g, market, side) : null, win = plain.winOn(o), book = bookLine(g, market, side);
+    var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$100 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>') +
       (book ? '<span class="side-book num">' + esc(book) + '</span>' : '');
     if (!leg || !win) return '<span class="side-add is-off">' + inner + '</span>';
     return '<button type="button" class="slip-add side-add' + (isPick ? ' is-pick' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
@@ -40,6 +40,12 @@
       return join((side === 'OVER' ? 'O ' : 'U ') + g.total, px(side === 'OVER' ? g.overOdds : g.underOdds));
     }
     return '';
+  }
+  // The moneyline legend's $10 version, using the underdog's price: "Same bet with $10: $10 wins $20.50." '' if no price.
+  function tenLine(g) {
+    var dog = odds.isValidAmericanOdds(g.homeML) && (!odds.isValidAmericanOdds(g.awayML) || g.homeML > g.awayML) ? g.homeML : g.awayML;
+    var w = plain.winOn(dog, 10);
+    return w ? '<p class="book-legend">Same bet with $10: $10 wins <span class="num">' + esc(w) + '</span>.</p>' : '';
   }
   function qTag(key, text) { return ' ' + term(key, text, 'q-tag'); }
 
@@ -166,7 +172,7 @@
     h += plainRows(g);
     // Everything the card showed before, unchanged, behind "Show me more".
     var d = render.learnBox('<p class="book-legend">' + term('minus-odds', '−', 'num') + ' means favorite: risk more to win $100. ' +
-      term('plus-odds', '+', 'num') + ' means underdog: $100 wins this much.</p>', 'What this means', 'learn-line');
+      term('plus-odds', '+', 'num') + ' means underdog: $100 wins this much.</p>' + tenLine(g), 'What this means', 'learn-line');
     d += '<div class="card-top"><span class="small">' + esc(whenText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
     d += '<p class="small">' + teams.badgeHtml(g.away) + esc(g.awayName) + ' @ ' + teams.badgeHtml(g.home) + esc(g.homeName) + '</p>';
     if (g.awayQB || g.homeQB) d += '<p class="small">Starting ' + term('qb', 'QBs') + ': ' + esc(g.awayQB || '?') + ' · ' + esc(g.homeQB || '?') + '</p>';

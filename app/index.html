@@ -525,7 +525,7 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .side-price { display: inline-flex; align-items: baseline; gap: 6px; }
 .real-head { font-weight: 600; margin: 8px 0 2px; }
 
-/* Simple view (Nebula, 2026-11-28): one plain question per card, "$10 wins $X", words not %, details behind "Show me more". */
+/* Simple view (Nebula, 2026-11-28): one plain question per card, "$100 wins $X", words not %, details behind "Show me more". */
 .more-btn { display: flex; align-items: center; min-height: 44px; padding: 0 2px; margin: 6px 0 0; background: none; border: 0;
   color: var(--accent-link); font: 600 15px var(--font-body); cursor: pointer; }
 .more-btn:hover { text-decoration: underline; }
@@ -717,7 +717,7 @@ body.sheet-open .slip-dock { visibility: hidden; }
     </form>
 
     <div class="field"><label for="parlay-stake">Stake ($)</label>
-      <input id="parlay-stake" type="text" inputmode="decimal" autocomplete="off" value="10"></div>
+      <input id="parlay-stake" type="text" inputmode="decimal" autocomplete="off" value="100"></div>
     <div id="parlay-out" aria-live="polite"></div>
     <button type="button" id="parlay-clear" class="btn btn-secondary">Clear all legs</button>
 
@@ -1013,7 +1013,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 });
 
 // ---- plain.js ----
-// Plain words for people brand new to sports (Nebula, 2026-11-28): "$10 wins $X" instead of odds,
+// Plain words for people brand new to sports (Nebula, 2026-11-28): "$100 wins $X" instead of odds,
 // words instead of percentages, one plain question per prop. Pure functions, unit tested.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'));
@@ -1026,10 +1026,12 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     var parts = (Math.round(n * 100) / 100).toFixed(2).split('.');
     return '$' + parts[0].replace(/\B(?=(\d{3})+$)/g, ',') + (parts[1] === '00' ? '' : '.' + parts[1]);
   }
-  // Profit on a $10 bet: −115 → "$8.70", +425 → "$42.50". Null for a missing or invalid price.
-  function winOn10(o) {
+  // Plain lines show $100 bets (Nebula, 2026-11-28: "$100 wins $205", not "$10 wins $20.50").
+  var STAKE = 100;
+  // Profit on a bet (default $100): −115 → "$86.96", +205 → "$205"; winOn(205, 10) → "$20.50". Null for a missing or invalid price.
+  function winOn(o, stake) {
     if (!odds.isValidAmericanOdds(o)) return null;
-    return money(odds.profit(o, 10));
+    return money(odds.profit(o, stake === undefined ? STAKE : stake));
   }
 
   // From an implied / break-even probability (0..1). Never a promise, just the price in words.
@@ -1145,7 +1147,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     return (f.rain ? '🌧️ ' : '') + bits.join(' + ') + ' — usually fewer points';
   }
 
-  return { money: money, winOn10: winOn10, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, confidenceWord: confidenceWord,
+  return { money: money, STAKE: STAKE, winOn: winOn, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, confidenceWord: confidenceWord,
     MODEL_PROVEN: MODEL_PROVEN, CONFIDENCE_NOTE: CONFIDENCE_NOTE,
     noVigChance: noVigChance, chanceBand: chanceBand, aboutFraction: aboutFraction, chanceLine: chanceLine, chanceDetail: chanceDetail,
     COIN_FLIP_NOTE: COIN_FLIP_NOTE, EDGE_NOTE: EDGE_NOTE, edgeLine: edgeLine,
@@ -1578,6 +1580,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     'moneyline': { term: 'Moneyline', aliases: ['ml'],
       short: 'A bet on who wins the game, nothing else.',
       story: 'Picking the winner of a race, no matter by how much.',
+      example: 'Steelers +205: $100 wins $205. Same bet with $10: $10 wins $20.50.',
       screen: 'On the Games page, "Who wins?" shows each team\'s moneyline price.',
       rule: 'Moneyline = just pick the winner.' },
     'spread': { term: 'Spread', aliases: ['point spread', '+3.5'],
@@ -2178,11 +2181,11 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     return '<span class="side-price">' + term('over-under', word) + ' ' + render.priceHtml(o, odds.breakEven(o)) + '</span>';
   }
 
-  // Collapsed card: "YES → bet $10, win $8.33" + a chance word. Odds and % stay in Show me more.
+  // Collapsed card: "YES → bet $100, win $83.33" + a chance word. Odds and % stay in Show me more.
   function sideRow(word, o) {
-    var win = plain.winOn10(o);
+    var win = plain.winOn(o);
     if (!win) return '';
-    return '<p class="yn-row"><span class="yn-side">' + word + ' \u2192</span> <span>bet $10, win <b class="num">' + esc(win) + '</b></span>' +
+    return '<p class="yn-row"><span class="yn-side">' + word + ' \u2192</span> <span>bet $100, win <b class="num">' + esc(win) + '</b></span>' +
       '<span class="chance">' + esc(plain.chanceOfOdds(o)) + '</span></p>';
   }
 
@@ -2404,14 +2407,14 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function renderFourLegExample() {
     var legOdds = -110, n = 4;
     var legBe = odds.breakEven(legOdds);
-    var r = parlay.calculateParlay([{ odds: legOdds }, { odds: legOdds }, { odds: legOdds }, { odds: legOdds }], '10');
+    var r = parlay.calculateParlay([{ odds: legOdds }, { odds: legOdds }, { odds: legOdds }, { odds: legOdds }], '100');
     var at55 = parlay.allLegsChance(0.55, n), at50 = parlay.allLegsChance(0.5, n);
     var pct = function (p) { return '<span class="num">' + odds.formatPct(p, 2) + '</span>'; };
     var h = '<span class="tag-demo">EXAMPLE</span>';
     h += '<p>Imagine four separate bets, each at <span class="num">' + odds.formatOdds(legOdds) + '</span>. On its own, each one needs to win ' +
       pct(legBe) + ' of the time to break even.</p>';
     h += '<p>Join them into one four-leg ' + term('parlay', 'parlay') + ' and the price becomes <span class="num">' + parlay.formatAmerican(r.american) +
-      '</span>: a $10 bet would pay <span class="num">' + parlay.formatMoney(r.profit) + '</span> profit. That sounds great, but now all four must win, ' +
+      '</span>: a $100 bet would pay <span class="num">' + parlay.formatMoney(r.profit) + '</span> profit. That sounds great, but now all four must win, ' +
       'so it needs to hit ' + pct(r.breakEven) + ' of the time to break even.</p>';
     h += '<table class="ex-table"><caption class="small">How often all four win</caption>' +
       '<thead><tr><th scope="col">If each leg wins</th><th scope="col">All four win</th><th scope="col">Needed</th></tr></thead><tbody>' +
@@ -2448,12 +2451,12 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   'use strict';
 
   var STORE_KEY = 'fts.tickets.v1';
-  var MIN_STAKE = 1, MAX_STAKE = 1000, DEFAULT_STAKE = '10';
+  var MIN_STAKE = 1, MAX_STAKE = 1000, DEFAULT_STAKE = '100';
   var WEEK_BUDGET = { low: 50, high: 100 };
   var DUPLICATE = 'Already in your parlay slip.';
   var CONFLICT = 'Those two can\'t both win.';
   var TOO_MANY = 'A parlay here can have at most ' + parlay.MAX_LEGS + ' legs.';
-  var STAKE_ERROR = 'Stake needs to be between $1 and $1,000 (pretend money), like 10.';
+  var STAKE_ERROR = 'Stake needs to be between $1 and $1,000 (pretend money), like 100.';
   var HONEST = 'Every extra leg stacks the house edge — parlays usually cost more over time.';
   var WATERMARK = 'PRACTICE — NOT A REAL BET';
   var BRAND = 'FOR THE STREETS · BETTING LAB';
@@ -3254,11 +3257,11 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     return term(o < 0 ? 'minus-odds' : 'plus-odds', odds.formatOdds(o), 'num odds') + ' ' +
       term('break-even', odds.formatPct(odds.breakEven(o)), 'num be');
   }
-  // One side of a plain row: "Steelers · $10 wins $4.88 +". Tapping it adds that line to the practice slip (slip-ui.js).
+  // One side of a plain row: "Steelers · $100 wins $205 +". Tapping it adds that line to the practice slip (slip-ui.js).
   // Only lines with a valid price get a button.
   function sideBtn(g, market, side, text, o, isPick) {
-    var leg = slip ? slip.lineLeg(g, market, side) : null, win = plain.winOn10(o), book = bookLine(g, market, side);
-    var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$10 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>') +
+    var leg = slip ? slip.lineLeg(g, market, side) : null, win = plain.winOn(o), book = bookLine(g, market, side);
+    var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$100 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>') +
       (book ? '<span class="side-book num">' + esc(book) + '</span>' : '');
     if (!leg || !win) return '<span class="side-add is-off">' + inner + '</span>';
     return '<button type="button" class="slip-add side-add' + (isPick ? ' is-pick' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
@@ -3281,6 +3284,12 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       return join((side === 'OVER' ? 'O ' : 'U ') + g.total, px(side === 'OVER' ? g.overOdds : g.underOdds));
     }
     return '';
+  }
+  // The moneyline legend's $10 version, using the underdog's price: "Same bet with $10: $10 wins $20.50." '' if no price.
+  function tenLine(g) {
+    var dog = odds.isValidAmericanOdds(g.homeML) && (!odds.isValidAmericanOdds(g.awayML) || g.homeML > g.awayML) ? g.homeML : g.awayML;
+    var w = plain.winOn(dog, 10);
+    return w ? '<p class="book-legend">Same bet with $10: $10 wins <span class="num">' + esc(w) + '</span>.</p>' : '';
   }
   function qTag(key, text) { return ' ' + term(key, text, 'q-tag'); }
 
@@ -3407,7 +3416,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     h += plainRows(g);
     // Everything the card showed before, unchanged, behind "Show me more".
     var d = render.learnBox('<p class="book-legend">' + term('minus-odds', '−', 'num') + ' means favorite: risk more to win $100. ' +
-      term('plus-odds', '+', 'num') + ' means underdog: $100 wins this much.</p>', 'What this means', 'learn-line');
+      term('plus-odds', '+', 'num') + ' means underdog: $100 wins this much.</p>' + tenLine(g), 'What this means', 'learn-line');
     d += '<div class="card-top"><span class="small">' + esc(whenText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
     d += '<p class="small">' + teams.badgeHtml(g.away) + esc(g.awayName) + ' @ ' + teams.badgeHtml(g.home) + esc(g.homeName) + '</p>';
     if (g.awayQB || g.homeQB) d += '<p class="small">Starting ' + term('qb', 'QBs') + ': ' + esc(g.awayQB || '?') + ' · ' + esc(g.homeQB || '?') + '</p>';
@@ -4557,7 +4566,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   // ---- Slip sheet ----
   function mode() { return store.legs.length < 2 ? 'singles' : store.mode; }
 
-  // Plain view first ("Bet $10 → could win $X" + a chance word); combined odds, % and the math sit in "Show me more".
+  // Plain view first ("Bet $100 → could win $X" + a chance word); combined odds, % and the math sit in "Show me more".
   function slipOutHtml() {
     var m = mode(), r = S.slipResult(store.legs, m, store.stake);
     if (!r.ok) return '<p class="import-msg error">' + esc(r.error) + '</p>';
@@ -4606,7 +4615,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (!n) return h + '<p class="empty">Your slip is empty. Tap + next to any line on Learn → Games.</p>';
     h += '<ol class="legs slip-legs">' + legs.map(function (l) {
       return '<li class="leg"><p class="leg-title">' + legLabel(l) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
-        '<div class="slip-leg-row"><p class="price">$10 wins <b class="num">' + esc(BL.plain.winOn10(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
+        '<div class="slip-leg-row"><p class="price">$100 wins <b class="num">' + esc(BL.plain.winOn(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
         '<button type="button" class="btn btn-ghost slip-remove" data-leg="' + esc(l.id) + '" aria-label="Remove ' + esc(l.label) + '">Remove</button></div></li>';
     }).join('') + '</ol>';
     h += '<div class="seg-row" role="group" aria-label="Bet type">' +

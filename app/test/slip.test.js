@@ -84,7 +84,7 @@ test('createSlip: shared state add / remove / push / clear / mode, with change n
   s.setMode('singles'); assert.equal(s.mode, 'singles');
   s.setMode('anything'); assert.equal(s.mode, 'parlay');
   s.clear(); assert.equal(s.legs.length, 0);
-  assert.equal(s.stake, '10');
+  assert.equal(s.stake, '100');
 });
 
 test('slipResult: parlay uses parlay.js math; singles = stake on each leg; stake $1-$1,000', () => {

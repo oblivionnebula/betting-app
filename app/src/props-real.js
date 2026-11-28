@@ -84,11 +84,11 @@
     return '<span class="side-price">' + term('over-under', word) + ' ' + render.priceHtml(o, odds.breakEven(o)) + '</span>';
   }
 
-  // Collapsed card: "YES → bet $10, win $8.33" + a chance word. Odds and % stay in Show me more.
+  // Collapsed card: "YES → bet $100, win $83.33" + a chance word. Odds and % stay in Show me more.
   function sideRow(word, o) {
-    var win = plain.winOn10(o);
+    var win = plain.winOn(o);
     if (!win) return '';
-    return '<p class="yn-row"><span class="yn-side">' + word + ' \u2192</span> <span>bet $10, win <b class="num">' + esc(win) + '</b></span>' +
+    return '<p class="yn-row"><span class="yn-side">' + word + ' \u2192</span> <span>bet $100, win <b class="num">' + esc(win) + '</b></span>' +
       '<span class="chance">' + esc(plain.chanceOfOdds(o)) + '</span></p>';
   }
 

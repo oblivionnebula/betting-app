@@ -1,4 +1,4 @@
-// Plain words for people brand new to sports (Nebula, 2026-11-28): "$10 wins $X" instead of odds,
+// Plain words for people brand new to sports (Nebula, 2026-11-28): "$100 wins $X" instead of odds,
 // words instead of percentages, one plain question per prop. Pure functions, unit tested.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'));
@@ -11,10 +11,12 @@
     var parts = (Math.round(n * 100) / 100).toFixed(2).split('.');
     return '$' + parts[0].replace(/\B(?=(\d{3})+$)/g, ',') + (parts[1] === '00' ? '' : '.' + parts[1]);
   }
-  // Profit on a $10 bet: −115 → "$8.70", +425 → "$42.50". Null for a missing or invalid price.
-  function winOn10(o) {
+  // Plain lines show $100 bets (Nebula, 2026-11-28: "$100 wins $205", not "$10 wins $20.50").
+  var STAKE = 100;
+  // Profit on a bet (default $100): −115 → "$86.96", +205 → "$205"; winOn(205, 10) → "$20.50". Null for a missing or invalid price.
+  function winOn(o, stake) {
     if (!odds.isValidAmericanOdds(o)) return null;
-    return money(odds.profit(o, 10));
+    return money(odds.profit(o, stake === undefined ? STAKE : stake));
   }
 
   // From an implied / break-even probability (0..1). Never a promise, just the price in words.
@@ -130,7 +132,7 @@
     return (f.rain ? '🌧️ ' : '') + bits.join(' + ') + ' — usually fewer points';
   }
 
-  return { money: money, winOn10: winOn10, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, confidenceWord: confidenceWord,
+  return { money: money, STAKE: STAKE, winOn: winOn, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, confidenceWord: confidenceWord,
     MODEL_PROVEN: MODEL_PROVEN, CONFIDENCE_NOTE: CONFIDENCE_NOTE,
     noVigChance: noVigChance, chanceBand: chanceBand, aboutFraction: aboutFraction, chanceLine: chanceLine, chanceDetail: chanceDetail,
     COIN_FLIP_NOTE: COIN_FLIP_NOTE, EDGE_NOTE: EDGE_NOTE, edgeLine: edgeLine,

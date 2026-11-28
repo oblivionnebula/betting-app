@@ -507,7 +507,7 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .side-price { display: inline-flex; align-items: baseline; gap: 6px; }
 .real-head { font-weight: 600; margin: 8px 0 2px; }
 
-/* Simple view (Nebula, 2026-11-28): one plain question per card, "$10 wins $X", words not %, details behind "Show me more". */
+/* Simple view (Nebula, 2026-11-28): one plain question per card, "$100 wins $X", words not %, details behind "Show me more". */
 .more-btn { display: flex; align-items: center; min-height: 44px; padding: 0 2px; margin: 6px 0 0; background: none; border: 0;
   color: var(--accent-link); font: 600 15px var(--font-body); cursor: pointer; }
 .more-btn:hover { text-decoration: underline; }
