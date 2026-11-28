@@ -3,6 +3,7 @@
 Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab blueprint, incl. §8 additions).
 
 ## Waiting on Nebula
+- [ ] **E4 — Mythbusters** — spec asks for True/False answer cards; Betting 101 has since gone "no quizzes". Needs Nebula to say whether Mythbusters keeps True/False taps (see report 2026-11-28 Q1).
 - [ ] **Prototype baseline** — `betting-lab-v14.html` is not in the repo. If Nebula attaches it, preserve an untouched copy under `prototype/` and inspect it before changing the interface. Until then, build from BRIEF.md. (See DECISIONS.md.)
 - [ ] **E10 — Betting 101 lesson 10: decimal & fractional odds** — needs Q2 in `docs/specs/improvements-12.md`.
 - [ ] **E16 — Bankroll Management Academy** (blueprint #8): unit, flat betting, % bankroll, drawdowns/variance, risk of ruin, chasing losses; seeded staking simulation (flat 1% vs chasing). Needs Q4 (responsible-gambling wording).
@@ -14,12 +15,13 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 
 ## Ready
 **Education roadmap (blueprint "12 Improvements", 2026-11-28).** Spec: `docs/specs/improvements-12.md` — read its "Ground rules" and "Shared lesson framework" first. Practice/education only, made-up example prices, progress in `localStorage` key `bl.learn.v1` inside try/catch, no accounts.
-E1. [x] **Betting 101 framework + lesson 1** — **In review (night/2026-11-28b).** Built: `app/src/lessons.js` (data), `app/src/lesson-view.js` (framework), tests `app/test/lessons.test.js`. Opening default unchanged (Q1 open); lesson 10 not listed (Q2). Original task: Learn gets a "Start here" segment (first) listing Betting 101; reusable lesson screen (explanation, example, exercise, 3–5 question quiz, progress bar, Done/best score saved per device); lesson 1 "Reading American odds" with $100 examples (−110, +120, −200, +250). Acceptance checks 1–2.
-E2. [ ] **Betting 101 lessons 2–3** — moneyline/favorites/underdogs; spreads & totals (incl. push on whole numbers), using the E1 framework.
-E3. [ ] **EV Classroom** — "Expected value" lesson + EV calculator (odds, stake, your win %; EV per bet and per 100; ±3-point uncertainty) with seeded 100/500/1,000-bet simulation. Acceptance check 3.
-E4. [ ] **Mythbusters** — 7 true/false cards with explanations, answers remembered per device. Acceptance check 4.
-E5. [ ] **Price compare v1 ("Sportsbook simulator")** — Calculators card: two prices, break-even each, value per $100 under a stated %, explained verdict. Name pending Q5; build as "Compare two prices" until answered. Acceptance check 5.
-E6. [ ] **Glossary upgrade** — add technical / misconception / related fields to the sheet; new entries hold, handle, implied probability, EV, CLV, steam, middle, hedging, variance; fill the new fields for those plus vig, correlated parlays, push, unit, ROI. Don't change approved text. Acceptance check 6.
+E1. [x] **Betting 101 framework + lesson 1** — Done (merged, PR #9).
+E2. [x] **Betting 101 lessons 2–3** — **In review (PR #10, night/2026-11-28c).** Built in Nebula's live session together with lessons 4–9 (E7, E8) in the new no-quiz format.
+E3. [x] **EV Classroom** — **In review (PR #10).** "Expected value" is lesson 10 in Betting 101 (no-quiz format) with EV calculator (±3-point range) and seeded Simulate 100/500/1,000 + Run again. Acceptance check 3 passes.
+E5. [x] **Price compare v1** — **In review (PR #10).** "Compare two prices" card on Calculators (name still pending Q5). Acceptance check 5 passes.
+E6. [x] **Glossary upgrade** — **In review (PR #10).** 9 new words; exact meaning / common mix-up / related words on 14 terms; hold and implied probability have their own entries. Acceptance check 6 passes.
+E9. [ ] **Betting 101 advanced lessons 11–12** — CLV; regression to the mean (moved up from backlog; no-quiz format).
+T18. [ ] **Fix flaky reload tests** — browser tests that reload the page lose saved progress when the app is opened as a file in the headless test browser (Tester, 2026-11-28: 3 of 8 runs; 0 of 15 when served from a local web server). Load the app from a local test server in those tests. Test-only change; the app's saving works.
 
 00. [ ] **NEW PRIORITY (Nebula, 2026-11-27 2:52am): game lines first, props later.** Order: (1) T2 Game lines board — spread, total, moneyline for every game with break-even %, '?' terms and automatic weather; (2) T15 game-line backtests (FREE — nflverse has closing spread/total/moneyline + final scores for every game since 1999, no credits); (3) T1 Best Props after that.
 0. [ ] **(superseded order) Tonight's focus (Nebula, 2026-11-27 2:10am):** start building the real app for football. Do T1, then T6 (parlay builder calculator), then T2 (game lines). Use the REAL schedule in `data/snapshots/2026-11-27-schedule.json` (27 games, Fri Nov 27 → Thu Dec 10, consensus lines) for game lines and game pickers; keep demo props until real props are pulled. Label consensus lines "Consensus", never BetMGM.
@@ -36,9 +38,7 @@ E6. [ ] **Glossary upgrade** — add technical / misconception / related fields 
    - Stack suggestion (planner may refine): a static site with no build step (plain HTML/CSS/JS) so Nebula can try it by downloading `index.html` from GitHub and opening it in her browser — no Terminal. Logic in plain JS modules tested with Node's built-in test runner (`node --test`).
 
 ## Backlog — education roadmap (after E1–E6, blueprint order; spec `docs/specs/improvements-12.md`)
-- [ ] **E7 — Betting 101 lessons 4–6**: props; parlays; implied probability & the vig.
-- [ ] **E8 — Betting 101 lessons 7–9**: bankroll basics; line shopping; handicapping basics.
-- [ ] **E9 — Betting 101 advanced lessons 11–12**: CLV; regression to the mean.
+- [x] **E7, E8 — Betting 101 lessons 4–9** — built in PR #10 (no-quiz format), in review.
 - [ ] **E11 — Price compare v2**: line-change effect (same bet at −2.5 vs −3.5), pick spread/total from a fictional board.
 - [ ] **E12 — Line Movement Academy** (#4): open/close, steam, reverse line movement, public %, news/limits; fictional −2.5 → −4.5: what you can / can't conclude; line move vs price move.
 - [ ] **E13 — Glossary: search the whole learning library** (#5): lessons, myths and words from one search box.
