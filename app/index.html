@@ -474,7 +474,7 @@ body.menu-open { overflow: hidden; }
 /* Learn > Our Picks (picks.js) */
 .pick-when { color: var(--text-secondary); white-space: nowrap; }
 .pick-line { font-size: 17px; margin: 0 0 4px; }
-.pick-grade { margin: -2px 0 6px; }
+.pick-grade { margin: 0 0 14px; }
 .pick-result { margin: 8px 0; }
 .slip-add.pick-add { width: auto; height: auto; min-height: 44px; flex: none; border-radius: 999px; padding: 0 18px; margin: 10px 0 4px; font: 600 15px var(--font-body); }
 .pick-news { border-top: 1px solid var(--border-subtle); margin-top: 12px; padding-top: 4px; }
@@ -621,12 +621,18 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .book-legend { margin: 0; }
 .side-plus { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-strong); font: 600 16px/1 var(--font-body); }
-.pick-matchup { margin: 0 0 2px; }
-.pick-big { font: 700 23px/1.25 var(--font-heading); letter-spacing: -0.01em; margin: 0 0 6px; }
+.pick-matchup { margin: 0 0 12px; line-height: 1.6; }
+.pick-big { font: 700 23px/1.25 var(--font-heading); letter-spacing: -0.01em; margin: 0 0 8px; }
 .pick-big b { font-weight: 800; }
 /* Our Picks: the pick line itself gets the same lime as the Games outline (Nebula, 2026-11-28). */
 .pick-big.pick-ours { border-left: 4px solid var(--accent-primary); background: var(--accent-primary-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 8px 12px; }
 .pick-conf, .pick-reason { font-size: 16px; margin: 0 0 4px; }
+/* Our Picks: spacing so the card reads in steps — pick, grade, chance & edge box, reason (Nebula, 2026-11-28: "all bunched up"). */
+.pick-stats { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 12px 14px; margin: 0 0 14px; }
+.pick-stats .pick-conf { margin: 0 0 8px; }
+.pick-stats > :last-child { margin-bottom: 0; }
+.pick-stats .pick-conf-note { margin-top: -2px; line-height: 1.5; }
+.pick-card .pick-reason { margin: 0 0 6px; line-height: 1.45; }
 .pick-reason { color: var(--text-secondary); }
 .pick-news-line { font-size: 15px; margin: 6px 0 0; }
 .news-sowhat { font-size: 16px; margin: 4px 0 0; }
@@ -4699,12 +4705,14 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       ' <span class="pick-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></p>';
     h += '<p class="pick-big pick-ours">Our practice pick: <b>' + esc(plainPick(p)) + '</b></p>';
     h += '<p class="small pick-grade">' + term('model-lean', gradeText(p)) + '</p>';
-    var c = chanceOf(p);
-    if (c) h += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
+    var c = chanceOf(p), stats = '';
+    if (c) stats += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
     if (plain.edgeLine()) {
-      h += '<p class="pick-conf pick-edge">' + term('edge', 'Edge') + ': <b>not proven yet</b></p>';
-      h += '<p class="small muted pick-conf-note">A likely winner can still be a bad price. ' + term('edge', 'Edge') + ' means our chance beats the price\'s ' + term('break-even', 'break-even') + '.</p>';
+      stats += '<p class="pick-conf pick-edge">' + term('edge', 'Edge') + ': <b>not proven yet</b></p>';
+      stats += '<p class="small muted pick-conf-note">A likely winner can still be a bad price. ' + term('edge', 'Edge') + ' means our chance beats the price\'s ' + term('break-even', 'break-even') + '.</p>';
     }
+    // Chance and edge sit together in one quiet box, so the card reads in clear steps (Nebula, 2026-11-28: "all bunched up").
+    if (stats) h += '<div class="pick-stats">' + stats + '</div>';
     var why = pickReason(p);
     if (why) h += '<p class="pick-reason">' + esc(why) + '</p>';
     if (final) {

@@ -130,12 +130,14 @@
       ' <span class="pick-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></p>';
     h += '<p class="pick-big pick-ours">Our practice pick: <b>' + esc(plainPick(p)) + '</b></p>';
     h += '<p class="small pick-grade">' + term('model-lean', gradeText(p)) + '</p>';
-    var c = chanceOf(p);
-    if (c) h += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
+    var c = chanceOf(p), stats = '';
+    if (c) stats += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
     if (plain.edgeLine()) {
-      h += '<p class="pick-conf pick-edge">' + term('edge', 'Edge') + ': <b>not proven yet</b></p>';
-      h += '<p class="small muted pick-conf-note">A likely winner can still be a bad price. ' + term('edge', 'Edge') + ' means our chance beats the price\'s ' + term('break-even', 'break-even') + '.</p>';
+      stats += '<p class="pick-conf pick-edge">' + term('edge', 'Edge') + ': <b>not proven yet</b></p>';
+      stats += '<p class="small muted pick-conf-note">A likely winner can still be a bad price. ' + term('edge', 'Edge') + ' means our chance beats the price\'s ' + term('break-even', 'break-even') + '.</p>';
     }
+    // Chance and edge sit together in one quiet box, so the card reads in clear steps (Nebula, 2026-11-28: "all bunched up").
+    if (stats) h += '<div class="pick-stats">' + stats + '</div>';
     var why = pickReason(p);
     if (why) h += '<p class="pick-reason">' + esc(why) + '</p>';
     if (final) {
