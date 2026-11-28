@@ -148,7 +148,7 @@ for (const width of [360, 390]) {
     await page.click('#btn-paste');
     const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     assert.ok(sw[0] <= sw[1], 'scrollWidth ' + sw[0] + ' > ' + sw[1]);
-    const small = await page.$$eval('#btn-demo, #btn-paste, #btn-import, .expand, .copy, .fab, .tab, .q, #tip-ok', (els) =>
+    const small = await page.$$eval('#btn-demo, #btn-paste, #btn-import, .expand, .copy, .fab, .tab, .q', (els) =>
       els.filter((e) => e.offsetParent !== null || getComputedStyle(e).position === 'fixed').map((e) => {
         const r = e.getBoundingClientRect(); return { id: e.id || e.className, w: r.width, h: r.height };
       }).filter((r) => r.w < 44 || r.h < 44));
@@ -195,7 +195,7 @@ test('7: keyboard: Tab to main actions, Enter/Space work, Escape closes sheets',
   await context.close();
 });
 
-test('8: tooltips on focus, ? placement, Ask, calculator, first-time tip', { skip }, async () => {
+test('8: tooltips on focus, ? placement, Ask, calculator, first-time tip in the intro', { skip }, async () => {
   const { page, context } = await openPage();
   await page.locator('button.expand').evaluateAll((bs) => bs.forEach((b) => b.click()));
   await page.locator('.term').first().focus();
@@ -221,9 +221,8 @@ test('8: tooltips on focus, ? placement, Ask, calculator, first-time tip', { ski
     assert.match(await page.textContent('#calc-out'), /Odds need to look like/, v);
   }
   await page.click('#sheet-close');
-  assert.equal(await page.locator('#first-tip').isVisible(), true);
-  await page.click('#tip-ok');
-  assert.equal(await page.locator('#first-tip').isHidden(), true);
+  // Design pass 2026-11-28: the first-time tip lives in the Props intro.
+  assert.match(await page.textContent('[data-intro="props"] .page-intro-list'), /New here\?/);
   await context.close();
 });
 
@@ -504,7 +503,7 @@ test('Design v3: Glossary lists every word, search filters, tap opens the sheet 
   await context.close();
 });
 
-test('Brand v1: fonts are bundled and used (Barlow Condensed wordmark, Inter everywhere), lime accent', { skip }, async () => {
+test('Brand v1 + design pass: fonts are bundled and used (Barlow Condensed wordmark and headings, Inter for reading), lime accent', { skip }, async () => {
   const { page, context } = await openPage({ stayHome: true });
   await page.evaluate(() => document.fonts.ready);
   const f = await page.evaluate(() => ({
@@ -512,19 +511,19 @@ test('Brand v1: fonts are bundled and used (Barlow Condensed wordmark, Inter eve
     hw: getComputedStyle(document.querySelector('.group-head h1')).fontWeight,
     word: getComputedStyle(document.querySelector('.topbar .brand-name')).fontFamily,
     body: getComputedStyle(document.body).fontFamily,
-    barlow: document.fonts.check("800 16px 'Barlow Condensed'"),
+    barlow: document.fonts.check("800 16px 'Barlow Condensed'") && document.fonts.check("700 16px 'Barlow Condensed'"),
     inter: document.fonts.check('800 16px Inter') && document.fonts.check('400 16px Inter') && document.fonts.check('600 16px Inter') && document.fonts.check('700 16px Inter'),
     bg: getComputedStyle(document.body).backgroundColor,
     icon: getComputedStyle(document.querySelector('.topbar .lab-brand-icon')).color,
     favicon: !!document.querySelector('link[rel="icon"][href^="data:image/svg+xml"]'),
   }));
-  assert.match(f.h, /Inter/); assert.equal(f.hw, '800'); assert.match(f.word, /Barlow Condensed/); assert.match(f.body, /^Inter|"Inter"/);
+  assert.match(f.h, /Barlow Condensed/); assert.equal(f.hw, '800'); assert.match(f.word, /Barlow Condensed/); assert.match(f.body, /^Inter|"Inter"/);
   assert.ok(f.barlow && f.inter, JSON.stringify(f));
   assert.equal(f.bg, 'rgb(10, 10, 10)');
   assert.equal(f.icon, 'rgb(163, 255, 18)');
   assert.ok(f.favicon, 'favicon is the inline flask SVG');
   const fontFaces = await page.evaluate(() => [...document.fonts].map((x) => x.family.replace(/["']/g, '') + ' ' + x.weight).sort());
-  assert.deepEqual(fontFaces, ['Barlow Condensed 800', 'Inter 400', 'Inter 600', 'Inter 700', 'Inter 800']);
+  assert.deepEqual(fontFaces, ['Barlow Condensed 600', 'Barlow Condensed 700', 'Barlow Condensed 800', 'Inter 400', 'Inter 600', 'Inter 700', 'Inter 800']);
   await context.close();
 });
 

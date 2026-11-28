@@ -71,9 +71,22 @@
     return best[0] + ' in ' + best[1];
   }
   // "Chance it hits: High — about 2 in 3". '' with no price.
+  // When the rounded fraction sits in a different band than the real chance (47% → "1 in 2" is Medium), say
+  // "a bit under" / "a bit over" so the word and the fraction never contradict each other (design pass 2026-11-28).
+  function chanceLead(p) {
+    var parts = aboutFraction(p).split(' in '), v = Number(parts[0]) / Number(parts[1]);
+    return chanceBand(v) === chanceBand(p) ? 'about' : (p < v ? 'a bit under' : 'a bit over');
+  }
   function chanceLine(c) {
     if (!c) return '';
-    return 'Chance it hits: ' + chanceBand(c.p) + ' — about ' + aboutFraction(c.p);
+    return 'Chance it hits: ' + chanceBand(c.p) + ' — ' + chanceLead(c.p) + ' ' + aboutFraction(c.p);
+  }
+  // Ten chips, lit to the chance (48% → 5 lit): the fraction you can see. Decorative copy of the sentence beside it.
+  function chanceChips(p) {
+    if (typeof p !== 'number' || !isFinite(p)) return '';
+    var lit = Math.max(0, Math.min(10, Math.round(p * 10))), h = '';
+    for (var i = 0; i < 10; i++) h += '<span class="chip-dot' + (i < lit ? ' on' : '') + '" style="--i:' + i + '"></span>';
+    return '<span class="chance-chips" aria-hidden="true">' + h + '</span>';
   }
   // For "Show me more": the % and what was (and wasn't) tested. market: 'ml' | 'spread' | 'total' | 'prop'.
   // Only moneylines were checked (2,750 test games, no-vig prices); a one-sided price isn't the number that was checked.
@@ -132,7 +145,7 @@
     return (f.rain ? '🌧️ ' : '') + bits.join(' + ') + ' — usually fewer points';
   }
 
-  return { money: money, STAKE: STAKE, winOn: winOn, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, confidenceWord: confidenceWord,
+  return { money: money, STAKE: STAKE, winOn: winOn, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, chanceLead: chanceLead, chanceChips: chanceChips, confidenceWord: confidenceWord,
     MODEL_PROVEN: MODEL_PROVEN, CONFIDENCE_NOTE: CONFIDENCE_NOTE,
     noVigChance: noVigChance, chanceBand: chanceBand, aboutFraction: aboutFraction, chanceLine: chanceLine, chanceDetail: chanceDetail,
     COIN_FLIP_NOTE: COIN_FLIP_NOTE, EDGE_NOTE: EDGE_NOTE, edgeLine: edgeLine,

@@ -46,10 +46,14 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.textContent = ''; updateDock(); }, 3500);
   }
+  var lastCount = 0;
   function updatePill() {
-    var n = store.legs.length;
-    $('#slip-pill').hidden = n === 0;
+    var n = store.legs.length, pill = $('#slip-pill');
+    pill.hidden = n === 0;
     $('#slip-count').textContent = String(n);
+    // One small bump when a leg is added, so you see where it went (motion pass 2026-11-28).
+    if (n > lastCount && n > 0) { pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump'); }
+    lastCount = n;
     $('#slip-pill').setAttribute('aria-label', 'Open slip: ' + n + (n === 1 ? ' leg' : ' legs'));
     document.body.classList.toggle('has-slip', n > 0);
     updateDock();

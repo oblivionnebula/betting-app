@@ -28,6 +28,7 @@ function safeInline(s) { return s.replace(/</g, '\\u003c'); }
 const FONTS = [
   ['Inter', 400, 'inter-latin-400-normal.woff2'], ['Inter', 600, 'inter-latin-600-normal.woff2'],
   ['Inter', 700, 'inter-latin-700-normal.woff2'], ['Inter', 800, 'inter-latin-800-normal.woff2'],
+  ['Barlow Condensed', 600, 'barlow-condensed-latin-600-normal.woff2'], ['Barlow Condensed', 700, 'barlow-condensed-latin-700-normal.woff2'],
   ['Barlow Condensed', 800, 'barlow-condensed-latin-800-normal.woff2'],
 ];
 function fontFaces() {

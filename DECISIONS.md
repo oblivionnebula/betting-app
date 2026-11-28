@@ -63,3 +63,9 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 - **Lessons get an optional short quiz** at the end (people can skip it; "Done" doesn't require it). Replaces the earlier "no quizzes" choice.
 - **Keep teaching text short:** lesson explanations and quiz explanations as easy bullet points, not paragraphs.
 - Answers Q1/Q4 of report 2026-11-28 in spirit: Mythbusters may keep quick True/False taps (same "little quiz" idea), with bullet-point answers.
+
+## 2026-11-28 (Nebula live, design chat) — "signature" design pass
+- Nebula asked for the app to look unique (not AI, not a tech company) and more interactive, using the Taste, Impeccable and Emil Kowalski skills, and approved every fix from the review. Details in `DESIGN.md` (top section).
+- Barlow Condensed now used for all headings (was wordmark only); Inter stays for reading. Lime, logo and black unchanged.
+- New: chance chips on Our Picks; press/slide/bump motion; intros fold after the first visit; first-time tip moved into the Props intro; "Paste JSON" → "Paste data".
+- Chance wording: when the fraction's band differs from the real chance, say "a bit under/over" (no "Low — about 1 in 2"). Bands themselves unchanged (Quant's calibration).

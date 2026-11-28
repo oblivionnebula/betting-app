@@ -180,7 +180,7 @@
     (data.backtests || []).forEach(function (b) { Object.keys(TESTED).forEach(function (k) { if (b.name === TESTED[k]) testedRecords[k] = b; }); });
     var h = '<p class="intro">Tap a side to practice. Green outline = our pick.</p>';
     h += render.moreHtml(render.moreId('games-head'), '<div class="honest"><p><b>Our picks are outlined in green</b>, with the why under each one. They come from our first game model, which has <b>not</b> beaten the sportsbooks in testing yet. Use them to practice and learn, not to bet real money.</p></div>' +
-      render.learnBox('<p>' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. Blue % = how often that side must win to ' + term('break-even', 'break even') + '.</p>', 'What this means'));
+      render.learnBox('<p>' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. The % under each price = how often that side must win to ' + term('break-even', 'break even') + '.</p>', 'What this means'));
     var day = '';
     data.upcoming.forEach(function (g) {
       var d = render.kickoffDay(g.kickoff);

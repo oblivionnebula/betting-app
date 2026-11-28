@@ -275,3 +275,18 @@ test('browser 390px: Props first card is a plain question with YES/NO rows; Show
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
+
+test('chance word and fraction never contradict (design pass 2026-11-28)', () => {
+  assert.equal(P.chanceLine({ p: 0.48 }), 'Chance it hits: Low — a bit under 1 in 2');
+  assert.equal(P.chanceLine({ p: 0.5 }), 'Chance it hits: Medium — about 1 in 2');
+  assert.equal(P.chanceLine({ p: 0.64 }), 'Chance it hits: Medium — a bit under 2 in 3');
+  assert.equal(P.chanceLead(0.685), 'about');
+});
+
+test('chance chips light one chip per 10% and are hidden from screen readers', () => {
+  const h = P.chanceChips(0.48);
+  assert.equal((h.match(/chip-dot on/g) || []).length, 5);
+  assert.equal((h.match(/chip-dot/g) || []).length, 10);
+  assert.match(h, /aria-hidden="true"/);
+  assert.equal(P.chanceChips(NaN), '');
+});

@@ -1,3 +1,19 @@
+# Design pass 2026-11-28 "signature" (Nebula: "unique, not AI, not a tech company; interactive"). Adds to brand v1 below; where they differ, this wins.
+
+Built with three skills: Taste (anti-generic rules), Impeccable (critique + polish), Emil Kowalski (motion). Brand v1 stays: FTS flask logo, lime #A3FF12, black.
+
+- **Headings use the logo's lettering.** Barlow Condensed (600/700/800) for every heading: page titles big and uppercase (LEARN, PROGRESS), section heads ("Locked before kickoff", day headers) uppercase, card titles and the pick headline in 700–800. Inter stays for everything you read (body, buttons, numbers). This replaces "Barlow Condensed for the wordmark only".
+- **Chance chips (signature interaction).** Under "Chance it hits" on Our Picks, ten casino chips light up to the chance (48% → 5 lit). They deal in once, left to right (45ms apart). Screen readers skip them (the sentence says it).
+- **Chance words never contradict.** If the rounded fraction falls in a different band than the real chance, the line says "a bit under / a bit over" (47% → "Low — a bit under 1 in 2").
+- **Our practice pick box:** lime-tinted box with a thin lime border all round (no side stripe).
+- **One explanation per page.** Intros open on your first visit to a page, then start folded; Hide / Show intro is remembered and wins. The Props first-time tip is the intro's last bullet. Results/Backtest no longer repeat the intro. The Our Picks intro no longer repeats the 🧠 "not proven" box.
+- **Props first.** Load demo / Paste data (was Paste JSON) are one quiet "Practice data" line.
+- **Solid bars.** Header, tab bar and slip dock are solid black: nothing shows through.
+- **Motion:** buttons, tabs and segments press to 97% in 160ms (strong ease-out); the word sheet slides up (360ms drawer curve) over a 200ms fade; the slip pill bumps once when a leg is added. Reduced motion: no movement; fades and colour changes stay.
+- **Small fixes:** "Understand the odds" is a section head now (smaller than the page title); Results shows the player on one line and the bet on the next; kickoff times move as one piece instead of breaking mid-date; the pick card's kickoff sits on its own line; "Blue % =" now reads "The % under each price =".
+
+---
+
 # DESIGN.md — v3 "Sharp Fintech Dark" (Nebula, 2026-11-27). Replaces the v2 black palette below where they differ.
 
 - Tokens (Nebula 2026-11-28 brand v1: FTS flask logo, lime #A3FF12, Barlow Condensed wordmark, Inter everywhere): --bg-canvas #0A0A0A · --bg-surface #161616 (cards) · --bg-elevated #1F1F1F · --border-subtle #373737 (thin 1px) · --border-strong #4A4A4A · --text-primary #F2F2F2 · --text-secondary #B8B8BE (muted) · --text-muted #8A8A8A · --accent-primary #A3FF12 neon lime (soft rgba(163,255,18,.10)) for: the active tab underline, the selected segment outline, primary buttons (black #0A0A0A text on lime, Inter 700), selected states, key calculator/odds results (break-even %), bullet markers (li::marker; inside light .learn boxes they use the box accent instead) · --focus-ring: 2px lime outline, offset 4px · --accent-link #D4D4D4 (links and vocab words, dotted underline, unchanged) · --status-win #10B981 emerald (a bluer green than the lime, 6.5:1+ on every surface) · --status-loss #F43F5E. Team badges unchanged. Flat: no gradients, no glow. Contrast: lime 13.2:1+ on surfaces, black on lime 15.9:1, muted 8.3:1+.

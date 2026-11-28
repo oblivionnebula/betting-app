@@ -169,13 +169,14 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     assert.equal((plainText.match(/Our practice pick/gi) || []).length, 1);
     assert.match(plainText, /Our practice pick: \S/i);
     assert.doesNotMatch(plainText, /Our pick\b/);
-    assert.match(await first.locator('.pick-matchup').innerText(), /· \w{3}, \w{3} \d{1,2} · \d{1,2}:\d{2} [AP]M P[SD]T/);
+    // Design pass 2026-11-28: the kickoff sits on its own line under the teams (no leading dot).
+    assert.match(await first.locator('.pick-matchup').innerText(), /\n\w{3}, \w{3} \d{1,2} · \d{1,2}:\d{2} [AP]M P[SD]T/);
     const gradeLine = first.locator(':scope > .pick-grade');
     assert.equal(await gradeLine.count(), 1);
     assert.match(await gradeLine.innerText(), /^Grade [BC] · model lean \d+\/100$/);
     assert.equal(await gradeLine.locator('.term[data-term="model-lean"]').count(), 1);
     // Two honest lines: the market's chance (band + "about X in Y") and "Edge: not proven yet" with glossary words.
-    assert.match(plainText, /Chance it hits: (High|Medium|Low) — about \d+ in \d+/);
+    assert.match(plainText, /Chance it hits: (High|Medium|Low) — (about|a bit under|a bit over) \d+ in \d+/);
     assert.doesNotMatch(plainText, /Our confidence/);
     assert.match(plainText, /Edge: not proven yet/);
     assert.equal((await first.locator('.pick-conf-note').innerText()).trim(), 'A likely winner can still be a bad price. Edge means our chance beats the price\'s break-even.');
