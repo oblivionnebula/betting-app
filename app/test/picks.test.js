@@ -69,6 +69,18 @@ test('plain-English pick, market view from the price, result from the final scor
   assert.equal(picks.testedText('total', []), '');
 });
 
+test('chanceOf: the pick side\'s no-vig chance from both prices on the game', () => {
+  const g = game('2026_12_DEN_PIT', '2026-11-27T20:00:00Z', L({}));
+  const be = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100));
+  const den = picks.chanceOf({ g, market: 'ml', slipMarket: 'moneyline', side: 'AWAY' });
+  assert.equal(den.approx, false);
+  assert.ok(Math.abs(den.p - be(-205) / (be(-205) + be(170))) < 1e-12);
+  assert.equal(picks.chanceOf({ g, market: 'total', slipMarket: 'total', side: 'UNDER' }).p, 0.5);
+  const oneSided = picks.chanceOf({ g: Object.assign({}, g, { homeML: null }), market: 'ml', slipMarket: 'moneyline', side: 'AWAY' });
+  assert.equal(oneSided.approx, true);
+  assert.equal(picks.chanceOf({ g: Object.assign({}, g, { awayML: null }), market: 'ml', slipMarket: 'moneyline', side: 'AWAY' }), null);
+});
+
 test('news: v2 fields cleaned, v2/v1 card choice, big first, filter by game teams', () => {
   const v2 = news.clean({ headline: 'Steelers start backup QB', who: ' Mason Rudolph ', what: ['Starter hurt his ankle.', '', 5, ' Backup starts. '], slip_impact: ['Steelers score less.'],
     importance: 'BIG', category: 'qb', teams: [{ code: 'PIT', effect: 'starts backup QB' }] }, 'a');
@@ -133,10 +145,15 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     // Simple view: plain pick, a confidence word and one reason. No grade, score or % until "Show me more".
     const plainText = await first.innerText();
     assert.match(plainText, /Our pick: \S/);
-    assert.match(plainText, /Our confidence: (Low|No pick)\b/);
-    assert.doesNotMatch(plainText, /Our confidence: (Medium|Very low)/);
-    assert.equal((await first.locator('.pick-conf-note').innerText()).trim(), 'Low until a model passes our tests.');
-    assert.doesNotMatch(plainText, /High|Grade|Evidence score|%|[−+]\d{3}/);
+    // Two honest lines: the market's chance (band + "about X in Y") and "Edge: not proven yet" with glossary words.
+    assert.match(plainText, /Chance it hits: (High|Medium|Low) — about \d+ in \d+/);
+    assert.doesNotMatch(plainText, /Our confidence/);
+    assert.match(plainText, /Edge: not proven yet/);
+    assert.equal((await first.locator('.pick-conf-note').innerText()).trim(), 'A likely winner can still be a bad price. Edge means our chance beats the price\'s break-even.');
+    assert.equal(await first.locator('.pick-edge .term[data-term="edge"]').count(), 1);
+    assert.equal(await first.locator('.pick-conf-note .term[data-term="break-even"]').count(), 1);
+    assert.doesNotMatch(plainText, /lock|bet this|guarantee/i);
+    assert.doesNotMatch(plainText, /Grade|Evidence score|%|[−+]\d{3}/);
     assert.equal(await first.locator('.pick-reason').count(), 1);
     assert.ok((await first.locator('.pick-reason').innerText()).split(/\s+/).length <= 12);
     await first.locator('.more-btn').click();
@@ -145,6 +162,7 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     assert.match(text, /Grade [BC] · Evidence score \d+\/100/);
     assert.doesNotMatch(await body.innerText(), /chance to win/i);
     assert.match(text, /The betting market gives this about \d+% \(from the [−+]\d+ price\)\./);
+    assert.match(text, /Chance it hits: \d+\.\d%, from the market's price with the sportsbook's cut taken out/);
     assert.match(text, /News for this game/);
 
     // News arrives: the first pick shows the v2 story in compact form; the ZZ story shows on no pick.

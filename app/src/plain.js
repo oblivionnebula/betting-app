@@ -29,10 +29,12 @@
   }
   function chanceOfOdds(o) { return odds.isValidAmericanOdds(o) ? chanceWord(odds.breakEven(o)) : ''; }
 
-  // MODEL_PROVEN (Nebula, 2026-11-28): while false, every graded pick reads "Low" (the game-line model
+  // MODEL_PROVEN (Nebula, 2026-11-28): while false, every pick shows "Edge: not proven yet" (the game-line model
   // lost its pre-registered backtest: 42.7%–47.7%). Flip to true ONLY when DECISIONS.md records a model
-  // passing a pre-registered test. Even then, never "High".
+  // passing a pre-registered test.
   var MODEL_PROVEN = false;
+  // Old single "Our confidence" word from the grade. No longer shown on cards (replaced by the two lines below);
+  // kept for backwards compatibility.
   var CONFIDENCE = { A: 'Medium', B: 'Medium', C: 'Low', D: 'Very low', F: 'Very low', PASS: 'No pick' };
   var CONFIDENCE_NOTE = 'Low until a model passes our tests.';
   // proven defaults to MODEL_PROVEN; the argument exists so tests can check both states.
@@ -40,6 +42,53 @@
     var word = CONFIDENCE[String(grade || '').toUpperCase()] || 'No pick';
     if (proven === undefined) proven = MODEL_PROVEN;
     return proven || word === 'No pick' ? word : 'Low';
+  }
+
+  // ---- Two honest lines on every pick (Nebula, 2026-11-28) ----
+  // Line 1 "Chance it hits": the market's own chance for this side with the sportsbook's cut removed (no-vig).
+  // Line 2 "Edge: not proven yet": a likely winner can still be a bad price.
+  // The market's chance for one side: both sides' implied % divided by their sum. With only this side's price,
+  // its implied % (cut still in) and approx: true. Null when this side has no valid price.
+  function noVigChance(o, other) {
+    if (!odds.isValidAmericanOdds(o)) return null;
+    var mine = odds.breakEven(o);
+    if (!odds.isValidAmericanOdds(other)) return { p: mine, approx: true };
+    return { p: mine / (mine + odds.breakEven(other)), approx: false };
+  }
+  // High ≥ 65%, Medium 50–65%, Low < 50% (Quant's calibration test, 2016–2025).
+  function chanceBand(p) {
+    if (typeof p !== 'number' || !isFinite(p)) return '';
+    return p >= 0.65 ? 'High' : p >= 0.50 ? 'Medium' : 'Low';
+  }
+  var FRACTIONS = [[1, 5], [1, 4], [1, 3], [2, 5], [1, 2], [3, 5], [2, 3], [3, 4], [4, 5], [9, 10]];
+  // Nearest simple fraction from the fixed list: 0.685 → "2 in 3".
+  function aboutFraction(p) {
+    if (typeof p !== 'number' || !isFinite(p)) return '';
+    var best = FRACTIONS[0];
+    FRACTIONS.forEach(function (f) { if (Math.abs(p - f[0] / f[1]) < Math.abs(p - best[0] / best[1])) best = f; });
+    return best[0] + ' in ' + best[1];
+  }
+  // "Chance it hits: High — about 2 in 3". '' with no price.
+  function chanceLine(c) {
+    if (!c) return '';
+    return 'Chance it hits: ' + chanceBand(c.p) + ' — about ' + aboutFraction(c.p);
+  }
+  // For "Show me more": the % and what was (and wasn't) tested. market: 'ml' | 'spread' | 'total' | 'prop'.
+  // Only moneylines were checked (2,750 test games, no-vig prices); a one-sided price isn't the number that was checked.
+  var COIN_FLIP_NOTE = 'Spreads, totals and props are close to a coin flip; not separately tested.';
+  function chanceDetail(c, market) {
+    if (!c) return '';
+    var pct = (c.p * 100).toFixed(1) + '%';
+    var t = c.approx
+      ? 'Chance it hits: about ' + pct + ' (from this side\'s price only, so the sportsbook\'s cut is still in it).'
+      : 'Chance it hits: ' + pct + ', from the market\'s price with the sportsbook\'s cut taken out' + (market === 'ml' ? ' (checked on 2,750 past games).' : '.');
+    return market === 'ml' ? t : t + ' ' + COIN_FLIP_NOTE;
+  }
+  // '' once a model passes (wording for a proven edge is a later decision for Nebula).
+  var EDGE_NOTE = 'A likely winner can still be a bad price. Edge means our chance beats the price\'s break-even.';
+  function edgeLine(proven) {
+    if (proven === undefined) proven = MODEL_PROVEN;
+    return proven ? '' : 'Edge: not proven yet';
   }
 
   // One plain question per prop. The line is rounded DOWN (42.5 → "more than 42"), which reads the same for a .5 line.
@@ -83,5 +132,7 @@
 
   return { money: money, winOn10: winOn10, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, confidenceWord: confidenceWord,
     MODEL_PROVEN: MODEL_PROVEN, CONFIDENCE_NOTE: CONFIDENCE_NOTE,
+    noVigChance: noVigChance, chanceBand: chanceBand, aboutFraction: aboutFraction, chanceLine: chanceLine, chanceDetail: chanceDetail,
+    COIN_FLIP_NOTE: COIN_FLIP_NOTE, EDGE_NOTE: EDGE_NOTE, edgeLine: edgeLine,
     propQuestion: propQuestion, spreadSide: spreadSide, winBy: winBy, shortText: shortText, badWeatherLine: badWeatherLine };
 });

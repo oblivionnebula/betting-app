@@ -56,6 +56,77 @@ test('confidenceWord: once proven, graded words return; still never "High"', () 
   ['A', 'B', 'C', 'D', 'F', 'PASS'].forEach((g) => [true, false].forEach((pr) => assert.doesNotMatch(P.confidenceWord(g, pr), /High/)));
 });
 
+test('noVigChance: both sides divided by their sum; −248/+205 → about 68.5%, High, "about 2 in 3"', () => {
+  const be = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100));
+  const expected = be(-248) / (be(-248) + be(205)); // 0.7126 / (0.7126 + 0.3279)
+  const c = P.noVigChance(-248, 205);
+  assert.equal(c.approx, false);
+  assert.ok(Math.abs(c.p - expected) < 1e-12);
+  assert.ok(Math.abs(c.p - 0.6849) < 0.0001, String(c.p));
+  assert.equal(P.chanceBand(c.p), 'High');
+  assert.equal(P.aboutFraction(c.p), '2 in 3');
+  assert.equal(P.chanceLine(c), 'Chance it hits: High — about 2 in 3');
+  // The other side adds up to 100% with it.
+  assert.ok(Math.abs(P.noVigChance(205, -248).p + c.p - 1) < 1e-12);
+  assert.equal(P.chanceLine(P.noVigChance(205, -248)), 'Chance it hits: Low — about 1 in 3');
+  // −110 / −110 → exactly 50%: Medium, "about 1 in 2".
+  assert.equal(P.chanceLine(P.noVigChance(-110, -110)), 'Chance it hits: Medium — about 1 in 2');
+  assert.equal(P.noVigChance(null, -110), null);
+  assert.equal(P.chanceLine(null), '');
+});
+
+test('noVigChance: one side only uses that side\'s implied % and says "about"', () => {
+  const c = P.noVigChance(-248, null);
+  assert.equal(c.approx, true);
+  assert.ok(Math.abs(c.p - 248 / 348) < 1e-12);
+  assert.equal(P.chanceLine(c), 'Chance it hits: High — about 3 in 4');
+  assert.match(P.chanceDetail(c, 'ml'), /^Chance it hits: about 71\.3% \(from this side's price only/);
+  assert.doesNotMatch(P.chanceDetail(c, 'ml'), /checked on/);
+});
+
+test('chanceBand edges: High ≥ 65%, Medium 50–65%, Low < 50%', () => {
+  assert.equal(P.chanceBand(0.65), 'High');
+  assert.equal(P.chanceBand(0.6499), 'Medium');
+  assert.equal(P.chanceBand(0.50), 'Medium');
+  assert.equal(P.chanceBand(0.4999), 'Low');
+  assert.equal(P.chanceBand(0.95), 'High');
+  assert.equal(P.chanceBand(0.05), 'Low');
+  assert.equal(P.chanceBand(NaN), '');
+});
+
+test('aboutFraction picks the nearest of the fixed list', () => {
+  [[0.05, '1 in 5'], [0.25, '1 in 4'], [0.33, '1 in 3'], [0.41, '2 in 5'], [0.52, '1 in 2'], [0.59, '3 in 5'], [0.67, '2 in 3'],
+    [0.74, '3 in 4'], [0.81, '4 in 5'], [0.88, '9 in 10'], [0.99, '9 in 10']].forEach(([p, f]) => assert.equal(P.aboutFraction(p), f, String(p)));
+});
+
+test('chanceDetail: moneylines say "checked on 2,750 past games"; spreads, totals and props never claim testing', () => {
+  const c = P.noVigChance(-248, 205);
+  assert.equal(P.chanceDetail(c, 'ml'), 'Chance it hits: 68.5%, from the market\'s price with the sportsbook\'s cut taken out (checked on 2,750 past games).');
+  ['spread', 'total', 'prop'].forEach((m) => {
+    const t = P.chanceDetail(P.noVigChance(-110, -110), m);
+    assert.doesNotMatch(t, /checked on|tested on/, m);
+    assert.match(t, /Spreads, totals and props are close to a coin flip; not separately tested\.$/, m);
+  });
+  assert.doesNotMatch(P.chanceDetail(P.noVigChance(-120, null), 'prop'), /checked on/);
+});
+
+test('edge line: "Edge: not proven yet" while MODEL_PROVEN is false; no lock/guarantee words', () => {
+  assert.equal(P.MODEL_PROVEN, false);
+  assert.equal(P.edgeLine(), 'Edge: not proven yet');
+  assert.equal(P.edgeLine(true), '');
+  assert.equal(P.EDGE_NOTE, 'A likely winner can still be a bad price. Edge means our chance beats the price\'s break-even.');
+  [P.EDGE_NOTE, P.COIN_FLIP_NOTE, P.chanceLine(P.noVigChance(-500, 400))].forEach((t) => assert.doesNotMatch(t, /lock|bet this|guarantee|sure thing/i));
+});
+
+test('glossary: Moneyline, Spread and Total point at the Games page; Edge has story, screen and rule', () => {
+  const G = require('../src/glossary.js').TERMS;
+  ['moneyline', 'spread', 'total'].forEach((k) => {
+    assert.doesNotMatch(G[k].screen, /Coming with/, k);
+    assert.match(G[k].screen, /Games page/, k);
+  });
+  ['story', 'screen', 'rule', 'short'].forEach((f) => assert.ok(G.edge[f], f));
+});
+
 test('prop question for each stat type, line rounded down', () => {
   assert.equal(P.propQuestion('player_reception_yds', 'Jaylen Waddle', 42.5), 'Will Jaylen Waddle catch for more than 42 yards?');
   assert.equal(P.propQuestion('player_anytime_td', 'DK Metcalf', null), 'Will DK Metcalf score a touchdown?');

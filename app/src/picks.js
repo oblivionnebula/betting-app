@@ -79,6 +79,12 @@
     return plain.shortText(t, REASON_WORDS);
   }
   function leg(p) { return slip.lineLeg(p.g, p.slipMarket, p.side); }
+  var OTHER = { HOME: 'AWAY', AWAY: 'HOME', OVER: 'UNDER', UNDER: 'OVER' };
+  // The market's chance for this pick's side, from both sides' prices (plain.noVigChance). Null with no price.
+  function chanceOf(p) {
+    var mine = leg(p), other = slip.lineLeg(p.g, p.slipMarket, OTHER[p.side]);
+    return mine ? plain.noVigChance(mine.odds, other ? other.odds : null) : null;
+  }
   // The market's view from the price: the implied % (= break-even %). Never called a chance to win.
   function marketText(o) {
     return 'The betting market gives this about ' + Math.round(odds.breakEven(o) * 100) + '% (from the ' + odds.formatOdds(o) + ' price).';
@@ -116,8 +122,12 @@
     var h = '<article class="card pick-card" data-pick-game="' + esc(g.id) + '">';
     h += '<p class="small pick-matchup">' + teams.badgeHtml(g.away) + esc(nickname(g.awayName)) + ' @ ' + teams.badgeHtml(g.home) + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') + '</p>';
     h += '<p class="pick-big">Our pick: <b>' + esc(plainPick(p)) + '</b></p>';
-    h += '<p class="pick-conf">Our confidence: <b>' + esc(plain.confidenceWord(p.grade)) + '</b></p>';
-    if (!plain.MODEL_PROVEN) h += '<p class="small muted pick-conf-note">' + esc(plain.CONFIDENCE_NOTE) + '</p>';
+    var c = chanceOf(p);
+    if (c) h += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
+    if (plain.edgeLine()) {
+      h += '<p class="pick-conf pick-edge">' + term('edge', 'Edge') + ': <b>not proven yet</b></p>';
+      h += '<p class="small muted pick-conf-note">A likely winner can still be a bad price. ' + term('edge', 'Edge') + ' means our chance beats the price\'s ' + term('break-even', 'break-even') + '.</p>';
+    }
     var why = pickReason(p);
     if (why) h += '<p class="pick-reason">' + esc(why) + '</p>';
     if (final) {
@@ -136,6 +146,7 @@
     d += '<p class="small pick-grade">' + term('evidence-score', 'Grade ' + p.grade + ' · Evidence score ' + p.score + '/100') + '</p>';
     if (!final && over) d += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
     else if (!final && l) d += render.learnBox('<p>' + esc(marketText(l.odds)) + '</p>', 'What the market thinks');
+    if (c) d += '<p class="small pick-chance-more">' + esc(plain.chanceDetail(c, p.market)) + '</p>';
     var tested = testedText(p.market, data.backtests);
     if (tested) d += '<p class="tested">' + esc(tested) + ' Not proven yet, so practice only.</p>';
     d += '<div class="pick-news"><p class="news-label">News for this game</p><div class="pick-news-list" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div></div>';
@@ -193,5 +204,5 @@
   }
 
   return { start: start, topPicks: topPicks, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, nickname: nickname,
-    marketText: marketText, plainPick: plainPick, pickReason: pickReason, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
+    marketText: marketText, plainPick: plainPick, chanceOf: chanceOf, pickReason: pickReason, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
 });

@@ -42,3 +42,6 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 - 7 hypotheses from the research review (research/model-research-2026-11-28.md) were pre-registered before running (branch research/models-2026-11-28). Test window 2016–2025, Bonferroni p < 0.007.
 - **None passed.** Wong teaser legs 76.4% vs 73.85% needed at −120 (p 0.10, one season = 46% of profit); home dogs 51.4%; division unders 50.9%; division road team 51.3%; wind ≥15 mph unders 54.7% on 193 bets (underpowered); bye fade 48.6%; moneylines are fairly priced (all buckets lose after vig).
 - `MODEL_PROVEN` stays false; every pick shows confidence "Low". Watch list: teasers (paper-track at real prices), wind as a game-card factor, props line movement (needs Nebula's OK for EndzoneAPI credits).
+
+## 2026-11-28 (Nebula live)
+- Confidence = two lines: 'Chance it hits' (market no-vig probability; High ≥65%, Medium 50–65%, Low <50%; moneylines calibrated on 2,750 test games 2016–25) + 'Edge: not proven yet' until a pre-registered model passes. Team-color badges instead of logos/photos (no logo license). Sportsbook notation shown under the plain '$10 wins' lines.
