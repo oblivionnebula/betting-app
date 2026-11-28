@@ -445,7 +445,7 @@ test('Design v3: 4 tabs with icons and labels; segments switch Games/Props and R
   assert.deepEqual(tabs.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress']);
   assert.ok(tabs.every((x) => x.svg && x.h >= 44));
   assert.ok(await page.locator('#screen-picks').isVisible(), 'opens on Learn > Our Picks when there are picks');
-  assert.deepEqual(await page.$$eval('.seg-row[aria-label="Learn"] .seg:not([hidden])', (els) => els.map((e) => e.textContent)).then((x) => x.slice(0, 3)), ['Our Picks', 'Games', 'Props']);
+  assert.deepEqual(await page.$$eval('.seg-row[aria-label="Learn"] .seg:not([hidden])', (els) => els.map((e) => e.textContent)).then((x) => x.slice(0, 4)), ['Start here', 'Our Picks', 'Games', 'Props']);
   const active = await page.$eval('.tab[aria-current="page"]', (e) => getComputedStyle(e).color);
   assert.equal(active, 'rgb(242, 242, 242)');
   await page.click('.seg[data-tab="props"]');

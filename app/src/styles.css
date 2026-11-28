@@ -583,3 +583,40 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .game-card { position: relative; overflow: hidden; }
 .team-edge { position: absolute; left: 0; right: 0; top: 0; height: 3px; display: flex; pointer-events: none; }
 .team-edge i { flex: 1; }
+
+/* Learn > Start here: Betting 101 list and lesson screen (E1). Black/off-black tokens; teaching text in .learn boxes. */
+.course-head { margin: 12px 0 4px; }
+.course-title { font-size: 18px; margin: 0 0 4px; }
+.lesson-list { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 8px; }
+.lesson-row { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; padding: 12px 14px; text-align: left;
+  background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-primary); font: inherit; }
+button.lesson-row { cursor: pointer; }
+button.lesson-row:hover { border-color: var(--border-strong); }
+.lesson-row.is-soon { color: var(--text-secondary); }
+.lesson-row.is-soon b { font-weight: 500; }
+.lesson-n { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--bg-elevated); display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.lesson-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.lesson-status { flex-shrink: 0; }
+.lesson-back { padding-left: 0; margin-top: 8px; }
+.lesson-progress { margin: 4px 0 12px; }
+.lesson-progress .small { margin-bottom: 6px; }
+.lesson-title { font-size: 22px; margin: 4px 0 4px; }
+.lesson-title:focus { outline: none; }
+.lesson-title, .quiz-q, .quiz-score { scroll-margin-top: 72px; }
+.lesson-example .eyebrow, .lesson-try .eyebrow, .lesson-quiz .eyebrow { margin-top: 0; }
+.lesson-lines { margin: 0; padding-left: 18px; display: grid; gap: 6px; }
+.ex-form { margin: 0 0 14px; }
+.ex-form:last-child { margin-bottom: 0; }
+.ex-form label { display: block; margin-bottom: 6px; }
+.ex-form input { max-width: 140px; }
+.quiz-q { font-weight: 600; font-size: 17px; margin: 4px 0 10px; }
+.quiz-q:focus, .quiz-score:focus { outline: none; }
+.quiz-choices { display: grid; gap: 8px; }
+.quiz-choice { min-height: 48px; padding: 10px 14px; text-align: left; background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); color: var(--text-primary); font: 500 16px var(--font-body); cursor: pointer; }
+.quiz-choice:hover:not([disabled]) { border-color: var(--border-strong); }
+.quiz-choice[disabled] { cursor: default; color: var(--text-secondary); }
+.quiz-choice.is-right { border-color: var(--status-win); background: var(--status-win-soft); color: var(--text-primary); }
+.quiz-choice.is-wrong { border-color: var(--status-loss); background: var(--status-loss-soft); color: var(--text-primary); }
+.quiz-score { font-size: 18px; margin: 4px 0 6px; }
+.lesson-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }

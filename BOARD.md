@@ -14,7 +14,7 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 
 ## Ready
 **Education roadmap (blueprint "12 Improvements", 2026-11-28).** Spec: `docs/specs/improvements-12.md` — read its "Ground rules" and "Shared lesson framework" first. Practice/education only, made-up example prices, progress in `localStorage` key `bl.learn.v1` inside try/catch, no accounts.
-E1. [ ] **Betting 101 framework + lesson 1** — Learn gets a "Start here" segment (first) listing Betting 101; reusable lesson screen (explanation, example, exercise, 3–5 question quiz, progress bar, Done/best score saved per device); lesson 1 "Reading American odds" with $100 examples (−110, +120, −200, +250). Acceptance checks 1–2.
+E1. [x] **Betting 101 framework + lesson 1** — **In review (night/2026-11-28b).** Built: `app/src/lessons.js` (data), `app/src/lesson-view.js` (framework), tests `app/test/lessons.test.js`. Opening default unchanged (Q1 open); lesson 10 not listed (Q2). Original task: Learn gets a "Start here" segment (first) listing Betting 101; reusable lesson screen (explanation, example, exercise, 3–5 question quiz, progress bar, Done/best score saved per device); lesson 1 "Reading American odds" with $100 examples (−110, +120, −200, +250). Acceptance checks 1–2.
 E2. [ ] **Betting 101 lessons 2–3** — moneyline/favorites/underdogs; spreads & totals (incl. push on whole numbers), using the E1 framework.
 E3. [ ] **EV Classroom** — "Expected value" lesson + EV calculator (odds, stake, your win %; EV per bet and per 100; ±3-point uncertainty) with seeded 100/500/1,000-bet simulation. Acceptance check 3.
 E4. [ ] **Mythbusters** — 7 true/false cards with explanations, answers remembered per device. Acceptance check 4.
