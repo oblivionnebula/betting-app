@@ -235,7 +235,7 @@
   function whenText(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short' }); // Pacific, like every time in the app
   }
   function typeText(t) {
     return t.type === 'parlay' ? 'Parlay · ' + t.legs.length + ' legs' : 'Single bets · ' + t.legs.length + (t.legs.length === 1 ? ' bet' : ' bets');

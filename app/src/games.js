@@ -57,7 +57,7 @@
   function pct1(x) { return (x * 100).toFixed(0) + '%'; }
   function pts(x) { return Math.abs(Math.round(x * 10) / 10); }
   function nameOf(g, side) { return side === 'HOME' ? g.homeName : g.awayName; }
-  function badge() { return '<span class="pick-badge">Our pick</span>'; }
+  function badge() { return '<span class="pick-badge">Our practice pick</span>'; }
   function row(isPick, left, right) {
     return '<div class="bet-row' + (isPick ? ' pick' : '') + '"><span class="bet-team">' + (isPick ? badge() : '') + left + '</span><span>' + right + '</span></div>';
   }
@@ -130,20 +130,9 @@
       pill('Moneyline', m, m ? esc(m.side === 'HOME' ? g.home : g.away) + ' <span class="num">' + odds.formatOdds(m.side === 'HOME' ? g.homeML : g.awayML) + '</span>' : '') + '</div>';
   }
 
-  function whenText(iso) {
-    var d = new Date(iso);
-    return d.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-  }
   function isIndoors(g) { return g.roof === 'dome' || g.roof === 'closed'; }
 
   function nick(name) { var w = String(name || '').trim().split(/\s+/); return w[w.length - 1] || ''; }
-  // "Sun 1:00pm" in this device's time zone.
-  function shortWhen(iso) {
-    var d = new Date(iso);
-    if (isNaN(d)) return '';
-    var day = d.toLocaleDateString('en-US', { weekday: 'short' });
-    return day + ' ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\s?([AP])M$/i, function (m, x) { return x.toLowerCase() + 'm'; });
-  }
   function isPickSide(g, market, side) { var l = lean(g, market); return !!(l && l.side === side); }
   // The three plain questions. Odds, %, grades and the why live in Show me more.
   function plainRows(g) {
@@ -164,7 +153,7 @@
 
   function gameCard(g) {
     var h = '<article class="card game-card" data-game="' + esc(g.id) + '">' + teams.edgeHtml(g.away, g.home);
-    h += '<h2 class="game-title">' + teams.badgeHtml(g.away) + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(shortWhen(g.kickoff)) + '</span></h2>';
+    h += '<h2 class="game-title">' + teams.badgeHtml(g.away) + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></h2>';
     if (g.final) {
       h += '<p class="final num">Final: ' + teams.badgeHtml(g.away) + esc(g.awayName) + ' ' + g.final.away + ', ' + teams.badgeHtml(g.home) + esc(g.homeName) + ' ' + g.final.home + '</p>';
     }
@@ -173,7 +162,7 @@
     // Everything the card showed before, unchanged, behind "Show me more".
     var d = render.learnBox('<p class="book-legend">' + term('minus-odds', '−', 'num') + ' means favorite: risk more to win $100. ' +
       term('plus-odds', '+', 'num') + ' means underdog: $100 wins this much.</p>' + tenLine(g), 'What this means', 'learn-line');
-    d += '<div class="card-top"><span class="small">' + esc(whenText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
+    d += '<div class="card-top"><span class="small">' + esc(render.kickoffText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
     d += '<p class="small">' + teams.badgeHtml(g.away) + esc(g.awayName) + ' @ ' + teams.badgeHtml(g.home) + esc(g.homeName) + '</p>';
     if (g.awayQB || g.homeQB) d += '<p class="small">Starting ' + term('qb', 'QBs') + ': ' + esc(g.awayQB || '?') + ' · ' + esc(g.homeQB || '?') + '</p>';
     d += picksStrip(g);
@@ -193,7 +182,7 @@
       render.learnBox('<p>' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. Blue % = how often that side must win to ' + term('break-even', 'break even') + '.</p>', 'What this means'));
     var day = '';
     data.upcoming.forEach(function (g) {
-      var d = new Date(g.kickoff).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+      var d = render.kickoffDay(g.kickoff);
       if (d !== day) { day = d; h += '<h2 class="day-head">' + esc(d) + '</h2>'; }
       h += gameCard(g);
     });
@@ -269,5 +258,5 @@
   }
 
   // lean/grade/TESTED are shared with Our Picks (picks.js) so both screens mark the same picks the same way.
-  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, shortWhen: shortWhen, plainRows: plainRows, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
+  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, plainRows: plainRows, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });

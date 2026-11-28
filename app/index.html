@@ -423,10 +423,9 @@ body.sheet-open .fabs { visibility: hidden; }
 .news-tchip .small { color: var(--text-secondary); }
 
 /* Learn > Our Picks (picks.js) */
-.pick-when { margin: 0; }
-.pick-game { font: 700 17px/1.3 var(--font-heading); margin: 4px 0 8px; }
+.pick-when { color: var(--text-secondary); white-space: nowrap; }
 .pick-line { font-size: 17px; margin: 0 0 4px; }
-.pick-grade { margin: 0 0 4px; }
+.pick-grade { margin: -2px 0 6px; }
 .pick-result { margin: 8px 0; }
 .slip-add.pick-add { width: auto; height: auto; min-height: 44px; flex: none; border-radius: 999px; padding: 0 18px; margin: 10px 0 4px; font: 600 15px var(--font-body); }
 .pick-news { border-top: 1px solid var(--border-subtle); margin-top: 12px; padding-top: 4px; }
@@ -661,7 +660,7 @@ body.sheet-open .slip-dock { visibility: hidden; }
   <section class="screen" id="screen-picks" data-group="learn" aria-labelledby="picks-title" hidden><h2 class="screen-title" id="picks-title">Our Picks</h2>
     <aside class="page-intro" data-intro="picks" aria-labelledby="intro-picks-t">
       <div class="page-intro-head"><p class="page-intro-title" id="intro-picks-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-picks-list">Hide</button></div>
-      <ul class="page-intro-list" id="intro-picks-list"><li>Our top practice picks for this week's games, best first.</li><li>Each shows a <button type="button" class="term" data-term="evidence-score">grade</button> and the news about that game.</li><li>For learning only. Our rules aren't proven yet, so no real money.</li></ul>
+      <ul class="page-intro-list" id="intro-picks-list"><li>Practice picks from our test model, strongest lean first.</li><li>Each shows a <button type="button" class="term" data-term="evidence-score">grade</button> and the news about that game.</li><li>For learning only. Our rules aren't proven yet, so no real money.</li></ul>
     </aside><div id="picks-body"></div></section>
   <section class="screen" id="screen-games" data-group="learn" aria-labelledby="games-title"><h2 class="screen-title" id="games-title">Games</h2>
     <aside class="page-intro" data-intro="games" aria-labelledby="intro-games-t">
@@ -1688,10 +1687,10 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       story: 'Like checking if it will rain before a picnic, except the app does it for you.',
       screen: 'Updates every 30 minutes. Wind 15+ mph, heavy rain or freezing temps get flagged, because they usually mean fewer points and fewer passing yards.',
       rule: 'Big wind, small totals.' },
-    'evidence-score': { term: 'Grade / evidence score', aliases: ['grade', 'score', 'evidence'],
-      short: 'How much evidence points the same way, from 0 to 100, shown as a letter grade.',
+    'evidence-score': { term: 'Grade / evidence score', aliases: ['grade', 'score', 'evidence', 'model lean', 'lean'],
+      short: 'How strongly our test model disagrees with the betting line, from 0 to 100, shown as a letter grade.',
       story: 'Like a report card: one good quiz isn\'t an A, you need lots of signs pointing the same way.',
-      screen: 'We add points for recent form, role, game situation, weather and price. Capped at B until a rule is proven in testing.',
+      screen: 'Our pick cards show it as "model lean". The model hasn\'t passed its tests yet, so a high score is not a reason to bet. Capped at B until a rule is proven.',
       rule: 'A grade is evidence, not a guarantee.' },
     roi: { term: 'ROI (return on investment)', aliases: ['return on investment', 'roi', 'yield'],
       short: 'Profit or loss for every $100 you bet, as a percent.',
@@ -1868,6 +1867,28 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     try { return new Intl.DateTimeFormat('en-US', opts).format(new Date(iso)); } catch (e) { return iso; }
   }
 
+  // Every game time in the app, in Pacific time with the zone (Nebula is in Las Vegas): "Sun, Nov 29 · 1:25 PM PST".
+  // The zone comes from Intl, so summer dates say PDT.
+  var PACIFIC = 'America/Los_Angeles';
+  function ptParts(iso, opts) {
+    var d = new Date(iso), out = {};
+    if (isNaN(d.getTime())) return null;
+    try {
+      new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: PACIFIC }, opts)).formatToParts(d).forEach(function (x) { out[x.type] = x.value; });
+    } catch (e) { return null; }
+    return out;
+  }
+  function kickoffText(iso) {
+    var p = ptParts(iso, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    if (!p) return '';
+    return p.weekday + ', ' + p.month + ' ' + p.day + ' · ' + p.hour + ':' + p.minute + ' ' + p.dayPeriod + ' ' + p.timeZoneName;
+  }
+  // The day a game is played, in Pacific time: "Sunday, November 29" (Games day headings).
+  function kickoffDay(iso) {
+    var p = ptParts(iso, { weekday: 'long', month: 'long', day: 'numeric' });
+    return p ? p.weekday + ', ' + p.month + ' ' + p.day : '';
+  }
+
   function formatDay(dateOnly) {
     return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(dateOnly + 'T12:00:00Z'));
   }
@@ -1944,7 +1965,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     h += '<div class="card-top"><div class="chip-row">' + chip + '</div>' + (isDemo ? '<span class="tag-demo">DEMO</span>' : '') + '</div>';
     if (c.verdict === 'pass') h += '<p class="pass-reason">' + esc(c.passReason) + '</p>';
     h += '<h2 class="player" id="name-' + id + '">' + esc(mk.player_name) + '</h2>';
-    h += '<p class="meta">' + esc(g.away) + ' @ ' + esc(g.home) + ' · Kickoff <span class="num">' + esc(formatWhen(g.kickoff, tz)) + '</span></p>';
+    h += '<p class="meta">' + esc(g.away) + ' @ ' + esc(g.home) + ' · Kickoff <span class="num">' + esc(kickoffText(g.kickoff)) + '</span></p>';
     h += '<p class="market">' + term(c.prop.term, c.prop.label) + ' · ' + term('over-under', sideWord(mk.side)) + ' ' +
       term('line', String(mk.line), 'num big') + '</p>';
     h += '<div class="price">' + priceHtml(mk.american_odds, c.breakEven) + ' <span class="book">' + term('sportsbook', c.bookLabel) + '</span></div>';
@@ -2087,7 +2108,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   }
 
   return {
-    esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen, learnBox: learnBox, priceHtml: priceHtml,
+    esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen, kickoffText: kickoffText, kickoffDay: kickoffDay, PACIFIC: PACIFIC, learnBox: learnBox, priceHtml: priceHtml,
     moreId: moreId, moreHtml: moreHtml, moreNodes: moreNodes, toggleMore: toggleMore, isOpen: isOpen, setOpen: setOpen, MORE: MORE, LESS: LESS,
     renderStatus: renderStatus, renderCard: renderCard, renderCards: renderCards, renderDetail: renderDetail,
     renderHelpEntry: renderHelpEntry, renderWordsList: renderWordsList
@@ -2674,7 +2695,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function whenText(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short' }); // Pacific, like every time in the app
   }
   function typeText(t) {
     return t.type === 'parlay' ? 'Parlay · ' + t.legs.length + ' legs' : 'Single bets · ' + t.legs.length + (t.legs.length === 1 ? ' bet' : ' bets');
@@ -3301,7 +3322,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function pct1(x) { return (x * 100).toFixed(0) + '%'; }
   function pts(x) { return Math.abs(Math.round(x * 10) / 10); }
   function nameOf(g, side) { return side === 'HOME' ? g.homeName : g.awayName; }
-  function badge() { return '<span class="pick-badge">Our pick</span>'; }
+  function badge() { return '<span class="pick-badge">Our practice pick</span>'; }
   function row(isPick, left, right) {
     return '<div class="bet-row' + (isPick ? ' pick' : '') + '"><span class="bet-team">' + (isPick ? badge() : '') + left + '</span><span>' + right + '</span></div>';
   }
@@ -3374,20 +3395,9 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       pill('Moneyline', m, m ? esc(m.side === 'HOME' ? g.home : g.away) + ' <span class="num">' + odds.formatOdds(m.side === 'HOME' ? g.homeML : g.awayML) + '</span>' : '') + '</div>';
   }
 
-  function whenText(iso) {
-    var d = new Date(iso);
-    return d.toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-  }
   function isIndoors(g) { return g.roof === 'dome' || g.roof === 'closed'; }
 
   function nick(name) { var w = String(name || '').trim().split(/\s+/); return w[w.length - 1] || ''; }
-  // "Sun 1:00pm" in this device's time zone.
-  function shortWhen(iso) {
-    var d = new Date(iso);
-    if (isNaN(d)) return '';
-    var day = d.toLocaleDateString('en-US', { weekday: 'short' });
-    return day + ' ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }).replace(/\s?([AP])M$/i, function (m, x) { return x.toLowerCase() + 'm'; });
-  }
   function isPickSide(g, market, side) { var l = lean(g, market); return !!(l && l.side === side); }
   // The three plain questions. Odds, %, grades and the why live in Show me more.
   function plainRows(g) {
@@ -3408,7 +3418,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 
   function gameCard(g) {
     var h = '<article class="card game-card" data-game="' + esc(g.id) + '">' + teams.edgeHtml(g.away, g.home);
-    h += '<h2 class="game-title">' + teams.badgeHtml(g.away) + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(shortWhen(g.kickoff)) + '</span></h2>';
+    h += '<h2 class="game-title">' + teams.badgeHtml(g.away) + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></h2>';
     if (g.final) {
       h += '<p class="final num">Final: ' + teams.badgeHtml(g.away) + esc(g.awayName) + ' ' + g.final.away + ', ' + teams.badgeHtml(g.home) + esc(g.homeName) + ' ' + g.final.home + '</p>';
     }
@@ -3417,7 +3427,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     // Everything the card showed before, unchanged, behind "Show me more".
     var d = render.learnBox('<p class="book-legend">' + term('minus-odds', '−', 'num') + ' means favorite: risk more to win $100. ' +
       term('plus-odds', '+', 'num') + ' means underdog: $100 wins this much.</p>' + tenLine(g), 'What this means', 'learn-line');
-    d += '<div class="card-top"><span class="small">' + esc(whenText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
+    d += '<div class="card-top"><span class="small">' + esc(render.kickoffText(g.kickoff)) + (g.divisional ? ' · <span class="chip chip-look">Rivals</span>' : '') + '</span></div>';
     d += '<p class="small">' + teams.badgeHtml(g.away) + esc(g.awayName) + ' @ ' + teams.badgeHtml(g.home) + esc(g.homeName) + '</p>';
     if (g.awayQB || g.homeQB) d += '<p class="small">Starting ' + term('qb', 'QBs') + ': ' + esc(g.awayQB || '?') + ' · ' + esc(g.homeQB || '?') + '</p>';
     d += picksStrip(g);
@@ -3437,7 +3447,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       render.learnBox('<p>' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. Blue % = how often that side must win to ' + term('break-even', 'break even') + '.</p>', 'What this means'));
     var day = '';
     data.upcoming.forEach(function (g) {
-      var d = new Date(g.kickoff).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+      var d = render.kickoffDay(g.kickoff);
       if (d !== day) { day = d; h += '<h2 class="day-head">' + esc(d) + '</h2>'; }
       h += gameCard(g);
     });
@@ -3513,7 +3523,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   }
 
   // lean/grade/TESTED are shared with Our Picks (picks.js) so both screens mark the same picks the same way.
-  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, shortWhen: shortWhen, plainRows: plainRows, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
+  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, plainRows: plainRows, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });
 
 // ---- live.js ----
@@ -4187,7 +4197,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 });
 
 // ---- picks.js ----
-// Learn > Our Picks: this week's top practice picks, best Evidence score first, each with only the news for that game.
+// Learn > Our Picks: this week's top practice picks, strongest model lean (score) first, each with only the news for that game.
 // The picks are exactly the ones outlined on the Games cards (games.js lean/grade, game-line model v1). Nothing new is modeled here.
 // Practice only: "+ Add to slip" uses the same practice slip as the Games cards (slip-ui.js). News text goes on screen with textContent only (news.js).
 (function (root, factory) {
@@ -4231,7 +4241,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     });
     return out;
   }
-  // This week's picks, highest Evidence score first (ties: earlier kickoff, then spread, total, moneyline). Top n (default 5).
+  // This week's picks, highest model lean score first (ties: earlier kickoff, then spread, total, moneyline). Top n (default 5).
   function topPicks(list, now, finalFor, n) {
     list = list || [];
     var wk = currentWeek(list, now, finalFor);
@@ -4250,6 +4260,15 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (p.market === 'spread') return name + ' ' + games.signed(p.side === 'HOME' ? -g.spread : g.spread);
     return (p.side === 'OVER' ? 'Over ' : 'Under ') + g.total + ' total points';
   }
+  // The way a sportsbook writes it: "Over 35.5", "PIT −4.5", "PIT moneyline −150".
+  function bookText(p) {
+    var g = p.g, code = p.side === 'HOME' ? g.home : g.away;
+    if (p.market === 'ml') { var o = p.side === 'HOME' ? g.homeML : g.awayML; return code + ' moneyline' + (typeof o === 'number' ? ' ' + odds.formatOdds(o) : ''); }
+    if (p.market === 'spread') return code + ' ' + games.signed(lineOf(p));
+    return (p.side === 'OVER' ? 'Over ' : 'Under ') + g.total;
+  }
+  // The visible grade line: "Grade B · model lean 85/100".
+  function gradeText(p) { return 'Grade ' + p.grade + ' · model lean ' + p.score + '/100'; }
   function lineOf(p) { var g = p.g; return p.side === 'HOME' ? -g.spread : g.spread; }
   // Plain words for the big line: "Steelers win", "Broncos win by 5+", "More than 37.5 total points".
   function plainPick(p) {
@@ -4292,9 +4311,6 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   }
 
   // ---- DOM ----
-  function whenText(iso) {
-    return new Date(iso).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-  }
   function finalFor(data) {
     var byId = {};
     (data.upcoming || []).forEach(function (g) { byId[g.id] = g; });
@@ -4309,8 +4325,10 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
   function cardHtml(p, data, now, ff) {
     var g = p.g, final = ff(g.id), over = isOver(g, now, ff), l = leg(p), store = typeof window !== 'undefined' && window.BL ? window.BL.slipStore : null;
     var h = '<article class="card pick-card" data-pick-game="' + esc(g.id) + '">';
-    h += '<p class="small pick-matchup">' + teams.badgeHtml(g.away) + esc(nickname(g.awayName)) + ' @ ' + teams.badgeHtml(g.home) + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') + '</p>';
-    h += '<p class="pick-big">Our pick: <b>' + esc(plainPick(p)) + '</b></p>';
+    h += '<p class="small pick-matchup">' + teams.badgeHtml(g.away) + esc(nickname(g.awayName)) + ' @ ' + teams.badgeHtml(g.home) + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') +
+      ' <span class="pick-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></p>';
+    h += '<p class="pick-big">Our practice pick: <b>' + esc(plainPick(p)) + '</b></p>';
+    h += '<p class="small pick-grade">' + term('evidence-score', gradeText(p)) + '</p>';
     var c = chanceOf(p);
     if (c) h += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
     if (plain.edgeLine()) {
@@ -4328,11 +4346,8 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         '" data-slip-side="' + p.side + '" aria-label="Add to slip: ' + esc(l.label) + '">+ Add to slip</button>';
     }
     h += '<div class="pick-news-lines" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div>';
-    // Everything the card showed before, behind "Show me more".
-    var d = '<p class="small pick-when">' + esc(whenText(g.kickoff)) + '</p>';
-    d += '<h3 class="pick-game">' + teams.badgeHtml(g.away) + esc(g.awayName) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(g.homeName) + '</h3>';
-    d += '<p class="pick-line"><span class="pick-badge">Our pick</span><b>' + esc(pickText(p)) + '</b></p>';
-    d += '<p class="small pick-grade">' + term('evidence-score', 'Grade ' + p.grade + ' · Evidence score ' + p.score + '/100') + '</p>';
+        // Details only: the date, game, pick and grade are already on the card above (one pick per card).
+    var d = '<p class="pick-line">Sportsbook way: <b class="num">' + esc(bookText(p)) + '</b></p>';
     if (!final && over) d += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
     else if (!final && l) d += render.learnBox('<p>' + esc(marketText(l.odds)) + '</p>', 'What the market thinks');
     if (c) d += '<p class="small pick-chance-more">' + esc(plain.chanceDetail(c, p.market)) + '</p>';
@@ -4370,7 +4385,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     if (!body) return [];
     var ff = finalFor(data), picks = topPicks(data.upcoming || [], now, ff);
     var h = '<p class="learn learn-line picks-honest" role="note">\uD83E\uDDE0 ' + esc(HONEST) + '</p>';
-    h += render.moreHtml(render.moreId('picks-head'), '<p class="small">Best ' + term('evidence-score', 'Evidence score') + ' first. Each pick shows how that kind of pick did in testing.</p>');
+    h += render.moreHtml(render.moreId('picks-head'), '<p class="small">Strongest ' + term('evidence-score', 'model lean') + ' first. Each pick shows how that kind of pick did in testing.</p>');
     if (!picks.length) h += '<p class="muted">No picks this week yet.</p>';
     picks.forEach(function (p) { h += cardHtml(p, data, now, ff); });
     body.innerHTML = h; // our own data, escaped; news goes in below with textContent only
@@ -4392,7 +4407,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     doc.addEventListener('bl-finals', function () { try { render_(doc, data, Date.now()); } catch (e) { /* never break the app */ } });
   }
 
-  return { start: start, topPicks: topPicks, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, nickname: nickname,
+  return { start: start, topPicks: topPicks, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, bookText: bookText, gradeText: gradeText, nickname: nickname,
     marketText: marketText, plainPick: plainPick, chanceOf: chanceOf, pickReason: pickReason, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
 });
 

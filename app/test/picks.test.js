@@ -69,6 +69,26 @@ test('plain-English pick, market view from the price, result from the final scor
   assert.equal(picks.testedText('total', []), '');
 });
 
+test('kickoff times: Pacific time with date and zone (PST in winter, PDT in summer)', () => {
+  const render = require('../src/render.js');
+  assert.equal(render.kickoffText('2026-11-29T21:25:00Z'), 'Sun, Nov 29 · 1:25 PM PST');
+  assert.equal(render.kickoffText('2026-11-27T20:00:00Z'), 'Fri, Nov 27 · 12:00 PM PST');
+  assert.equal(render.kickoffText('2026-07-04T20:00:00Z'), 'Sat, Jul 4 · 1:00 PM PDT');
+  assert.equal(render.kickoffText('2026-12-04T01:15:00Z'), 'Thu, Dec 3 · 5:15 PM PST', 'Pacific date, not UTC date');
+  assert.equal(render.kickoffText('not a date'), '');
+  assert.equal(render.kickoffDay('2026-12-04T01:15:00Z'), 'Thursday, December 3');
+});
+
+test('one pick per card: sportsbook way and grade line', () => {
+  const g = game('2026_12_DEN_PIT', '2026-11-27T20:00:00Z', L({}));
+  assert.equal(picks.bookText({ g, market: 'total', side: 'OVER' }), 'Over 37.5');
+  assert.equal(picks.bookText({ g, market: 'total', side: 'UNDER' }), 'Under 37.5');
+  assert.equal(picks.bookText({ g, market: 'spread', side: 'HOME' }), 'PIT +4.5');
+  assert.equal(picks.bookText({ g, market: 'spread', side: 'AWAY' }), 'DEN −4.5');
+  assert.equal(picks.bookText({ g, market: 'ml', side: 'HOME' }), 'PIT moneyline +170');
+  assert.equal(picks.gradeText({ grade: 'B', score: 85 }), 'Grade B · model lean 85/100');
+});
+
 test('chanceOf: the pick side\'s no-vig chance from both prices on the game', () => {
   const g = game('2026_12_DEN_PIT', '2026-11-27T20:00:00Z', L({}));
   const be = (o) => (o < 0 ? -o / (-o + 100) : 100 / (o + 100));
@@ -144,7 +164,15 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     const first = page.locator('.pick-card').first();
     // Simple view: plain pick, a confidence word and one reason. No grade, score or % until "Show me more".
     const plainText = await first.innerText();
-    assert.match(plainText, /Our pick: \S/);
+    // One pick per card: the pick and its grade line are on the card, once, outside Show me more.
+    assert.equal((plainText.match(/Our practice pick/g) || []).length, 1);
+    assert.match(plainText, /Our practice pick: \S/);
+    assert.doesNotMatch(plainText, /Our pick\b/);
+    assert.match(await first.locator('.pick-matchup').innerText(), /· \w{3}, \w{3} \d{1,2} · \d{1,2}:\d{2} [AP]M P[SD]T/);
+    const gradeLine = first.locator(':scope > .pick-grade');
+    assert.equal(await gradeLine.count(), 1);
+    assert.match(await gradeLine.innerText(), /^Grade [BC] · model lean \d+\/100$/);
+    assert.equal(await gradeLine.locator('.term[data-term="evidence-score"]').count(), 1);
     // Two honest lines: the market's chance (band + "about X in Y") and "Edge: not proven yet" with glossary words.
     assert.match(plainText, /Chance it hits: (High|Medium|Low) — about \d+ in \d+/);
     assert.doesNotMatch(plainText, /Our confidence/);
@@ -153,13 +181,18 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     assert.equal(await first.locator('.pick-edge .term[data-term="edge"]').count(), 1);
     assert.equal(await first.locator('.pick-conf-note .term[data-term="break-even"]').count(), 1);
     assert.doesNotMatch(plainText, /lock|bet this|guarantee/i);
-    assert.doesNotMatch(plainText, /Grade|Evidence score|%|[−+]\d{3}/);
+    assert.doesNotMatch(plainText, /Evidence score|%|[−+]\d{3}/);
     assert.equal(await first.locator('.pick-reason').count(), 1);
     assert.ok((await first.locator('.pick-reason').innerText()).split(/\s+/).length <= 12);
     await first.locator('.more-btn').click();
     const text = await first.innerText();
-    assert.match(text, /OUR PICK/i);
-    assert.match(text, /Grade [BC] · Evidence score \d+\/100/);
+    // Show me more has details only: no second date, game title, pick line or grade line.
+    const more = first.locator('.more');
+    const moreText = await more.innerText();
+    assert.match(moreText, /^Sportsbook way: (Over|Under) \d|^Sportsbook way: [A-Z]{2,3} /);
+    assert.doesNotMatch(moreText, /Our (practice )?pick|Grade [A-F]|model lean|Evidence score|P[SD]T/);
+    assert.equal(await more.locator('.pick-when, .pick-game, .pick-grade, .pick-badge').count(), 0);
+    assert.equal((text.match(/Grade [BC] ·/g) || []).length, 1);
     assert.doesNotMatch(await body.innerText(), /chance to win/i);
     assert.match(text, /The betting market gives this about \d+% \(from the [−+]\d+ price\)\./);
     assert.match(text, /Chance it hits: \d+\.\d%, from the market's price with the sportsbook's cut taken out/);

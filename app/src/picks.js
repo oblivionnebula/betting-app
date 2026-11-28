@@ -1,4 +1,4 @@
-// Learn > Our Picks: this week's top practice picks, best Evidence score first, each with only the news for that game.
+// Learn > Our Picks: this week's top practice picks, strongest model lean (score) first, each with only the news for that game.
 // The picks are exactly the ones outlined on the Games cards (games.js lean/grade, game-line model v1). Nothing new is modeled here.
 // Practice only: "+ Add to slip" uses the same practice slip as the Games cards (slip-ui.js). News text goes on screen with textContent only (news.js).
 (function (root, factory) {
@@ -42,7 +42,7 @@
     });
     return out;
   }
-  // This week's picks, highest Evidence score first (ties: earlier kickoff, then spread, total, moneyline). Top n (default 5).
+  // This week's picks, highest model lean score first (ties: earlier kickoff, then spread, total, moneyline). Top n (default 5).
   function topPicks(list, now, finalFor, n) {
     list = list || [];
     var wk = currentWeek(list, now, finalFor);
@@ -61,6 +61,15 @@
     if (p.market === 'spread') return name + ' ' + games.signed(p.side === 'HOME' ? -g.spread : g.spread);
     return (p.side === 'OVER' ? 'Over ' : 'Under ') + g.total + ' total points';
   }
+  // The way a sportsbook writes it: "Over 35.5", "PIT −4.5", "PIT moneyline −150".
+  function bookText(p) {
+    var g = p.g, code = p.side === 'HOME' ? g.home : g.away;
+    if (p.market === 'ml') { var o = p.side === 'HOME' ? g.homeML : g.awayML; return code + ' moneyline' + (typeof o === 'number' ? ' ' + odds.formatOdds(o) : ''); }
+    if (p.market === 'spread') return code + ' ' + games.signed(lineOf(p));
+    return (p.side === 'OVER' ? 'Over ' : 'Under ') + g.total;
+  }
+  // The visible grade line: "Grade B · model lean 85/100".
+  function gradeText(p) { return 'Grade ' + p.grade + ' · model lean ' + p.score + '/100'; }
   function lineOf(p) { var g = p.g; return p.side === 'HOME' ? -g.spread : g.spread; }
   // Plain words for the big line: "Steelers win", "Broncos win by 5+", "More than 37.5 total points".
   function plainPick(p) {
@@ -103,9 +112,6 @@
   }
 
   // ---- DOM ----
-  function whenText(iso) {
-    return new Date(iso).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
-  }
   function finalFor(data) {
     var byId = {};
     (data.upcoming || []).forEach(function (g) { byId[g.id] = g; });
@@ -120,8 +126,10 @@
   function cardHtml(p, data, now, ff) {
     var g = p.g, final = ff(g.id), over = isOver(g, now, ff), l = leg(p), store = typeof window !== 'undefined' && window.BL ? window.BL.slipStore : null;
     var h = '<article class="card pick-card" data-pick-game="' + esc(g.id) + '">';
-    h += '<p class="small pick-matchup">' + teams.badgeHtml(g.away) + esc(nickname(g.awayName)) + ' @ ' + teams.badgeHtml(g.home) + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') + '</p>';
-    h += '<p class="pick-big">Our pick: <b>' + esc(plainPick(p)) + '</b></p>';
+    h += '<p class="small pick-matchup">' + teams.badgeHtml(g.away) + esc(nickname(g.awayName)) + ' @ ' + teams.badgeHtml(g.home) + esc(nickname(g.homeName)) + (!over && games.isPlaying(g, now) ? ' · <span class="chip chip-look">Live</span>' : '') +
+      ' <span class="pick-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></p>';
+    h += '<p class="pick-big">Our practice pick: <b>' + esc(plainPick(p)) + '</b></p>';
+    h += '<p class="small pick-grade">' + term('evidence-score', gradeText(p)) + '</p>';
     var c = chanceOf(p);
     if (c) h += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
     if (plain.edgeLine()) {
@@ -139,11 +147,8 @@
         '" data-slip-side="' + p.side + '" aria-label="Add to slip: ' + esc(l.label) + '">+ Add to slip</button>';
     }
     h += '<div class="pick-news-lines" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div>';
-    // Everything the card showed before, behind "Show me more".
-    var d = '<p class="small pick-when">' + esc(whenText(g.kickoff)) + '</p>';
-    d += '<h3 class="pick-game">' + teams.badgeHtml(g.away) + esc(g.awayName) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(g.homeName) + '</h3>';
-    d += '<p class="pick-line"><span class="pick-badge">Our pick</span><b>' + esc(pickText(p)) + '</b></p>';
-    d += '<p class="small pick-grade">' + term('evidence-score', 'Grade ' + p.grade + ' · Evidence score ' + p.score + '/100') + '</p>';
+        // Details only: the date, game, pick and grade are already on the card above (one pick per card).
+    var d = '<p class="pick-line">Sportsbook way: <b class="num">' + esc(bookText(p)) + '</b></p>';
     if (!final && over) d += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
     else if (!final && l) d += render.learnBox('<p>' + esc(marketText(l.odds)) + '</p>', 'What the market thinks');
     if (c) d += '<p class="small pick-chance-more">' + esc(plain.chanceDetail(c, p.market)) + '</p>';
@@ -181,7 +186,7 @@
     if (!body) return [];
     var ff = finalFor(data), picks = topPicks(data.upcoming || [], now, ff);
     var h = '<p class="learn learn-line picks-honest" role="note">\uD83E\uDDE0 ' + esc(HONEST) + '</p>';
-    h += render.moreHtml(render.moreId('picks-head'), '<p class="small">Best ' + term('evidence-score', 'Evidence score') + ' first. Each pick shows how that kind of pick did in testing.</p>');
+    h += render.moreHtml(render.moreId('picks-head'), '<p class="small">Strongest ' + term('evidence-score', 'model lean') + ' first. Each pick shows how that kind of pick did in testing.</p>');
     if (!picks.length) h += '<p class="muted">No picks this week yet.</p>';
     picks.forEach(function (p) { h += cardHtml(p, data, now, ff); });
     body.innerHTML = h; // our own data, escaped; news goes in below with textContent only
@@ -203,6 +208,6 @@
     doc.addEventListener('bl-finals', function () { try { render_(doc, data, Date.now()); } catch (e) { /* never break the app */ } });
   }
 
-  return { start: start, topPicks: topPicks, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, nickname: nickname,
+  return { start: start, topPicks: topPicks, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, bookText: bookText, gradeText: gradeText, nickname: nickname,
     marketText: marketText, plainPick: plainPick, chanceOf: chanceOf, pickReason: pickReason, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
 });
