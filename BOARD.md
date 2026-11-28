@@ -3,7 +3,6 @@
 Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab blueprint, incl. §8 additions).
 
 ## Waiting on Nebula
-- [ ] **E4 — Mythbusters** — spec asks for True/False answer cards; Betting 101 has since gone "no quizzes". Needs Nebula to say whether Mythbusters keeps True/False taps (see report 2026-11-28 Q1).
 - [ ] **Prototype baseline** — `betting-lab-v14.html` is not in the repo. If Nebula attaches it, preserve an untouched copy under `prototype/` and inspect it before changing the interface. Until then, build from BRIEF.md. (See DECISIONS.md.)
 - [ ] **E10 — Betting 101 lesson 10: decimal & fractional odds** — needs Q2 in `docs/specs/improvements-12.md`.
 - [ ] **E16 — Bankroll Management Academy** (blueprint #8): unit, flat betting, % bankroll, drawdowns/variance, risk of ruin, chasing losses; seeded staking simulation (flat 1% vs chasing). Needs Q4 (responsible-gambling wording).
@@ -15,6 +14,8 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 
 ## Ready
 **Education roadmap (blueprint "12 Improvements", 2026-11-28).** Spec: `docs/specs/improvements-12.md` — read its "Ground rules" and "Shared lesson framework" first. Practice/education only, made-up example prices, progress in `localStorage` key `bl.learn.v1` inside try/catch, no accounts.
+E24. [ ] **(TOP — Nebula 2026-11-28) Optional quiz + bullet-point lessons** — rewrite each Betting 101 lesson's explanation as 3–5 short bullets (same facts, fewer words; keep each lesson's Rule); add an optional "Quick quiz" (2–3 questions, one-line bullet "why") at the end of each lesson, skippable, best score saved in `bl.learn.v1`; "Mark as done" still works without the quiz.
+E4. [ ] **Mythbusters** — 7 cards with True/False taps, answer as 2–3 bullets (unblocked by Nebula's quiz decision).
 E1. [x] **Betting 101 framework + lesson 1** — Done (merged, PR #9).
 E2. [x] **Betting 101 lessons 2–3** — **In review (PR #10, night/2026-11-28c).** Built in Nebula's live session together with lessons 4–9 (E7, E8) in the new no-quiz format.
 E3. [x] **EV Classroom** — **In review (PR #10).** "Expected value" is lesson 10 in Betting 101 (no-quiz format) with EV calculator (±3-point range) and seeded Simulate 100/500/1,000 + Run again. Acceptance check 3 passes.
