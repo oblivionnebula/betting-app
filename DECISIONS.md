@@ -45,3 +45,8 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 
 ## 2026-11-28 (Nebula live)
 - Confidence = two lines: 'Chance it hits' (market no-vig probability; High ≥65%, Medium 50–65%, Low <50%; moneylines calibrated on 2,750 test games 2016–25) + 'Edge: not proven yet' until a pre-registered model passes. Team-color badges instead of logos/photos (no logo license). Sportsbook notation shown under the plain '$10 wins' lines.
+
+## 2026-11-28 — Model search round 2
+- 6 rules pre-registered before running (`backtests/round2_preregistration.md`); rain (#6) skipped because the Open-Meteo archive isn't approved. Bar: p < 0.00185 (27 tests counted), at least 6 of 10 test seasons positive, and still above break-even with the best season removed. Test window 2016–25, actual closing prices.
+- **None passed, and all lost money:** season overreaction 49.2%, big-win fade 50.6%, extreme-totals over 48.0%, new-QB underdog 51.2% (closest), EPA rating 50.8% on 1,072 bets, turnover luck 48.2%. Break-even is about 51.9%. Details: `backtests/round2_report.md`.
+- `MODEL_PROVEN` stays false. Next: forward paper-tracking with CLV. Prop line movement needs Nebula's OK for credits, and rain needs her OK for the archive. Closing-line game rules look efficient.
