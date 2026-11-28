@@ -55,11 +55,14 @@ test('app/index.html is self-contained (works offline from a download)', () => {
   assert.doesNotMatch(html, /<script[^>]+src=/i);
   assert.doesNotMatch(html, /type="module"/);
   assert.doesNotMatch(html, /XMLHttpRequest|import\(/);
-  // The only fetch allowed is the free weather forecast (DESIGN.md: weather is automatic).
+  // The only fetches allowed: the free weather forecast, the free ESPN scoreboard and same-site ./news.json.
   const fetches = html.match(/\bfetch\([^)]*\)/g) || [];
-  fetches.forEach((f) => assert.match(f, /weatherUrl|WEATHER_HOST|url\b/, 'unexpected fetch: ' + f));
+  fetches.forEach((f) => assert.match(f, /^fetch\((weatherUrl\(g|ESPN_URL|NEWS_URL)\b/, 'unexpected fetch: ' + f));
+  assert.equal(fetches.length, 3);
+  assert.match(html, /var NEWS_URL = '\.\/news\.json';/);
   assert.match(html, /window\.BL_DEMO = /);
-  assert.doesNotMatch(html, /endzone/i);
+  // The only mention allowed is the data credit in the Disclaimer sheet (no address, no key).
+  assert.doesNotMatch(html.replace('Player prop prices: EndzoneAPI. ', ''), /endzone/i);
 });
 
 test('app/index.html loads nothing from the internet', () => {
@@ -69,8 +72,12 @@ test('app/index.html loads nothing from the internet', () => {
   assert.doesNotMatch(html, /@import/i, 'no CSS @import');
   assert.doesNotMatch(html, /url\(\s*["']?(https?:)?\/\//i, 'no CSS url() to http(s)');
   assert.doesNotMatch(html, /<(img|iframe|source|audio|video)[^>]+src=["']?(https?:)?\/\//i, 'no media from http(s)');
-  // Strictest check: the only web addresses allowed are the free weather service
-  // (Open-Meteo, no key, no account) and the 1-800-GAMBLER phone link.
-  const urls = html.match(/https?:\/\/[^\s"'<>)]+/gi) || [];
-  urls.forEach((u) => assert.match(u, /^https:\/\/api\.open-meteo\.com\//, 'unexpected address: ' + u));
+  // Strictest check: the only web addresses allowed are the free weather service (Open-Meteo, no key, no account)
+  // and ESPN's free public scoreboard (no key). news.json is same-site (a relative address).
+  [html, buildHtml({ public: true }), buildHtml({ public: true, prices: true })].forEach((h) => {
+    const urls = h.match(/https?:\/\/[^\s"'<>)]+/gi) || [];
+    urls.forEach((u) => assert.match(u, /^(https:\/\/api\.open-meteo\.com\/|https:\/\/site\.api\.espn\.com\/apis\/site\/v2\/sports\/football\/nfl\/scoreboard$|https:\/\/github\.com\/nflverse$|https:\/\/open-meteo\.com$|https:\/\/www\.espn\.com$)/, 'unexpected address: ' + u));
+    // Data-credit links (Disclaimer sheet) are tap-to-open links only, never loaded by the app.
+    assert.doesNotMatch(h, /fetch\([^)]*(github\.com|https:\/\/open-meteo\.com|www\.espn\.com)/);
+  });
 });

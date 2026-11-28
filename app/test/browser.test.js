@@ -34,7 +34,11 @@ async function openPage(opts) {
   // Answer the 21+ check so the older tests can reach the app.
   if (!(opts && opts.keepAgeGate) && await page.locator('#age-gate').isVisible()) await page.click('#age-yes');
   // The app opens on Learn > Games; most older tests are about the Props screen.
-  if (!(opts && opts.keepAgeGate) && !(opts && opts.stayHome)) await page.click('.seg[data-tab="props"]');
+  if (!(opts && opts.keepAgeGate) && !(opts && opts.stayHome)) {
+    await page.click('.seg[data-tab="props"]');
+    // Props now opens on real props; the older tests are about the made-up demo, so load it (unless asked not to).
+    if (!(opts && opts.realProps)) await page.click('#btn-demo');
+  }
   return { page, context, errors, blocked };
 }
 
@@ -378,6 +382,50 @@ test('21+ check shows first, "No" keeps the app closed, "Yes" opens it', { skip 
   await context.close();
 });
 
+const FOOTER = 'Not a sportsbook. No bets, no money. For educational and entertainment use only — not betting advice. 21+. Gambling problem? Call 1-800-GAMBLER.';
+
+test('Disclaimer: full text on the 21+ screen above Yes/No, question stays the heading', { skip }, async () => {
+  const { page, context, errors } = await openPage({ keepAgeGate: true });
+  const gate = page.locator('#age-gate');
+  assert.equal(await gate.locator('h1').innerText(), 'Are you 21 or older?');
+  const txt = await gate.locator('#disclaimer-text').innerText();
+  assert.match(txt, /^For the Streets – Betting Lab is not a sports betting app or sportsbook\./);
+  assert.match(txt, /Gambling problem\? Call or text 1-800-GAMBLER\.$/);
+  const order = await page.evaluate(() => !!(document.getElementById('disclaimer-text').compareDocumentPosition(document.getElementById('age-yes')) & Node.DOCUMENT_POSITION_FOLLOWING));
+  assert.ok(order, 'disclaimer comes before the Yes/No buttons');
+  assert.ok(await page.locator('#age-yes').isVisible());
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Disclaimer: one footer line on every screen; the Disclaimer button opens the full text and data credits', { skip }, async () => {
+  const { page, context, errors } = await openPage({ stayHome: true });
+  assert.equal(await page.locator('.rg-footer').count(), 1);
+  const screens = [['learn', 'games'], ['learn', 'props'], ['calculators', 'calc'], ['calculators', 'practice'], ['glossary', null], ['progress', 'results'], ['progress', 'backtest']];
+  for (const [tab, seg] of screens) {
+    await page.click('.tab[data-tab="' + tab + '"]');
+    if (seg && await page.locator('.seg[data-tab="' + seg + '"]').count()) await page.click('.seg[data-tab="' + seg + '"]');
+    assert.ok(await page.locator('.rg-footer').isVisible(), 'footer visible on ' + tab + '/' + seg);
+    assert.equal((await page.locator('.rg-footer p').innerText()).trim(), FOOTER);
+  }
+  const btn = page.locator('#btn-disclaimer');
+  assert.ok((await btn.boundingBox()).height >= 44);
+  await btn.click();
+  const sheet = page.locator('#sheet');
+  assert.ok(await sheet.isVisible());
+  assert.equal(await sheet.locator('#sheet-title').innerText(), 'Disclaimer');
+  const body = await sheet.innerText();
+  assert.match(body, /not a sports betting app or sportsbook/);
+  assert.match(body, /aren't affiliated with or endorsed by any sportsbook, team or league/);
+  assert.match(body, /Stats, schedules and game lines: nflverse \(CC BY 4\.0\), https:\/\/github\.com\/nflverse\. Player prop prices: EndzoneAPI\. Weather: Open-Meteo\. Live scores on the public site: ESPN\./);
+  const links = await sheet.locator('a[href^="https://"]').evaluateAll((as) => as.map((a) => a.href));
+  assert.ok(links.includes('https://github.com/nflverse'));
+  await page.click('#sheet-close');
+  assert.ok(await page.locator('#sheet-backdrop').isHidden());
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
 test('Games, Results and Backtest tabs show real data (weather blocked offline is handled)', { skip }, async () => {
   const { page, context, errors } = await openPage();
   await page.click('.seg[data-tab="games"]');
@@ -393,12 +441,13 @@ test('Games, Results and Backtest tabs show real data (weather blocked offline i
 
 test('Design v3: 4 tabs with icons and labels; segments switch Games/Props and Results/Backtest', { skip }, async () => {
   const { page, context, errors } = await openPage({ stayHome: true });
-  const tabs = await page.$$eval('.tab', (els) => els.map((e) => ({ t: e.textContent.trim(), svg: !!e.querySelector('svg'), h: e.getBoundingClientRect().height })));
+  const tabs = await page.$$eval('.tab:not([hidden])', (els) => els.map((e) => ({ t: e.textContent.trim(), svg: !!e.querySelector('svg'), h: e.getBoundingClientRect().height })));
   assert.deepEqual(tabs.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress']);
   assert.ok(tabs.every((x) => x.svg && x.h >= 44));
-  assert.ok(await page.locator('#screen-games').isVisible(), 'opens on Learn > Games');
+  assert.ok(await page.locator('#screen-picks').isVisible(), 'opens on Learn > Our Picks when there are picks');
+  assert.deepEqual(await page.$$eval('.seg-row[aria-label="Learn"] .seg:not([hidden])', (els) => els.map((e) => e.textContent)).then((x) => x.slice(0, 3)), ['Our Picks', 'Games', 'Props']);
   const active = await page.$eval('.tab[aria-current="page"]', (e) => getComputedStyle(e).color);
-  assert.equal(active, 'rgb(59, 130, 246)');
+  assert.equal(active, 'rgb(242, 242, 242)');
   await page.click('.seg[data-tab="props"]');
   assert.ok(await page.locator('#screen-props').isVisible());
   assert.ok(await page.locator('#screen-games').isHidden());
@@ -467,7 +516,7 @@ test('Design v3: fonts are bundled and used (headings Jakarta, body Inter, numbe
   }));
   assert.match(f.h, /Plus Jakarta Sans/); assert.match(f.body, /^Inter|"Inter"/);
   assert.ok(f.jakarta && f.inter && f.mono, JSON.stringify(f));
-  assert.equal(f.bg, 'rgb(11, 14, 20)');
+  assert.equal(f.bg, 'rgb(10, 10, 10)');
   await context.close();
 });
 
@@ -475,5 +524,35 @@ test('Design v3: tapping an underlined word on a phone opens the bottom sheet', 
   const { page, context } = await openPage({ viewport: { width: 390, height: 800 }, hasTouch: true, isMobile: true });
   await page.locator('#screen-props .term').first().tap();
   assert.ok(await page.locator('#sheet-backdrop').isVisible());
+  await context.close();
+});
+
+test('Games: our picks are outlined with a why box and an honest test record', { skip }, async () => {
+  const { page, context, errors } = await openPage({ stayHome: true });
+  const picks = await page.locator('#screen-games .bet-row.pick').count();
+  assert.ok(picks >= 10, 'picks outlined: ' + picks);
+  assert.ok(await page.locator('#screen-games .pick-badge').count() === picks);
+  assert.match(await page.textContent('#screen-games .lean'), /Why|Pass/);
+  assert.match(await page.textContent('#screen-games'), /In testing this rule went/);
+  assert.match(await page.textContent('#screen-games .honest'), /not/);
+  const border = await page.$eval('#screen-games .bet-row.pick', (e) => getComputedStyle(e).borderTopColor);
+  assert.equal(border, 'rgb(242, 242, 242)');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Lab tab is hidden until opened with #lab, then shows the goal and seasons', { skip }, async () => {
+  const { page, context, errors } = await openPage({ stayHome: true });
+  assert.ok(await page.locator('#tab-lab').isHidden());
+  await page.evaluate(() => { window.location.hash = 'lab'; });
+  await page.waitForTimeout(100);
+  assert.ok(await page.locator('#tab-lab').isVisible());
+  await page.click('#tab-lab');
+  assert.match(await page.textContent('#lab-body'), /55%\+ over 200\+/);
+  assert.equal(await page.locator('#lab-body .lab-table').count(), 2);
+  await page.click('#lab-hide');
+  assert.ok(await page.locator('#tab-lab').isHidden());
+  assert.ok(await page.locator('#screen-picks').isVisible());
+  assert.deepEqual(errors, []);
   await context.close();
 });

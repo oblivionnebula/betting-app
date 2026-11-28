@@ -11,6 +11,9 @@
   function show(snapshot, builtInDemo) {
     state.snapshot = snapshot;
     state.builtInDemo = builtInDemo;
+    $('#real-props').hidden = true;
+    $('#real-props').innerHTML = '';
+    $('#btn-real').hidden = !(window.BL_DATA && window.BL_DATA.realProps);
     var cards = BL.cards.buildCards(snapshot, new Date(), { builtInDemo: builtInDemo });
     $('#status').innerHTML = BL.render.renderStatus(snapshot, { builtInDemo: builtInDemo });
     $('#cards').innerHTML = BL.render.renderCards(cards, snapshot);
@@ -21,6 +24,16 @@
     if (!r.ok) { showImportErrors(r.errors); return; } // only if the built-in demo was broken
     show(r.snapshot, true);
     setImportMessage('Demo loaded.', false);
+  }
+
+  // Default Props view: real props from the saved snapshot (window.BL_DATA.realProps), each with a learning box.
+  function showReal() {
+    state.snapshot = null;
+    $('#status').innerHTML = '';
+    $('#cards').innerHTML = '';
+    $('#real-props').innerHTML = BL.propsReal.renderRealProps(window.BL_DATA.realProps);
+    $('#real-props').hidden = false;
+    $('#btn-real').hidden = true;
   }
 
   function setImportMessage(text, isError) {
@@ -43,7 +56,7 @@
 
   // ---------- Tabs: 4 groups, some with sub-tabs (segments) ----------
   // Old screen names (games, props, practice, results, backtest) still work as targets.
-  var GROUPS = { learn: ['games', 'props'], calculators: null, glossary: null, progress: ['results', 'backtest'] };
+  var GROUPS = { learn: ['picks', 'games', 'props', 'news'], calculators: null, glossary: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
   var lastSeg = { learn: 'games', progress: 'results' };
   function groupOf(name) {
     if (GROUPS.hasOwnProperty(name)) return name;
@@ -124,6 +137,29 @@
     $('#gloss-empty').hidden = shown.length > 0;
   }
 
+  // ---------- "What this page does" intros: Hide / Show intro, remembered per page ----------
+  var INTRO_KEY = 'fts-intro-hidden-';
+  function setIntro(box, open) {
+    var btn = $('.intro-toggle', box);
+    $('.page-intro-list', box).hidden = !open;
+    box.classList.toggle('is-closed', !open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Hide' : 'Show intro';
+  }
+  function toggleIntro(btn) {
+    var box = btn.closest('.page-intro');
+    var open = btn.getAttribute('aria-expanded') !== 'true';
+    setIntro(box, open);
+    try { if (open) localStorage.removeItem(INTRO_KEY + box.getAttribute('data-intro')); else localStorage.setItem(INTRO_KEY + box.getAttribute('data-intro'), '1'); } catch (err) { /* file:// may block storage */ }
+  }
+  function initIntros() {
+    document.querySelectorAll('.page-intro').forEach(function (box) {
+      var hidden = false;
+      try { hidden = localStorage.getItem(INTRO_KEY + box.getAttribute('data-intro')) === '1'; } catch (err) { hidden = false; }
+      setIntro(box, !hidden);
+    });
+  }
+
   // ---------- Copy takeaway ----------
   function copyFrom(button) {
     var el = document.getElementById(button.getAttribute('data-copy'));
@@ -149,6 +185,9 @@
 
   // ---------- Bottom sheet (help, words, calculator) ----------
   var sheet = { history: [], returnFocus: null };
+  var customSheets = {}; // other files add sheet views (slip-ui.js: the slip and the practice ticket)
+  function registerSheet(type, fns) { customSheets[type] = fns; }
+  function currentView() { return $('#sheet-backdrop').hidden ? null : sheet.history[sheet.history.length - 1] || null; }
 
   function openSheet(view, fromEl) {
     var backdrop = $('#sheet-backdrop');
@@ -166,9 +205,12 @@
     if (view.type === 'term') body = BL.render.renderHelpEntry(view.key);
     else if (view.type === 'help') body = helpPanelHtml();
     else if (view.type === 'calc') body = calcHtml();
+    else if (view.type === 'disclaimer') body = disclaimerHtml();
+    else if (customSheets[view.type]) body = customSheets[view.type].html(view);
     $('#sheet-back').hidden = sheet.history.length < 2;
     $('#sheet-body').innerHTML = body;
     if (view.type === 'calc') updateCalc();
+    if (customSheets[view.type] && customSheets[view.type].after) customSheets[view.type].after(view);
   }
 
   function closeSheet() {
@@ -186,6 +228,18 @@
       '<div id="ask-answer" aria-live="polite"></div>' +
       '<button type="button" class="btn btn-secondary full" data-open-calc>Open the % odds calculator</button>' +
       '<h3 class="eyebrow">Words</h3>' + BL.render.renderWordsList();
+  }
+
+  // Full disclaimer: same text as the 21+ screen (#disclaimer-text), plus data credits.
+  function disclaimerHtml() {
+    return '<h2 class="sheet-title" id="sheet-title">Disclaimer</h2>' +
+      '<div class="disclaimer-text small">' + $('#disclaimer-text').innerHTML + '</div>' +
+      '<h3 class="eyebrow">Data</h3>' +
+      '<p class="disclaimer-text small">Stats, schedules and game lines: nflverse (CC BY 4.0), ' +
+      '<a href="https://github.com/nflverse" target="_blank" rel="noopener">https://github.com/nflverse</a>. ' +
+      'Player prop prices: EndzoneAPI. ' +
+      'Weather: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a>. ' +
+      'Live scores on the public site: <a href="https://www.espn.com" target="_blank" rel="noopener">ESPN</a>.</p>';
   }
 
   function answerAsk(q) {
@@ -267,6 +321,8 @@
       return;
     }
     if (t.matches('[data-open-calc]')) { sheet.history.push({ type: 'calc' }); renderSheet(); return; }
+    if (t.matches('.more-btn')) return BL.render.toggleMore(t, document);
+    if (t.matches('.intro-toggle')) return toggleIntro(t);
     if (t.matches('.tab, .seg')) return selectTab(t.getAttribute('data-tab'));
     if (t.matches('.expand')) {
       var open = t.getAttribute('aria-expanded') === 'true';
@@ -277,6 +333,7 @@
     }
     if (t.matches('.copy')) return copyFrom(t);
     if (t.id === 'btn-demo') return loadDemo();
+    if (t.id === 'btn-real') { showReal(); setImportMessage('', false); return; }
     if (t.id === 'btn-paste') {
       var box = $('#import-box'); box.hidden = !box.hidden;
       t.setAttribute('aria-expanded', String(!box.hidden));
@@ -286,6 +343,7 @@
     if (t.id === 'btn-import') return importPasted();
     if (t.id === 'fab-help') return openSheet({ type: 'help' }, t);
     if (t.id === 'fab-calc') return openSheet({ type: 'calc' }, t);
+    if (t.id === 'btn-disclaimer') return openSheet({ type: 'disclaimer' }, t);
     if (t.id === 'sheet-close') return closeSheet();
     if (t.id === 'sheet-back') { sheet.history.pop(); renderSheet(); $('#sheet').focus(); return; }
     if (t.id === 'tip-ok') { $('#first-tip').hidden = true; try { localStorage.setItem('fts-tip-dismissed', '1'); } catch (err) { /* file:// may block storage */ } }
@@ -330,12 +388,22 @@
     var dismissed = false;
     try { dismissed = localStorage.getItem('fts-tip-dismissed') === '1'; } catch (err) { dismissed = false; }
     $('#first-tip').hidden = dismissed;
-    loadDemo();
+    initIntros();
+    if (window.BL_PUBLIC && window.BL_PUBLIC.prices === false) {
+      // Public version without prices: no price cards on open. The tip, the made-up demo (button) and every word's meaning stay.
+      var note = document.createElement('p');
+      note.className = 'honest public-note';
+      note.textContent = 'Prices aren\'t shown on the public version.';
+      $('#cards').parentNode.insertBefore(note, $('#cards'));
+    } else if (window.BL_DATA && window.BL_DATA.realProps) showReal();
+    else loadDemo();
     setImportMessage('', false);
     initSliders();
     renderGlossary('');
     selectTab('learn');
   }
+
+  BL.ui = { selectTab: selectTab, openSheet: openSheet, closeSheet: closeSheet, renderSheet: renderSheet, registerSheet: registerSheet, currentView: currentView };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

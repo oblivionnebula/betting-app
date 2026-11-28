@@ -1,12 +1,19 @@
 # DESIGN.md — v3 "Sharp Fintech Dark" (Nebula, 2026-11-27). Replaces the v2 black palette below where they differ.
 
-- Tokens: --bg-canvas #0B0E14 · --bg-surface #141923 · --bg-elevated #1C2331 · --border-subtle #232B3A · --text-primary #F3F5F8 · --text-secondary #94A3B8 · --text-muted #64748B · --accent-primary #3B82F6 (soft .14) · --status-win #10B981 (soft .12) · --status-loss #F43F5E (soft .12). Vocab words #93C5FD with a 1.5px dotted accent underline.
+- Tokens (Nebula 2026-11-28: black + off-black, no blue; replaces the navy/blue tokens): --bg-canvas #0A0A0A · --bg-surface #161616 · --bg-elevated #1F1F1F · --border-subtle #2A2A2A · --border-strong #3A3A3A (hover/outline) · --text-primary #F2F2F2 · --text-secondary #A3A3A3 · --text-muted #8A8A8A · --accent-primary #F2F2F2 (off-white; selected buttons are an off-white fill with --accent-on #0A0A0A black text, or a 1.5px off-white outline; soft rgba(255,255,255,.08)) · --accent-link #D4D4D4 (links, "Show me more", vocab words with a 1.5px dotted #D4D4D4 underline) · --focus-ring #FFFFFF · --status-win #10B981 (soft .12) · --status-loss #F43F5E (soft .12). Win green, loss red and team-color badges are unchanged. No blue tint in any neutral. Text contrast: primary 14.7:1+, secondary 6.5:1+, muted 4.8:1+, links 11.1:1+ on every surface.
 - Type: Plus Jakarta Sans (headings, -0.02em) · Inter (body, 1.5) · JetBrains Mono + tabular-nums for every odds, %, $, stat and formula. Fonts bundled in app/fonts (SIL OFL), inlined by build.js.
 - Hairline 1px borders, no heavy shadows. Cards: 16px radius, 18px padding.
-- Navigation: 4 tabs with icons: Learn (Games | Props) · Calculators (sliders, break-even cheat sheet, parlay builder) · Glossary · Progress (Results | Backtest). Active #3B82F6, inactive #94A3B8.
+- Navigation: 4 tabs with icons: Learn (Games | Props) · Calculators (sliders, break-even cheat sheet, parlay builder) · Glossary · Progress (Results | Backtest). Active #F2F2F2, inactive #A3A3A3.
 - Tapping a word opens the bottom sheet: definition, everyday story, on-screen meaning, the math in mono, one-line rule.
 - ? and % live top-right in the sticky header (every screen).
 - Green = win / why it hits. Rose = miss / why it misses / vig and warnings.
+
+## Learning moments (Nebula, 2026-11-27)
+
+- Every teaching moment uses the `.learn` box so people know "this is learning": first-time tip, the help/glossary sheet's story · on this screen · rule, break-even and Pass explainers, the honest parlay line in the slip, "News is for learning", the "What's a prop?" box and every prop breakdown, and short teaching notes.
+- Look: off-white background `#F7F4EC`, dark text `#1A1D24`, label "🧠 Learning moment" (or "🧠 What this means") in `#2B4C9B`, 1px `#E6E0D2` border, 16px radius, 16px padding, Inter 15px/1.5, numbers JetBrains Mono. Underlined words inside it: `#2B4C9B` with a dotted underline. All pass WCAG AA (checked in app/test/learn.test.js).
+- 🧠 is the one approved emoji in the app (exception to "no emoji"). Use it only on learning moments.
+- Prop breakdowns follow Nebula's format: In plain English · The price (risk/win in $100 and $10, plus the break-even %) · Why .5? (first card only) · One-line rule. Generated from the card's real data, never invented.
 
 ---
 

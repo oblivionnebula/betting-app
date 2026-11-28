@@ -31,6 +31,28 @@
     try { return new Intl.DateTimeFormat('en-US', opts).format(new Date(iso)); } catch (e) { return iso; }
   }
 
+  // Every game time in the app, in Pacific time with the zone (Nebula is in Las Vegas): "Sun, Nov 29 · 1:25 PM PST".
+  // The zone comes from Intl, so summer dates say PDT.
+  var PACIFIC = 'America/Los_Angeles';
+  function ptParts(iso, opts) {
+    var d = new Date(iso), out = {};
+    if (isNaN(d.getTime())) return null;
+    try {
+      new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: PACIFIC }, opts)).formatToParts(d).forEach(function (x) { out[x.type] = x.value; });
+    } catch (e) { return null; }
+    return out;
+  }
+  function kickoffText(iso) {
+    var p = ptParts(iso, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    if (!p) return '';
+    return p.weekday + ', ' + p.month + ' ' + p.day + ' · ' + p.hour + ':' + p.minute + ' ' + p.dayPeriod + ' ' + p.timeZoneName;
+  }
+  // The day a game is played, in Pacific time: "Sunday, November 29" (Games day headings).
+  function kickoffDay(iso) {
+    var p = ptParts(iso, { weekday: 'long', month: 'long', day: 'numeric' });
+    return p ? p.weekday + ', ' + p.month + ' ' + p.day : '';
+  }
+
   function formatDay(dateOnly) {
     return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(dateOnly + 'T12:00:00Z'));
   }
@@ -41,6 +63,39 @@
     if (o === null) return '<span class="num muted">No price</span>';
     return term(o < 0 ? 'minus-odds' : 'plus-odds', odds.formatOdds(o), 'num odds') +
       ' ' + term('break-even', odds.formatPct(be), 'num be');
+  }
+
+  // A learning moment (DESIGN.md, Nebula 2026-11-27): off-white box, 🧠 label. bodyHtml must already be escaped.
+  function learnBox(bodyHtml, label, cls) {
+    return '<div class="learn' + (cls ? ' ' + cls : '') + '" role="note"><p class="learn-label">\uD83E\uDDE0 ' + esc(label || 'Learning moment') + '</p>' + bodyHtml + '</div>';
+  }
+
+  // "Show me more ▾" (Nebula, 2026-11-28): the card shows the plain version; every detail sits behind this tap.
+  // Which ones are open is remembered for this visit only, so redraws (news, live scores) don't close them.
+  var MORE = 'Show me more ▾', LESS = 'Show less ▴', opened = {};
+  function moreId(s) { return 'more-' + String(s).replace(/[^A-Za-z0-9_-]/g, '-'); }
+  function isOpen(id) { return opened[id] === true; }
+  function setOpen(id, open) { opened[id] = !!open; }
+  function moreHtml(id, bodyHtml) {
+    var open = isOpen(id);
+    return '<button type="button" class="more-btn" aria-expanded="' + open + '" aria-controls="' + esc(id) + '">' + (open ? LESS : MORE) + '</button>' +
+      '<div class="more" id="' + esc(id) + '"' + (open ? '' : ' hidden') + '>' + bodyHtml + '</div>';
+  }
+  // Same thing built with DOM nodes (news.js puts untrusted text in with textContent only). Returns { button, box }.
+  function moreNodes(doc, id) {
+    var open = isOpen(id), b = doc.createElement('button'), box = doc.createElement('div');
+    b.type = 'button'; b.className = 'more-btn'; b.setAttribute('aria-expanded', String(open)); b.setAttribute('aria-controls', id);
+    b.textContent = open ? LESS : MORE;
+    box.className = 'more'; box.id = id; box.hidden = !open;
+    return { button: b, box: box };
+  }
+  // Called by ui.js when a "Show me more" button is tapped.
+  function toggleMore(btn, doc) {
+    var id = btn.getAttribute('aria-controls'), open = btn.getAttribute('aria-expanded') !== 'true', box = doc.getElementById(id);
+    setOpen(id, open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? LESS : MORE;
+    if (box) box.hidden = !open;
   }
 
   // Data-status bar shown at the top of every screen.
@@ -74,7 +129,7 @@
     h += '<div class="card-top"><div class="chip-row">' + chip + '</div>' + (isDemo ? '<span class="tag-demo">DEMO</span>' : '') + '</div>';
     if (c.verdict === 'pass') h += '<p class="pass-reason">' + esc(c.passReason) + '</p>';
     h += '<h2 class="player" id="name-' + id + '">' + esc(mk.player_name) + '</h2>';
-    h += '<p class="meta">' + esc(g.away) + ' @ ' + esc(g.home) + ' · Kickoff <span class="num">' + esc(formatWhen(g.kickoff, tz)) + '</span></p>';
+    h += '<p class="meta">' + esc(g.away) + ' @ ' + esc(g.home) + ' · Kickoff <span class="num">' + esc(kickoffText(g.kickoff)) + '</span></p>';
     h += '<p class="market">' + term(c.prop.term, c.prop.label) + ' · ' + term('over-under', sideWord(mk.side)) + ' ' +
       term('line', String(mk.line), 'num big') + '</p>';
     h += '<div class="price">' + priceHtml(mk.american_odds, c.breakEven) + ' <span class="book">' + term('sportsbook', c.bookLabel) + '</span></div>';
@@ -102,6 +157,8 @@
     var label = mk.player_name + ' ' + sideWord(mk.side) + ' ' + mk.line + ' ' + c.prop.label.toLowerCase();
     return '<div class="parlay-row"><button type="button" class="btn btn-secondary add-leg" data-market="' + esc(mk.id) + '"' +
       ' data-label="' + esc(label) + '" data-odds="' + mk.american_odds + '" data-game="' + esc(c.game.away + ' @ ' + c.game.home) + '"' +
+      ' data-side="' + esc(mk.side) + '" data-conflict="' + esc([mk.game_id, mk.player_id, mk.prop_type, mk.line].join('|')) + '"' +
+      ' data-kickoff="' + esc(c.game.kickoff || '') + '"' +
       ' data-note="' + esc(c.verdict === 'pass' ? 'This card is a Pass: ' + c.passReason + '.' : '') + '">Add to parlay</button>' +
       '<span class="parlay-msg" role="status" aria-live="polite"></span></div>';
   }
@@ -126,12 +183,11 @@
     } else {
       h += '<p class="be-line"><span>' + term('break-even', 'Break-even') + '</span>' + helpQ('break-even') +
         ' <span class="num be-big">' + odds.formatPct(c.breakEven) + '</span></p>';
-      h += '<p>This is a price threshold. At <span class="num">' + odds.formatOdds(mk.american_odds) + '</span> the bet has to hit more than <span class="num">' +
-        odds.formatPct(c.breakEven) + '</span> of the time just to come out even. ';
-      h += c.outcomes.push
-        ? 'A push gives the stake back, so pushes count as neither a hit nor a miss.'
-        : 'This line can\'t push, so every game is a hit or a miss.';
-      h += '</p>';
+      h += learnBox('<p>This is a price threshold. At <span class="num">' + odds.formatOdds(mk.american_odds) + '</span> the bet has to hit more than <span class="num">' +
+        odds.formatPct(c.breakEven) + '</span> of the time just to come out even. ' +
+        (c.outcomes.push
+          ? 'A push gives the stake back, so pushes count as neither a hit nor a miss.'
+          : 'This line can\'t push, so every game is a hit or a miss.') + '</p>', 'What this means');
     }
     if (!c.isBetMGM) h += '<p class="warn">' + esc(sportsbook.MISSING_BETMGM) + ' This price is from ' + esc(c.bookLabel) + '.</p>';
     if (!c.price.fresh) h += '<p class="warn">' + esc(c.price.reason) + '.</p>';
@@ -198,12 +254,13 @@
     var t = glossary.TERMS[key];
     var h = '<h2 class="sheet-title" id="sheet-title">' + esc(t.term) + '</h2>';
     h += '<p class="lede">' + esc(t.short) + '</p>';
-    h += '<h3 class="eyebrow">The everyday story</h3><p>' + esc(t.story) + '</p>';
-    if (t.table) h += '<ul class="plain num">' + t.table.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
-    if (t.example) h += '<p class="small">Example: ' + esc(t.example) + '</p>';
-    h += '<h3 class="eyebrow">On this screen</h3><p>' + esc(t.screen) + '</p>';
+    var b = '<h3 class="eyebrow">The everyday story</h3><p>' + esc(t.story) + '</p>';
+    if (t.table) b += '<ul class="plain num">' + t.table.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+    if (t.example) b += '<p class="small">Example: ' + esc(t.example) + '</p>';
+    b += '<h3 class="eyebrow">On this screen</h3><p>' + esc(t.screen) + '</p>';
+    b += '<p class="rule">' + esc(t.rule) + '</p>';
+    h += learnBox(b);
     if (t.formula) h += '<p class="formula-label">The math</p><code class="formula">' + esc(t.formula) + '</code>';
-    h += '<p class="rule">' + esc(t.rule) + '</p>';
     h += '<p class="small muted">Video explainer coming soon</p>';
     return h;
   }
@@ -215,7 +272,8 @@
   }
 
   return {
-    esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen,
+    esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen, kickoffText: kickoffText, kickoffDay: kickoffDay, PACIFIC: PACIFIC, learnBox: learnBox, priceHtml: priceHtml,
+    moreId: moreId, moreHtml: moreHtml, moreNodes: moreNodes, toggleMore: toggleMore, isOpen: isOpen, setOpen: setOpen, MORE: MORE, LESS: LESS,
     renderStatus: renderStatus, renderCard: renderCard, renderCards: renderCards, renderDetail: renderDetail,
     renderHelpEntry: renderHelpEntry, renderWordsList: renderWordsList
   };
