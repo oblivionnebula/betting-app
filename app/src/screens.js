@@ -17,6 +17,7 @@
       if (window.BL.picks) window.BL.picks.start(data, document); // Learn > Our Picks (opens first when there are picks)
       if (window.BL.news) window.BL.news.start(data, document); // NFL news written by Claude (published app only)
     }
+    if (window.BL.lessonView) window.BL.lessonView.start(document); // Learn > Start here (Betting 101), works without data
     // The Lab tab is just for Nebula: it appears only after opening the app with #lab at the end of the link.
     // (Hidden, not secret: this is a plain file, so don't put anything private in it.)
     function labOn() { $('tab-lab').hidden = false; }

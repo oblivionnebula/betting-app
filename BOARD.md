@@ -4,8 +4,23 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 
 ## Waiting on Nebula
 - [ ] **Prototype baseline** — `betting-lab-v14.html` is not in the repo. If Nebula attaches it, preserve an untouched copy under `prototype/` and inspect it before changing the interface. Until then, build from BRIEF.md. (See DECISIONS.md.)
+- [ ] **E10 — Betting 101 lesson 10: decimal & fractional odds** — needs Q2 in `docs/specs/improvements-12.md`.
+- [ ] **E16 — Bankroll Management Academy** (blueprint #8): unit, flat betting, % bankroll, drawdowns/variance, risk of ruin, chasing losses; seeded staking simulation (flat 1% vs chasing). Needs Q4 (responsible-gambling wording).
+- [ ] **E19 — Learning dashboard** (blueprint #12): lessons done, quiz scores, mastered/needs practice, next lesson, learning-only badges. Needs Q1 + Q3.
+- [ ] **E20 — Homepage/navigation refresh**: what first-time visitors see. Needs Q1.
+- [ ] **E21 — Daily IQ challenge** and **E22 — Profiles/progress**: needs Q7 (per-device vs accounts).
+- [ ] **E23 — MMA/UFC prop module**: later; needs Q6.
+- [ ] **AI tutor** = T13 below: needs Nebula's OK (cost per question; must run on a server, no key in the app).
 
 ## Ready
+**Education roadmap (blueprint "12 Improvements", 2026-11-28).** Spec: `docs/specs/improvements-12.md` — read its "Ground rules" and "Shared lesson framework" first. Practice/education only, made-up example prices, progress in `localStorage` key `bl.learn.v1` inside try/catch, no accounts.
+E1. [x] **Betting 101 framework + lesson 1** — **In review (night/2026-11-28b).** Built: `app/src/lessons.js` (data), `app/src/lesson-view.js` (framework), tests `app/test/lessons.test.js`. Opening default unchanged (Q1 open); lesson 10 not listed (Q2). Original task: Learn gets a "Start here" segment (first) listing Betting 101; reusable lesson screen (explanation, example, exercise, 3–5 question quiz, progress bar, Done/best score saved per device); lesson 1 "Reading American odds" with $100 examples (−110, +120, −200, +250). Acceptance checks 1–2.
+E2. [ ] **Betting 101 lessons 2–3** — moneyline/favorites/underdogs; spreads & totals (incl. push on whole numbers), using the E1 framework.
+E3. [ ] **EV Classroom** — "Expected value" lesson + EV calculator (odds, stake, your win %; EV per bet and per 100; ±3-point uncertainty) with seeded 100/500/1,000-bet simulation. Acceptance check 3.
+E4. [ ] **Mythbusters** — 7 true/false cards with explanations, answers remembered per device. Acceptance check 4.
+E5. [ ] **Price compare v1 ("Sportsbook simulator")** — Calculators card: two prices, break-even each, value per $100 under a stated %, explained verdict. Name pending Q5; build as "Compare two prices" until answered. Acceptance check 5.
+E6. [ ] **Glossary upgrade** — add technical / misconception / related fields to the sheet; new entries hold, handle, implied probability, EV, CLV, steam, middle, hedging, variance; fill the new fields for those plus vig, correlated parlays, push, unit, ROI. Don't change approved text. Acceptance check 6.
+
 00. [ ] **NEW PRIORITY (Nebula, 2026-11-27 2:52am): game lines first, props later.** Order: (1) T2 Game lines board — spread, total, moneyline for every game with break-even %, '?' terms and automatic weather; (2) T15 game-line backtests (FREE — nflverse has closing spread/total/moneyline + final scores for every game since 1999, no credits); (3) T1 Best Props after that.
 0. [ ] **(superseded order) Tonight's focus (Nebula, 2026-11-27 2:10am):** start building the real app for football. Do T1, then T6 (parlay builder calculator), then T2 (game lines). Use the REAL schedule in `data/snapshots/2026-11-27-schedule.json` (27 games, Fri Nov 27 → Thu Dec 10, consensus lines) for game lines and game pickers; keep demo props until real props are pulled. Label consensus lines "Consensus", never BetMGM.
 1. [ ] **T1 — First demo slice (BRIEF §7):** — show Grade + Evidence score + Why/Watch out on each card (DESIGN.md "Grades on every pick"); can load the real graded file `data/snapshots/2026_12_DEN_PIT-graded-receiving.json` as a second sample. load a snapshot → see Best Props → inspect price & evidence → copy a takeaway. Simplest web stack with a working preview and tests; mobile-first; keyboard-usable. Includes:
@@ -19,6 +34,19 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
    - Narrow mobile viewport + keyboard checks
    - Document the freshness (stale) rule for Nebula's review
    - Stack suggestion (planner may refine): a static site with no build step (plain HTML/CSS/JS) so Nebula can try it by downloading `index.html` from GitHub and opening it in her browser — no Terminal. Logic in plain JS modules tested with Node's built-in test runner (`node --test`).
+
+## Backlog — education roadmap (after E1–E6, blueprint order; spec `docs/specs/improvements-12.md`)
+- [ ] **E7 — Betting 101 lessons 4–6**: props; parlays; implied probability & the vig.
+- [ ] **E8 — Betting 101 lessons 7–9**: bankroll basics; line shopping; handicapping basics.
+- [ ] **E9 — Betting 101 advanced lessons 11–12**: CLV; regression to the mean.
+- [ ] **E11 — Price compare v2**: line-change effect (same bet at −2.5 vs −3.5), pick spread/total from a fictional board.
+- [ ] **E12 — Line Movement Academy** (#4): open/close, steam, reverse line movement, public %, news/limits; fictional −2.5 → −4.5: what you can / can't conclude; line move vs price move.
+- [ ] **E13 — Glossary: search the whole learning library** (#5): lessons, myths and words from one search box.
+- [ ] **E14 — Player Prop University, NFL module** (#6): averages with sample size, usage/role, matchup, injuries, home/away; fictional players.
+- [ ] **E15 — Parlay Probability Classroom** (#7): combining chances, more legs = harder, independent vs correlated, pricing vs payout.
+- [ ] **E17 — Research Classroom** (#9): label every Results/Backtest/Lab record Backtest / Hypothetical / Live paper pick; explainers on sample size, out-of-sample, overfitting, ROI/units, odds ranges, CLV (our own DECISIONS numbers only).
+- [ ] **E18 — Handicapping Classroom** (#10): your estimate before the price, compare to break-even, what would change your mind, uncertainty.
+- (E10, E16, E19–E23 and AI tutor are under **Waiting on Nebula**.)
 
 ## Backlog (after T1, in order)
 - [ ] **T17 — Full-season game-line research model (free, nflverse play-by-play)**: build team efficiency (EPA per play offense/defense, success rate, turnover luck, red zone, pace, pressure) and injury/QB adjustments; PRE-REGISTER rules; train on 2018–2024, test untouched on 2025–2026 (out-of-sample). Target is a realistic, PROVEN edge (55%+ over 200+ out-of-sample bets), NOT a 70% hit rate — never keep adding filters until a number looks good (that's overfitting). Report every rule tried, including failures.

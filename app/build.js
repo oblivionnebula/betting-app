@@ -15,7 +15,7 @@ const DATA = path.join(__dirname, 'samples', 'app-data.json');
 const PUBLIC_OUT = path.join(__dirname, '..', 'dist', 'public', 'index.html');
 
 // Order matters: each module may use the ones before it via window.BL.
-const SCRIPTS = ['odds.js', 'teams.js', 'plain.js', 'grading.js', 'sportsbook.js', 'freshness.js', 'schema.js', 'glossary.js', 'cards.js', 'render.js', 'props-real.js', 'parlay.js', 'parlay-view.js', 'slip.js', 'ui.js', 'practice.js', 'games.js', 'live.js', 'news.js', 'picks.js', 'results.js', 'slip-ui.js', 'screens.js'];
+const SCRIPTS = ['odds.js', 'teams.js', 'plain.js', 'grading.js', 'sportsbook.js', 'freshness.js', 'schema.js', 'glossary.js', 'cards.js', 'render.js', 'props-real.js', 'parlay.js', 'parlay-view.js', 'slip.js', 'ui.js', 'practice.js', 'games.js', 'live.js', 'news.js', 'picks.js', 'lessons.js', 'lesson-view.js', 'results.js', 'slip-ui.js', 'screens.js'];
 
 function read(file) { return fs.readFileSync(file, 'utf8'); }
 
