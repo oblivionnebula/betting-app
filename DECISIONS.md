@@ -37,3 +37,8 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 ## 2026-11-27 (~2:30pm PT, Nebula live)
 - Live score/weather + NFL news added to the app. Inside the private Claude link, Claude refreshes them through the app's shared database (hourly scheduled task, web search only, zero EndzoneAPI calls).
 - **Nebula chose a public GitHub Pages site** in a separate public repo holding only the built app, so it updates itself: ESPN's free scoreboard every 30s during games (quarter + time left), Open-Meteo weather, news from news.json. Public build = `node app/build.js --public` (prices left out by default; `--with-prices` keeps them) — Nebula is deciding on prices after the data-rights check.
+
+## 2026-11-28 — Model search (pre-registered, free nflverse data, 0 credits)
+- 7 hypotheses from the research review (research/model-research-2026-11-28.md) were pre-registered before running (branch research/models-2026-11-28). Test window 2016–2025, Bonferroni p < 0.007.
+- **None passed.** Wong teaser legs 76.4% vs 73.85% needed at −120 (p 0.10, one season = 46% of profit); home dogs 51.4%; division unders 50.9%; division road team 51.3%; wind ≥15 mph unders 54.7% on 193 bets (underpowered); bye fade 48.6%; moneylines are fairly priced (all buckets lose after vig).
+- `MODEL_PROVEN` stays false; every pick shows confidence "Low". Watch list: teasers (paper-track at real prices), wind as a game-card factor, props line movement (needs Nebula's OK for EndzoneAPI credits).
