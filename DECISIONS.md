@@ -68,3 +68,4 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 - **Phone app first, website later.** Every screen is built and checked at phone width first; desktop layout is a later pass.
 - **Tonight's night shift empties the menu's "Coming soon" list:** wire Expected Value Classroom and Sportsbook Simulator to what's already built, then Mythbusters, Bankroll Academy, Line Movement Academy (optional quizzes, E24, stay queued).
 - Betting 101 lessons each end with a 1-minute video (woman's voice "af_heart", made in-house with Kokoro, free); written lesson first, then video.
+- **(~6:15am) Design must "wow":** Nebula finds the current look too plain/corporate and wants intentional motion and an Apple-level, carefully thought-out experience. Tonight the team builds **10 design concepts** (live phone prototypes in one gallery) for her to choose from before anything is rebuilt; this comes before the "Coming soon" features.
