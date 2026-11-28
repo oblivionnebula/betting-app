@@ -85,7 +85,7 @@ test('browser: badges on the game card header, news chips, props and live score;
     const head = card.locator('.game-title .tbadge');
     assert.deepEqual(await head.evaluateAll((els) => els.map((e) => [e.getAttribute('aria-label'), getComputedStyle(e, '::before').content])),
       [['Denver Broncos', '"DEN"'], ['Pittsburgh Steelers', '"PIT"']]);
-    assert.match(await card.locator('.game-title').innerText(), /^Broncos @ Steelers · /, 'the title still reads as plain words');
+    assert.match(await card.locator('.game-title').textContent(), /^Broncos @ Steelers · /, 'the title still reads as plain words');
     assert.equal(await card.locator('.team-edge i').count(), 2);
     // Readable: computed text color vs badge background.
     const ratios = await page.$$eval('.tbadge, .pavatar', (els) => els.map((e) => [getComputedStyle(e).color, getComputedStyle(e).backgroundColor]));

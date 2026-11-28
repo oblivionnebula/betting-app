@@ -165,8 +165,9 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     // Simple view: plain pick, a confidence word and one reason. No grade, score or % until "Show me more".
     const plainText = await first.innerText();
     // One pick per card: the pick and its grade line are on the card, once, outside Show me more.
-    assert.equal((plainText.match(/Our practice pick/g) || []).length, 1);
-    assert.match(plainText, /Our practice pick: \S/);
+    // Match either case so a future headline style can't break this.
+    assert.equal((plainText.match(/Our practice pick/gi) || []).length, 1);
+    assert.match(plainText, /Our practice pick: \S/i);
     assert.doesNotMatch(plainText, /Our pick\b/);
     assert.match(await first.locator('.pick-matchup').innerText(), /· \w{3}, \w{3} \d{1,2} · \d{1,2}:\d{2} [AP]M P[SD]T/);
     const gradeLine = first.locator(':scope > .pick-grade');

@@ -20,8 +20,9 @@
     var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$100 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>') +
       (book ? '<span class="side-book num">' + esc(book) + '</span>' : '');
     if (!leg || !win) return '<span class="side-add is-off">' + inner + '</span>';
+    // Our practice pick: lime outline + "OUR PICK" tag (Nebula, 2026-11-28). Lime fill (.is-in) still means "in your slip".
     return '<button type="button" class="slip-add side-add' + (isPick ? ' is-pick' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
-      ' aria-label="Add ' + esc(leg.label) + ' to slip">' + inner + '<span class="side-plus" aria-hidden="true">+</span></button>';
+      ' aria-label="' + (isPick ? 'Our practice pick. ' : '') + 'Add ' + esc(leg.label) + ' to slip">' + (isPick ? '<span class="pick-tag" aria-hidden="true">Our pick</span>' : '') + inner + '<span class="side-plus" aria-hidden="true">+</span></button>';
   }
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? odds.formatOdds(n).replace(/\d.*$/, '') + Math.abs(n) : 'PK'; }
   // The same bet the way a sportsbook app writes it (Nebula, 2026-11-28): "DEN −248", "DEN −4.5  −118", "O 37.5  −101".
@@ -177,8 +178,8 @@
 
   function renderGames(data) {
     (data.backtests || []).forEach(function (b) { Object.keys(TESTED).forEach(function (k) { if (b.name === TESTED[k]) testedRecords[k] = b; }); });
-    var h = '<p class="intro">Tap a side to practice. Blue = our pick.</p>';
-    h += render.moreHtml(render.moreId('games-head'), '<div class="honest"><p><b>Our picks are outlined in white</b>, with the why under each one. They come from our first game model, which has <b>not</b> beaten the sportsbooks in testing yet. Use them to practice and learn, not to bet real money.</p></div>' +
+    var h = '<p class="intro">Tap a side to practice. Green outline = our pick.</p>';
+    h += render.moreHtml(render.moreId('games-head'), '<div class="honest"><p><b>Our picks are outlined in green</b>, with the why under each one. They come from our first game model, which has <b>not</b> beaten the sportsbooks in testing yet. Use them to practice and learn, not to bet real money.</p></div>' +
       render.learnBox('<p>' + term('consensus', 'Consensus lines') + ' from free public data, not BetMGM. Blue % = how often that side must win to ' + term('break-even', 'break even') + '.</p>', 'What this means'));
     var day = '';
     data.upcoming.forEach(function (g) {

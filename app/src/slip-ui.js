@@ -115,7 +115,7 @@
   function slipHtml() {
     var legs = store.legs, n = legs.length, m = mode();
     var h = '<h2 class="sheet-title" id="sheet-title">Your practice slip</h2><p class="small">Simulated. No real bets, no money, no sportsbook.</p>';
-    if (!n) return h + '<p class="empty">Your slip is empty. Tap + next to any line on Learn → Games.</p>';
+    if (!n) return h + '<p class="empty slip-empty">Your slip is empty. Tap + on any game to add a practice pick.</p>';
     h += '<ol class="legs slip-legs">' + legs.map(function (l) {
       return '<li class="leg"><p class="leg-title">' + legLabel(l) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
         '<div class="slip-leg-row"><p class="price">$100 wins <b class="num">' + esc(BL.plain.winOn(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
@@ -164,7 +164,7 @@
   function ticketSheetHtml(view) {
     return '<h2 class="sheet-title" id="sheet-title">Your practice ticket</h2>' + ticketHtml(view.ticket) +
       '<div class="slip-actions">' +
-      '<button type="button" id="tk-save" class="btn btn-primary"' + (view.saved ? ' disabled' : '') + '>' + (view.saved ? 'Saved to My tickets' : 'Save to My tickets') + '</button>' +
+      '<button type="button" id="tk-save" class="btn btn-primary"' + (view.saved ? ' disabled' : '') + '>' + (view.saved ? 'Saved to My Practice Bets' : 'Save to My Practice Bets') + '</button>' +
       '<button type="button" id="tk-image" class="btn btn-secondary">Save image</button>' +
       '<button type="button" id="tk-copy" class="btn btn-secondary">Copy as text</button></div>' +
       '<p id="tk-msg" class="import-msg" role="status" aria-live="polite"></p><div id="tk-image-box"></div>';
@@ -181,8 +181,8 @@
     tickets.push(view.ticket);
     persist();
     view.saved = true;
-    var b = $('#tk-save'); b.disabled = true; b.textContent = 'Saved to My tickets';
-    $('#tk-msg').textContent = stored ? 'Saved. Find it in Progress → Tickets.' : 'Saved for this visit (this browser won\'t let the app keep it after you close the page). Find it in Progress → Tickets.';
+    var b = $('#tk-save'); b.disabled = true; b.textContent = 'Saved to My Practice Bets';
+    $('#tk-msg').textContent = stored ? 'Saved. Find it in the ≡ menu → My Practice Bets.' : 'Saved for this visit (this browser won\'t let the app keep it after you close the page). Find it in the ≡ menu → My Practice Bets.';
     renderTickets();
   }
 
@@ -197,40 +197,40 @@
     c.width = W * k; c.height = H * k;
     var x = c.getContext('2d');
     x.scale(k, k);
-    var HEAD = "'Plus Jakarta Sans', sans-serif", BODY = "'Inter', sans-serif", MONO = "'JetBrains Mono', monospace";
+    var WORD = "'Barlow Condensed', 'Arial Narrow', sans-serif", HEAD = "'Inter', sans-serif", BODY = "'Inter', sans-serif", MONO = "'Inter', sans-serif";
     x.fillStyle = '#0A0A0A'; x.fillRect(0, 0, W, H);
-    x.fillStyle = '#161616'; x.strokeStyle = '#2A2A2A'; x.lineWidth = 1;
+    x.fillStyle = '#161616'; x.strokeStyle = '#373737'; x.lineWidth = 1;
     x.beginPath();
     if (x.roundRect) x.roundRect(20.5, 20.5, W - 41, H - 41, 16); else x.rect(20.5, 20.5, W - 41, H - 41);
     x.fill(); x.stroke();
     var L = 52, R = W - 52, y = 74;
     function text(s, px, font, color, align) { x.font = font; x.fillStyle = color; x.textAlign = align || 'left'; x.fillText(s, px, y); }
-    function rule() { x.fillStyle = '#2A2A2A'; x.fillRect(L, y, R - L, 1); }
-    text(S.BRAND, L, '700 17px ' + HEAD, '#F2F2F2'); y += 44;
+    function rule() { x.fillStyle = '#373737'; x.fillRect(L, y, R - L, 1); }
+    text(S.BRAND.toUpperCase(), L, '800 20px ' + WORD, '#A3FF12'); y += 44;
     text('PRACTICE TICKET', L, '800 34px ' + HEAD, '#F2F2F2'); y += 34;
-    text('No. ' + t.no, L, '600 16px ' + MONO, '#A3A3A3'); y += 26;
-    text(S.whenText(t.createdAt), L, '400 16px ' + BODY, '#A3A3A3'); y += 24;
+    text('No. ' + t.no, L, '600 16px ' + MONO, '#B8B8BE'); y += 26;
+    text(S.whenText(t.createdAt), L, '400 16px ' + BODY, '#B8B8BE'); y += 24;
     rule(); y += 36;
     text(S.typeText(t), L, '700 20px ' + HEAD, '#F2F2F2'); y += 18;
     t.legs.forEach(function (l) {
       y += 32;
       var o = fmtOdds(l.odds), p = pct(BL.odds.breakEven(l.odds));
-      x.font = '600 18px ' + MONO; var ow = x.measureText(o + '  ' + p).width;
+      x.font = '800 18px ' + MONO; var ow = x.measureText(o + '  ' + p).width;
       x.font = '600 20px ' + BODY; text(fit(x, l.label, R - L - ow - 24), L, '600 20px ' + BODY, '#F2F2F2');
-      text(p, R, '600 18px ' + MONO, '#D4D4D4', 'right');
-      x.font = '600 18px ' + MONO; text(o, R - x.measureText('  ' + p).width, '600 18px ' + MONO, '#F2F2F2', 'right');
+      text(p, R, '800 18px ' + MONO, '#A3FF12', 'right');
+      x.font = '800 18px ' + MONO; text(o, R - x.measureText('  ' + p).width, '800 18px ' + MONO, '#F2F2F2', 'right');
       y += 26;
-      x.font = '400 15px ' + BODY; text(fit(x, l.game || '', R - L), L, '400 15px ' + BODY, '#A3A3A3');
+      x.font = '400 15px ' + BODY; text(fit(x, l.game || '', R - L), L, '400 15px ' + BODY, '#B8B8BE');
       y += 26; rule();
     });
     y += 40;
-    function row(label, val, color) { text(label, L, '500 17px ' + BODY, '#A3A3A3'); text(val, R, '600 18px ' + MONO, color || '#F2F2F2', 'right'); y += 38; }
+    function row(label, val, color) { text(label, L, '400 17px ' + BODY, '#B8B8BE'); text(val, R, '800 18px ' + MONO, color || '#F2F2F2', 'right'); y += 38; }
     if (t.type === 'parlay') row('Combined odds', BL.parlay.formatAmerican(t.american));
     row('Stake (pretend)', S.stakeText(t));
     row('Potential payout', money(t.payout));
-    row('Needs to win', S.needsText(t), '#D4D4D4');
+    row('Needs to win', S.needsText(t), '#A3FF12');
     y += 6; rule(); y += 30;
-    text(S.FOOTER, L, '400 14px ' + BODY, '#A3A3A3');
+    text(S.FOOTER, L, '400 14px ' + BODY, '#B8B8BE');
     // Watermark across the whole ticket.
     x.save();
     x.translate(W / 2, H / 2); x.rotate(-Math.atan2(H - 80, W - 80) * 0.75);
@@ -369,7 +369,7 @@
     regrade();
     var h = tallyHtml(S.tally(tickets, finalFor, new Date()));
     if (!stored) h += '<p class="small">This browser won\'t let the app save, so tickets last until you close this page.</p>';
-    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My tickets".</p>';
+    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My Practice Bets".</p>';
     h += S.newestFirst(tickets).map(ticketItemHtml).join('');
     box.innerHTML = h;
   }

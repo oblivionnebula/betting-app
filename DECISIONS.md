@@ -53,3 +53,13 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 
 ## 2026-11-28 — Education roadmap
 - 2026-11-28 — Nebula uploaded '12 Improvements' blueprint; adopted as the education roadmap; first 6 tasks Ready. Spec: `docs/specs/improvements-12.md`; tasks E1–E6 on `BOARD.md`. AI tutor still needs Nebula's OK (T13); MMA/UFC is later.
+
+## 2026-11-28 (Nebula live) — Font and public prices
+- ~~Headlines switch to **Anton** (bold, condensed, "street"); Inter stays for body text, JetBrains Mono for numbers. Plus Jakarta Sans removed.~~ Replaced by brand v1 below.
+- **Brand v1 (Nebula, 2026-11-28):** Nebula supplied her own logo and design spec. FTS flask logo (lime) in the header and as the favicon, neon lime accent #A3FF12, Barlow Condensed 800 for the wordmark only, Inter everywhere else (titles 800, headings 700, nav 600, body 400, buttons 700, odds/results 800 tabular). Anton and JetBrains Mono removed. Learn > Start here opens with "Understand the odds" (three cards + calculator example).
+- **Public site includes prices** (Nebula's call, accepting the data-rights risk): build it with `node app/build.js --public --with-prices`.
+
+## 2026-11-28 (Nebula, reply to morning report)
+- **Lessons get an optional short quiz** at the end (people can skip it; "Done" doesn't require it). Replaces the earlier "no quizzes" choice.
+- **Keep teaching text short:** lesson explanations and quiz explanations as easy bullet points, not paragraphs.
+- Answers Q1/Q4 of report 2026-11-28 in spirit: Mythbusters may keep quick True/False taps (same "little quiz" idea), with bullet-point answers.
