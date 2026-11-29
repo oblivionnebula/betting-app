@@ -200,9 +200,10 @@ test('model picks: lines that help the other team say "Watch out:" (team strengt
     const me = nick(w.side === 'HOME' ? g.homeName : g.awayName);
     w.bullets.forEach((b) => {
       let x;
-      if ((x = /^(Watch out: )?[Oo]ur model subtracts 3 points: .+ (?:started just \d+ of \d+ (\w+) games|hasn't started (?:a|for the) (\w+) (?:game this season|yet))\.$/.exec(b))) {
-        assert.equal(!!x[1], (x[2] || x[3]) === me, g.id + ' ' + m + ': ' + b); checked++;
+      if ((x = /^(Watch out: )?[Oo]ur model subtracts 3 points: .+ (?:started (?:just )?\d+ of \d+ (\w+) games|hasn't started a (\w+) game in 2026|has no (\w+) starts in 2026)\.$/.exec(b))) {
+        assert.equal(!!x[1], (x[2] || x[3] || x[4]) === me, g.id + ' ' + m + ': ' + b); checked++;
       }
+      if (/subtracts 3 points/.test(b)) assert.doesNotMatch(b, / yet\b|this season/, 'a quarterback line must name the season it counts: ' + b);
       assert.doesNotMatch(b, /usual starter/, 'old wording: ' + b);
       if ((x = /^(Watch out: )?(\w+) had \d+ more days of rest/.exec(b))) { assert.equal(!!x[1], x[2] !== me, b); checked++; }
       if (/strength/.test(b)) {
@@ -217,7 +218,7 @@ test('model picks: lines that help the other team say "Watch out:" (team strengt
   assert.ok(checked >= 10, 'checked ' + checked);
   const ind = data.upcoming.find((g) => g.id === '2026_12_NYG_IND').why.ml.bullets;
   assert.ok(ind.includes('Watch out: team strength favors the Giants: Giants +0.3, Colts −5.8.'), ind.join(' | '));
-  assert.ok(ind.some((b) => /^Watch out: our model subtracts 3 points: (Anthony )?Richardson (started just \d+ of \d+ Colts games|hasn't started)/.test(b)), ind.join(' | '));
+  assert.ok(ind.some((b) => /^Watch out: our model subtracts 3 points: (Anthony )?Richardson (started just \d+ of \d+ Colts games|has no Colts starts in 2026\.|hasn't started a Colts game in 2026\.)/.test(b)), ind.join(' | '));
   const sf = data.upcoming.find((g) => g.id === '2026_12_SEA_SF').why.spread.bullets;
   assert.ok(sf.includes('Our model subtracts 3 points: Sam Darnold started just 4 of 10 Seahawks games.'), sf.join(' | '));
 });

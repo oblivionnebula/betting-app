@@ -254,7 +254,7 @@
       "Our model: Colts win about 39 in 100 games like this; market says 33.",
       "Watch out: team strength favors the Giants: Giants +0.3, Colts \u22125.8.",
       "Our model subtracts 3 points: J.J. McCarthy started just 4 of 10 Giants games.",
-      "Watch out: our model subtracts 3 points: Richardson hasn't started for the Colts yet.",
+      "Watch out: our model subtracts 3 points: Richardson has no Colts starts in 2026.",
       "Watch out: Giants have the better record, 6\u20133\u20131 to 3\u20138."
      ]
     },
@@ -626,7 +626,7 @@
       "Our model expects the Patriots by about 10; the line says Patriots by 3.",
       "Team strength, points better than average: Patriots \u22120.5, Chargers \u22127.3.",
       "Patriots are 5\u20135 this season; Chargers are 1\u20139.",
-      "Our model subtracts 3 points: DJ Uiagalelei hasn't started a Chargers game this season.",
+      "Our model subtracts 3 points: DJ Uiagalelei hasn't started a Chargers game in 2026.",
       "Watch out: Patriots are only 2\u20134 on the road this season."
      ]
     },
@@ -636,7 +636,7 @@
       "Our model: Patriots win about 77 in 100 games like this; market says 62.",
       "Team strength, points better than average: Patriots \u22120.5, Chargers \u22127.3.",
       "Patriots are 5\u20135 this season; Chargers are 1\u20139.",
-      "Our model subtracts 3 points: DJ Uiagalelei hasn't started a Chargers game this season.",
+      "Our model subtracts 3 points: DJ Uiagalelei hasn't started a Chargers game in 2026.",
       "Watch out: Patriots are only 2\u20134 on the road this season."
      ]
     },
@@ -818,7 +818,7 @@
       "Team strength, points better than average: 49ers +8.6, Seahawks +4.6.",
       "49ers are 9\u20131 this season; Seahawks are 6\u20134.",
       "Our model subtracts 3 points: Sam Darnold started just 4 of 10 Seahawks games.",
-      "Watch out: our model subtracts 3 points: Jones hasn't started for the 49ers yet."
+      "Watch out: our model subtracts 3 points: Jones has no 49ers starts in 2026."
      ]
     },
     "ml": {
@@ -828,7 +828,7 @@
       "Team strength, points better than average: 49ers +8.6, Seahawks +4.6.",
       "49ers are 9\u20131 this season; Seahawks are 6\u20134.",
       "Our model subtracts 3 points: Sam Darnold started just 4 of 10 Seahawks games.",
-      "Watch out: our model subtracts 3 points: Jones hasn't started for the 49ers yet."
+      "Watch out: our model subtracts 3 points: Jones has no 49ers starts in 2026."
      ]
     },
     "total": {

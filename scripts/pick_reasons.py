@@ -157,7 +157,8 @@ def qb_line(qb, team_n, good, n=14):
     for who in names:
         if qb['starts']: tries += [lead + '%s started just %d of %d %s games.' % (who, qb['starts'], qb['games'], team_n),
                                    lead + '%s started %d of %d %s games.' % (who, qb['starts'], qb['games'], team_n)]
-        else: tries += [lead + "%s hasn't started a %s game this season." % (who, team_n), lead + "%s hasn't started for the %s yet." % (who, team_n)]
+        # Season-limited: the model counts only this season's starts (he may have started for them in earlier years).
+        else: tries += [lead + "%s hasn't started a %s game in %d." % (who, team_n, SEASON), lead + '%s has no %s starts in %d.' % (who, team_n, SEASON)]
     pre = 0 if good else len(WATCH.split())
     return next((t for t in tries if len(t.split()) + pre <= n), tries[-1])
 
