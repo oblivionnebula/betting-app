@@ -67,3 +67,5 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 ## 2026-11-29 (Nebula live)
 - App data refreshed to today (Sun Nov 29) from free nflverse prices; game-line model v1 re-run on today's lines.
 - **Our Picks looks like the game cards:** the square tiles with the lime "OUR PICK" box (who wins / win by X / more or less), easy to read, few words. The wordier Our Picks layout is replaced.
+- **Hide the "Edge: not proven yet" line** on pick cards (Nebula, 2026-11-29). The single "Practice picks. Not proven yet" note at the top of Our Picks stays.
+- **New "Most likely" picks** (Nebula, 2026-11-29): the market's favorite in each game (no-vig chance from consensus moneylines), strongest first, graded by **how often that kind of pick hits** (shown big) with the average money result per $100 shown small, from free nflverse history 2016–2025. Our own model's picks stay as a separate, clearly labeled set. Tests are not tuned until something "works" (that would be overfitting).
