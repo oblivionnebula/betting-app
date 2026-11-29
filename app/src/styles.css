@@ -359,6 +359,8 @@ body.menu-open { overflow: hidden; }
 .menu-chip { flex-shrink: 0; font: 600 11px var(--font-body); letter-spacing: 0.04em; padding: 3px 8px; border-radius: 999px; background: var(--bg-elevated);
   border: 1px solid var(--border-subtle); color: var(--text-secondary); }
 #screen-practice { scroll-margin-top: 72px; }
+#compare-title { scroll-margin-top: 72px; }
+#compare-title:focus { outline: none; }
 
 /* Our practice picks: outlined so they're obvious */
 .bet-row.pick { border: 1.5px solid var(--accent-primary); background: var(--accent-primary-soft); border-radius: var(--radius-sm);
