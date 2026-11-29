@@ -19,23 +19,22 @@
   function renderResults(data) {
     var R = data.results, h = '';
     var lb = R.lookback, won = lb.filter(function (x) { return x.result === 'Won'; }).length;
-    h += '<p class="lede">Every pick we flag is saved <strong>before kickoff</strong> and graded after, wins and losses. Practice only: no real money.</p>';
 
-    h += '<h2 class="eyebrow">Locked before kickoff · ' + esc(R.forward.length ? R.forward[0].game : '') + '</h2>';
-    h += '<p class="small">Receiving yards, locked at 2:45am PT on Nov 27. ' + term('evidence-score', 'Grades') + ' are capped at B until the rule is proven.</p>';
+    h += '<h2 class="list-head">Locked before kickoff</h2>';
+    h += '<p class="small">' + esc(R.forward.length ? R.forward[0].game : '') + '. Receiving yards, locked at 2:45am PT on Nov 27. ' + term('evidence-score', 'Grades') + ' are capped at B until the rule is proven.</p>';
     R.forward.forEach(function (p) {
       h += '<article class="card"><div class="card-top"><span class="small">' + teams.badgeHtml(p.team) + esc(p.team ? teams.get(p.team).name : '') + '</span>' + chip('Waiting for the final') + '</div>' +
-        '<h3 class="pick-title">' + esc(p.player) + ': ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
+        '<h3 class="pick-title">' + esc(p.player) + '<span class="pick-bet">' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</span></h3>' +
         '<p class="small">' + term('evidence-score', 'Grade ' + p.grade + ' · ' + p.score + '/100') + '</p>' +
         '<ul class="why">' + p.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
         (p.watch.length ? '<ul class="watch">' + p.watch.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') + '</article>';
     });
 
-    h += '<h2 class="eyebrow">Look-back: this week\'s holiday games</h2>';
+    h += '<h2 class="list-head">Look-back: this week\'s holiday games</h2>';
     h += '<p class="small">Graded as if before kickoff (only earlier games used), then compared with what happened. Record: <strong class="num">' + won + '–' + (lb.length - won) + '</strong>.</p>';
     lb.forEach(function (p) {
       h += '<article class="card"><div class="card-top"><span class="small">' + esc(p.game) + '</span>' + chip(p.result) + '</div>' +
-        '<h3 class="pick-title">' + teams.badgeHtml(teams.codeOf(p.team)) + esc(p.player) + ' (' + esc(p.team) + '): ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
+        '<h3 class="pick-title">' + teams.badgeHtml(teams.codeOf(p.team)) + esc(p.player) + ' (' + esc(p.team) + ')<span class="pick-bet">' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</span></h3>' +
         '<p class="small">Grade ' + esc(p.grade) + ' · actual <strong class="num">' + p.actual + ' yards</strong></p><p class="small">' + esc(p.note) + '</p></article>';
     });
 
@@ -59,9 +58,7 @@
   }
 
   function renderBacktests(data) {
-    var h = '<p class="lede">Every rule we\'ve tested, including the ones that failed. A rule is only "proven" after ' +
-      '<strong>55%+ over 200+ bets it has never seen</strong>.</p>';
-    h += render.learnBox('<p>How to read it: ' + term('hit-rate', 'Win %') + ' has to beat ' + term('break-even', 'what the price needs') + '. ' + term('backtest', 'What is a backtest?') + '</p>', 'What this means');
+    var h = render.learnBox('<p>How to read it: ' + term('hit-rate', 'Win %') + ' has to beat ' + term('break-even', 'what the price needs') + '. A rule only counts as proven after <strong>55%+ over 200+ bets it has never seen</strong>. ' + term('backtest', 'What is a backtest?') + '</p>', 'What this means');
     h += mostLikelyBlock(data.mostLikely);
     data.backtests.forEach(function (b, i) {
       var n = b.won + b.lost, p = n ? b.won / n : 0, se = Math.sqrt(p * (1 - p) / n);

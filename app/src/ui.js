@@ -81,6 +81,7 @@
     // The demo-data banner belongs to the Props screen only; everything else uses real data.
     $('#status').hidden = seg !== 'props';
     currentArea = seg || (group === 'calculators' ? 'calc' : group);
+    markIntrosSeen();
     window.scrollTo(0, 0);
   }
 
@@ -225,7 +226,10 @@
   }
 
   // ---------- "What this page does" intros: Hide / Show intro, remembered per page ----------
+  // (Design 2026-11-28 "signature" pass) An intro opens the first time you visit its page, then starts folded on
+  // later visits so the content comes first. Tapping Hide or Show intro is remembered and always wins.
   var INTRO_KEY = 'fts-intro-hidden-';
+  var SEEN_KEY = 'fts-intro-seen-';
   function setIntro(box, open) {
     var btn = $('.intro-toggle', box);
     $('.page-intro-list', box).hidden = !open;
@@ -237,13 +241,19 @@
     var box = btn.closest('.page-intro');
     var open = btn.getAttribute('aria-expanded') !== 'true';
     setIntro(box, open);
-    try { if (open) localStorage.removeItem(INTRO_KEY + box.getAttribute('data-intro')); else localStorage.setItem(INTRO_KEY + box.getAttribute('data-intro'), '1'); } catch (err) { /* file:// may block storage */ }
+    try { localStorage.setItem(INTRO_KEY + box.getAttribute('data-intro'), open ? '0' : '1'); } catch (err) { /* file:// may block storage */ }
   }
   function initIntros() {
     document.querySelectorAll('.page-intro').forEach(function (box) {
-      var hidden = false;
-      try { hidden = localStorage.getItem(INTRO_KEY + box.getAttribute('data-intro')) === '1'; } catch (err) { hidden = false; }
-      setIntro(box, !hidden);
+      var name = box.getAttribute('data-intro'), choice = null, seen = false;
+      try { choice = localStorage.getItem(INTRO_KEY + name); seen = localStorage.getItem(SEEN_KEY + name) === '1'; } catch (err) { choice = null; }
+      setIntro(box, choice === '0' || (choice !== '1' && !seen));
+    });
+  }
+  // Remember which pages' intros have been on screen (they fold next visit, not this one).
+  function markIntrosSeen() {
+    document.querySelectorAll('.screen:not([hidden]) .page-intro').forEach(function (box) {
+      try { localStorage.setItem(SEEN_KEY + box.getAttribute('data-intro'), '1'); } catch (err) { /* file:// may block storage */ }
     });
   }
 
@@ -442,7 +452,6 @@
     if (t.id === 'btn-disclaimer') return openSheet({ type: 'disclaimer' }, t);
     if (t.id === 'sheet-close') return closeSheet();
     if (t.id === 'sheet-back') { sheet.history.pop(); renderSheet(); $('#sheet').focus(); return; }
-    if (t.id === 'tip-ok') { $('#first-tip').hidden = true; try { localStorage.setItem('fts-tip-dismissed', '1'); } catch (err) { /* file:// may block storage */ } }
   }
 
   function onKeydown(e) {
@@ -484,9 +493,6 @@
     $('#sheet-backdrop').addEventListener('click', function (e) { if (e.target.id === 'sheet-backdrop') closeSheet(); });
     $('#menu-backdrop').addEventListener('click', function (e) { if (e.target.id === 'menu-backdrop') closeMenu(); });
 
-    var dismissed = false;
-    try { dismissed = localStorage.getItem('fts-tip-dismissed') === '1'; } catch (err) { dismissed = false; }
-    $('#first-tip').hidden = dismissed;
     initIntros();
     if (window.BL_PUBLIC && window.BL_PUBLIC.prices === false) {
       // Public version without prices: no price cards on open. The tip, the made-up demo (button) and every word's meaning stay.

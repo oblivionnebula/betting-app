@@ -130,7 +130,7 @@ async function openApp(initScript) {
   return { page, context, errors };
 }
 
-test('browser: Props opens on real players, every card has a 🧠 learning box; first-time tip is a learning box', { skip }, async () => {
+test('browser: Props opens on real players, every card has a 🧠 learning box; first-time tip is in the intro', { skip }, async () => {
   const { page, context, errors } = await openApp();
   await page.click('.seg[data-tab="props"]');
   const text = await page.locator('#screen-props').innerText();
@@ -148,9 +148,9 @@ test('browser: Props opens on real players, every card has a 🧠 learning box; 
   await page.locator('#real-props > .more-btn').click();
   assert.match(await page.locator('#real-props').innerText(), /What's a prop\?/);
   assert.equal((await page.locator('#real-props .learn', { hasText: 'Why .5?' }).count()), 1);
-  assert.equal(await page.locator('#first-tip.learn').count(), 1);
-  assert.ok((await page.locator('#first-tip').innerText()).includes(BRAIN));
-  const bg = await page.locator('#first-tip').evaluate((e) => getComputedStyle(e).backgroundColor);
+  // Design pass 2026-11-28: the first-time tip is the last bullet of the Props intro (one explanation per page).
+  assert.match(await page.textContent('[data-intro="props"] .page-intro-list'), /New here\? Tap any word with a dotted underline/);
+  const bg = await page.locator('#real-props .learn').first().evaluate((e) => getComputedStyle(e).backgroundColor);
   assert.equal(bg, 'rgb(247, 244, 236)');
   const vocab = await page.locator('#real-props .learn .term').first().evaluate((e) => getComputedStyle(e).color);
   assert.equal(vocab, 'rgb(43, 76, 155)');

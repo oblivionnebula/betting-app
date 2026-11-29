@@ -203,7 +203,9 @@ test('browser 390px: Our Picks cards look like Games cards (one question row, OU
     const more = first.locator('.more');
     const moreText = await more.innerText();
     assert.match(moreText, /^Sportsbook way: (Over|Under) \d|^Sportsbook way: [A-Z]{2,3} /);
-    assert.match(moreText, /Chance it hits: (High|Medium|Low) — about \d+ in \d+/);
+    assert.match(moreText, /Chance it hits: (High|Medium|Low) — (about|a bit under|a bit over) \d+ in \d+/);
+    // Signature pass 2026-11-28: ten chance chips sit under the chance line (now inside Show me more).
+    assert.equal(await more.locator('.chance-chips .chip-dot').count(), 10);
     // The Edge line and its note are hidden (Nebula, 2026-11-29).
     assert.doesNotMatch(moreText, /Edge|A likely winner can still be a bad price/);
     assert.equal(await body.locator('.pick-edge, .pick-conf-note').count(), 0);

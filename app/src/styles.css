@@ -26,7 +26,7 @@
   --status-loss-soft: rgba(244, 63, 94, 0.12);
 
   --font-wordmark: 'Barlow Condensed', 'Arial Narrow', sans-serif; /* 800 only: the FOR THE STREETS wordmark */
-  --font-heading: 'Inter', system-ui, sans-serif; /* page titles 800, card/lesson/section headings 700 */
+  --font-heading: 'Barlow Condensed', 'Arial Narrow', sans-serif; /* Design pass 2026-11-28: the logo's lettering for every heading; Inter stays for reading */
   --font-body: 'Inter', system-ui, sans-serif; /* body 400, navigation 600, buttons 700 */
   --font-mono: 'Inter', system-ui, sans-serif; /* numbers: Inter with tabular-nums (odds and results at 800) */
 
@@ -43,8 +43,8 @@ body {
 }
 body.sheet-open { overflow: hidden; }
 main { max-width: 560px; margin: 0 auto; padding: 0 16px calc(var(--tabbar-h) + 96px); }
-h1, h2, h3, h4, .heading { font-family: var(--font-heading); font-weight: 700; letter-spacing: -0.01em; color: var(--text-primary); }
-h1 { font-size: 30px; line-height: 1.15; margin: 20px 0 8px; font-weight: 800; letter-spacing: -0.02em; }
+h1, h2, h3, h4, .heading { font-family: var(--font-heading); font-weight: 700; letter-spacing: 0; color: var(--text-primary); }
+h1 { font-size: 34px; line-height: 1.05; margin: 20px 0 8px; font-weight: 800; letter-spacing: 0; }
 h2, h3 { margin: 0; }
 p { margin: 0 0 8px; }
 button { font: inherit; color: inherit; }
@@ -133,7 +133,7 @@ input:focus, textarea:focus { border-color: var(--accent-primary); outline: none
 .chip-wait { background: var(--bg-elevated); color: var(--text-secondary); }
 .tag-demo { font: 600 10px var(--font-mono); letter-spacing: 0.06em; color: var(--status-loss); background: var(--status-loss-soft); border-radius: 6px; padding: 2px 6px; }
 .pass-reason { color: #FDA4AF; font-size: 14px; }
-.player, .game-title, .pick-title { font: 700 20px/1.25 var(--font-heading); letter-spacing: -0.01em; margin: 0 0 4px; }
+.player, .game-title, .pick-title { font: 700 25px/1.15 var(--font-heading); letter-spacing: 0.005em; margin: 0 0 4px; }
 .meta { color: var(--text-secondary); font-size: 14px; margin: 2px 0 10px; }
 .market { font-size: 16px; font-weight: 600; }
 .market .big { font-size: 20px; }
@@ -170,7 +170,7 @@ input:focus, textarea:focus { border-color: var(--accent-primary); outline: none
 .res { text-align: right; font-family: var(--font-mono); }
 .res-hit { color: var(--status-win); } .res-miss { color: var(--status-loss); } .res-push, .res-no-data { color: var(--text-secondary); }
 .takeaway { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border-subtle); }
-.label, .eyebrow { font: 600 11px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); margin: 16px 0 6px; }
+.label, .eyebrow { font: 700 14px var(--font-heading); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-secondary); margin: 16px 0 6px; }
 .takeaway .label { margin-top: 0; }
 .quote { font-size: 16px; }
 .copy-row { display: flex; align-items: center; gap: 12px; }
@@ -183,7 +183,7 @@ input:focus, textarea:focus { border-color: var(--accent-primary); outline: none
   border: 1px solid var(--border-strong); font: 600 18px var(--font-mono); cursor: pointer; }
 .fab:hover { border-color: var(--accent-primary); }
 .tabbar { position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); display: flex;
-  justify-content: center; background: rgba(10, 10, 10, 0.96); border-top: 1px solid var(--border-subtle); z-index: 20;
+  justify-content: center; background: var(--bg-canvas); border-top: 1px solid var(--border-subtle); z-index: 20;
   padding: 0 8px env(safe-area-inset-bottom); }
 .tab { flex: 1; max-width: 132px; min-width: 0; min-height: 44px; background: none; border: 0; color: var(--text-secondary);
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
@@ -280,7 +280,7 @@ input[type="range"]:focus-visible { outline: 2px solid var(--focus-ring); outlin
 .ex-table th { color: var(--text-secondary); font-weight: 600; }
 
 /* Games, Results, Backtest */
-.day-head { font: 600 11px var(--font-mono); color: var(--text-secondary); text-transform: uppercase; letter-spacing: .08em; margin: 28px 0 4px; }
+.day-head { font: 800 20px var(--font-heading); color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.03em; margin: 30px 0 8px; }
 .bet-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 0; border-top: 1px solid var(--border-subtle); flex-wrap: wrap; }
 .bet-team { font-weight: 600; }
 .game-card .eyebrow { margin-top: 14px; }
@@ -311,14 +311,17 @@ input[type="range"]:focus-visible { outline: 2px solid var(--focus-ring); outlin
 .age-box .brand { padding: 0 0 8px; }
 .age-box .brand-link { cursor: default; }
 .age-actions { display: flex; gap: 10px; margin: 16px 0 8px; flex-wrap: wrap; }
-@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-property: opacity, color, background-color, border-color !important; }
+  .btn:active, .seg:active, .tab:active, .fab:active, .q:active, .slip-pill:active { transform: none !important; }
+}
 .group-head { padding-top: 4px; }
-.group-head h1 { margin-bottom: 4px; }
-.screen-title { font-size: 20px; margin: 20px 0 6px; }
+.group-head h1 { margin-bottom: 4px; font-size: clamp(44px, 12vw, 60px); line-height: 0.95; font-weight: 800; text-transform: uppercase; letter-spacing: 0.005em; }
+.screen-title { font-size: 28px; line-height: 1.1; margin: 22px 0 8px; }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 #gloss-search { margin-top: 12px; }
 /* ? and % live in the top-right corner of a sticky header so they never cover numbers. */
-.topbar { position: sticky; top: 0; z-index: 15; background: rgba(10, 10, 10, 0.96); }
+.topbar { position: sticky; top: 0; z-index: 15; background: var(--bg-canvas); }
 .brand { min-height: 60px; display: flex; align-items: center; padding-right: 164px; }
 .fabs { top: 8px; bottom: auto; right: max(12px, calc((100vw - 560px) / 2 + 12px)); flex-direction: row; gap: 6px; z-index: 30; }
 .fab { width: 44px; height: 44px; font-size: 16px; }
@@ -474,7 +477,7 @@ body.menu-open { overflow: hidden; }
 .pick-nonews { margin: 4px 0; }
 /* A solid band just above the tab bar (like the tab bar itself), so the pill never sits on top of numbers. */
 .slip-dock { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom)); z-index: 19;
-  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px; background: rgba(10, 10, 10, 0.96);
+  display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 16px; background: var(--bg-canvas);
   border-top: 1px solid var(--border-subtle); }
 .slip-pill { min-height: 44px; min-width: 120px; padding: 10px 22px; border-radius: 999px; border: 1px solid var(--accent-primary);
   background: var(--accent-primary); color: var(--accent-on); font: 700 15px var(--font-body); cursor: pointer; }
@@ -706,7 +709,7 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 /* Learn > Start here: "Understand the odds" (Nebula 2026-11-28 brand v1 mockup). Three cards on desktop, stacked on phones.
    On wide screens the block is wider than the 560px column so three cards fit. */
 .odds-hero { margin: 8px 0 20px; }
-.hero-title { font: 800 clamp(30px, 8vw, 56px)/1.05 var(--font-heading); letter-spacing: -0.02em; margin: 8px 0 6px; }
+.hero-title { font: 800 24px/1.1 var(--font-heading); letter-spacing: 0.03em; text-transform: uppercase; margin: 26px 0 4px; }
 .hero-sub { color: var(--text-secondary); font-size: clamp(16px, 2.2vw, 20px); margin: 0 0 14px; }
 .hero-cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .hero-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; }
@@ -731,3 +734,38 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
   .calc-ex-row, .calc-ex-text { margin: 0; }
   .calc-ex .btn-primary { width: auto; padding: 12px 22px; }
 }
+
+/* ===== Design pass 2026-11-28 "signature" (Taste + Impeccable + Emil Kowalski) ===== */
+/* Section heads inside a screen: the logo's lettering, not tiny mono labels. */
+.list-head { font: 800 21px/1.15 var(--font-heading); text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-primary); margin: 28px 0 6px; }
+/* Results: the player on one line, the bet on the next, so odds and % never split apart. */
+.pick-bet { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; margin-top: 4px; font: 700 19px/1.3 var(--font-body); }
+.pick-bet .term { white-space: nowrap; }
+/* Games: the kickoff time moves to the next line in one piece instead of breaking mid-date. */
+.game-when { white-space: nowrap; font: 500 15px var(--font-body); color: var(--text-secondary); }
+/* Props: the practice-data tools are one quiet line, so the cards come first. */
+.data-actions.slim { align-items: center; gap: 2px 4px; margin: 6px 0 2px; }
+.data-actions-k { font: 700 14px var(--font-heading); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-right: 4px; }
+.data-actions.slim .btn-ghost { padding: 10px; color: var(--text-primary); font-size: 15px; text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 4px; }
+.data-actions.slim .btn-ghost:hover { text-decoration-color: var(--accent-primary); }
+
+/* Chance chips: ten casino chips, lit to the chance (5 lit = about 1 in 2). They deal in once, left to right. */
+.chance-chips { display: flex; gap: 6px; margin: 2px 0 12px; }
+.chip-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border-strong); }
+.chip-dot.on { background: var(--accent-primary); border-color: var(--accent-primary); box-shadow: inset 0 0 0 2px var(--bg-surface);
+  animation: chip-in 260ms var(--ease-out) both; animation-delay: calc(var(--i) * 45ms); }
+@keyframes chip-in { from { opacity: 0; transform: translateY(-6px) scale(0.85); } }
+
+/* Motion (Emil Kowalski): everything pressable answers the finger; the sheet slides up from the bottom. */
+:root { --ease-out: cubic-bezier(0.23, 1, 0.32, 1); --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); }
+.btn, .seg, .tab, .fab, .q, .slip-pill, .term {
+  transition-property: transform, background-color, border-color, color; transition-duration: 160ms; transition-timing-function: var(--ease-out); }
+.btn:active, .seg:active, .tab:active, .fab:active, .q:active, .slip-pill:active { transform: scale(0.97); }
+.sheet-backdrop:not([hidden]) { animation: backdrop-in 200ms ease both; }
+.sheet-backdrop:not([hidden]) .sheet { animation: sheet-in 360ms var(--ease-drawer) both; }
+@keyframes backdrop-in { from { opacity: 0; } }
+@keyframes sheet-in { from { transform: translateY(100%); } }
+/* Adding to the slip: the pill gives one small bump so you see where it went. */
+.slip-pill.bump { animation: slip-bump 320ms var(--ease-out); }
+@keyframes slip-bump { 40% { transform: scale(1.08); } }
+::selection { background: var(--accent-primary); color: #0A0A0A; }

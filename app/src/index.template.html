@@ -45,19 +45,14 @@
     <h2 class="screen-title" id="props-title">Best Props</h2>
     <aside class="page-intro" data-intro="props" aria-labelledby="intro-props-t">
       <div class="page-intro-head"><p class="page-intro-title" id="intro-props-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-props-list">Hide</button></div>
-      <ul class="page-intro-list" id="intro-props-list"><li><button type="button" class="term" data-term="prop">Props</button> are bets on one player's stats, like receiving yards.</li><li>Tap Show me more to compare the <button type="button" class="term" data-term="line">line</button> with his recent games.</li><li>Prices were saved before kickoff and may be old. Demo cards are made up.</li></ul>
+      <ul class="page-intro-list" id="intro-props-list"><li><button type="button" class="term" data-term="prop">Props</button> are bets on one player's stats. Prices may be old.</li><li>Tap Show me more to compare the <button type="button" class="term" data-term="line">line</button> with recent games.</li><li>New here? Tap any word with a dotted underline.</li></ul>
     </aside>
 
-    <div id="first-tip" class="learn" role="note" hidden>
-      <p class="learn-label">🧠 Learning moment</p>
-      <p>New here? Tap any underlined word to learn it.</p>
-      <button type="button" id="tip-ok" class="btn btn-secondary">Got it</button>
-    </div>
-
-    <div class="data-actions">
-      <button type="button" id="btn-real" class="btn btn-secondary" hidden>Real props</button>
-      <button type="button" id="btn-demo" class="btn btn-secondary">Load demo</button>
-      <button type="button" id="btn-paste" class="btn btn-secondary" aria-expanded="false" aria-controls="import-box">Paste JSON</button>
+    <div class="data-actions slim" role="group" aria-label="Practice data">
+      <span class="data-actions-k">Practice data</span>
+      <button type="button" id="btn-real" class="btn btn-ghost" hidden>Real props</button>
+      <button type="button" id="btn-demo" class="btn btn-ghost">Load demo</button>
+      <button type="button" id="btn-paste" class="btn btn-ghost" aria-expanded="false" aria-controls="import-box">Paste data</button>
     </div>
     <div id="import-box" class="import-box" hidden>
       <label for="import-text">Paste a research snapshot (JSON)</label>
@@ -79,7 +74,7 @@
   <section class="screen" id="screen-picks" data-group="learn" aria-labelledby="picks-title" hidden><h2 class="screen-title" id="picks-title">Our Picks</h2>
     <aside class="page-intro" data-intro="picks" aria-labelledby="intro-picks-t">
       <div class="page-intro-head"><p class="page-intro-title" id="intro-picks-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-picks-list">Hide</button></div>
-      <ul class="page-intro-list" id="intro-picks-list"><li>Practice picks from our test model, strongest lean first.</li><li>Each shows a <button type="button" class="term" data-term="evidence-score">grade</button> and the news about that game.</li><li>For learning only. Our rules aren't proven yet, so no real money.</li></ul>
+      <ul class="page-intro-list" id="intro-picks-list"><li>Practice picks from our test model, strongest lean first.</li><li>Each shows a <button type="button" class="term" data-term="evidence-score">grade</button> and the news about that game.</li><li>Tap Show me more for the price, its % and the news.</li></ul>
     </aside><div id="picks-body"></div></section>
   <section class="screen" id="screen-games" data-group="learn" aria-labelledby="games-title"><h2 class="screen-title" id="games-title">Games</h2>
     <aside class="page-intro" data-intro="games" aria-labelledby="intro-games-t">

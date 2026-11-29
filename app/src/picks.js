@@ -163,7 +163,7 @@
     // Details only: the game, the pick and its grade are already on the card above.
     var d = '<p class="pick-line">Sportsbook way: <b class="num">' + esc(bookText(p)) + '</b></p>';
     var c = chanceOf(p);
-    if (c) d += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
+    if (c) d += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — ' + esc(plain.chanceLead(c.p)) + ' ' + esc(plain.aboutFraction(c.p)) + '</p>' + plain.chanceChips(c.p);
     var why = pickReason(p);
     if (why) d += '<p class="pick-reason">' + esc(why) + '</p>';
     if (!final && over) d += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';

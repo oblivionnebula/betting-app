@@ -1,5 +1,5 @@
 Bundled fonts (latin subsets from npm @fontsource, v5.3.0). All are licensed under the SIL Open Font License 1.1.
-Inter: 400, 600, 700, 800. Barlow Condensed: 800 (wordmark).
+Inter: 400, 600, 700, 800. Barlow Condensed: 600, 700, 800 (wordmark, titles, labels).
 
 === inter ===
 Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
