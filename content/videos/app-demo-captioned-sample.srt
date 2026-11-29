@@ -1,0 +1,43 @@
+1
+00:00:00,400 --> 00:00:02,002
+I'm not a sports girl.
+
+2
+00:00:02,252 --> 00:00:03,826
+I'm learning out loud.
+
+3
+00:00:04,076 --> 00:00:05,663
+These are practice picks,
+
+4
+00:00:05,913 --> 00:00:08,019
+outlined right on the game card.
+
+5
+00:00:08,269 --> 00:00:10,980
+Tap break-even, and it shows the math:
+
+6
+00:00:11,230 --> 00:00:13,862
+−110 means I need to win
+
+7
+00:00:14,112 --> 00:00:16,373
+52.4%.
+
+8
+00:00:16,623 --> 00:00:19,303
+Slide the odds and watch it change.
+
+9
+00:00:19,553 --> 00:00:21,925
+Don't know a word? Search it.
+
+10
+00:00:22,175 --> 00:00:25,069
+And Progress shows when I'm wrong, too.
+
+11
+00:00:25,319 --> 00:00:28,051
+Practice only. 21+.

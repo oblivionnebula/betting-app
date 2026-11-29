@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- GSAP 3.15.0, vendored locally (GSAP Standard License, free to use: https://gsap.com/standard-license) -->
+    <script src="assets/vendor/gsap-3.15.0.min.js"></script>
+    <style>
+      /* Fonts copied from app/fonts (SIL Open Font License, see assets/fonts/OFL.txt). Unique family names so nothing is fetched online. */
+      @font-face { font-family: "NB Jakarta"; src: url("assets/fonts/plus-jakarta-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; font-style: normal; }
+      @font-face { font-family: "NB Inter"; src: url("assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+      @font-face { font-family: "NB Inter"; src: url("assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-style: normal; }
+      @font-face { font-family: "NB Mono"; src: url("assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+
+      /* Nebula DESIGN.md v3 palette. No emoji, no gradients, no glow. */
+      :root {
+        --ground: #0b0e14;
+        --ink: #f3f5f8;
+        --muted: #94a3b8;
+        --line: #232b3a;
+        --accent: #3b82f6;
+        --loss: #f43f5e;
+        --win: #10b981;
+        --font-head: "NB Jakarta", sans-serif;
+        --font-text: "NB Inter", sans-serif;
+        --font-num: "NB Mono", monospace;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        width: 100%;
+        height: 100%;
+        position: relative;
+        background: var(--ground);
+        font-family: var(--font-text);
+        color: var(--ink);
+      }
+      /* Content stays inside the shared TikTok / Reels / Shorts safe area (x 130-770, y 288-1248). */
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 288px 310px 672px 130px;
+        text-align: left;
+      }
+      .kicker {
+        font-family: var(--font-text);
+        font-size: 40px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 36px;
+      }
+      .headline {
+        font-family: var(--font-head);
+        font-size: 80px;
+        font-weight: 800;
+        line-height: 1.08;
+        letter-spacing: -0.02em;
+      }
+      .body {
+        font-family: var(--font-text);
+        font-size: 46px;
+        font-weight: 400;
+        line-height: 1.4;
+        color: var(--muted);
+        margin-top: 44px;
+      }
+      .num { font-family: var(--font-num); font-variant-numeric: tabular-nums; font-weight: 700; }
+      .coin {
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        border: 12px solid var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 96px;
+        color: var(--accent);
+        margin-bottom: 60px;
+      }
+      .row {
+        width: 630px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 36px 0;
+        border-bottom: 3px solid var(--line);
+      }
+      .row .label { font-size: 50px; font-weight: 600; }
+      .row .label small { display: block; font-size: 36px; font-weight: 400; color: var(--muted); margin-top: 10px; }
+      .row .amt { font-size: 96px; }
+      .loss { color: var(--loss); }
+      .win { color: var(--win); }
+      .accent { color: var(--accent); }
+      .tally { width: 630px; margin-top: 40px; }
+      .tally .row { padding: 16px 0; }
+      .tally .row .label { font-size: 44px; }
+      .tally .row .amt { font-size: 64px; }
+      .tally .total { border-bottom: none; }
+      .needs { font-size: 96px; line-height: 1.1; }
+      .needs .word { font-family: var(--font-head); font-weight: 800; letter-spacing: -0.02em; }
+      .big { font-size: 180px; line-height: 1; letter-spacing: -0.04em; }
+      .formula { font-size: 52px; color: var(--muted); margin-top: 40px; }
+      .bar {
+        width: 630px;
+        height: 36px;
+        border-radius: 18px;
+        background: var(--line);
+        margin-top: 50px;
+        position: relative;
+        overflow: hidden;
+      }
+      .bar .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 52.4%; background: var(--accent); }
+      .bar .half { position: absolute; left: 312px; top: 0; bottom: 0; width: 6px; background: var(--ink); }
+      .barlabels { width: 630px; display: flex; justify-content: space-between; font-size: 34px; color: var(--muted); margin-top: 18px; }
+      .endcard {
+        width: 630px;
+        border-top: 6px solid var(--accent);
+        padding-top: 48px;
+      }
+      .endcard p {
+        font-family: var(--font-text);
+        font-size: 54px;
+        font-weight: 600;
+        line-height: 1.45;
+        white-space: nowrap;
+      }
+      .endcard .helpline { font-family: var(--font-num); font-weight: 700; color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="23.3"
+      data-width="1080"
+      data-height="1920"
+    >
+      <!-- Beat 1: 0-4s -->
+      <section id="s1" class="scene clip" data-start="0" data-duration="4" data-track-index="0">
+        <div id="s1-coin" class="coin num">$</div>
+        <div id="s1-kick" class="kicker">Break-even, explained</div>
+        <h1 id="s1-head" class="headline" data-hold>Flip a coin with a friend.</h1>
+      </section>
+
+      <!-- Beat 2: 4-9s -->
+      <section id="s2" class="scene clip" data-start="4" data-duration="5" data-track-index="0">
+        <div id="s2-kick" class="kicker">But the deal isn't even</div>
+        <div id="s2-r1" class="row">
+          <div class="label">You lose<small>you pay her</small></div>
+          <div class="amt num loss">$110</div>
+        </div>
+        <div id="s2-r2" class="row" data-hold>
+          <div class="label">You win<small>she pays you</small></div>
+          <div class="amt num win">$100</div>
+        </div>
+      </section>
+
+      <!-- Beat 3: 9-13s -->
+      <section id="s3" class="scene clip" data-start="9" data-duration="4" data-track-index="0">
+        <h1 id="s3-head" class="headline">Win half?<br />You're still down.</h1>
+        <div id="s3-tally" class="tally">
+          <div class="row"><div class="label"><span class="num">5</span> wins</div><div class="amt num win">+$500</div></div>
+          <div class="row"><div class="label"><span class="num">5</span> losses</div><div class="amt num loss">&minus;$550</div></div>
+          <div class="row total"><div class="label">After <span class="num">10</span> flips</div><div class="amt num loss">&minus;$50</div></div>
+        </div>
+      </section>
+
+      <!-- Beat 4: 13-16.5s -->
+      <section id="s4" class="scene clip" data-start="13" data-duration="3.5" data-track-index="0">
+        <div id="s4-kick" class="kicker">So the odds say</div>
+        <div id="s4-line" class="needs"><span class="num">&minus;110</span> <span class="word">needs</span></div>
+        <div id="s4-big" class="big num accent">52.4%</div>
+        <div id="s4-formula" class="formula num">110 &divide; 210 = 0.524</div>
+        <div id="s4-bar" class="bar"><div class="fill"></div><div class="half"></div></div>
+        <div id="s4-barlabels" class="barlabels"><span class="num">0%</span><span class="num">50%</span><span class="num">100%</span></div>
+      </section>
+
+      <!-- Beat 5: rule card, 16.5-20.3s (Nebula's approved wording, exact) -->
+      <section id="s5" class="scene clip" data-start="16.5" data-duration="3.8" data-track-index="0">
+        <h1 id="s5-head" class="headline">Break-even is the <span class="accent">passing grade.</span></h1>
+        <p id="s5-sub" class="body" data-hold>Only interested if you believe it hits more often than that.</p>
+      </section>
+
+      <!-- Beat 6: end card, 20.3-23.3s -->
+      <section id="s6" class="scene clip" data-start="20.3" data-duration="3" data-track-index="0">
+        <div id="s6-card" class="endcard">
+          <p>Practice only &middot; 21+ &middot;</p>
+          <p>Gamble responsibly &middot;</p>
+          <p class="helpline">1-800-GAMBLER</p>
+        </div>
+      </section>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // Motion rules: fades and short upward moves only, 0.2-0.25 s, no overshoot.
+      const from = { opacity: 0, y: 24 };
+      const to = { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" };
+      const fadeFrom = { opacity: 0 };
+      const fadeTo = { opacity: 1, duration: 0.22, ease: "power1.out" };
+
+      // Beat 1: headline already on screen at 0 s (thumbnail frame); coin and kicker fade in.
+      tl.fromTo("#s1-coin", fadeFrom, fadeTo, 0.1);
+      tl.fromTo("#s1-kick", fadeFrom, fadeTo, 0.2);
+
+      // Beat 2
+      tl.fromTo("#s2-kick", from, to, 4.1);
+      tl.fromTo("#s2-r1", from, to, 4.5);
+      tl.fromTo("#s2-r2", from, to, 5.6);
+
+      // Beat 3
+      tl.fromTo("#s3-head", from, to, 9.1);
+      tl.fromTo("#s3-tally .row", from, { ...to, stagger: 0.5 }, 9.8);
+
+      // Beat 4
+      tl.fromTo("#s4-kick", from, to, 13.1);
+      tl.fromTo("#s4-line", from, to, 13.3);
+      tl.fromTo("#s4-big", from, to, 13.7);
+      tl.fromTo("#s4-formula", from, to, 14.3);
+      tl.fromTo("#s4-bar", fadeFrom, fadeTo, 14.7);
+      tl.fromTo("#s4-barlabels", fadeFrom, fadeTo, 14.7);
+
+      // Beat 5
+      tl.fromTo("#s5-head", from, to, 16.55);
+      tl.fromTo("#s5-sub", from, to, 16.8);
+
+      // Beat 6
+      tl.fromTo("#s6-card", from, to, 20.35);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
