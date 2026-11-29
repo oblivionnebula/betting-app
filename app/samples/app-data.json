@@ -156,20 +156,20 @@
      "side": "HOME",
      "bullets": [
       "Our model expects the Texans by about 12; the line says Texans by 6.5.",
-      "Team strength, points better than average: Ravens \u22123.4, Texans +3.5.",
-      "Ravens' listed quarterback, Jacoby Brissett, isn't their usual starter: minus 3 points.",
-      "Texans had 3 more days of rest: our model adds 0.8 points.",
-      "Texans are 4\u20136 this season; Ravens are 4\u20137."
+      "Team strength, points better than average: Texans +3.5, Ravens \u22123.4.",
+      "Texans are 4\u20136 this season; Ravens are 4\u20137.",
+      "Ravens' quarterback Jacoby Brissett isn't their usual starter: minus 3 points.",
+      "Watch out: Texans are only 1\u20134 at home this season."
      ]
     },
     "ml": {
      "side": "HOME",
      "bullets": [
       "Our model: Texans win about 82 in 100 games like this; market says 72.",
-      "Team strength, points better than average: Ravens \u22123.4, Texans +3.5.",
-      "Ravens' listed quarterback, Jacoby Brissett, isn't their usual starter: minus 3 points.",
-      "Texans had 3 more days of rest: our model adds 0.8 points.",
-      "Texans are 4\u20136 this season; Ravens are 4\u20137."
+      "Team strength, points better than average: Texans +3.5, Ravens \u22123.4.",
+      "Texans are 4\u20136 this season; Ravens are 4\u20137.",
+      "Ravens' quarterback Jacoby Brissett isn't their usual starter: minus 3 points.",
+      "Watch out: Texans are only 1\u20134 at home this season."
      ]
     }
    }
@@ -252,9 +252,9 @@
      "side": "HOME",
      "bullets": [
       "Our model: Colts win about 39 in 100 games like this; market says 33.",
-      "Team strength, points better than average: Giants +0.3, Colts \u22125.8.",
-      "Colts' listed quarterback, Anthony Richardson, isn't their usual starter: minus 3 points.",
-      "Giants' listed quarterback, J.J. McCarthy, isn't their usual starter: minus 3 points.",
+      "Watch out: team strength favors the Giants: Giants +0.3, Colts \u22125.8.",
+      "Giants' quarterback J.J. McCarthy isn't their usual starter: minus 3 points.",
+      "Watch out: Colts' quarterback Anthony Richardson isn't their usual starter: minus 3 points.",
       "Watch out: Giants have the better record, 6\u20133\u20131 to 3\u20138."
      ]
     },
@@ -347,7 +347,7 @@
      "side": "HOME",
      "bullets": [
       "Our model expects the Jaguars by about 20; the line says Jaguars by 13.5.",
-      "Team strength, points better than average: Titans \u22128.3, Jaguars +10.0.",
+      "Team strength, points better than average: Jaguars +10.0, Titans \u22128.3.",
       "Jaguars are 7\u20133 this season; Titans are 1\u20139.",
       "Jaguars won 3 of their last 5; Titans won 1 of 5.",
       "Jaguars score 28.7 and allow 16.7 a game; Titans score 19.7, allow 29.0."
@@ -357,7 +357,7 @@
      "side": "HOME",
      "bullets": [
       "Our model: Jaguars win about 93 in 100 games like this; market says 88.",
-      "Team strength, points better than average: Titans \u22128.3, Jaguars +10.0.",
+      "Team strength, points better than average: Jaguars +10.0, Titans \u22128.3.",
       "Jaguars are 7\u20133 this season; Titans are 1\u20139.",
       "Jaguars won 3 of their last 5; Titans won 1 of 5.",
       "Jaguars score 28.7 and allow 16.7 a game; Titans score 19.7, allow 29.0."
@@ -443,9 +443,9 @@
      "side": "HOME",
      "bullets": [
       "Our model: Dolphins win about 39 in 100 games like this; market says 28.",
-      "Team strength, points better than average: Jets \u22125.1, Dolphins \u22127.4.",
-      "Dolphins' listed quarterback, Kyle McCord, isn't their usual starter: minus 3 points.",
+      "Watch out: team strength favors the Jets: Jets \u22125.1, Dolphins \u22127.4.",
       "Dolphins won 1 of their last 5; Jets won 1 of 5.",
+      "Watch out: Dolphins' quarterback Kyle McCord isn't their usual starter: minus 3 points.",
       "Watch out: Jets have the better record, 3\u20138 to 1\u20139."
      ]
     },
@@ -538,10 +538,10 @@
      "side": "AWAY",
      "bullets": [
       "Our model: Falcons win about 38 in 100 games like this; market says 27.",
-      "Team strength, points better than average: Falcons \u22124.9, Vikings +2.3.",
-      "Vikings' listed quarterback, Kirk Cousins, isn't their usual starter: minus 3 points.",
-      "Falcons had 7 more days of rest: our model adds 1.5 points.",
-      "Falcons are 2\u20132 on the road this season."
+      "Watch out: team strength favors the Vikings: Vikings +2.3, Falcons \u22124.9.",
+      "Falcons are 2\u20132 on the road this season.",
+      "Vikings' quarterback Kirk Cousins isn't their usual starter: minus 3 points.",
+      "Falcons had 7 more days of rest: our model adds 1.5 points."
      ]
     }
    }
@@ -625,9 +625,9 @@
      "bullets": [
       "Our model expects the Patriots by about 10; the line says Patriots by 3.",
       "Team strength, points better than average: Patriots \u22120.5, Chargers \u22127.3.",
-      "Chargers' listed quarterback, DJ Uiagalelei, isn't their usual starter: minus 3 points.",
-      "Patriots had 7 more days of rest: our model adds 1.5 points.",
-      "Patriots are 5\u20135 this season; Chargers are 1\u20139."
+      "Patriots are 5\u20135 this season; Chargers are 1\u20139.",
+      "Chargers' quarterback DJ Uiagalelei isn't their usual starter: minus 3 points.",
+      "Watch out: Patriots are only 2\u20134 on the road this season."
      ]
     },
     "ml": {
@@ -635,9 +635,9 @@
      "bullets": [
       "Our model: Patriots win about 77 in 100 games like this; market says 62.",
       "Team strength, points better than average: Patriots \u22120.5, Chargers \u22127.3.",
-      "Chargers' listed quarterback, DJ Uiagalelei, isn't their usual starter: minus 3 points.",
-      "Patriots had 7 more days of rest: our model adds 1.5 points.",
-      "Patriots are 5\u20135 this season; Chargers are 1\u20139."
+      "Patriots are 5\u20135 this season; Chargers are 1\u20139.",
+      "Chargers' quarterback DJ Uiagalelei isn't their usual starter: minus 3 points.",
+      "Watch out: Patriots are only 2\u20134 on the road this season."
      ]
     },
     "total": {
@@ -815,20 +815,20 @@
      "side": "HOME",
      "bullets": [
       "Our model expects the 49ers by about 4; the line says Seahawks by 1.5.",
-      "Team strength, points better than average: Seahawks +4.6, 49ers +8.6.",
-      "49ers' listed quarterback, Mac Jones, isn't their usual starter: minus 3 points.",
-      "Seahawks' listed quarterback, Sam Darnold, isn't their usual starter: minus 3 points.",
-      "49ers are 9\u20131 this season; Seahawks are 6\u20134."
+      "Team strength, points better than average: 49ers +8.6, Seahawks +4.6.",
+      "49ers are 9\u20131 this season; Seahawks are 6\u20134.",
+      "Seahawks' quarterback Sam Darnold isn't their usual starter: minus 3 points.",
+      "Watch out: 49ers' quarterback Mac Jones isn't their usual starter: minus 3 points."
      ]
     },
     "ml": {
      "side": "HOME",
      "bullets": [
       "Our model: 49ers win about 62 in 100 games like this; market says 48.",
-      "Team strength, points better than average: Seahawks +4.6, 49ers +8.6.",
-      "49ers' listed quarterback, Mac Jones, isn't their usual starter: minus 3 points.",
-      "Seahawks' listed quarterback, Sam Darnold, isn't their usual starter: minus 3 points.",
-      "49ers are 9\u20131 this season; Seahawks are 6\u20134."
+      "Team strength, points better than average: 49ers +8.6, Seahawks +4.6.",
+      "49ers are 9\u20131 this season; Seahawks are 6\u20134.",
+      "Seahawks' quarterback Sam Darnold isn't their usual starter: minus 3 points.",
+      "Watch out: 49ers' quarterback Mac Jones isn't their usual starter: minus 3 points."
      ]
     },
     "total": {

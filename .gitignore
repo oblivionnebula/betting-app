@@ -1,3 +1,4 @@
 dist/
 data/nflverse/cache/
 app/.test-index-*.html
+scripts/__pycache__/

@@ -124,7 +124,8 @@ def football(me, op, S, home_side):
                                          '%s are %s this season; %s are %s.' % (me['n'], a['record'], op['n'], b['record']), True))
     elif a['pct'] > b['pct']: out.append(('%s are %s this season; %s are %s.' % (me['n'], a['record'], op['n'], b['record']), True))
     else: out.append((WATCH + '%s have the better record, %s to %s.' % (op['n'], b['record'], a['record']), False))
-    if a['last5wins'] >= b['last5wins']:
+    if min(a['last5n'], b['last5n']) < 3: pass  # too few games for a "last 5" line
+    elif a['last5wins'] >= b['last5wins']:
         out.append(('%s won %d of their last %d; %s won %d of %d.' % (me['n'], a['last5wins'], a['last5n'], op['n'], b['last5wins'], b['last5n']), True))
     else:
         out.append((WATCH + '%s won %d of their last %d; %s won %d.' % (op['n'], b['last5wins'], b['last5n'], me['n'], a['last5wins']), False))
@@ -143,6 +144,21 @@ def football(me, op, S, home_side):
             text = '%s have %s %d games in a row.' % (t['n'], 'won' if s['streakRes'] == 'W' else 'lost', s['streak'])
             out.append((text if good else WATCH + text, good))
     return out
+
+
+def choose_model(first, factors, items, n=5):
+    """Spread/moneyline picks. Always: the model's expectation and team strength. Then the best football line
+    (a supporting one if there is one), at least one Watch out if any line cuts against the pick, then the model's
+    own adjustments (quarterback change, rest) that explain its number, then more football lines. 3-5 bullets."""
+    fsup = [t for t, ok in items if ok]; fwat = [t for t, ok in items if not ok]; fac = [t for t, _ in factors]
+    picked = list(first)
+    def add(t):
+        if t and t not in picked and len(picked) < n: picked.append(t)
+    add((fsup + fwat or [None])[0])
+    if not any(t.startswith(WATCH) for t in picked): add((fwat + [t for t, ok in factors if not ok] or [None])[0])
+    for t in fac + fsup + fwat: add(t)
+    rank = {t: i for i, t in enumerate(first + fsup + fac + fwat)}
+    return sorted(picked, key=lambda t: (t.startswith(WATCH) and t not in first, rank[t]))
 
 
 def choose(first, items, n=5):
@@ -177,18 +193,25 @@ def why(r, g, S, TG, rating, qbs, names, gl=None):
         if abs(parts['total'] - gl['proj_margin']) > 0.06:
             raise ValueError('model v1 margin mismatch for %s: %.2f vs %s' % (g['id'], parts['total'], gl['proj_margin']))
         pm = gl['proj_margin']
-        strength = 'Team strength, points better than average: %s %s, %s %s.' % (team['AWAY']['n'], signed(parts['away']), team['HOME']['n'], signed(parts['home']))
-        factors = []
-        for code, qb in parts['qb'].items():
-            n = team['HOME' if code == h else 'AWAY']['n']
-            factors.append("%s' listed quarterback, %s, isn't their usual starter: minus 3 points." % (n, qb))
-        if parts['rest']:
-            more = 'HOME' if parts['rest'] > 0 else 'AWAY'
-            days = abs((num(r['home_rest']) or 7) - (num(r['away_rest']) or 7))
-            factors.append('%s had %d more days of rest: our model adds %s points.' % (team[more]['n'], days, one(abs(parts['rest']))))
+        def labeled(text, good): return (text if good else WATCH + text, good)
         for m in ('spread', 'ml'):
             side = (L.get(m) or {}).get('side')
             if not side: continue
+            me, op = team[side], team[other[side]]
+            r_me, r_op = (parts['home'], parts['away']) if side == 'HOME' else (parts['away'], parts['home'])
+            if round(r_me, 1) >= round(r_op, 1):
+                strength = 'Team strength, points better than average: %s %s, %s %s.' % (me['n'], signed(r_me), op['n'], signed(r_op))
+            else:
+                strength = WATCH + 'team strength favors the %s: %s %s, %s %s.' % (op['n'], op['n'], signed(r_op), me['n'], signed(r_me))
+            # The model's fixed adjustments, labeled "Watch out:" when they help the other team.
+            factors = []
+            for code, qb in parts['qb'].items():
+                n = team['HOME' if code == h else 'AWAY']['n']
+                factors.append(labeled("%s' quarterback %s isn't their usual starter: minus 3 points." % (n, qb), n != me['n']))
+            if parts['rest']:
+                more = 'HOME' if parts['rest'] > 0 else 'AWAY'
+                days = abs((num(r['home_rest']) or 7) - (num(r['away_rest']) or 7))
+                factors.append(labeled('%s had %d more days of rest: our model adds %s points.' % (team[more]['n'], days, one(abs(parts['rest']))), more == side))
             win = 'HOME' if pm > 0 else 'AWAY'
             if m == 'spread':
                 sp = g['spread']; fav = 'HOME' if sp > 0 else 'AWAY'
@@ -197,8 +220,8 @@ def why(r, g, S, TG, rating, qbs, names, gl=None):
             else:
                 mh = gl['model_home_win']; fh = gl['market_home_win']
                 mc, fc = (mh, fh) if side == 'HOME' else (1 - mh, 1 - fh)
-                exp = 'Our model: %s win about %d in 100 games like this; market says %d.' % (team[side]['n'], round(mc * 100), round(fc * 100))
-            out[m] = dict(side=side, bullets=choose([exp, strength] + factors[:2], football(team[side], team[other[side]], S, side == 'HOME')))
+                exp = 'Our model: %s win about %d in 100 games like this; market says %d.' % (me['n'], round(mc * 100), round(fc * 100))
+            out[m] = dict(side=side, bullets=choose_model([exp, strength], factors, football(me, op, S, side == 'HOME')))
         tside = (L.get('total') or {}).get('side')
         if tside and gl.get('proj_total') is not None:
             sa, sh = S[a], S[h]

@@ -102,7 +102,7 @@ test('model picks: first bullet is what the model expects, from its own numbers'
       const mine = g.why.ml.side === 'HOME' ? L.modelHomeWin : 1 - L.modelHomeWin;
       assert.match(g.why.ml.bullets[0], new RegExp('win about ' + Math.round(mine * 100) + ' in 100 games like this'));
     }
-    ['spread', 'ml'].forEach((m) => { if (g.why[m]) assert.match(g.why[m].bullets[1], /^Team strength, points better than average: \w+ [+−]\d+\.\d, \w+ [+−]\d+\.\d\.$/); });
+    ['spread', 'ml'].forEach((m) => { if (g.why[m]) assert.match(g.why[m].bullets[1], /^(Team strength, points better than average|Watch out: team strength favors the \w+): \w+ [+−]\d+\.\d, \w+ [+−]\d+\.\d\.$/); });
   });
 });
 
@@ -189,4 +189,68 @@ test('browser 390px on the real sample data: Why on every Our Picks card; model 
     await browser.close();
     try { fs.unlinkSync(file); } catch (e) { /* gone */ }
   }
+});
+
+// ---- Tester's honesty fixes (2026-11-29) ----
+test('model picks: lines that help the other team say "Watch out:" (team strength, quarterback change, rest)', () => {
+  let checked = 0;
+  withWhy.forEach((g) => ['spread', 'ml'].forEach((m) => {
+    const w = g.why[m];
+    if (!w) return;
+    const me = nick(w.side === 'HOME' ? g.homeName : g.awayName);
+    w.bullets.forEach((b) => {
+      let x;
+      if ((x = /^(Watch out: )?(\w+)' quarterback .+ isn't their usual starter: minus 3 points\.$/.exec(b))) { assert.equal(!!x[1], x[2] === me, g.id + ' ' + m + ': ' + b); checked++; }
+      if ((x = /^(Watch out: )?(\w+) had \d+ more days of rest/.exec(b))) { assert.equal(!!x[1], x[2] !== me, b); checked++; }
+      if (/strength/.test(b)) {
+        const nums = {};
+        b.replace(/(\w+) ([+−]\d+\.\d)/g, (_, t, v) => { nums[t] = Number(v.replace('−', '-')); });
+        const op = Object.keys(nums).find((t) => t !== me);
+        assert.equal(/^Watch out:/.test(b), nums[me] < nums[op], g.id + ' ' + m + ': ' + b);
+        checked++;
+      }
+    });
+  }));
+  assert.ok(checked >= 10, 'checked ' + checked);
+  const ind = data.upcoming.find((g) => g.id === '2026_12_NYG_IND').why.ml.bullets;
+  assert.ok(ind.includes('Watch out: team strength favors the Giants: Giants +0.3, Colts −5.8.'), ind.join(' | '));
+  assert.ok(ind.includes("Watch out: Colts' quarterback Anthony Richardson isn't their usual starter: minus 3 points."));
+});
+
+const PY = (body) => JSON.parse(execFileSync('python3', ['-c', 'import sys, json; sys.path.insert(0, "scripts")\nimport pick_reasons as P\n' + body], { cwd: ROOT, encoding: 'utf8' }));
+const noPy = (() => { try { execFileSync('python3', ['--version']); return false; } catch (e) { return 'python3 not available'; } })();
+
+test('model picks: a line against the pick is never dropped for fixed model lines; football lines come first; 3–5 bullets', { skip: noPy }, () => {
+  const r = PY([
+    'first = ["Our model expects X.", "Team strength: A +3, B -3."]',
+    'factors = [("B quarterback change.", True), ("A had more rest.", True)]',
+    'items = [("A have the better record.", True), ("A won more lately.", True), ("Watch out: A are 1-4 at home.", False)]',
+    'none = [("A have the better record.", True)]',
+    'print(json.dumps([P.choose_model(first, factors, items), P.choose_model(first, [], none), P.choose_model(first, factors, [("Watch out: B better.", False)])]))'].join('\n'));
+  assert.ok(r[0].includes('Watch out: A are 1-4 at home.'), r[0].join(' | '));
+  assert.ok(r[0].includes('A have the better record.'), 'a football line is kept');
+  assert.equal(r[0].length, 5);
+  assert.equal(r[0][r[0].length - 1], 'Watch out: A are 1-4 at home.', 'Watch out goes last');
+  assert.deepEqual(r[1], ['Our model expects X.', 'Team strength: A +3, B -3.', 'A have the better record.']);
+  assert.ok(r[2].includes('Watch out: B better.'));
+  // Real data: the Texans' 1–4 home record shows on both Texans model picks.
+  const hou = data.upcoming.find((g) => g.id === '2026_12_BAL_HOU').why;
+  ['spread', 'ml'].forEach((m) => assert.ok(hou[m].bullets.includes('Watch out: Texans are only 1–4 at home this season.'), m));
+  // Every model list with a Watch out somewhere in the Most likely list for the same team shows at least one Watch out.
+  withWhy.forEach((g) => ['spread', 'ml'].forEach((m) => {
+    const w = g.why[m], l = g.why.likely;
+    if (w && l && l.side === w.side && l.bullets.some((b) => /^Watch out:/.test(b))) assert.ok(w.bullets.some((b) => /^Watch out:/.test(b)), g.id + ' ' + m);
+  }));
+});
+
+test('no "last 5" line when a team has played fewer than 3 games ("won 1 of their last 1")', { skip: noPy }, () => {
+  const r = PY([
+    'g = lambda pf, pa, home=True: dict(opp="X", home=home, pf=pf, pa=pa, date="2026-09-10")',
+    'S = {"AAA": P.stats([g(20, 10)]), "BBB": P.stats([g(10, 20), g(10, 20), g(10, 20), g(10, 20)])}',
+    'S3 = {"AAA": P.stats([g(20, 10)] * 3), "BBB": S["BBB"]}',
+    'me, op = dict(code="AAA", n="As"), dict(code="BBB", n="Bs")',
+    'print(json.dumps([[t for t, _ in P.football(me, op, S, True)], [t for t, _ in P.football(me, op, S3, True)]]))'].join('\n'));
+  assert.ok(r[0].every((t) => !/last \d/.test(t)), r[0].join(' | '));
+  assert.ok(r[1].includes('As won 3 of their last 3; Bs won 0 of 4.'), r[1].join(' | '));
+  allLists().forEach(({ bullets }) => bullets.forEach((b) => assert.doesNotMatch(b, /of their last [12]\b/, b)));
 });
