@@ -4,9 +4,9 @@
 // if the browser blocks storage, progress is kept in memory for this visit and nothing breaks.
 // Education only: progress is just Done / Not started per lesson, never bets, stakes or wins.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'), require('./ev.js'));
-  else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons, root.BL.ev); }
-})(this, function (render, glossary, content, ev) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'), require('./ev.js'), require('./myths.js'));
+  else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons, root.BL.ev, root.BL.myths); }
+})(this, function (render, glossary, content, ev, mythData) {
   'use strict';
   var esc = render.esc;
   var KEY = 'bl.learn.v1';
@@ -67,11 +67,28 @@
     return p;
   }
 
+  // Mythbusters (E4): remembers which button was tapped per myth ('true' / 'false'). choice null = forget it.
+  function recordMyth(progress, id, choice) {
+    var p = normalize(JSON.parse(JSON.stringify(progress && typeof progress === 'object' ? progress : {})));
+    var m = p.myths || {};
+    if (choice === 'true' || choice === 'false') m[id] = choice; else delete m[id];
+    if (Object.keys(m).length) p.myths = m; else delete p.myths;
+    return p;
+  }
+  // How many of the current myths have an answer (old ids from a removed myth don't count).
+  function mythsAnswered(progress) {
+    var m = progress && progress.myths;
+    return mythData.MYTHS.filter(function (x) { return m && (m[x.id] === 'true' || m[x.id] === 'false'); }).length;
+  }
+
   // Older saves (when lessons had quizzes) stored { done, best, total }. Keep only Done; drop the scores.
+  // Myth answers keep only 'true' / 'false' values; no answers = no `myths` key (saves look as before E4).
   function normalize(p) {
-    var out = p && typeof p === 'object' && !Array.isArray(p) ? p : {}, old = out.lessons, lessons = {};
+    var out = p && typeof p === 'object' && !Array.isArray(p) ? p : {}, old = out.lessons, lessons = {}, om = out.myths, myths = {};
     if (old && typeof old === 'object') Object.keys(old).forEach(function (id) { if (old[id] && old[id].done) lessons[id] = { done: true }; });
+    if (om && typeof om === 'object' && !Array.isArray(om)) Object.keys(om).forEach(function (id) { if (om[id] === 'true' || om[id] === 'false') myths[id] = om[id]; });
     out.lessons = lessons;
+    if (Object.keys(myths).length) out.myths = myths; else delete out.myths;
     return out;
   }
 
@@ -85,15 +102,17 @@
     try {
       var raw = getStorage().getItem(KEY);
       var p = raw ? JSON.parse(raw) : null;
-      if (p && typeof p === 'object' && p.lessons && typeof p.lessons === 'object') mem = normalize(p);
+      if (p && typeof p === 'object' && ((p.lessons && typeof p.lessons === 'object') || (p.myths && typeof p.myths === 'object'))) mem = normalize(p);
     } catch (e) { /* blocked or broken: start fresh, in memory */ }
+    // Returns true when it was saved on the device, false when it only lasts for this visit.
+    function save() { try { getStorage().setItem(KEY, JSON.stringify(mem)); return true; } catch (e) { return false; } }
     return {
       get: function (id) { return mem.lessons[id] || null; },
-      // Returns true when it was saved on the device, false when it only lasts for this visit.
-      markDone: function (id) {
-        mem = recordDone(mem, id);
-        try { getStorage().setItem(KEY, JSON.stringify(mem)); return true; } catch (e) { return false; }
-      }
+      markDone: function (id) { mem = recordDone(mem, id); return save(); },
+      myth: function (id) { return (mem.myths && mem.myths[id]) || null; },
+      answerMyth: function (id, choice) { mem = recordMyth(mem, id, choice); return save(); },
+      resetMyths: function () { mem = normalize(mem); delete mem.myths; return save(); },
+      mythsAnswered: function () { return mythsAnswered(mem); }
     };
   }
 
@@ -137,7 +156,50 @@
         (videoOf(l) ? ' <span class="chip chip-video"><span aria-hidden="true">▶</span> video</span>' : '') + '</span></span>' +
         '<span class="chip lesson-status ' + (st && st.done ? 'chip-look' : 'chip-wait') + '">' + esc(statusText(st)) + '</span></button></li>';
     });
-    return h + '</ol><p class="small muted">Learning only. No lesson tells you what to bet.</p>';
+    return h + '</ol>' + mythEntryHtml(progress) + '<p class="small muted">Learning only. No lesson tells you what to bet.</p>';
+  }
+
+  // ---- Mythbusters (spec E4): an entry under Betting 101, and its own screen in Start here ----
+  function answeredText(n) { return n + ' of ' + mythData.MYTHS.length + ' answered'; }
+  function mythEntryHtml(progress) {
+    var n = progress.mythsAnswered(), all = n === mythData.MYTHS.length;
+    return '<div class="course-head"><h3 class="course-title">Mythbusters</h3>' +
+      '<p class="small">Seven things people believe about betting. Tap True or False, then see why.</p></div>' +
+      '<ul class="lesson-list"><li><button type="button" class="lesson-row" data-myths-open>' +
+      '<span class="lesson-n" aria-hidden="true">?</span><span class="lesson-main"><b>Bust 7 betting myths</b>' +
+      '<span class="small">Quick True or False taps</span></span>' +
+      '<span class="chip lesson-status ' + (all ? 'chip-look' : 'chip-wait') + '">' + esc(answeredText(n)) + '</span></button></li></ul>';
+  }
+
+  // One myth card. choice = 'true' / 'false' once answered, else null.
+  function mythCardHtml(m, i, choice) {
+    var id = 'myth-' + m.id;
+    var h = '<li class="card myth-card" id="' + id + '"><p class="small muted myth-n">Myth <span class="num">' + (i + 1) + '</span> of <span class="num">' + mythData.MYTHS.length + '</span></p>' +
+      '<p class="myth-statement" id="' + id + '-q"><b>' + esc(m.statement) + '</b></p>';
+    if (!choice) {
+      return h + '<div class="myth-btns" role="group" aria-labelledby="' + id + '-q">' +
+        '<button type="button" class="btn btn-secondary" data-myth="' + esc(m.id) + '" data-choice="true">True</button>' +
+        '<button type="button" class="btn btn-secondary" data-myth="' + esc(m.id) + '" data-choice="false">False</button></div></li>';
+    }
+    // Every myth is False or Not quite, so tapping False is the good call (Nebula 2026-11-28: quick taps, no scores).
+    var good = choice === 'false';
+    return h + '<div class="learn myth-answer" role="note"><p class="myth-verdict" id="' + id + '-v" tabindex="-1">' +
+      '<span class="learn-label">🧠 You said ' + (good ? 'False' : 'True') + '. Verdict: </span><b class="myth-verdict-word">' + esc(m.verdict) + '</b>' +
+      '<span class="myth-call"> ' + (good ? 'Good call.' : 'This one fools a lot of people.') + '</span></p>' +
+      '<ul class="myth-bullets">' + m.bullets.map(function (b) { return '<li>' + inline(b) + '</li>'; }).join('') + '</ul></div></li>';
+  }
+
+  function mythsHtml(progress) {
+    var n = progress.mythsAnswered();
+    var h = '<button type="button" class="btn btn-ghost lesson-back" data-lesson-back>Back to Start here</button>' +
+      '<h3 class="lesson-title" id="myths-title" tabindex="-1">Mythbusters</h3>' +
+      '<p class="small">Tap True or False on each one. The answer shows right away. Learning only, no bets.</p>' +
+      '<p class="myth-count" id="myth-count" aria-live="polite"><b>' + esc(answeredText(n)) + '</b></p>' +
+      '<ol class="myth-list">' + mythData.MYTHS.map(function (m, i) { return mythCardHtml(m, i, progress.myth(m.id)); }).join('') + '</ol>';
+    h += '<div class="lesson-actions">' + (n ? '<button type="button" class="btn btn-secondary" data-myths-reset>Reset answers and try again</button>' : '') +
+      '<button type="button" class="btn ' + (n ? 'btn-secondary' : 'btn-primary') + '" data-lesson-back>Back to Start here</button></div>';
+    if (progress.saved === false) h += '<p class="small muted">Your browser isn\'t saving, so answers last until you close the page.</p>';
+    return h;
   }
 
   // "A written-out lesson and then the video" (Nebula 2026-11-28): the video box sits after the rule, only when the lesson has one.
@@ -231,11 +293,23 @@
     var progress = createProgress(getStorage || function () { return window.localStorage; });
     var s = null; // the open lesson: { id, done, saved }
     function lessonById(id) { return content.LESSONS.filter(function (l) { return l.id === id; })[0]; }
+    var inMyths = false;
     function showList(focusId) {
       s = null;
+      var fromMyths = inMyths;
+      inMyths = false;
       body.innerHTML = listHtml(progress);
-      var row = focusId && body.querySelector('[data-lesson-open="' + focusId + '"]');
+      var row = fromMyths ? body.querySelector('[data-myths-open]') : focusId && body.querySelector('[data-lesson-open="' + focusId + '"]');
       if (row) row.focus();
+    }
+    // Mythbusters screen. focusSel = what gets focus after drawing (default: the heading, scrolled to the top).
+    function openMyths(focusSel) {
+      s = null;
+      inMyths = true;
+      body.innerHTML = mythsHtml(progress);
+      var t = doc.querySelector(focusSel || '#myths-title') || doc.getElementById('myths-title');
+      t.focus(focusSel ? { preventScroll: true } : undefined);
+      if (!focusSel) t.scrollIntoView({ block: 'start' });
     }
     function open(id) {
       var l = lessonById(id);
@@ -294,8 +368,15 @@
       lastSim = null;
     });
     doc.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again]');
+      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again], [data-myths-open], [data-myth], [data-myths-reset]');
       if (!t || !body.contains(t)) return;
+      if (t.hasAttribute('data-myths-open')) return openMyths();
+      if (t.hasAttribute('data-myth')) { // the answer replaces the buttons, so focus moves to the verdict line
+        var mid = t.getAttribute('data-myth');
+        progress.saved = progress.answerMyth(mid, t.getAttribute('data-choice'));
+        return openMyths('#myth-' + mid + '-v');
+      }
+      if (t.hasAttribute('data-myths-reset')) { progress.saved = progress.resetMyths(); return openMyths(); }
       if (t.hasAttribute('data-lesson-open')) return open(t.getAttribute('data-lesson-open'));
       if (t.hasAttribute('data-lesson-link')) return open(t.getAttribute('data-lesson-link')); // the "Understand the odds" cards
       if (t.hasAttribute('data-lesson-back')) return showList(s && s.id);
@@ -310,9 +391,9 @@
       }
     });
     showList();
-    return { open: open, showList: showList };
+    return { open: open, showList: showList, openMyths: function () { openMyths(); } };
   }
 
   return { KEY: KEY, inline: inline, termsIn: termsIn, checkLesson: checkLesson, videoOf: videoOf, recordDone: recordDone, statusText: statusText,
-    createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, start: start };
+    createProgress: createProgress, recordMyth: recordMyth, mythsAnswered: mythsAnswered, mythsHtml: mythsHtml, mythCardHtml: mythCardHtml, listHtml: listHtml, lessonHtml: lessonHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, start: start };
 });

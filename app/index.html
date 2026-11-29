@@ -691,6 +691,20 @@ button.lesson-row:hover { border-color: var(--border-strong); }
 .lesson-done { margin: 0 0 4px; }
 .lesson-done:focus { outline: none; }
 .lesson-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+/* Mythbusters (E4): one card per myth; True / False are 44px+ buttons side by side; the answer is a .learn box with bullets. */
+.myth-count { margin: 8px 0 4px; }
+.myth-list { list-style: none; padding: 0; margin: 8px 0 12px; display: grid; gap: 10px; }
+.myth-card { margin: 0; }
+.myth-n { margin: 0 0 4px; }
+.myth-statement { margin: 0 0 12px; font-size: 17px; line-height: 1.4; }
+.myth-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.myth-btns .btn { min-height: 48px; }
+.myth-answer { margin: 0; }
+.myth-verdict { margin: 0 0 6px; scroll-margin-top: 72px; }
+.myth-verdict:focus { outline: none; }
+.myth-verdict .learn-label { display: inline; }
+.myth-verdict-word { font-size: 17px; }
+.myth-bullets { margin: 0; padding-left: 20px; display: grid; gap: 6px; }
 /* Expected value lesson (E3): calculator + simulate buttons. Readouts reuse the slider .readout tiles. */
 .ev-tool { margin: 12px 0; }
 .ev-tool > .eyebrow:first-child { margin-top: 0; }
@@ -813,7 +827,7 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
   <section class="screen" id="screen-start" data-group="learn" aria-labelledby="start-title" hidden><h2 class="screen-title" id="start-title">Learning Center</h2>
     <aside class="page-intro" data-intro="start" aria-labelledby="intro-start-t">
       <div class="page-intro-head"><p class="page-intro-title" id="intro-start-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-start-list">Hide</button></div>
-      <ul class="page-intro-list" id="intro-start-list"><li>Betting 101: nine short beginner lessons, then Expected value with a calculator.</li><li>Lesson 1 teaches how to read <button type="button" class="term" data-term="odds">odds</button>. No quizzes, just one rule.</li><li>Progress saves on this device only. Learning only, no bets.</li></ul>
+      <ul class="page-intro-list" id="intro-start-list"><li>Betting 101: nine short beginner lessons, then Expected value with a calculator.</li><li>Lesson 1 teaches how to read <button type="button" class="term" data-term="odds">odds</button>. No quizzes, just one rule.</li><li>Then Mythbusters: quick True or False. Progress saves on this device only.</li></ul>
     </aside><div id="start-body"></div></section>
   <section class="screen" id="screen-picks" data-group="learn" aria-labelledby="picks-title" hidden><h2 class="screen-title" id="picks-title">Our Picks</h2>
     <aside class="page-intro" data-intro="picks" aria-labelledby="intro-picks-t">
@@ -3127,7 +3141,9 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       { area: 'glossary', label: 'Glossary', icon: '<path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11"/>' },
       // These two open screens that already exist: Betting 101 lesson 10, and the Compare two prices card on Calculators (E26).
       { area: 'ev-class', label: 'Expected Value Classroom', sub: 'Betting 101 · Expected value', icon: '<path d="M4 19.5h16"/><path d="M7 16v-4M12 16V7M17 16v-6"/>' },
-      { area: 'compare', label: 'Sportsbook Simulator', sub: 'Compare two prices', icon: '<rect x="3.5" y="6" width="7" height="12" rx="1.5"/><rect x="13.5" y="6" width="7" height="12" rx="1.5"/><path d="M6 10h2M16 10h2"/>' }] },
+      { area: 'compare', label: 'Sportsbook Simulator', sub: 'Compare two prices', icon: '<rect x="3.5" y="6" width="7" height="12" rx="1.5"/><rect x="13.5" y="6" width="7" height="12" rx="1.5"/><path d="M6 10h2M16 10h2"/>' },
+      // Learning Center > Mythbusters (E4): seven True / False myth cards.
+      { area: 'myths', label: 'Mythbusters', sub: '7 myths · True or False', icon: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01" stroke-width="2.5"/>' }] },
     { title: 'Practice', items: [
       // Bet Slip opens the practice slip sheet (slip-ui.js); the badge is its number of legs (Nebula, 2026-11-28).
       { area: 'slip', label: 'Bet Slip', sub: 'Your picks · pretend money', count: true, icon: '<path d="M6 3.5h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/>' },
@@ -3144,7 +3160,7 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       { area: 'lab', label: 'Lab', showIf: '#tab-lab', icon: '<path d="M9 3h6M10 3v6l-5.5 9.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/><path d="M7.5 15h9"/>' }] }
   ];
   // Planned learning areas (docs/specs/improvements-12.md). Shown, not clickable.
-  var MENU_SOON = ['Mythbusters', 'Bankroll Academy', 'Line Movement Academy'];
+  var MENU_SOON = ['Bankroll Academy', 'Line Movement Academy'];
   var menuReturn = null;
 
   function menuHtml() {
@@ -3195,6 +3211,12 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       selectTab('start');
       if (BL.lessonNav) BL.lessonNav.open('expected-value');
       currentArea = 'ev-class';
+      return;
+    }
+    if (area === 'myths') { // Learning Center, then Mythbusters (openMyths() focuses and scrolls to its heading)
+      selectTab('start');
+      if (BL.lessonNav) BL.lessonNav.openMyths();
+      currentArea = 'myths';
       return;
     }
     if (area === 'compare') {
@@ -5208,6 +5230,102 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     signedMoney: signedMoney, calculate: calculate, rng: rng, worstLosingStreak: worstLosingStreak, simulate: simulate };
 });
 
+// ---- myths.js ----
+// Learn > Start here > Mythbusters (spec E4, docs/specs/improvements-12.md #11): seven common betting myths, as plain data.
+// Each card: a statement, True / False buttons, then the verdict ('False' or 'Not quite') and 2–3 short bullets
+// (Nebula 2026-11-28: bullet points, not paragraphs). Same marks as lessons.js: [[key|words]] = an underlined glossary word.
+// Numbers are either plain price math, a labeled made-up example ("Say…"), or our own backtest results copied
+// exactly from DECISIONS.md (dates noted below). No other statistics. Education only: no myth tells anyone what to bet.
+//
+// Math used below (same formulas as app/src/odds.js):
+//   −200: break-even 200 ÷ 300 = 66.7%.  −110: break-even 110 ÷ 210 = 52.4%.
+//   6–4 at −200 on $100 to win: +6 × $100 − 4 × $200 = +$600 − $800 = −$200.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else { root.BL = root.BL || {}; root.BL.myths = factory(); }
+})(this, function () {
+  'use strict';
+
+  var MYTHS = [
+    {
+      id: 'favorites-safer',
+      statement: 'Favorites are safer bets.',
+      verdict: 'Not quite',
+      bullets: [
+        'A favorite wins more often, but you pay for that. Say Team A is −200: you risk $200 to win $100, so it must win 66.7% just to [[break-even|break even]].',
+        'If Team A really wins 60% of the time, it wins most games and still loses you money.',
+        // DECISIONS.md 2026-11-28 model search: "moneylines are fairly priced (all buckets lose after vig)".
+        'Our own test: [[moneyline|moneylines]] were fairly priced. Every price range, favorites included, lost after the [[juice|vig]].'
+      ]
+    },
+    {
+      id: 'hot-streaks',
+      statement: 'Hot streaks mean a team or player will keep winning.',
+      verdict: 'Not quite',
+      bullets: [
+        'Form can matter a little, but sportsbooks see the streak too. The [[line|line]] moves to price it in.',
+        // DECISIONS.md 2026-11-27 backtest v3: "receivers whose targets just jumped went Over only 5/13 (books adjust fast)".
+        'Our own small test: receivers whose targets had just jumped went Over only 5 of 13 times. Books adjust fast.',
+        'Short streaks also happen by pure luck. That\'s [[variance|variance]].'
+      ]
+    },
+    {
+      id: 'public-loses',
+      statement: 'The public always loses.',
+      verdict: 'False',
+      bullets: [
+        'Popular sides win plenty of games. The sportsbook doesn\'t need them to lose: it earns the [[juice|vig]] on every bet.',
+        'Say both sides are −110. Anyone, public or not, must win 52.4% to [[break-even|break even]].',
+        'Betting against the crowd costs the same vig, so it isn\'t free money either.'
+      ]
+    },
+    {
+      id: 'due-to-win',
+      statement: 'A team that has lost a lot is "due" to win.',
+      verdict: 'False',
+      bullets: [
+        'Past losses don\'t change the next game. Say a coin lands tails 5 times in a row: the next flip is still 50/50.',
+        'A team that loses a lot may simply be bad, and its price already says so.',
+        'What matters is the chance it wins vs the [[break-even|break-even]] % of the price.'
+      ]
+    },
+    {
+      id: 'trend-proves-value',
+      statement: 'A trend that has hit lately proves there\'s value.',
+      verdict: 'False',
+      bullets: [
+        'A few games is a tiny sample. Trends show up by luck all the time.',
+        // DECISIONS.md 2026-11-27 first backtest: "3 of 5" rule: 18 bets, 9–9, 50% vs ~53.5% break-even, −$113 at $100/bet.
+        'Our own [[backtest|backtest]]: the "hit in 3 of the last 5" rule went 9–9 (50%) in 18 bets. It needed about 53.5%, so it lost $113 at $100 a bet.',
+        'Value means your [[hit-rate|hit rate]] beats the break-even %, over many bets, not just 5.'
+      ]
+    },
+    {
+      id: 'winning-record',
+      statement: 'A winning record means you\'re making money.',
+      verdict: 'Not quite',
+      bullets: [
+        'It depends on the price. At −110 you must win 52.4% just to [[break-even|break even]].',
+        // DECISIONS.md 2026-11-27 Median Gap v2: 99 bets, 50–49 (50.5%) vs 53.5% needed, −$552 at $100/bet.
+        'Our own test went 50–49, a winning record. It needed 53.5%, so it lost $552 at $100 a bet.',
+        'Say you bet favorites at −200 and go 6–4: +$600 − $800 = −$200.'
+      ]
+    },
+    {
+      id: 'sharps-always-right',
+      statement: 'Sharp bettors are always right.',
+      verdict: 'False',
+      bullets: [
+        '"Sharps" are pros who win over time, but they lose lots of single bets. Say a pro wins 55% at −110: that\'s still 45 losses in 100 bets.',
+        'Their bets move the line ([[steam|steam]]). By the time you see it, the better price is usually gone.',
+        'Beating the [[clv|closing line]] is a good sign over many bets, not a promise for one game.'
+      ]
+    }
+  ];
+
+  return { MYTHS: MYTHS, VERDICTS: ['False', 'Not quite'] };
+});
+
 // ---- compare.js ----
 // Calculators > "Compare two prices" (spec E5, name pending Nebula's Q5): the same bet at two made-up books.
 // Pure math and HTML (tested with node --test), plus start(doc) for the page. Math comes from odds.js and ev.js.
@@ -5319,9 +5437,9 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
 // if the browser blocks storage, progress is kept in memory for this visit and nothing breaks.
 // Education only: progress is just Done / Not started per lesson, never bets, stakes or wins.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'), require('./ev.js'));
-  else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons, root.BL.ev); }
-})(this, function (render, glossary, content, ev) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'), require('./ev.js'), require('./myths.js'));
+  else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons, root.BL.ev, root.BL.myths); }
+})(this, function (render, glossary, content, ev, mythData) {
   'use strict';
   var esc = render.esc;
   var KEY = 'bl.learn.v1';
@@ -5382,11 +5500,28 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     return p;
   }
 
+  // Mythbusters (E4): remembers which button was tapped per myth ('true' / 'false'). choice null = forget it.
+  function recordMyth(progress, id, choice) {
+    var p = normalize(JSON.parse(JSON.stringify(progress && typeof progress === 'object' ? progress : {})));
+    var m = p.myths || {};
+    if (choice === 'true' || choice === 'false') m[id] = choice; else delete m[id];
+    if (Object.keys(m).length) p.myths = m; else delete p.myths;
+    return p;
+  }
+  // How many of the current myths have an answer (old ids from a removed myth don't count).
+  function mythsAnswered(progress) {
+    var m = progress && progress.myths;
+    return mythData.MYTHS.filter(function (x) { return m && (m[x.id] === 'true' || m[x.id] === 'false'); }).length;
+  }
+
   // Older saves (when lessons had quizzes) stored { done, best, total }. Keep only Done; drop the scores.
+  // Myth answers keep only 'true' / 'false' values; no answers = no `myths` key (saves look as before E4).
   function normalize(p) {
-    var out = p && typeof p === 'object' && !Array.isArray(p) ? p : {}, old = out.lessons, lessons = {};
+    var out = p && typeof p === 'object' && !Array.isArray(p) ? p : {}, old = out.lessons, lessons = {}, om = out.myths, myths = {};
     if (old && typeof old === 'object') Object.keys(old).forEach(function (id) { if (old[id] && old[id].done) lessons[id] = { done: true }; });
+    if (om && typeof om === 'object' && !Array.isArray(om)) Object.keys(om).forEach(function (id) { if (om[id] === 'true' || om[id] === 'false') myths[id] = om[id]; });
     out.lessons = lessons;
+    if (Object.keys(myths).length) out.myths = myths; else delete out.myths;
     return out;
   }
 
@@ -5400,15 +5535,17 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     try {
       var raw = getStorage().getItem(KEY);
       var p = raw ? JSON.parse(raw) : null;
-      if (p && typeof p === 'object' && p.lessons && typeof p.lessons === 'object') mem = normalize(p);
+      if (p && typeof p === 'object' && ((p.lessons && typeof p.lessons === 'object') || (p.myths && typeof p.myths === 'object'))) mem = normalize(p);
     } catch (e) { /* blocked or broken: start fresh, in memory */ }
+    // Returns true when it was saved on the device, false when it only lasts for this visit.
+    function save() { try { getStorage().setItem(KEY, JSON.stringify(mem)); return true; } catch (e) { return false; } }
     return {
       get: function (id) { return mem.lessons[id] || null; },
-      // Returns true when it was saved on the device, false when it only lasts for this visit.
-      markDone: function (id) {
-        mem = recordDone(mem, id);
-        try { getStorage().setItem(KEY, JSON.stringify(mem)); return true; } catch (e) { return false; }
-      }
+      markDone: function (id) { mem = recordDone(mem, id); return save(); },
+      myth: function (id) { return (mem.myths && mem.myths[id]) || null; },
+      answerMyth: function (id, choice) { mem = recordMyth(mem, id, choice); return save(); },
+      resetMyths: function () { mem = normalize(mem); delete mem.myths; return save(); },
+      mythsAnswered: function () { return mythsAnswered(mem); }
     };
   }
 
@@ -5452,7 +5589,50 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
         (videoOf(l) ? ' <span class="chip chip-video"><span aria-hidden="true">▶</span> video</span>' : '') + '</span></span>' +
         '<span class="chip lesson-status ' + (st && st.done ? 'chip-look' : 'chip-wait') + '">' + esc(statusText(st)) + '</span></button></li>';
     });
-    return h + '</ol><p class="small muted">Learning only. No lesson tells you what to bet.</p>';
+    return h + '</ol>' + mythEntryHtml(progress) + '<p class="small muted">Learning only. No lesson tells you what to bet.</p>';
+  }
+
+  // ---- Mythbusters (spec E4): an entry under Betting 101, and its own screen in Start here ----
+  function answeredText(n) { return n + ' of ' + mythData.MYTHS.length + ' answered'; }
+  function mythEntryHtml(progress) {
+    var n = progress.mythsAnswered(), all = n === mythData.MYTHS.length;
+    return '<div class="course-head"><h3 class="course-title">Mythbusters</h3>' +
+      '<p class="small">Seven things people believe about betting. Tap True or False, then see why.</p></div>' +
+      '<ul class="lesson-list"><li><button type="button" class="lesson-row" data-myths-open>' +
+      '<span class="lesson-n" aria-hidden="true">?</span><span class="lesson-main"><b>Bust 7 betting myths</b>' +
+      '<span class="small">Quick True or False taps</span></span>' +
+      '<span class="chip lesson-status ' + (all ? 'chip-look' : 'chip-wait') + '">' + esc(answeredText(n)) + '</span></button></li></ul>';
+  }
+
+  // One myth card. choice = 'true' / 'false' once answered, else null.
+  function mythCardHtml(m, i, choice) {
+    var id = 'myth-' + m.id;
+    var h = '<li class="card myth-card" id="' + id + '"><p class="small muted myth-n">Myth <span class="num">' + (i + 1) + '</span> of <span class="num">' + mythData.MYTHS.length + '</span></p>' +
+      '<p class="myth-statement" id="' + id + '-q"><b>' + esc(m.statement) + '</b></p>';
+    if (!choice) {
+      return h + '<div class="myth-btns" role="group" aria-labelledby="' + id + '-q">' +
+        '<button type="button" class="btn btn-secondary" data-myth="' + esc(m.id) + '" data-choice="true">True</button>' +
+        '<button type="button" class="btn btn-secondary" data-myth="' + esc(m.id) + '" data-choice="false">False</button></div></li>';
+    }
+    // Every myth is False or Not quite, so tapping False is the good call (Nebula 2026-11-28: quick taps, no scores).
+    var good = choice === 'false';
+    return h + '<div class="learn myth-answer" role="note"><p class="myth-verdict" id="' + id + '-v" tabindex="-1">' +
+      '<span class="learn-label">🧠 You said ' + (good ? 'False' : 'True') + '. Verdict: </span><b class="myth-verdict-word">' + esc(m.verdict) + '</b>' +
+      '<span class="myth-call"> ' + (good ? 'Good call.' : 'This one fools a lot of people.') + '</span></p>' +
+      '<ul class="myth-bullets">' + m.bullets.map(function (b) { return '<li>' + inline(b) + '</li>'; }).join('') + '</ul></div></li>';
+  }
+
+  function mythsHtml(progress) {
+    var n = progress.mythsAnswered();
+    var h = '<button type="button" class="btn btn-ghost lesson-back" data-lesson-back>Back to Start here</button>' +
+      '<h3 class="lesson-title" id="myths-title" tabindex="-1">Mythbusters</h3>' +
+      '<p class="small">Tap True or False on each one. The answer shows right away. Learning only, no bets.</p>' +
+      '<p class="myth-count" id="myth-count" aria-live="polite"><b>' + esc(answeredText(n)) + '</b></p>' +
+      '<ol class="myth-list">' + mythData.MYTHS.map(function (m, i) { return mythCardHtml(m, i, progress.myth(m.id)); }).join('') + '</ol>';
+    h += '<div class="lesson-actions">' + (n ? '<button type="button" class="btn btn-secondary" data-myths-reset>Reset answers and try again</button>' : '') +
+      '<button type="button" class="btn ' + (n ? 'btn-secondary' : 'btn-primary') + '" data-lesson-back>Back to Start here</button></div>';
+    if (progress.saved === false) h += '<p class="small muted">Your browser isn\'t saving, so answers last until you close the page.</p>';
+    return h;
   }
 
   // "A written-out lesson and then the video" (Nebula 2026-11-28): the video box sits after the rule, only when the lesson has one.
@@ -5546,11 +5726,23 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
     var progress = createProgress(getStorage || function () { return window.localStorage; });
     var s = null; // the open lesson: { id, done, saved }
     function lessonById(id) { return content.LESSONS.filter(function (l) { return l.id === id; })[0]; }
+    var inMyths = false;
     function showList(focusId) {
       s = null;
+      var fromMyths = inMyths;
+      inMyths = false;
       body.innerHTML = listHtml(progress);
-      var row = focusId && body.querySelector('[data-lesson-open="' + focusId + '"]');
+      var row = fromMyths ? body.querySelector('[data-myths-open]') : focusId && body.querySelector('[data-lesson-open="' + focusId + '"]');
       if (row) row.focus();
+    }
+    // Mythbusters screen. focusSel = what gets focus after drawing (default: the heading, scrolled to the top).
+    function openMyths(focusSel) {
+      s = null;
+      inMyths = true;
+      body.innerHTML = mythsHtml(progress);
+      var t = doc.querySelector(focusSel || '#myths-title') || doc.getElementById('myths-title');
+      t.focus(focusSel ? { preventScroll: true } : undefined);
+      if (!focusSel) t.scrollIntoView({ block: 'start' });
     }
     function open(id) {
       var l = lessonById(id);
@@ -5609,8 +5801,15 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       lastSim = null;
     });
     doc.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again]');
+      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again], [data-myths-open], [data-myth], [data-myths-reset]');
       if (!t || !body.contains(t)) return;
+      if (t.hasAttribute('data-myths-open')) return openMyths();
+      if (t.hasAttribute('data-myth')) { // the answer replaces the buttons, so focus moves to the verdict line
+        var mid = t.getAttribute('data-myth');
+        progress.saved = progress.answerMyth(mid, t.getAttribute('data-choice'));
+        return openMyths('#myth-' + mid + '-v');
+      }
+      if (t.hasAttribute('data-myths-reset')) { progress.saved = progress.resetMyths(); return openMyths(); }
       if (t.hasAttribute('data-lesson-open')) return open(t.getAttribute('data-lesson-open'));
       if (t.hasAttribute('data-lesson-link')) return open(t.getAttribute('data-lesson-link')); // the "Understand the odds" cards
       if (t.hasAttribute('data-lesson-back')) return showList(s && s.id);
@@ -5625,11 +5824,11 @@ window.BL_DATA = {"asof":"2026-11-27","source":"nflverse (free, open data). Cons
       }
     });
     showList();
-    return { open: open, showList: showList };
+    return { open: open, showList: showList, openMyths: function () { openMyths(); } };
   }
 
   return { KEY: KEY, inline: inline, termsIn: termsIn, checkLesson: checkLesson, videoOf: videoOf, recordDone: recordDone, statusText: statusText,
-    createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, start: start };
+    createProgress: createProgress, recordMyth: recordMyth, mythsAnswered: mythsAnswered, mythsHtml: mythsHtml, mythCardHtml: mythCardHtml, listHtml: listHtml, lessonHtml: lessonHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, start: start };
 });
 
 // ---- results.js ----

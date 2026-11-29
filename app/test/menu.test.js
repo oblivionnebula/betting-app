@@ -100,9 +100,9 @@ test('menu: groups, Learning Center first, coming-soon items are not clickable',
   assert.ok(await page.locator('.menu-main').isVisible());
   const soon = page.locator('.menu-soon');
   assert.deepEqual(await soon.locator('.menu-label').allTextContents(),
-    ['Mythbusters', 'Bankroll Academy', 'Line Movement Academy']);
+    ['Bankroll Academy', 'Line Movement Academy']);
   const learn = await page.$$eval('#menu-nav .menu-list[aria-labelledby="menu-g0"] button.menu-item .menu-label', (els) => els.map((e) => e.textContent));
-  assert.deepEqual(learn, ['Learning Center', 'Glossary', 'Expected Value Classroom', 'Sportsbook Simulator'], 'built areas are real buttons under Learn');
+  assert.deepEqual(learn, ['Learning Center', 'Glossary', 'Expected Value Classroom', 'Sportsbook Simulator', 'Mythbusters'], 'built areas are real buttons under Learn');
   assert.equal(await page.locator('#menu-nav .menu-list:not(.menu-soon-list) .menu-chip').count(), 0, 'no Soon chip on working items');
   assert.equal(await soon.locator('button, a, [tabindex]').count(), 0, 'nothing in Coming soon can be tapped or focused');
   assert.equal(await soon.locator('.menu-chip').first().textContent(), 'Soon');
