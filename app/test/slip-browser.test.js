@@ -14,7 +14,7 @@ let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 const ALLOWED_HOSTS = ['api.open-meteo.com', 'site.api.espn.com']; // weather + public scoreboard, as before
 const XSS = '<img src=x onerror="window.__xss=1">';
 

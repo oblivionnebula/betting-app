@@ -4,12 +4,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { pathToFileURL } = require('url');
 
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 
 let browser;
 test.before(async () => { if (playwright) browser = await playwright.chromium.launch(); });

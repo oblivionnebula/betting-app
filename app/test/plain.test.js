@@ -4,7 +4,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { pathToFileURL } = require('url');
 const P = require('../src/plain.js');
 const games = require('../src/games.js');
 const picks = require('../src/picks.js');
@@ -12,7 +11,7 @@ const picks = require('../src/picks.js');
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 
 test('winOn: profit on a $100 bet by default, 2 decimals, ".00" dropped', () => {
   assert.equal(P.STAKE, 100);

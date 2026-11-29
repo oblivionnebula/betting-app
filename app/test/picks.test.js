@@ -3,7 +3,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { pathToFileURL } = require('url');
 const picks = require('../src/picks.js');
 const news = require('../src/news.js');
 const data = require('../samples/app-data.json');
@@ -122,7 +121,7 @@ test('news: v2 fields cleaned, v2/v1 card choice, big first, filter by game team
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 
 test('browser 390px: Our Picks opens first with news per game and Add to slip; News v2 card is bullets, no paragraph', { skip }, async () => {
   const browser = await playwright.chromium.launch();

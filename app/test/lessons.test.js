@@ -6,7 +6,6 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { pathToFileURL } = require('url');
 const odds = require('../src/odds.js');
 const glossary = require('../src/glossary.js');
 const { LESSONS } = require('../src/lessons.js');
@@ -15,7 +14,7 @@ const V = require('../src/lesson-view.js');
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 const L1 = LESSONS[0];
 
 function fakeStorage(start) {

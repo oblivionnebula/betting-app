@@ -4,7 +4,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { pathToFileURL } = require('url');
 const glossary = require('../src/glossary.js');
 const render = require('../src/render.js');
 const lessons = require('../src/lessons.js');
@@ -15,7 +14,7 @@ const BEFORE = require('./fixtures/glossary-before-e6.json'); // every entry's t
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 
 const T = glossary.TERMS;
 const NEW = ['hold', 'handle', 'implied-probability', 'ev', 'clv', 'steam', 'middle', 'hedging', 'variance'];
