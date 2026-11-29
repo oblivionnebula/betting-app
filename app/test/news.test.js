@@ -3,7 +3,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { pathToFileURL } = require('url');
 const news = require('../src/news.js');
 const live = require('../src/live.js');
 
@@ -55,7 +54,7 @@ test('newest updated_at, shown with the same "x min ago" as the live strip', () 
 
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 
 async function open(browser, initScript) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });

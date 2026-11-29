@@ -137,5 +137,8 @@ lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has ne
 out = dict(asof=asof, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek,
            results=dict(forward=forward, lookback=lookback, gamelines_lastweek=dict(spread='3–5', total='3–4', moneyline='4–5', pnl=-498)),
            backtests=backtests, lab=lab, realProps=real_props)
+# "Most likely" picks (Nebula, 2026-11-29): how often the moneyline favorite won, by its price (scripts/most_likely.py).
+from most_likely import buckets as most_likely_buckets
+out['mostLikely'] = most_likely_buckets()
 json.dump(out, open('app/samples/app-data.json', 'w'), indent=1)
 print('upcoming', len(upcoming), '| last week', len(lastweek), '| forward picks', len(forward), '| real props', len(props_cards))

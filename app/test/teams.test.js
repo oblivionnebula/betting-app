@@ -3,7 +3,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { pathToFileURL } = require('url');
 const teams = require('../src/teams.js');
 
 const CODES = ['ARI', 'ATL', 'BAL', 'BUF', 'CAR', 'CHI', 'CIN', 'CLE', 'DAL', 'DEN', 'DET', 'GB', 'HOU', 'IND', 'JAX', 'KC',
@@ -59,7 +58,7 @@ test('badge HTML: team name for screen readers, code shown, unknown codes neutra
 
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 
 test('browser: badges on the game card header, news chips, props and live score; readable; no overflow at 390', { skip: playwright ? false : 'playwright not available' }, async () => {
   const browser = await playwright.chromium.launch();

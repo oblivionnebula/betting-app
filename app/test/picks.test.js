@@ -3,7 +3,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { pathToFileURL } = require('url');
 const picks = require('../src/picks.js');
 const news = require('../src/news.js');
 const data = require('../samples/app-data.json');
@@ -79,14 +78,13 @@ test('kickoff times: Pacific time with date and zone (PST in winter, PDT in summ
   assert.equal(render.kickoffDay('2026-12-04T01:15:00Z'), 'Thursday, December 3');
 });
 
-test('one pick per card: sportsbook way and grade line', () => {
+test('one pick per card: sportsbook way', () => {
   const g = game('2026_12_DEN_PIT', '2026-11-27T20:00:00Z', L({}));
   assert.equal(picks.bookText({ g, market: 'total', side: 'OVER' }), 'Over 37.5');
   assert.equal(picks.bookText({ g, market: 'total', side: 'UNDER' }), 'Under 37.5');
   assert.equal(picks.bookText({ g, market: 'spread', side: 'HOME' }), 'PIT +4.5');
   assert.equal(picks.bookText({ g, market: 'spread', side: 'AWAY' }), 'DEN −4.5');
   assert.equal(picks.bookText({ g, market: 'ml', side: 'HOME' }), 'PIT moneyline +170');
-  assert.equal(picks.gradeText({ grade: 'B', score: 85 }), 'Grade B · model lean 85/100');
 });
 
 test('chanceOf: the pick side\'s no-vig chance from both prices on the game', () => {
@@ -122,9 +120,9 @@ test('news: v2 fields cleaned, v2/v1 card choice, big first, filter by game team
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 
-test('browser 390px: Our Picks opens first with news per game and Add to slip; News v2 card is bullets, no paragraph', { skip }, async () => {
+test('browser 390px: Our Picks cards look like Games cards (one question row, OUR PICK tile, + adds to slip); details only in Show me more; News v2 card is bullets', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
@@ -159,65 +157,97 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     assert.equal(await page.locator('.seg[data-tab="picks"]').getAttribute('aria-current'), 'page');
     const body = page.locator('#picks-body');
     assert.equal((await body.locator('.learn').first().innerText()).trim(), '\u{1F9E0} Practice picks. Not proven yet — learn with them, don\'t bet with them.');
+    assert.equal(await body.locator('.picks-honest').count(), 1, 'honest box once, at the top');
     const n = await page.locator('.pick-card').count();
     assert.ok(n >= 1 && n <= 5, 'shows 1–5 picks: ' + n);
+    const Q = { ml: /^Who wins\?/, spread: /^(Win by \d+\+\?|Who wins\?)/, total: /^Total points: more or less than \d+(\.\d)?\?/ };
+    for (let i = 0; i < n; i++) {
+      const card = page.locator('.pick-card').nth(i);
+      // Same header as the Games card: team-colour edge + badges, nicknames and kickoff.
+      assert.equal(await card.locator(':scope > .team-edge').count(), 1);
+      const title = card.locator(':scope > h2.game-title');
+      assert.equal(await title.count(), 1);
+      assert.match(await title.innerText(), /@[\s\S]*· \w{3}, \w{3} \d{1,2} · \d{1,2}:\d{2} [AP]M P[SD]T/);
+      assert.equal(await title.locator('.tbadge').count() >= 2, true);
+      // Exactly one question row, for this pick's market, with two tiles; the picked side is the OUR PICK tile.
+      const market = await card.getAttribute('data-pick-market');
+      const rows = card.locator(':scope > .plain-row');
+      assert.equal(await rows.count(), 1, 'one question row');
+      assert.match((await rows.locator('.q-label').innerText()).trim(), Q[market]);
+      assert.equal(await rows.locator('.q-sides > .side-add').count(), 2, 'two tiles');
+      assert.equal(await rows.locator('.slip-add.side-add.is-pick').count(), 1, 'one OUR PICK tile');
+      assert.equal(await rows.locator('.slip-add.side-add.is-pick .pick-tag').innerText(), 'OUR PICK');
+      assert.equal(await rows.locator('.side-plus').count(), 2, '+ on both tiles');
+      // Short grade line under the row, tappable term.
+      const grade = card.locator(':scope > .pick-grade');
+      assert.equal(await grade.count(), 1);
+      assert.match((await grade.innerText()).trim(), /^Grade [BC]$/);
+      assert.equal(await grade.locator('.term[data-term="model-lean"]').count(), 1);
+      // Nothing wordy on the card itself: it all sits inside Show me more.
+      const outside = await card.evaluate((e) => Array.from(e.children).filter((c) => !c.matches('.more, .more-btn, [id^="more-"]') && !c.querySelector('.more')).map((c) => c.innerText).join('\n'));
+      assert.doesNotMatch(outside, /Our practice pick|Chance it hits|Edge: not proven|In testing|What the market thinks|News|We (expect|think)|model lean/i);
+      for (const sel of ['.pick-chance', '.pick-edge', '.pick-reason', '.tested', '.pick-news', '.learn']) {
+        const all = await card.locator(sel).count();
+        if (all) assert.equal(await card.locator('.more ' + sel).count(), all, sel + ' only inside Show me more');
+      }
+    }
+
     const first = page.locator('.pick-card').first();
-    // Simple view: plain pick, a confidence word and one reason. No grade, score or % until "Show me more".
-    const plainText = await first.innerText();
-    // One pick per card: the pick and its grade line are on the card, once, outside Show me more.
-    // Match either case so a future headline style can't break this.
-    assert.equal((plainText.match(/Our practice pick/gi) || []).length, 1);
-    assert.match(plainText, /Our practice pick: \S/i);
-    assert.doesNotMatch(plainText, /Our pick\b/);
-    assert.match(await first.locator('.pick-matchup').innerText(), /· \w{3}, \w{3} \d{1,2} · \d{1,2}:\d{2} [AP]M P[SD]T/);
-    const gradeLine = first.locator(':scope > .pick-grade');
-    assert.equal(await gradeLine.count(), 1);
-    assert.match(await gradeLine.innerText(), /^Grade [BC] · model lean \d+\/100$/);
-    assert.equal(await gradeLine.locator('.term[data-term="model-lean"]').count(), 1);
-    // Two honest lines: the market's chance (band + "about X in Y") and "Edge: not proven yet" with glossary words.
-    assert.match(plainText, /Chance it hits: (High|Medium|Low) — about \d+ in \d+/);
-    assert.doesNotMatch(plainText, /Our confidence/);
-    assert.match(plainText, /Edge: not proven yet/);
-    assert.equal((await first.locator('.pick-conf-note').innerText()).trim(), 'A likely winner can still be a bad price. Edge means our chance beats the price\'s break-even.');
-    assert.equal(await first.locator('.pick-edge .term[data-term="edge"]').count(), 1);
-    assert.equal(await first.locator('.pick-conf-note .term[data-term="break-even"]').count(), 1);
-    assert.doesNotMatch(plainText, /lock|bet this|guarantee/i);
-    assert.doesNotMatch(plainText, /Evidence score|%|[−+]\d{3}/);
-    assert.equal(await first.locator('.pick-reason').count(), 1);
-    assert.ok((await first.locator('.pick-reason').innerText()).split(/\s+/).length <= 12);
+    assert.doesNotMatch(await first.innerText(), /lock|bet this|guarantee/i);
+    // Picked side matches the model's lean in the data.
+    const pickSide = await first.locator('.side-add.is-pick').getAttribute('data-slip-side');
+    assert.match(await first.locator('.side-add.is-pick').getAttribute('aria-label'), /^Our practice pick\. Add .+ to slip$/);
+    assert.ok(['HOME', 'AWAY', 'OVER', 'UNDER'].includes(pickSide));
+
     await first.locator('.more-btn').click();
-    const text = await first.innerText();
-    // Show me more has details only: no second date, game title, pick line or grade line.
     const more = first.locator('.more');
     const moreText = await more.innerText();
     // Research (Why we like it / Why it could lose / last 5) comes first when a game has it (Nebula, 2026-11-29), then the sportsbook way.
     assert.match(moreText, /(^|\n)Sportsbook way: (Over|Under) \d|(^|\n)Sportsbook way: [A-Z]{2,3} /);
-    assert.doesNotMatch(moreText, /Our (practice )?pick|Grade [A-F]|model lean|Evidence score|P[SD]T/);
-    assert.equal(await more.locator('.pick-when, .pick-game, .pick-grade, .pick-badge').count(), 0);
-    assert.equal((text.match(/Grade [BC] ·/g) || []).length, 1);
+    assert.match(moreText, /Chance it hits: (High|Medium|Low) — about \d+ in \d+/);
+    // The Edge line and its note are hidden (Nebula, 2026-11-29).
+    assert.doesNotMatch(moreText, /Edge|A likely winner can still be a bad price/);
+    assert.equal(await body.locator('.pick-edge, .pick-conf-note').count(), 0);
+    assert.equal(await more.locator('.pick-reason').count(), 1);
+    assert.ok((await more.locator('.pick-reason').innerText()).split(/\s+/).length <= 12);
+    assert.match(moreText, /The betting market gives this about \d+% \(from the [−+]\d+ price\)\./);
+    assert.match(moreText, /Chance it hits: \d+\.\d%, from the market's price with the sportsbook's cut taken out/);
+    assert.match(moreText, /News for this game/);
+    assert.doesNotMatch(moreText, /Our (practice )?pick|Grade [A-F]|P[SD]T/);
     assert.doesNotMatch(await body.innerText(), /chance to win/i);
-    assert.match(text, /The betting market gives this about \d+% \(from the [−+]\d+ price\)\./);
-    assert.match(text, /Chance it hits: \d+\.\d%, from the market's price with the sportsbook's cut taken out/);
-    assert.match(text, /News for this game/);
 
-    // News arrives: the first pick shows the v2 story in compact form; the ZZ story shows on no pick.
-    await first.locator('.news-compact').waitFor();
+    // News arrives: the first pick shows the v2 story in compact form inside Show me more; the ZZ story shows on no pick.
+    await first.locator('.more .news-compact').waitFor();
     assert.match(await first.locator('.news-compact').innerText(), /Big QB news <img[\s\S]*This team may score less\./);
-    assert.equal((await first.locator('.pick-news-line').innerText()).trim(), 'News: Big QB news <img src=x onerror="window.__xss=1">');
-    assert.ok(await first.locator('.pick-news-lines .pick-news-line').count() <= 2);
+    assert.equal(await body.locator('.pick-news-line').count(), 0, 'no news lines on the card itself');
     assert.equal(await body.locator('img').count(), 0);
     assert.doesNotMatch(await body.innerText(), /Old-style story/);
     if (n > 1) assert.ok(await body.locator('.pick-nonews, .news-compact').count() >= n);
 
-    // + Add to slip uses the same practice slip.
-    const add = first.locator('.pick-add');
-    assert.ok((await add.boundingBox()).height >= 44);
+    // 44px tap targets on every tile and the Show me more button.
+    for (const b of await body.locator('.side-add, .more-btn').all()) {
+      if (!(await b.isVisible())) continue;
+      const box = await b.boundingBox();
+      assert.ok(box.height >= 44, 'tap target height ' + box.height);
+    }
+
+    // + on the OUR PICK tile uses the same practice slip, and turns solid lime like on Games.
+    const add = first.locator('.slip-add.side-add.is-pick');
+    const outline = await add.evaluate((e) => getComputedStyle(e).backgroundColor);
     await add.click();
     assert.match(await page.textContent('#slip-pill'), /Slip · 1/);
     assert.match(await add.getAttribute('class'), /is-in/);
+    assert.equal(await add.evaluate((e) => getComputedStyle(e).backgroundColor), 'rgb(163, 255, 18)');
+    assert.notEqual(outline, 'rgb(163, 255, 18)', 'outline only before it is in the slip');
     await page.click('#slip-pill');
     assert.equal(await page.locator('#sheet .slip-legs .leg').count(), 1);
     await page.click('#sheet-close');
+    // The other tile is a + for the same game and market, other side (the slip's own rules decide, same as Games).
+    const other = first.locator('.slip-add.side-add:not(.is-pick)');
+    assert.equal(await other.getAttribute('data-slip-game'), await add.getAttribute('data-slip-game'));
+    assert.equal(await other.getAttribute('data-slip-market'), await add.getAttribute('data-slip-market'));
+    assert.notEqual(await other.getAttribute('data-slip-side'), pickSide);
+    assert.doesNotMatch(await other.getAttribute('class'), /is-in/);
 
     // News tab: the v2 card is bullets with a "What it means for your slip" learning box; no summary paragraph. Old stories keep the old card.
     await page.click('.seg[data-tab="news"]');

@@ -20,18 +20,18 @@
    "awayQB": "Tyler Shough",
    "homeQB": "Joe Burrow",
    "spread": 9.5,
-   "awaySpreadOdds": -109,
-   "homeSpreadOdds": -110,
+   "awaySpreadOdds": -113,
+   "homeSpreadOdds": -106,
    "total": 47.5,
-   "overOdds": -116,
-   "underOdds": -104,
-   "awayML": 419,
-   "homeML": -553,
+   "overOdds": -112,
+   "underOdds": -107,
+   "awayML": 378,
+   "homeML": -490,
    "leans": {
     "projMargin": 11.3,
     "projTotal": 48.3,
     "modelHomeWin": 0.8,
-    "marketHomeWin": 0.815,
+    "marketHomeWin": 0.799,
     "qbChange": false,
     "fewGames": false,
     "spread": {
@@ -236,18 +236,18 @@
    "awayQB": "Jacoby Brissett",
    "homeQB": "C.J. Stroud",
    "spread": 6.5,
-   "awaySpreadOdds": -103,
-   "homeSpreadOdds": -117,
+   "awaySpreadOdds": -106,
+   "homeSpreadOdds": -113,
    "total": 47.5,
-   "overOdds": -106,
-   "underOdds": -113,
-   "awayML": 268,
-   "homeML": -334,
+   "overOdds": -114,
+   "underOdds": -105,
+   "awayML": 246,
+   "homeML": -302,
    "leans": {
     "projMargin": 12.1,
     "projTotal": 47.7,
     "modelHomeWin": 0.815,
-    "marketHomeWin": 0.739,
+    "marketHomeWin": 0.722,
     "qbChange": true,
     "fewGames": false,
     "spread": {
@@ -262,7 +262,7 @@
     },
     "ml": {
      "side": "HOME",
-     "score": 67
+     "score": 71
     }
    },
    "form": {
@@ -474,18 +474,18 @@
    "awayQB": "J.J. McCarthy",
    "homeQB": "Anthony Richardson",
    "spread": -4.5,
-   "awaySpreadOdds": -113,
-   "homeSpreadOdds": -106,
+   "awaySpreadOdds": -110,
+   "homeSpreadOdds": -110,
    "total": 41.5,
-   "overOdds": -112,
-   "underOdds": -107,
-   "awayML": -255,
-   "homeML": 210,
+   "overOdds": -114,
+   "underOdds": -105,
+   "awayML": -232,
+   "homeML": 192,
    "leans": {
     "projMargin": -3.8,
     "projTotal": 45.4,
     "modelHomeWin": 0.388,
-    "marketHomeWin": 0.31,
+    "marketHomeWin": 0.329,
     "qbChange": false,
     "fewGames": false,
     "spread": {
@@ -500,7 +500,7 @@
     },
     "ml": {
      "side": "HOME",
-     "score": 67
+     "score": 62
     }
    },
    "form": {
@@ -690,18 +690,18 @@
    "awayQB": "Cam Ward",
    "homeQB": "Trevor Lawrence",
    "spread": 13.5,
-   "awaySpreadOdds": -111,
-   "homeSpreadOdds": -108,
-   "total": 48.5,
+   "awaySpreadOdds": -106,
+   "homeSpreadOdds": -113,
+   "total": 47.5,
    "overOdds": -107,
    "underOdds": -112,
-   "awayML": 599,
-   "homeML": -870,
+   "awayML": 670,
+   "homeML": -1040,
    "leans": {
     "projMargin": 19.8,
     "projTotal": 46.7,
     "modelHomeWin": 0.929,
-    "marketHomeWin": 0.862,
+    "marketHomeWin": 0.875,
     "qbChange": false,
     "fewGames": false,
     "spread": {
@@ -712,11 +712,11 @@
     "total": {
      "side": null,
      "score": null,
-     "edge": -1.8
+     "edge": -0.8
     },
     "ml": {
      "side": "HOME",
-     "score": 64
+     "score": 61
     }
    },
    "form": {
@@ -938,25 +938,25 @@
    "divisional": true,
    "awayQB": "Geno Smith",
    "homeQB": "Kyle McCord",
-   "spread": -6.0,
-   "awaySpreadOdds": -108,
-   "homeSpreadOdds": -111,
+   "spread": -6.5,
+   "awaySpreadOdds": -111,
+   "homeSpreadOdds": -108,
    "total": 39.5,
-   "overOdds": -116,
-   "underOdds": -104,
-   "awayML": -279,
-   "homeML": 228,
+   "overOdds": -111,
+   "underOdds": -108,
+   "awayML": -304,
+   "homeML": 246,
    "leans": {
     "projMargin": -3.8,
     "projTotal": 43.9,
     "modelHomeWin": 0.389,
-    "marketHomeWin": 0.293,
+    "marketHomeWin": 0.278,
     "qbChange": true,
     "fewGames": false,
     "spread": {
      "side": null,
      "score": null,
-     "edge": 2.2
+     "edge": 2.7
     },
     "total": {
      "side": "OVER",
@@ -965,7 +965,7 @@
     },
     "ml": {
      "side": "HOME",
-     "score": 72
+     "score": 75
     }
    },
    "form": {
@@ -1155,18 +1155,18 @@
    "awayQB": "Michael Penix Jr.",
    "homeQB": "Kirk Cousins",
    "spread": 6.5,
-   "awaySpreadOdds": -103,
-   "homeSpreadOdds": -117,
+   "awaySpreadOdds": -102,
+   "homeSpreadOdds": -118,
    "total": 41.5,
-   "overOdds": -109,
-   "underOdds": -110,
-   "awayML": 252,
-   "homeML": -311,
+   "overOdds": -104,
+   "underOdds": -115,
+   "awayML": 256,
+   "homeML": -316,
    "leans": {
     "projMargin": 4.2,
     "projTotal": 43.0,
     "modelHomeWin": 0.621,
-    "marketHomeWin": 0.727,
+    "marketHomeWin": 0.73,
     "qbChange": true,
     "fewGames": false,
     "spread": {
@@ -1181,7 +1181,7 @@
     },
     "ml": {
      "side": "AWAY",
-     "score": 74
+     "score": 75
     }
    },
    "form": {
@@ -1372,17 +1372,17 @@
    "homeQB": "DJ Uiagalelei",
    "spread": -3.0,
    "awaySpreadOdds": -118,
-   "homeSpreadOdds": -101,
-   "total": 35.5,
+   "homeSpreadOdds": -102,
+   "total": 36.5,
    "overOdds": -104,
    "underOdds": -116,
-   "awayML": -174,
-   "homeML": 146,
+   "awayML": -178,
+   "homeML": 150,
    "leans": {
     "projMargin": -6.9,
     "projTotal": 46.2,
     "modelHomeWin": 0.305,
-    "marketHomeWin": 0.39,
+    "marketHomeWin": 0.385,
     "qbChange": false,
     "fewGames": false,
     "spread": {
@@ -1393,11 +1393,11 @@
     "total": {
      "side": "OVER",
      "score": 85,
-     "edge": 10.7
+     "edge": 9.7
     },
     "ml": {
      "side": "AWAY",
-     "score": 69
+     "score": 67
     }
    },
    "form": {
@@ -1575,7 +1575,7 @@
      "total": [
       "Patriots gave up 29.6 points a game over their last 5",
       "Patriots games went over the line in 4 of their last 5",
-      "Our formula expects about 46 points vs. a 35.5 line"
+      "Our formula expects about 46 points vs. a 36.5 line"
      ],
      "spread": [
       "Chargers are 1-9 and covered just 1 of their last 5",
@@ -1590,7 +1590,7 @@
      "Patriots QB Drake Maye is out; Tommy DeVito starts",
      "Chargers QB Justin Herbert is out; DJ Uiagalelei makes his first NFL start",
      "Our 46-point guess uses old scoring with both stars playing",
-     "35.5 is about the lowest total of the season \u2014 two backups explain it",
+     "36.5 is about the lowest total of the season \u2014 two backups explain it",
      "Patriots covered 0 of their last 5 and lost 3 of 5"
     ],
     "sources": [
@@ -1624,18 +1624,18 @@
    "awayQB": "Jayden Daniels",
    "homeQB": "Josh Johnson",
    "spread": -6.5,
-   "awaySpreadOdds": -113,
-   "homeSpreadOdds": -106,
-   "total": 41.5,
-   "overOdds": -109,
-   "underOdds": -110,
-   "awayML": -327,
-   "homeML": 266,
+   "awaySpreadOdds": -109,
+   "homeSpreadOdds": -110,
+   "total": 42.5,
+   "overOdds": -105,
+   "underOdds": -114,
+   "awayML": -313,
+   "homeML": 254,
    "leans": {
     "projMargin": -8.4,
     "projTotal": 46.3,
     "modelHomeWin": 0.267,
-    "marketHomeWin": 0.263,
+    "marketHomeWin": 0.272,
     "qbChange": true,
     "fewGames": false,
     "spread": {
@@ -1645,8 +1645,8 @@
     },
     "total": {
      "side": "OVER",
-     "score": 67,
-     "edge": 4.8
+     "score": 62,
+     "edge": 3.8
     },
     "ml": {
      "side": null,
@@ -1842,16 +1842,16 @@
    "spread": -1.5,
    "awaySpreadOdds": -108,
    "homeSpreadOdds": -111,
-   "total": 41.5,
-   "overOdds": -103,
-   "underOdds": -116,
-   "awayML": -123,
-   "homeML": 104,
+   "total": 40.5,
+   "overOdds": -108,
+   "underOdds": -111,
+   "awayML": -120,
+   "homeML": 101,
    "leans": {
     "projMargin": 4.0,
     "projTotal": 46.0,
     "modelHomeWin": 0.617,
-    "marketHomeWin": 0.471,
+    "marketHomeWin": 0.477,
     "qbChange": false,
     "fewGames": false,
     "spread": {
@@ -1861,12 +1861,12 @@
     },
     "total": {
      "side": "OVER",
-     "score": 66,
-     "edge": 4.5
+     "score": 71,
+     "edge": 5.5
     },
     "ml": {
      "side": "HOME",
-     "score": 84
+     "score": 83
     }
    },
    "form": {
@@ -2090,17 +2090,17 @@
    "homeQB": "Deshaun Watson",
    "spread": 6.0,
    "awaySpreadOdds": -110,
-   "homeSpreadOdds": -109,
-   "total": 38.5,
-   "overOdds": -109,
-   "underOdds": -110,
-   "awayML": 211,
-   "homeML": -256,
+   "homeSpreadOdds": -110,
+   "total": 37.5,
+   "overOdds": -113,
+   "underOdds": -106,
+   "awayML": 209,
+   "homeML": -253,
    "leans": {
     "projMargin": 7.8,
     "projTotal": 47.2,
     "modelHomeWin": 0.718,
-    "marketHomeWin": 0.691,
+    "marketHomeWin": 0.689,
     "qbChange": true,
     "fewGames": false,
     "spread": {
@@ -2111,7 +2111,7 @@
     "total": {
      "side": "OVER",
      "score": 85,
-     "edge": 8.7
+     "edge": 9.7
     },
     "ml": {
      "side": null,
@@ -2293,7 +2293,7 @@
      "total": [
       "Raiders gave up 33 points a game over their last 5",
       "Raiders games went over the line in 4 of their last 5",
-      "Our formula expects about 47 points vs. a 38.5 line"
+      "Our formula expects about 47 points vs. a 37.5 line"
      ]
     },
     "against": [
@@ -2339,13 +2339,13 @@
    "total": 43.5,
    "overOdds": -110,
    "underOdds": -109,
-   "awayML": 140,
-   "homeML": -166,
+   "awayML": 143,
+   "homeML": -170,
    "leans": {
     "projMargin": 4.1,
     "projTotal": 47.2,
     "modelHomeWin": 0.619,
-    "marketHomeWin": 0.6,
+    "marketHomeWin": 0.605,
     "qbChange": false,
     "fewGames": false,
     "spread": {
@@ -2549,30 +2549,30 @@
    "divisional": false,
    "awayQB": "Patrick Mahomes",
    "homeQB": "Matthew Stafford",
-   "spread": 1.5,
-   "awaySpreadOdds": -123,
-   "homeSpreadOdds": 103,
-   "total": 44.5,
-   "overOdds": -103,
-   "underOdds": -116,
-   "awayML": -111,
-   "homeML": -106,
+   "spread": -1.5,
+   "awaySpreadOdds": -107,
+   "homeSpreadOdds": -112,
+   "total": 43.5,
+   "overOdds": -106,
+   "underOdds": -113,
+   "awayML": -119,
+   "homeML": 101,
    "leans": {
     "projMargin": 0.0,
     "projTotal": 44.4,
     "modelHomeWin": 0.501,
-    "marketHomeWin": 0.494,
+    "marketHomeWin": 0.478,
     "qbChange": false,
     "fewGames": false,
     "spread": {
      "side": null,
      "score": null,
-     "edge": -1.5
+     "edge": 1.5
     },
     "total": {
      "side": null,
      "score": null,
-     "edge": -0.1
+     "edge": 0.9
     },
     "ml": {
      "side": null,
@@ -2765,36 +2765,14 @@
    "divisional": false,
    "awayQB": "Jared Goff",
    "homeQB": "Michael Penix Jr.",
-   "spread": -3.5,
-   "awaySpreadOdds": -115,
-   "homeSpreadOdds": -104,
-   "total": 49.5,
-   "overOdds": -115,
-   "underOdds": -104,
-   "awayML": -201,
-   "homeML": 168,
-   "leans": {
-    "projMargin": -8.9,
-    "projTotal": 48.4,
-    "modelHomeWin": 0.256,
-    "marketHomeWin": 0.358,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": "AWAY",
-     "score": 75,
-     "edge": -5.4
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": -1.1
-    },
-    "ml": {
-     "side": "AWAY",
-     "score": 73
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "DET",
@@ -2981,36 +2959,14 @@
    "divisional": false,
    "awayQB": "Trevor Lawrence",
    "homeQB": "Caleb Williams",
-   "spread": 3.0,
-   "awaySpreadOdds": -115,
-   "homeSpreadOdds": -104,
-   "total": 49.5,
-   "overOdds": -115,
-   "underOdds": -104,
-   "awayML": 129,
-   "homeML": -153,
-   "leans": {
-    "projMargin": -2.8,
-    "projTotal": 46.7,
-    "modelHomeWin": 0.419,
-    "marketHomeWin": 0.581,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": "AWAY",
-     "score": 77,
-     "edge": -5.8
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": -2.8
-    },
-    "ml": {
-     "side": "AWAY",
-     "score": 85
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "JAX",
@@ -3197,36 +3153,14 @@
    "divisional": true,
    "awayQB": "Joe Burrow",
    "homeQB": "Deshaun Watson",
-   "spread": -6.0,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -109,
-   "total": 46.5,
-   "overOdds": -113,
-   "underOdds": -106,
-   "awayML": -259,
-   "homeML": 214,
-   "leans": {
-    "projMargin": -7.6,
-    "projTotal": 46.0,
-    "modelHomeWin": 0.288,
-    "marketHomeWin": 0.306,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": -1.6
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": -0.5
-    },
-    "ml": {
-     "side": null,
-     "score": null
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "CIN",
@@ -3413,36 +3347,14 @@
    "divisional": false,
    "awayQB": "Jordan Love",
    "homeQB": "Tyler Shough",
-   "spread": -4.5,
-   "awaySpreadOdds": -118,
-   "homeSpreadOdds": -102,
-   "total": 46.5,
-   "overOdds": -104,
-   "underOdds": -115,
-   "awayML": -231,
-   "homeML": 192,
-   "leans": {
-    "projMargin": -3.2,
-    "projTotal": 46.8,
-    "modelHomeWin": 0.407,
-    "marketHomeWin": 0.329,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 1.3
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": 0.3
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 67
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "GB",
@@ -3823,36 +3735,14 @@
    "divisional": false,
    "awayQB": "Justin Herbert",
    "homeQB": "Baker Mayfield",
-   "spread": 5.5,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -110,
-   "total": 40.5,
-   "overOdds": -110,
-   "underOdds": -110,
-   "awayML": 210,
-   "homeML": -254,
-   "leans": {
-    "projMargin": 9.6,
-    "projTotal": 44.1,
-    "modelHomeWin": 0.76,
-    "marketHomeWin": 0.69,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": "HOME",
-     "score": 67,
-     "edge": 4.1
-    },
-    "total": {
-     "side": "OVER",
-     "score": 61,
-     "edge": 3.6
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 65
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "LAC",
@@ -4039,36 +3929,14 @@
    "divisional": false,
    "awayQB": "Jayden Daniels",
    "homeQB": "Cam Ward",
-   "spread": -4.5,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -110,
-   "total": 47.5,
-   "overOdds": -110,
-   "underOdds": -110,
-   "awayML": -230,
-   "homeML": 191,
-   "leans": {
-    "projMargin": -4.2,
-    "projTotal": 47.0,
-    "modelHomeWin": 0.378,
-    "marketHomeWin": 0.33,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 0.3
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": -0.5
-    },
-    "ml": {
-     "side": null,
-     "score": null
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "WAS",
@@ -4255,36 +4123,14 @@
    "divisional": false,
    "awayQB": "Joe Milton III",
    "homeQB": "Carson Beck",
-   "spread": -3.0,
-   "awaySpreadOdds": -115,
-   "homeSpreadOdds": -104,
-   "total": 37.5,
-   "overOdds": -105,
-   "underOdds": -114,
-   "awayML": -165,
-   "homeML": 139,
-   "leans": {
-    "projMargin": -4.4,
-    "projTotal": 45.5,
-    "modelHomeWin": 0.373,
-    "marketHomeWin": 0.402,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": -1.4
-    },
-    "total": {
-     "side": "OVER",
-     "score": 85,
-     "edge": 8.0
-    },
-    "ml": {
-     "side": null,
-     "score": null
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "PHI",
@@ -4471,36 +4317,14 @@
    "divisional": false,
    "awayQB": "Kyle McCord",
    "homeQB": "Bo Nix",
-   "spread": 14.5,
-   "awaySpreadOdds": -116,
-   "homeSpreadOdds": -104,
-   "total": 38.5,
-   "overOdds": -115,
-   "underOdds": -105,
-   "awayML": 810,
-   "homeML": -1350,
-   "leans": {
-    "projMargin": 13.3,
-    "projTotal": 43.3,
-    "modelHomeWin": 0.838,
-    "marketHomeWin": 0.894,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": -1.2
-    },
-    "total": {
-     "side": "OVER",
-     "score": 67,
-     "edge": 4.8
-    },
-    "ml": {
-     "side": "AWAY",
-     "score": 62
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "MIA",
@@ -4687,36 +4511,14 @@
    "divisional": false,
    "awayQB": "Bryce Young",
    "homeQB": "Kirk Cousins",
-   "spread": 5.5,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -110,
-   "total": 43.5,
-   "overOdds": -104,
-   "underOdds": -115,
-   "awayML": 205,
-   "homeML": -248,
-   "leans": {
-    "projMargin": 2.7,
-    "projTotal": 45.3,
-    "modelHomeWin": 0.578,
-    "marketHomeWin": 0.685,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": -2.8
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": 1.8
-    },
-    "ml": {
-     "side": "AWAY",
-     "score": 74
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "CAR",
@@ -4903,36 +4705,14 @@
    "divisional": true,
    "awayQB": "Josh Allen",
    "homeQB": "Drake Maye",
-   "spread": -12.5,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -110,
-   "total": 44.5,
-   "overOdds": -109,
-   "underOdds": -110,
-   "awayML": -790,
-   "homeML": 554,
-   "leans": {
-    "projMargin": -8.0,
-    "projTotal": 47.3,
-    "modelHomeWin": 0.276,
-    "marketHomeWin": 0.147,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": "HOME",
-     "score": 69,
-     "edge": 4.5
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": 2.8
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 80
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "BUF",
@@ -5119,36 +4899,14 @@
    "divisional": false,
    "awayQB": "C.J. Stroud",
    "homeQB": "Mason Rudolph",
-   "spread": -3.5,
-   "awaySpreadOdds": -115,
-   "homeSpreadOdds": -105,
-   "total": 42.5,
-   "overOdds": 100,
-   "underOdds": -120,
-   "awayML": -196,
-   "homeML": 164,
-   "leans": {
-    "projMargin": -1.8,
-    "projTotal": 44.9,
-    "modelHomeWin": 0.447,
-    "marketHomeWin": 0.364,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 1.7
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": 2.4
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 68
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "HOU",
@@ -5335,36 +5093,14 @@
    "divisional": false,
    "awayQB": "Dak Prescott",
    "homeQB": "Sam Darnold",
-   "spread": 6.0,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -109,
-   "total": 51.5,
-   "overOdds": -110,
-   "underOdds": -110,
-   "awayML": 224,
-   "homeML": -272,
-   "leans": {
-    "projMargin": 1.2,
-    "projTotal": 48.9,
-    "modelHomeWin": 0.534,
-    "marketHomeWin": 0.703,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": "AWAY",
-     "score": 72,
-     "edge": -4.8
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": -2.6
-    },
-    "ml": {
-     "side": "AWAY",
-     "score": 85
-    }
-   },
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
    "form": {
     "away": {
      "team": "DAL",
@@ -9320,6 +9056,48 @@
     "under": null,
     "book": "BetMGM",
     "captured": "2026-11-27T08:05:52.621Z"
+   }
+  ]
+ },
+ "mostLikely": {
+  "seasons": "2016\u20132025",
+  "source": "NFL 2016\u20132025, closing prices, free nflverse data",
+  "buckets": [
+   {
+    "label": "\u2212300 or bigger",
+    "max": -300,
+    "min": null,
+    "games": 725,
+    "won": 584,
+    "winPct": 80.6,
+    "per100": -1.56
+   },
+   {
+    "label": "\u2212200 to \u2212299",
+    "max": -200,
+    "min": -299,
+    "games": 589,
+    "won": 414,
+    "winPct": 70.3,
+    "per100": -1.05
+   },
+   {
+    "label": "\u2212100 to \u2212199",
+    "max": -100,
+    "min": -199,
+    "games": 1301,
+    "won": 749,
+    "winPct": 57.6,
+    "per100": -3.76
+   },
+   {
+    "label": "All favorites",
+    "max": -100,
+    "min": null,
+    "games": 2615,
+    "won": 1747,
+    "winPct": 66.8,
+    "per100": -2.54
    }
   ]
  }

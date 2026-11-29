@@ -3,7 +3,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { pathToFileURL } = require('url');
 const live = require('../src/live.js');
 
 const NOW = Date.parse('2026-11-27T20:00:00Z');
@@ -56,6 +55,8 @@ test('browser: fake database shows the LIVE strip, Live now row and hides the fa
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
     const blocked = [];
+    // The page's clock sits during DEN @ PIT (kickoff 20:00Z in the frozen data), so the game really is on whatever today's date is.
+    await context.clock.setFixedTime(new Date('2026-11-27T21:30:00Z'));
     await context.route('**/*', (r) => { if (r.request().url().startsWith('file:')) return r.continue(); blocked.push(r.request().url()); return r.abort(); });
     await context.addInitScript(() => {
       localStorage.setItem('bl-age-ok', 'yes');
@@ -68,7 +69,7 @@ test('browser: fake database shows the LIVE strip, Live now row and hides the fa
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
-    await page.goto(pathToFileURL(path.join(__dirname, '..', 'index.html')).href);
+    await page.goto(require('./fixture-app.js').FILE_URL); // frozen data, see fixture-app.js
     await page.click('.seg[data-tab="games"]'); // Learn opens on Our Picks now; these checks are on the Games cards
     const strip = page.locator('.game-card[data-game="2026_12_DEN_PIT"] .live-strip');
     await strip.waitFor();
