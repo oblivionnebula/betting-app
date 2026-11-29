@@ -48,6 +48,174 @@
      "side": null,
      "score": null
     }
+   },
+   "form": {
+    "away": {
+     "team": "NO",
+     "record": "3-7",
+     "games": 10,
+     "ppg": 21.5,
+     "oppg": 25.7,
+     "ppg5": 19.4,
+     "oppg5": 21.2,
+     "overs5": 2,
+     "covers5": 2,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "CHI",
+       "home": false,
+       "us": 13,
+       "them": 21,
+       "res": "L",
+       "qb": "Tyler Shough",
+       "total": 34,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "CAR",
+       "home": true,
+       "us": 17,
+       "them": 20,
+       "res": "L",
+       "qb": "Tyler Shough",
+       "total": 37,
+       "totalLine": 48.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "CLE",
+       "home": true,
+       "us": 23,
+       "them": 22,
+       "res": "W",
+       "qb": "Tyler Shough",
+       "total": 45,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "PIT",
+       "home": true,
+       "us": 10,
+       "them": 16,
+       "res": "L",
+       "qb": "Tyler Shough",
+       "total": 26,
+       "totalLine": 43.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "NYG",
+       "home": false,
+       "us": 34,
+       "them": 27,
+       "res": "W",
+       "qb": "Tyler Shough",
+       "total": 61,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "CIN",
+     "record": "7-3",
+     "games": 10,
+     "ppg": 29.8,
+     "oppg": 21.5,
+     "ppg5": 34.0,
+     "oppg5": 21.2,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-23",
+       "week": 11,
+       "opp": "WAS",
+       "home": false,
+       "us": 20,
+       "them": 22,
+       "res": "L",
+       "qb": "Joe Burrow",
+       "total": 42,
+       "totalLine": 54.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "PIT",
+       "home": true,
+       "us": 38,
+       "them": 18,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 56,
+       "totalLine": 49.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "ATL",
+       "home": false,
+       "us": 34,
+       "them": 17,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 51,
+       "totalLine": 52.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "TEN",
+       "home": true,
+       "us": 43,
+       "them": 36,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 79,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "BAL",
+       "home": false,
+       "us": 35,
+       "them": 13,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 48,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    }
    }
   },
   {
@@ -96,6 +264,196 @@
      "side": "HOME",
      "score": 71
     }
+   },
+   "form": {
+    "away": {
+     "team": "BAL",
+     "record": "4-7",
+     "games": 11,
+     "ppg": 22.0,
+     "oppg": 26.7,
+     "ppg5": 17.2,
+     "oppg5": 32.4,
+     "overs5": 4,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "CAR",
+       "home": false,
+       "us": 33,
+       "them": 35,
+       "res": "L",
+       "qb": "Jacoby Brissett",
+       "total": 68,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-16",
+       "week": 10,
+       "opp": "LAC",
+       "home": true,
+       "us": 20,
+       "them": 23,
+       "res": "L",
+       "qb": "Tyler Huntley",
+       "total": 43,
+       "totalLine": 39.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-05",
+       "week": 9,
+       "opp": "JAX",
+       "home": true,
+       "us": 10,
+       "them": 33,
+       "res": "L",
+       "qb": "Joe Fagnano",
+       "total": 43,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "BUF",
+       "home": false,
+       "us": 10,
+       "them": 36,
+       "res": "L",
+       "qb": "Lamar Jackson",
+       "total": 46,
+       "totalLine": 54.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "CIN",
+       "home": true,
+       "us": 13,
+       "them": 35,
+       "res": "L",
+       "qb": "Tyler Huntley",
+       "total": 48,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "HOU",
+     "record": "4-6",
+     "games": 10,
+     "ppg": 25.9,
+     "oppg": 22.2,
+     "ppg5": 29.8,
+     "oppg5": 22.0,
+     "overs5": 4,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-19",
+       "week": 11,
+       "opp": "IND",
+       "home": true,
+       "us": 26,
+       "them": 3,
+       "res": "W",
+       "qb": "C.J. Stroud",
+       "total": 29,
+       "totalLine": 44.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "CLE",
+       "home": false,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "C.J. Stroud",
+       "total": 51,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "LAC",
+       "home": false,
+       "us": 44,
+       "them": 22,
+       "res": "W",
+       "qb": "C.J. Stroud",
+       "total": 66,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "NYG",
+       "home": true,
+       "us": 21,
+       "them": 27,
+       "res": "L",
+       "qb": "C.J. Stroud",
+       "total": 48,
+       "totalLine": 42.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "JAX",
+       "home": false,
+       "us": 34,
+       "them": 31,
+       "res": "W",
+       "qb": "C.J. Stroud",
+       "total": 65,
+       "totalLine": 42.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    }
+   },
+   "research": {
+    "verdict": "shaky",
+    "verdict_why": "The Ravens' slide is real, but we haven't checked this game's injury news yet.",
+    "for": {
+     "spread": [
+      "Ravens lost their last 5 games",
+      "Ravens gave up 32.4 points a game over their last 5",
+      "Ravens started 4 different QBs in their last 5 games",
+      "Texans scored 29.8 points a game over their last 5"
+     ],
+     "ml": [
+      "Ravens lost their last 5 games",
+      "Texans scored 29.8 points a game over their last 5"
+     ]
+    },
+    "against": [
+     "Texans are only 4-6 and lost 2 of their last 5",
+     "Winning by 7+ is a big ask for a 4-6 team",
+     "We haven't checked this game's injury news yet"
+    ],
+    "sources": []
    }
   },
   {
@@ -143,6 +501,174 @@
     "ml": {
      "side": "HOME",
      "score": 62
+    }
+   },
+   "form": {
+    "away": {
+     "team": "NYG",
+     "record": "6-3-1",
+     "games": 10,
+     "ppg": 22.6,
+     "oppg": 21.4,
+     "ppg5": 23.4,
+     "oppg5": 21.6,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "JAX",
+       "home": true,
+       "us": 23,
+       "them": 18,
+       "res": "W",
+       "qb": "J.J. McCarthy",
+       "total": 41,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-12",
+       "week": 10,
+       "opp": "WAS",
+       "home": true,
+       "us": 21,
+       "them": 24,
+       "res": "L",
+       "qb": "J.J. McCarthy",
+       "total": 45,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "PHI",
+       "home": false,
+       "us": 19,
+       "them": 11,
+       "res": "W",
+       "qb": "J.J. McCarthy",
+       "total": 30,
+       "totalLine": 38.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "HOU",
+       "home": false,
+       "us": 27,
+       "them": 21,
+       "res": "W",
+       "qb": "J.J. McCarthy",
+       "total": 48,
+       "totalLine": 42.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "NO",
+       "home": true,
+       "us": 27,
+       "them": 34,
+       "res": "L",
+       "qb": "Jameis Winston",
+       "total": 61,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "IND",
+     "record": "3-8",
+     "games": 11,
+     "ppg": 19.2,
+     "oppg": 27.0,
+     "ppg5": 13.4,
+     "oppg5": 26.6,
+     "overs5": 2,
+     "covers5": 2,
+     "last5": [
+      {
+       "date": "2026-11-19",
+       "week": 11,
+       "opp": "HOU",
+       "home": false,
+       "us": 3,
+       "them": 26,
+       "res": "L",
+       "qb": "Daniel Jones",
+       "total": 29,
+       "totalLine": 44.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "MIA",
+       "home": true,
+       "us": 24,
+       "them": 22,
+       "res": "W",
+       "qb": "Daniel Jones",
+       "total": 46,
+       "totalLine": 37.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "DAL",
+       "home": true,
+       "us": 23,
+       "them": 27,
+       "res": "L",
+       "qb": "Daniel Jones",
+       "total": 50,
+       "totalLine": 51.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "JAX",
+       "home": false,
+       "us": 7,
+       "them": 42,
+       "res": "L",
+       "qb": "Daniel Jones",
+       "total": 49,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "MIN",
+       "home": false,
+       "us": 10,
+       "them": 16,
+       "res": "L",
+       "qb": "Daniel Jones",
+       "total": 26,
+       "totalLine": 41.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
     }
    }
   },
@@ -192,6 +718,207 @@
      "side": "HOME",
      "score": 61
     }
+   },
+   "form": {
+    "away": {
+     "team": "TEN",
+     "record": "1-9",
+     "games": 10,
+     "ppg": 19.7,
+     "oppg": 29.0,
+     "ppg5": 27.8,
+     "oppg5": 36.2,
+     "overs5": 5,
+     "covers5": 2,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "DAL",
+       "home": false,
+       "us": 30,
+       "them": 51,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 81,
+       "totalLine": 55.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "JAX",
+       "home": true,
+       "us": 23,
+       "them": 40,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 63,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "CIN",
+       "home": false,
+       "us": 36,
+       "them": 43,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 79,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "CLE",
+       "home": true,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 51,
+       "totalLine": 36.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "IND",
+       "home": false,
+       "us": 26,
+       "them": 20,
+       "res": "W",
+       "qb": "Cam Ward",
+       "total": 46,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "JAX",
+     "record": "7-3",
+     "games": 10,
+     "ppg": 28.7,
+     "oppg": 16.7,
+     "ppg5": 32.8,
+     "oppg5": 19.4,
+     "overs5": 4,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "NYG",
+       "home": false,
+       "us": 18,
+       "them": 23,
+       "res": "L",
+       "qb": "Trevor Lawrence",
+       "total": 41,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "TEN",
+       "home": false,
+       "us": 40,
+       "them": 23,
+       "res": "W",
+       "qb": "Trevor Lawrence",
+       "total": 63,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-05",
+       "week": 9,
+       "opp": "BAL",
+       "home": false,
+       "us": 33,
+       "them": 10,
+       "res": "W",
+       "qb": "Trevor Lawrence",
+       "total": 43,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "IND",
+       "home": true,
+       "us": 42,
+       "them": 7,
+       "res": "W",
+       "qb": "Trevor Lawrence",
+       "total": 49,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "HOU",
+       "home": true,
+       "us": 31,
+       "them": 34,
+       "res": "L",
+       "qb": "Trevor Lawrence",
+       "total": 65,
+       "totalLine": 42.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   },
+   "research": {
+    "verdict": "holds",
+    "verdict_why": "The numbers back it up, but 13.5 points is a big margin and two Jaguars stars are out.",
+    "for": {
+     "spread": [
+      "Jaguars beat the Titans 40-23 two weeks ago",
+      "Titans are 1-9 and gave up 36.2 points a game over their last 5",
+      "Jaguars outscore opponents by about 12 points a game",
+      "Jaguars won 3 of their last 5 by 17+ points"
+     ],
+     "ml": [
+      "Jaguars are 7-3; Titans are 1-9",
+      "Jaguars beat the Titans 40-23 two weeks ago"
+     ]
+    },
+    "against": [
+     "Jaguars' top receiver Parker Washington is out (shoulder)",
+     "Jaguars' top runner Bhayshul Tuten is also out (ankle/foot)",
+     "Titans scored 27.8 points a game over their last 5",
+     "Winning by 14+ is hard even for good teams"
+    ],
+    "sources": [
+     {
+      "name": "Sports Illustrated"
+     },
+     {
+      "name": "Heavy"
+     },
+     {
+      "name": "DK Network"
+     }
+    ]
    }
   },
   {
@@ -239,6 +966,174 @@
     "ml": {
      "side": "HOME",
      "score": 75
+    }
+   },
+   "form": {
+    "away": {
+     "team": "NYJ",
+     "record": "3-8",
+     "games": 11,
+     "ppg": 20.1,
+     "oppg": 25.3,
+     "ppg5": 21.8,
+     "oppg5": 31.2,
+     "overs5": 3,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "LAC",
+       "home": false,
+       "us": 27,
+       "them": 24,
+       "res": "W",
+       "qb": "Geno Smith",
+       "total": 51,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "BUF",
+       "home": true,
+       "us": 12,
+       "them": 31,
+       "res": "L",
+       "qb": "Geno Smith",
+       "total": 43,
+       "totalLine": 50.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "KC",
+       "home": false,
+       "us": 12,
+       "them": 35,
+       "res": "L",
+       "qb": "Geno Smith",
+       "total": 47,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "LV",
+       "home": true,
+       "us": 33,
+       "them": 38,
+       "res": "L",
+       "qb": "Geno Smith",
+       "total": 71,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "MIA",
+       "home": true,
+       "us": 25,
+       "them": 28,
+       "res": "L",
+       "qb": "Geno Smith",
+       "total": 53,
+       "totalLine": 39.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "MIA",
+     "record": "1-9",
+     "games": 10,
+     "ppg": 15.7,
+     "oppg": 25.0,
+     "ppg5": 17.4,
+     "oppg5": 23.6,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "BUF",
+       "home": false,
+       "us": 9,
+       "them": 26,
+       "res": "L",
+       "qb": "Kyle McCord",
+       "total": 35,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "IND",
+       "home": false,
+       "us": 22,
+       "them": 24,
+       "res": "L",
+       "qb": "Kyle McCord",
+       "total": 46,
+       "totalLine": 37.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "DET",
+       "home": true,
+       "us": 9,
+       "them": 19,
+       "res": "L",
+       "qb": "Malik Willis",
+       "total": 28,
+       "totalLine": 49.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "NE",
+       "home": true,
+       "us": 19,
+       "them": 24,
+       "res": "L",
+       "qb": "Malik Willis",
+       "total": 43,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "NYJ",
+       "home": false,
+       "us": 28,
+       "them": 25,
+       "res": "W",
+       "qb": "Malik Willis",
+       "total": 53,
+       "totalLine": 39.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
     }
    }
   },
@@ -288,6 +1183,174 @@
      "side": "AWAY",
      "score": 75
     }
+   },
+   "form": {
+    "away": {
+     "team": "ATL",
+     "record": "3-7",
+     "games": 10,
+     "ppg": 20.1,
+     "oppg": 25.8,
+     "ppg5": 16.4,
+     "oppg5": 27.2,
+     "overs5": 2,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "KC",
+       "home": true,
+       "us": 13,
+       "them": 35,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 48,
+       "totalLine": 47.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "CIN",
+       "home": true,
+       "us": 17,
+       "them": 34,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 51,
+       "totalLine": 52.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "TB",
+       "home": false,
+       "us": 0,
+       "them": 16,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 16,
+       "totalLine": 42.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "SF",
+       "home": true,
+       "us": 29,
+       "them": 20,
+       "res": "W",
+       "qb": "Michael Penix Jr.",
+       "total": 49,
+       "totalLine": 49.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "CHI",
+       "home": true,
+       "us": 23,
+       "them": 31,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 54,
+       "totalLine": 51.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "MIN",
+     "record": "7-3",
+     "games": 10,
+     "ppg": 18.6,
+     "oppg": 16.1,
+     "ppg5": 15.4,
+     "oppg5": 19.4,
+     "overs5": 1,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "SF",
+       "home": false,
+       "us": 10,
+       "them": 35,
+       "res": "L",
+       "qb": "Kirk Cousins",
+       "total": 45,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "GB",
+       "home": false,
+       "us": 30,
+       "them": 10,
+       "res": "W",
+       "qb": "Kirk Cousins",
+       "total": 40,
+       "totalLine": 42.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-09",
+       "week": 9,
+       "opp": "BUF",
+       "home": true,
+       "us": 6,
+       "them": 23,
+       "res": "L",
+       "qb": "Carson Wentz",
+       "total": 29,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "DET",
+       "home": false,
+       "us": 15,
+       "them": 19,
+       "res": "L",
+       "qb": "Kyler Murray",
+       "total": 34,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "IND",
+       "home": true,
+       "us": 16,
+       "them": 10,
+       "res": "W",
+       "qb": "Kyler Murray",
+       "total": 26,
+       "totalLine": 41.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    }
    }
   },
   {
@@ -316,16 +1379,16 @@
    "awayML": -178,
    "homeML": 150,
    "leans": {
-    "projMargin": -9.9,
+    "projMargin": -6.9,
     "projTotal": 46.2,
-    "modelHomeWin": 0.232,
+    "modelHomeWin": 0.305,
     "marketHomeWin": 0.385,
-    "qbChange": true,
+    "qbChange": false,
     "fewGames": false,
     "spread": {
      "side": "AWAY",
-     "score": 84,
-     "edge": -6.9
+     "score": 65,
+     "edge": -3.9
     },
     "total": {
      "side": "OVER",
@@ -334,8 +1397,213 @@
     },
     "ml": {
      "side": "AWAY",
-     "score": 85
+     "score": 67
     }
+   },
+   "form": {
+    "away": {
+     "team": "NE",
+     "record": "5-5",
+     "games": 10,
+     "ppg": 22.1,
+     "oppg": 24.2,
+     "ppg5": 22.2,
+     "oppg5": 29.6,
+     "overs5": 4,
+     "covers5": 0,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "DET",
+       "home": false,
+       "us": 10,
+       "them": 35,
+       "res": "L",
+       "qb": "Drake Maye",
+       "total": 45,
+       "totalLine": 50.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "GB",
+       "home": true,
+       "us": 27,
+       "them": 45,
+       "res": "L",
+       "qb": "Drake Maye",
+       "total": 72,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "MIA",
+       "home": false,
+       "us": 24,
+       "them": 19,
+       "res": "W",
+       "qb": "Drake Maye",
+       "total": 43,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-22",
+       "week": 7,
+       "opp": "CHI",
+       "home": false,
+       "us": 24,
+       "them": 30,
+       "res": "L",
+       "qb": "Drake Maye",
+       "total": 54,
+       "totalLine": 50.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "NYJ",
+       "home": true,
+       "us": 26,
+       "them": 19,
+       "res": "W",
+       "qb": "Drake Maye",
+       "total": 45,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "LAC",
+     "record": "1-9",
+     "games": 10,
+     "ppg": 16.8,
+     "oppg": 26.6,
+     "ppg5": 16.8,
+     "oppg5": 27.4,
+     "overs5": 3,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "NYJ",
+       "home": true,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 51,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-16",
+       "week": 10,
+       "opp": "BAL",
+       "home": false,
+       "us": 23,
+       "them": 20,
+       "res": "W",
+       "qb": "Justin Herbert",
+       "total": 43,
+       "totalLine": 39.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "HOU",
+       "home": true,
+       "us": 22,
+       "them": 44,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 66,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "LA",
+       "home": false,
+       "us": 9,
+       "them": 24,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 33,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "KC",
+       "home": false,
+       "us": 6,
+       "them": 22,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 28,
+       "totalLine": 41.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    }
+   },
+   "research": {
+    "verdict": "skip",
+    "verdict_why": "Both starting quarterbacks are out. Our formula didn't know that.",
+    "for": {
+     "total": [
+      "Patriots gave up 29.6 points a game over their last 5",
+      "Patriots games went over the line in 4 of their last 5",
+      "Our formula expects about 46 points vs. a 36.5 line"
+     ],
+     "spread": [
+      "Chargers are 1-9 and covered just 1 of their last 5",
+      "Chargers score only 16.8 points a game this season"
+     ],
+     "ml": [
+      "Chargers are 1-9 and covered just 1 of their last 5",
+      "Patriots' average scoring margin is about 8 points better per game"
+     ]
+    },
+    "against": [
+     "Patriots QB Drake Maye is out; Tommy DeVito starts",
+     "Chargers QB Justin Herbert is out; DJ Uiagalelei makes his first NFL start",
+     "Our 46-point guess uses old scoring with both stars playing",
+     "36.5 is about the lowest total of the season \u2014 two backups explain it",
+     "Patriots covered 0 of their last 5 and lost 3 of 5"
+    ],
+    "sources": [
+     {
+      "name": "Covers"
+     },
+     {
+      "name": "NFL.com"
+     },
+     {
+      "name": "Boston.com"
+     }
+    ]
    }
   },
   {
@@ -383,6 +1651,174 @@
     "ml": {
      "side": null,
      "score": null
+    }
+   },
+   "form": {
+    "away": {
+     "team": "WAS",
+     "record": "4-5-1",
+     "games": 10,
+     "ppg": 21.8,
+     "oppg": 24.3,
+     "ppg5": 20.6,
+     "oppg5": 18.8,
+     "overs5": 1,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-23",
+       "week": 11,
+       "opp": "CIN",
+       "home": true,
+       "us": 22,
+       "them": 20,
+       "res": "W",
+       "qb": "Jayden Daniels",
+       "total": 42,
+       "totalLine": 54.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-12",
+       "week": 10,
+       "opp": "NYG",
+       "home": false,
+       "us": 24,
+       "them": 21,
+       "res": "W",
+       "qb": "Jayden Daniels",
+       "total": 45,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "LA",
+       "home": true,
+       "us": 13,
+       "them": 20,
+       "res": "L",
+       "qb": "Jayden Daniels",
+       "total": 33,
+       "totalLine": 48.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "PHI",
+       "home": true,
+       "us": 27,
+       "them": 10,
+       "res": "W",
+       "qb": "Jayden Daniels",
+       "total": 37,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-19",
+       "week": 6,
+       "opp": "SF",
+       "home": false,
+       "us": 17,
+       "them": 23,
+       "res": "L",
+       "qb": "Jayden Daniels",
+       "total": 40,
+       "totalLine": 51.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "ARI",
+     "record": "3-8",
+     "games": 11,
+     "ppg": 17.4,
+     "oppg": 29.4,
+     "ppg5": 13.0,
+     "oppg5": 29.0,
+     "overs5": 4,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "KC",
+       "home": false,
+       "us": 7,
+       "them": 34,
+       "res": "L",
+       "qb": "Josh Johnson",
+       "total": 41,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "LA",
+       "home": true,
+       "us": 6,
+       "them": 34,
+       "res": "L",
+       "qb": "Gardner Minshew",
+       "total": 40,
+       "totalLine": 38.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "SEA",
+       "home": false,
+       "us": 3,
+       "them": 17,
+       "res": "L",
+       "qb": "Gardner Minshew",
+       "total": 20,
+       "totalLine": 39.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "DAL",
+       "home": false,
+       "us": 33,
+       "them": 30,
+       "res": "W",
+       "qb": "Jacoby Brissett",
+       "total": 63,
+       "totalLine": 54.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "DEN",
+       "home": true,
+       "us": 16,
+       "them": 30,
+       "res": "L",
+       "qb": "Jacoby Brissett",
+       "total": 46,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
     }
    }
   },
@@ -432,6 +1868,207 @@
      "side": "HOME",
      "score": 83
     }
+   },
+   "form": {
+    "away": {
+     "team": "SEA",
+     "record": "6-4",
+     "games": 10,
+     "ppg": 22.3,
+     "oppg": 17.5,
+     "ppg5": 17.8,
+     "oppg5": 14.0,
+     "overs5": 1,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "LV",
+       "home": false,
+       "us": 21,
+       "them": 13,
+       "res": "W",
+       "qb": "Sam Darnold",
+       "total": 34,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "ARI",
+       "home": true,
+       "us": 17,
+       "them": 3,
+       "res": "W",
+       "qb": "Drew Lock",
+       "total": 20,
+       "totalLine": 39.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-02",
+       "week": 8,
+       "opp": "CHI",
+       "home": true,
+       "us": 17,
+       "them": 34,
+       "res": "L",
+       "qb": "Sam Darnold",
+       "total": 51,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "KC",
+       "home": true,
+       "us": 20,
+       "them": 3,
+       "res": "W",
+       "qb": "Sam Darnold",
+       "total": 23,
+       "totalLine": 43.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-15",
+       "week": 6,
+       "opp": "DEN",
+       "home": false,
+       "us": 14,
+       "them": 17,
+       "res": "L",
+       "qb": "Drew Lock",
+       "total": 31,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "SF",
+     "record": "9-1",
+     "games": 10,
+     "ppg": 31.6,
+     "oppg": 20.6,
+     "ppg5": 32.4,
+     "oppg5": 22.6,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "MIN",
+       "home": true,
+       "us": 35,
+       "them": 10,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 45,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "DAL",
+       "home": false,
+       "us": 46,
+       "them": 40,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 86,
+       "totalLine": 55.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "LV",
+       "home": true,
+       "us": 38,
+       "them": 17,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 55,
+       "totalLine": 51.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "ATL",
+       "home": false,
+       "us": 20,
+       "them": 29,
+       "res": "L",
+       "qb": "Brock Purdy",
+       "total": 49,
+       "totalLine": 49.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-19",
+       "week": 6,
+       "opp": "WAS",
+       "home": true,
+       "us": 23,
+       "them": 17,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 40,
+       "totalLine": 51.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    }
+   },
+   "research": {
+    "verdict": "shaky",
+    "verdict_why": "Our formula likes the 49ers partly by mistake \u2014 see the last reason against.",
+    "for": {
+     "ml": [
+      "49ers are 9-1 and score 31.6 points a game",
+      "Seahawks scored only 17.8 points a game over their last 5",
+      "49ers play at home (worth about 1.5 points)"
+     ],
+     "spread": [
+      "49ers are 9-1 and score 31.6 points a game",
+      "Seahawks scored only 17.8 points a game over their last 5"
+     ],
+     "total": [
+      "49ers games average about 52 total points this season"
+     ]
+    },
+    "against": [
+     "49ers QB Brock Purdy is out; Mac Jones starts",
+     "Jones went 5-3 as a starter in 2025 but barely played this season",
+     "Seattle's defense allowed only 14 points a game over its last 5",
+     "Bettors now favor Seattle by 1.5 \u2014 the price moved against us",
+     "Our formula wrongly counts Darnold's return as a Seattle downgrade"
+    ],
+    "sources": [
+     {
+      "name": "OutKick"
+     },
+     {
+      "name": "NFL.com"
+     }
+    ]
    }
   },
   {
@@ -480,6 +2117,203 @@
      "side": null,
      "score": null
     }
+   },
+   "form": {
+    "away": {
+     "team": "LV",
+     "record": "4-7",
+     "games": 11,
+     "ppg": 25.0,
+     "oppg": 29.7,
+     "ppg5": 22.6,
+     "oppg5": 33.0,
+     "overs5": 4,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "DEN",
+       "home": false,
+       "us": 24,
+       "them": 38,
+       "res": "L",
+       "qb": "Fernando Mendoza",
+       "total": 62,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "SEA",
+       "home": true,
+       "us": 13,
+       "them": 21,
+       "res": "L",
+       "qb": "Fernando Mendoza",
+       "total": 34,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "SF",
+       "home": false,
+       "us": 17,
+       "them": 38,
+       "res": "L",
+       "qb": "Kirk Cousins",
+       "total": 55,
+       "totalLine": 51.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "NYJ",
+       "home": false,
+       "us": 38,
+       "them": 33,
+       "res": "W",
+       "qb": "Kirk Cousins",
+       "total": 71,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "LA",
+       "home": true,
+       "us": 21,
+       "them": 35,
+       "res": "L",
+       "qb": "Kirk Cousins",
+       "total": 56,
+       "totalLine": 49.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "CLE",
+     "record": "6-4",
+     "games": 10,
+     "ppg": 18.8,
+     "oppg": 22.0,
+     "ppg5": 19.0,
+     "oppg5": 21.6,
+     "overs5": 3,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "HOU",
+       "home": true,
+       "us": 27,
+       "them": 24,
+       "res": "W",
+       "qb": "Deshaun Watson",
+       "total": 51,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "NO",
+       "home": false,
+       "us": 22,
+       "them": 23,
+       "res": "L",
+       "qb": "Shedeur Sanders",
+       "total": 45,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "PIT",
+       "home": false,
+       "us": 6,
+       "them": 27,
+       "res": "L",
+       "qb": "Deshaun Watson",
+       "total": 33,
+       "totalLine": 38.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "TEN",
+       "home": false,
+       "us": 27,
+       "them": 24,
+       "res": "W",
+       "qb": "Deshaun Watson",
+       "total": 51,
+       "totalLine": 36.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "BAL",
+       "home": true,
+       "us": 13,
+       "them": 10,
+       "res": "W",
+       "qb": "Deshaun Watson",
+       "total": 23,
+       "totalLine": 39.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    }
+   },
+   "research": {
+    "verdict": "skip",
+    "verdict_why": "Heavy rain and gusty wind are forecast. Our formula can't see weather forecasts.",
+    "for": {
+     "total": [
+      "Raiders gave up 33 points a game over their last 5",
+      "Raiders games went over the line in 4 of their last 5",
+      "Our formula expects about 47 points vs. a 37.5 line"
+     ]
+    },
+    "against": [
+     "Forecast: near-100% rain at kickoff, gusts 21\u201337 mph",
+     "Rain and wind usually mean fewer passes and fewer points",
+     "Browns score only 18.8 points a game this season",
+     "Raiders start rookie QB Fernando Mendoza (0-2 as a starter)",
+     "Raiders star TE Brock Bowers is questionable (ankle)"
+    ],
+    "sources": [
+     {
+      "name": "Yahoo Sports"
+     },
+     {
+      "name": "OverUnderWeather"
+     },
+     {
+      "name": "Sports Illustrated"
+     }
+    ]
    }
   },
   {
@@ -527,6 +2361,174 @@
     "ml": {
      "side": null,
      "score": null
+    }
+   },
+   "form": {
+    "away": {
+     "team": "CAR",
+     "record": "5-5",
+     "games": 10,
+     "ppg": 25.4,
+     "oppg": 26.9,
+     "ppg5": 21.6,
+     "oppg5": 29.2,
+     "overs5": 3,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "BAL",
+       "home": true,
+       "us": 35,
+       "them": 33,
+       "res": "W",
+       "qb": "Bryce Young",
+       "total": 68,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "NO",
+       "home": false,
+       "us": 20,
+       "them": 17,
+       "res": "W",
+       "qb": "Bryce Young",
+       "total": 37,
+       "totalLine": 48.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "DEN",
+       "home": true,
+       "us": 21,
+       "them": 26,
+       "res": "L",
+       "qb": "Bryce Young",
+       "total": 47,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-29",
+       "week": 8,
+       "opp": "GB",
+       "home": false,
+       "us": 19,
+       "them": 27,
+       "res": "L",
+       "qb": "Bryce Young",
+       "total": 46,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "TB",
+       "home": true,
+       "us": 13,
+       "them": 43,
+       "res": "L",
+       "qb": "Bryce Young",
+       "total": 56,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "TB",
+     "record": "3-7",
+     "games": 10,
+     "ppg": 22.3,
+     "oppg": 20.9,
+     "ppg5": 24.6,
+     "oppg5": 19.4,
+     "overs5": 4,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "DET",
+       "home": false,
+       "us": 21,
+       "them": 31,
+       "res": "L",
+       "qb": "Baker Mayfield",
+       "total": 52,
+       "totalLine": 48.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "CHI",
+       "home": false,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "Baker Mayfield",
+       "total": 51,
+       "totalLine": 47.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "ATL",
+       "home": true,
+       "us": 16,
+       "them": 0,
+       "res": "W",
+       "qb": "Baker Mayfield",
+       "total": 16,
+       "totalLine": 42.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "CAR",
+       "home": false,
+       "us": 43,
+       "them": 13,
+       "res": "W",
+       "qb": "Baker Mayfield",
+       "total": 56,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "PIT",
+       "home": true,
+       "us": 19,
+       "them": 26,
+       "res": "L",
+       "qb": "Jalon Daniels",
+       "total": 45,
+       "totalLine": 38.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
     }
    }
   },
@@ -576,6 +2578,174 @@
      "side": null,
      "score": null
     }
+   },
+   "form": {
+    "away": {
+     "team": "KC",
+     "record": "8-3",
+     "games": 11,
+     "ppg": 25.5,
+     "oppg": 16.0,
+     "ppg5": 27.6,
+     "oppg5": 14.6,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-26",
+       "week": 12,
+       "opp": "BUF",
+       "home": false,
+       "us": 10,
+       "them": 13,
+       "res": "L",
+       "qb": "Patrick Mahomes",
+       "total": 23,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "P"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "ARI",
+       "home": true,
+       "us": 34,
+       "them": 7,
+       "res": "W",
+       "qb": "Patrick Mahomes",
+       "total": 41,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "ATL",
+       "home": false,
+       "us": 35,
+       "them": 13,
+       "res": "W",
+       "qb": "Patrick Mahomes",
+       "total": 48,
+       "totalLine": 47.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "NYJ",
+       "home": true,
+       "us": 35,
+       "them": 12,
+       "res": "W",
+       "qb": "Patrick Mahomes",
+       "total": 47,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "DEN",
+       "home": false,
+       "us": 24,
+       "them": 28,
+       "res": "L",
+       "qb": "Patrick Mahomes",
+       "total": 52,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "LA",
+     "record": "7-4",
+     "games": 11,
+     "ppg": 24.9,
+     "oppg": 18.2,
+     "ppg5": 27.8,
+     "oppg5": 12.4,
+     "overs5": 2,
+     "covers5": 5,
+     "last5": [
+      {
+       "date": "2026-11-25",
+       "week": 12,
+       "opp": "GB",
+       "home": true,
+       "us": 26,
+       "them": 13,
+       "res": "W",
+       "qb": "Matthew Stafford",
+       "total": 39,
+       "totalLine": 43.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "ARI",
+       "home": false,
+       "us": 34,
+       "them": 6,
+       "res": "W",
+       "qb": "Matthew Stafford",
+       "total": 40,
+       "totalLine": 38.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "WAS",
+       "home": false,
+       "us": 20,
+       "them": 13,
+       "res": "W",
+       "qb": "Matthew Stafford",
+       "total": 33,
+       "totalLine": 48.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "LAC",
+       "home": true,
+       "us": 24,
+       "them": 9,
+       "res": "W",
+       "qb": "Matthew Stafford",
+       "total": 33,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "LV",
+       "home": false,
+       "us": 35,
+       "them": 21,
+       "res": "W",
+       "qb": "Matthew Stafford",
+       "total": 56,
+       "totalLine": 49.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    }
    }
   },
   {
@@ -602,7 +2772,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "DET",
+     "record": "8-3",
+     "games": 11,
+     "ppg": 29.4,
+     "oppg": 23.5,
+     "ppg5": 27.8,
+     "oppg5": 18.8,
+     "overs5": 2,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-26",
+       "week": 12,
+       "opp": "CHI",
+       "home": true,
+       "us": 35,
+       "them": 39,
+       "res": "L",
+       "qb": "Jared Goff",
+       "total": 74,
+       "totalLine": 56.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "TB",
+       "home": true,
+       "us": 31,
+       "them": 21,
+       "res": "W",
+       "qb": "Jared Goff",
+       "total": 52,
+       "totalLine": 48.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "NE",
+       "home": true,
+       "us": 35,
+       "them": 10,
+       "res": "W",
+       "qb": "Jared Goff",
+       "total": 45,
+       "totalLine": 50.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "MIA",
+       "home": false,
+       "us": 19,
+       "them": 9,
+       "res": "W",
+       "qb": "Jared Goff",
+       "total": 28,
+       "totalLine": 49.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "MIN",
+       "home": true,
+       "us": 19,
+       "them": 15,
+       "res": "W",
+       "qb": "Jared Goff",
+       "total": 34,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "ATL",
+     "record": "3-7",
+     "games": 10,
+     "ppg": 20.1,
+     "oppg": 25.8,
+     "ppg5": 16.4,
+     "oppg5": 27.2,
+     "overs5": 2,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "KC",
+       "home": true,
+       "us": 13,
+       "them": 35,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 48,
+       "totalLine": 47.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "CIN",
+       "home": true,
+       "us": 17,
+       "them": 34,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 51,
+       "totalLine": 52.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "TB",
+       "home": false,
+       "us": 0,
+       "them": 16,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 16,
+       "totalLine": 42.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "SF",
+       "home": true,
+       "us": 29,
+       "them": 20,
+       "res": "W",
+       "qb": "Michael Penix Jr.",
+       "total": 49,
+       "totalLine": 49.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "CHI",
+       "home": true,
+       "us": 23,
+       "them": 31,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 54,
+       "totalLine": 51.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_JAX_CHI",
@@ -628,7 +2966,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "JAX",
+     "record": "7-3",
+     "games": 10,
+     "ppg": 28.7,
+     "oppg": 16.7,
+     "ppg5": 32.8,
+     "oppg5": 19.4,
+     "overs5": 4,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "NYG",
+       "home": false,
+       "us": 18,
+       "them": 23,
+       "res": "L",
+       "qb": "Trevor Lawrence",
+       "total": 41,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "TEN",
+       "home": false,
+       "us": 40,
+       "them": 23,
+       "res": "W",
+       "qb": "Trevor Lawrence",
+       "total": 63,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-05",
+       "week": 9,
+       "opp": "BAL",
+       "home": false,
+       "us": 33,
+       "them": 10,
+       "res": "W",
+       "qb": "Trevor Lawrence",
+       "total": 43,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "IND",
+       "home": true,
+       "us": 42,
+       "them": 7,
+       "res": "W",
+       "qb": "Trevor Lawrence",
+       "total": 49,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "HOU",
+       "home": true,
+       "us": 31,
+       "them": 34,
+       "res": "L",
+       "qb": "Trevor Lawrence",
+       "total": 65,
+       "totalLine": 42.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "CHI",
+     "record": "9-2",
+     "games": 11,
+     "ppg": 27.4,
+     "oppg": 21.1,
+     "ppg5": 30.2,
+     "oppg5": 22.6,
+     "overs5": 4,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-26",
+       "week": 12,
+       "opp": "DET",
+       "home": false,
+       "us": 39,
+       "them": 35,
+       "res": "W",
+       "qb": "Caleb Williams",
+       "total": 74,
+       "totalLine": 56.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "NO",
+       "home": true,
+       "us": 21,
+       "them": 13,
+       "res": "W",
+       "qb": "Caleb Williams",
+       "total": 34,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "TB",
+       "home": true,
+       "us": 27,
+       "them": 24,
+       "res": "W",
+       "qb": "Caleb Williams",
+       "total": 51,
+       "totalLine": 47.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-02",
+       "week": 8,
+       "opp": "SEA",
+       "home": false,
+       "us": 34,
+       "them": 17,
+       "res": "W",
+       "qb": "Caleb Williams",
+       "total": 51,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-22",
+       "week": 7,
+       "opp": "NE",
+       "home": true,
+       "us": 30,
+       "them": 24,
+       "res": "W",
+       "qb": "Caleb Williams",
+       "total": 54,
+       "totalLine": 50.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_CIN_CLE",
@@ -654,7 +3160,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "CIN",
+     "record": "7-3",
+     "games": 10,
+     "ppg": 29.8,
+     "oppg": 21.5,
+     "ppg5": 34.0,
+     "oppg5": 21.2,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-23",
+       "week": 11,
+       "opp": "WAS",
+       "home": false,
+       "us": 20,
+       "them": 22,
+       "res": "L",
+       "qb": "Joe Burrow",
+       "total": 42,
+       "totalLine": 54.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "PIT",
+       "home": true,
+       "us": 38,
+       "them": 18,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 56,
+       "totalLine": 49.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "ATL",
+       "home": false,
+       "us": 34,
+       "them": 17,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 51,
+       "totalLine": 52.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "TEN",
+       "home": true,
+       "us": 43,
+       "them": 36,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 79,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "BAL",
+       "home": false,
+       "us": 35,
+       "them": 13,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 48,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "CLE",
+     "record": "6-4",
+     "games": 10,
+     "ppg": 18.8,
+     "oppg": 22.0,
+     "ppg5": 19.0,
+     "oppg5": 21.6,
+     "overs5": 3,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "HOU",
+       "home": true,
+       "us": 27,
+       "them": 24,
+       "res": "W",
+       "qb": "Deshaun Watson",
+       "total": 51,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "NO",
+       "home": false,
+       "us": 22,
+       "them": 23,
+       "res": "L",
+       "qb": "Shedeur Sanders",
+       "total": 45,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "PIT",
+       "home": false,
+       "us": 6,
+       "them": 27,
+       "res": "L",
+       "qb": "Deshaun Watson",
+       "total": 33,
+       "totalLine": 38.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "TEN",
+       "home": false,
+       "us": 27,
+       "them": 24,
+       "res": "W",
+       "qb": "Deshaun Watson",
+       "total": 51,
+       "totalLine": 36.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "BAL",
+       "home": true,
+       "us": 13,
+       "them": 10,
+       "res": "W",
+       "qb": "Deshaun Watson",
+       "total": 23,
+       "totalLine": 39.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_GB_NO",
@@ -680,7 +3354,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "GB",
+     "record": "6-5",
+     "games": 11,
+     "ppg": 21.7,
+     "oppg": 22.5,
+     "ppg5": 22.4,
+     "oppg5": 24.4,
+     "overs5": 1,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-25",
+       "week": 12,
+       "opp": "LA",
+       "home": false,
+       "us": 13,
+       "them": 26,
+       "res": "L",
+       "qb": "Jordan Love",
+       "total": 39,
+       "totalLine": 43.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "MIN",
+       "home": true,
+       "us": 10,
+       "them": 30,
+       "res": "L",
+       "qb": "Jordan Love",
+       "total": 40,
+       "totalLine": 42.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "NE",
+       "home": false,
+       "us": 45,
+       "them": 27,
+       "res": "W",
+       "qb": "Jordan Love",
+       "total": 72,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-29",
+       "week": 8,
+       "opp": "CAR",
+       "home": true,
+       "us": 27,
+       "them": 19,
+       "res": "W",
+       "qb": "Jordan Love",
+       "total": 46,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "DET",
+       "home": false,
+       "us": 17,
+       "them": 20,
+       "res": "L",
+       "qb": "Jordan Love",
+       "total": 37,
+       "totalLine": 55.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "NO",
+     "record": "3-7",
+     "games": 10,
+     "ppg": 21.5,
+     "oppg": 25.7,
+     "ppg5": 19.4,
+     "oppg5": 21.2,
+     "overs5": 2,
+     "covers5": 2,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "CHI",
+       "home": false,
+       "us": 13,
+       "them": 21,
+       "res": "L",
+       "qb": "Tyler Shough",
+       "total": 34,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "CAR",
+       "home": true,
+       "us": 17,
+       "them": 20,
+       "res": "L",
+       "qb": "Tyler Shough",
+       "total": 37,
+       "totalLine": 48.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "CLE",
+       "home": true,
+       "us": 23,
+       "them": 22,
+       "res": "W",
+       "qb": "Tyler Shough",
+       "total": 45,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "PIT",
+       "home": true,
+       "us": 10,
+       "them": 16,
+       "res": "L",
+       "qb": "Tyler Shough",
+       "total": 26,
+       "totalLine": 43.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "NYG",
+       "home": false,
+       "us": 34,
+       "them": 27,
+       "res": "W",
+       "qb": "Tyler Shough",
+       "total": 61,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_SF_NYG",
@@ -706,7 +3548,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "SF",
+     "record": "9-1",
+     "games": 10,
+     "ppg": 31.6,
+     "oppg": 20.6,
+     "ppg5": 32.4,
+     "oppg5": 22.6,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "MIN",
+       "home": true,
+       "us": 35,
+       "them": 10,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 45,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "DAL",
+       "home": false,
+       "us": 46,
+       "them": 40,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 86,
+       "totalLine": 55.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "LV",
+       "home": true,
+       "us": 38,
+       "them": 17,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 55,
+       "totalLine": 51.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "ATL",
+       "home": false,
+       "us": 20,
+       "them": 29,
+       "res": "L",
+       "qb": "Brock Purdy",
+       "total": 49,
+       "totalLine": 49.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-19",
+       "week": 6,
+       "opp": "WAS",
+       "home": true,
+       "us": 23,
+       "them": 17,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 40,
+       "totalLine": 51.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "NYG",
+     "record": "6-3-1",
+     "games": 10,
+     "ppg": 22.6,
+     "oppg": 21.4,
+     "ppg5": 23.4,
+     "oppg5": 21.6,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "JAX",
+       "home": true,
+       "us": 23,
+       "them": 18,
+       "res": "W",
+       "qb": "J.J. McCarthy",
+       "total": 41,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-12",
+       "week": 10,
+       "opp": "WAS",
+       "home": true,
+       "us": 21,
+       "them": 24,
+       "res": "L",
+       "qb": "J.J. McCarthy",
+       "total": 45,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "PHI",
+       "home": false,
+       "us": 19,
+       "them": 11,
+       "res": "W",
+       "qb": "J.J. McCarthy",
+       "total": 30,
+       "totalLine": 38.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "HOU",
+       "home": false,
+       "us": 27,
+       "them": 21,
+       "res": "W",
+       "qb": "J.J. McCarthy",
+       "total": 48,
+       "totalLine": 42.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "NO",
+       "home": true,
+       "us": 27,
+       "them": 34,
+       "res": "L",
+       "qb": "Jameis Winston",
+       "total": 61,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_LAC_TB",
@@ -732,7 +3742,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "LAC",
+     "record": "1-9",
+     "games": 10,
+     "ppg": 16.8,
+     "oppg": 26.6,
+     "ppg5": 16.8,
+     "oppg5": 27.4,
+     "overs5": 3,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "NYJ",
+       "home": true,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 51,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-16",
+       "week": 10,
+       "opp": "BAL",
+       "home": false,
+       "us": 23,
+       "them": 20,
+       "res": "W",
+       "qb": "Justin Herbert",
+       "total": 43,
+       "totalLine": 39.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "HOU",
+       "home": true,
+       "us": 22,
+       "them": 44,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 66,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "LA",
+       "home": false,
+       "us": 9,
+       "them": 24,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 33,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "KC",
+       "home": false,
+       "us": 6,
+       "them": 22,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 28,
+       "totalLine": 41.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "TB",
+     "record": "3-7",
+     "games": 10,
+     "ppg": 22.3,
+     "oppg": 20.9,
+     "ppg5": 24.6,
+     "oppg5": 19.4,
+     "overs5": 4,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "DET",
+       "home": false,
+       "us": 21,
+       "them": 31,
+       "res": "L",
+       "qb": "Baker Mayfield",
+       "total": 52,
+       "totalLine": 48.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "CHI",
+       "home": false,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "Baker Mayfield",
+       "total": 51,
+       "totalLine": 47.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "ATL",
+       "home": true,
+       "us": 16,
+       "them": 0,
+       "res": "W",
+       "qb": "Baker Mayfield",
+       "total": 16,
+       "totalLine": 42.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "CAR",
+       "home": false,
+       "us": 43,
+       "them": 13,
+       "res": "W",
+       "qb": "Baker Mayfield",
+       "total": 56,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "PIT",
+       "home": true,
+       "us": 19,
+       "them": 26,
+       "res": "L",
+       "qb": "Jalon Daniels",
+       "total": 45,
+       "totalLine": 38.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_WAS_TEN",
@@ -758,7 +3936,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "WAS",
+     "record": "4-5-1",
+     "games": 10,
+     "ppg": 21.8,
+     "oppg": 24.3,
+     "ppg5": 20.6,
+     "oppg5": 18.8,
+     "overs5": 1,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-23",
+       "week": 11,
+       "opp": "CIN",
+       "home": true,
+       "us": 22,
+       "them": 20,
+       "res": "W",
+       "qb": "Jayden Daniels",
+       "total": 42,
+       "totalLine": 54.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-12",
+       "week": 10,
+       "opp": "NYG",
+       "home": false,
+       "us": 24,
+       "them": 21,
+       "res": "W",
+       "qb": "Jayden Daniels",
+       "total": 45,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "LA",
+       "home": true,
+       "us": 13,
+       "them": 20,
+       "res": "L",
+       "qb": "Jayden Daniels",
+       "total": 33,
+       "totalLine": 48.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "PHI",
+       "home": true,
+       "us": 27,
+       "them": 10,
+       "res": "W",
+       "qb": "Jayden Daniels",
+       "total": 37,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-19",
+       "week": 6,
+       "opp": "SF",
+       "home": false,
+       "us": 17,
+       "them": 23,
+       "res": "L",
+       "qb": "Jayden Daniels",
+       "total": 40,
+       "totalLine": 51.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "TEN",
+     "record": "1-9",
+     "games": 10,
+     "ppg": 19.7,
+     "oppg": 29.0,
+     "ppg5": 27.8,
+     "oppg5": 36.2,
+     "overs5": 5,
+     "covers5": 2,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "DAL",
+       "home": false,
+       "us": 30,
+       "them": 51,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 81,
+       "totalLine": 55.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "JAX",
+       "home": true,
+       "us": 23,
+       "them": 40,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 63,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "CIN",
+       "home": false,
+       "us": 36,
+       "them": 43,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 79,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "CLE",
+       "home": true,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 51,
+       "totalLine": 36.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "IND",
+       "home": false,
+       "us": 26,
+       "them": 20,
+       "res": "W",
+       "qb": "Cam Ward",
+       "total": 46,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_PHI_ARI",
@@ -784,7 +4130,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "PHI",
+     "record": "4-7",
+     "games": 11,
+     "ppg": 18.7,
+     "oppg": 25.0,
+     "ppg5": 20.0,
+     "oppg5": 27.6,
+     "overs5": 2,
+     "covers5": 2,
+     "last5": [
+      {
+       "date": "2026-11-26",
+       "week": 12,
+       "opp": "DAL",
+       "home": false,
+       "us": 39,
+       "them": 38,
+       "res": "W",
+       "qb": "Joe Milton III",
+       "total": 77,
+       "totalLine": 49.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "PIT",
+       "home": true,
+       "us": 19,
+       "them": 16,
+       "res": "W",
+       "qb": "Joe Milton III",
+       "total": 35,
+       "totalLine": 37.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "NYG",
+       "home": true,
+       "us": 11,
+       "them": 19,
+       "res": "L",
+       "qb": "Joe Milton III",
+       "total": 30,
+       "totalLine": 38.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "WAS",
+       "home": false,
+       "us": 10,
+       "them": 27,
+       "res": "L",
+       "qb": "Tanner McKee",
+       "total": 37,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-26",
+       "week": 7,
+       "opp": "DAL",
+       "home": true,
+       "us": 21,
+       "them": 38,
+       "res": "L",
+       "qb": "Jalen Hurts",
+       "total": 59,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "ARI",
+     "record": "3-8",
+     "games": 11,
+     "ppg": 17.4,
+     "oppg": 29.4,
+     "ppg5": 13.0,
+     "oppg5": 29.0,
+     "overs5": 4,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "KC",
+       "home": false,
+       "us": 7,
+       "them": 34,
+       "res": "L",
+       "qb": "Josh Johnson",
+       "total": 41,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "LA",
+       "home": true,
+       "us": 6,
+       "them": 34,
+       "res": "L",
+       "qb": "Gardner Minshew",
+       "total": 40,
+       "totalLine": 38.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "SEA",
+       "home": false,
+       "us": 3,
+       "them": 17,
+       "res": "L",
+       "qb": "Gardner Minshew",
+       "total": 20,
+       "totalLine": 39.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "DAL",
+       "home": false,
+       "us": 33,
+       "them": 30,
+       "res": "W",
+       "qb": "Jacoby Brissett",
+       "total": 63,
+       "totalLine": 54.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "DEN",
+       "home": true,
+       "us": 16,
+       "them": 30,
+       "res": "L",
+       "qb": "Jacoby Brissett",
+       "total": 46,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_MIA_DEN",
@@ -810,7 +4324,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "MIA",
+     "record": "1-9",
+     "games": 10,
+     "ppg": 15.7,
+     "oppg": 25.0,
+     "ppg5": 17.4,
+     "oppg5": 23.6,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "BUF",
+       "home": false,
+       "us": 9,
+       "them": 26,
+       "res": "L",
+       "qb": "Kyle McCord",
+       "total": 35,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "IND",
+       "home": false,
+       "us": 22,
+       "them": 24,
+       "res": "L",
+       "qb": "Kyle McCord",
+       "total": 46,
+       "totalLine": 37.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "DET",
+       "home": true,
+       "us": 9,
+       "them": 19,
+       "res": "L",
+       "qb": "Malik Willis",
+       "total": 28,
+       "totalLine": 49.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "NE",
+       "home": true,
+       "us": 19,
+       "them": 24,
+       "res": "L",
+       "qb": "Malik Willis",
+       "total": 43,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "NYJ",
+       "home": false,
+       "us": 28,
+       "them": 25,
+       "res": "W",
+       "qb": "Malik Willis",
+       "total": 53,
+       "totalLine": 39.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "DEN",
+     "record": "8-3",
+     "games": 11,
+     "ppg": 21.9,
+     "oppg": 21.5,
+     "ppg5": 25.4,
+     "oppg5": 22.4,
+     "overs5": 4,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-27",
+       "week": 12,
+       "opp": "PIT",
+       "home": false,
+       "us": 5,
+       "them": 27,
+       "res": "L",
+       "qb": "Bo Nix",
+       "total": 32,
+       "totalLine": 36.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "LV",
+       "home": true,
+       "us": 38,
+       "them": 24,
+       "res": "W",
+       "qb": "Bo Nix",
+       "total": 62,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "CAR",
+       "home": false,
+       "us": 26,
+       "them": 21,
+       "res": "W",
+       "qb": "Bo Nix",
+       "total": 47,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "KC",
+       "home": true,
+       "us": 28,
+       "them": 24,
+       "res": "W",
+       "qb": "Bo Nix",
+       "total": 52,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "ARI",
+       "home": false,
+       "us": 30,
+       "them": 16,
+       "res": "W",
+       "qb": "Bo Nix",
+       "total": 46,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_CAR_MIN",
@@ -836,7 +4518,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "CAR",
+     "record": "5-5",
+     "games": 10,
+     "ppg": 25.4,
+     "oppg": 26.9,
+     "ppg5": 21.6,
+     "oppg5": 29.2,
+     "overs5": 3,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "BAL",
+       "home": true,
+       "us": 35,
+       "them": 33,
+       "res": "W",
+       "qb": "Bryce Young",
+       "total": 68,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "NO",
+       "home": false,
+       "us": 20,
+       "them": 17,
+       "res": "W",
+       "qb": "Bryce Young",
+       "total": 37,
+       "totalLine": 48.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "DEN",
+       "home": true,
+       "us": 21,
+       "them": 26,
+       "res": "L",
+       "qb": "Bryce Young",
+       "total": 47,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-29",
+       "week": 8,
+       "opp": "GB",
+       "home": false,
+       "us": 19,
+       "them": 27,
+       "res": "L",
+       "qb": "Bryce Young",
+       "total": 46,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "TB",
+       "home": true,
+       "us": 13,
+       "them": 43,
+       "res": "L",
+       "qb": "Bryce Young",
+       "total": 56,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "MIN",
+     "record": "7-3",
+     "games": 10,
+     "ppg": 18.6,
+     "oppg": 16.1,
+     "ppg5": 15.4,
+     "oppg5": 19.4,
+     "overs5": 1,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "SF",
+       "home": false,
+       "us": 10,
+       "them": 35,
+       "res": "L",
+       "qb": "Kirk Cousins",
+       "total": 45,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "GB",
+       "home": false,
+       "us": 30,
+       "them": 10,
+       "res": "W",
+       "qb": "Kirk Cousins",
+       "total": 40,
+       "totalLine": 42.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-09",
+       "week": 9,
+       "opp": "BUF",
+       "home": true,
+       "us": 6,
+       "them": 23,
+       "res": "L",
+       "qb": "Carson Wentz",
+       "total": 29,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "DET",
+       "home": false,
+       "us": 15,
+       "them": 19,
+       "res": "L",
+       "qb": "Kyler Murray",
+       "total": 34,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "IND",
+       "home": true,
+       "us": 16,
+       "them": 10,
+       "res": "W",
+       "qb": "Kyler Murray",
+       "total": 26,
+       "totalLine": 41.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_BUF_NE",
@@ -862,7 +4712,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "BUF",
+     "record": "10-1",
+     "games": 11,
+     "ppg": 29.6,
+     "oppg": 19.8,
+     "ppg5": 25.8,
+     "oppg5": 9.4,
+     "overs5": 0,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-26",
+       "week": 12,
+       "opp": "KC",
+       "home": true,
+       "us": 13,
+       "them": 10,
+       "res": "W",
+       "qb": "Josh Allen",
+       "total": 23,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "P"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "MIA",
+       "home": true,
+       "us": 26,
+       "them": 9,
+       "res": "W",
+       "qb": "Josh Allen",
+       "total": 35,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "NYJ",
+       "home": false,
+       "us": 31,
+       "them": 12,
+       "res": "W",
+       "qb": "Josh Allen",
+       "total": 43,
+       "totalLine": 50.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-09",
+       "week": 9,
+       "opp": "MIN",
+       "home": false,
+       "us": 23,
+       "them": 6,
+       "res": "W",
+       "qb": "Josh Allen",
+       "total": 29,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "BAL",
+       "home": true,
+       "us": 36,
+       "them": 10,
+       "res": "W",
+       "qb": "Josh Allen",
+       "total": 46,
+       "totalLine": 54.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "NE",
+     "record": "5-5",
+     "games": 10,
+     "ppg": 22.1,
+     "oppg": 24.2,
+     "ppg5": 22.2,
+     "oppg5": 29.6,
+     "overs5": 4,
+     "covers5": 0,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "DET",
+       "home": false,
+       "us": 10,
+       "them": 35,
+       "res": "L",
+       "qb": "Drake Maye",
+       "total": 45,
+       "totalLine": 50.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "GB",
+       "home": true,
+       "us": 27,
+       "them": 45,
+       "res": "L",
+       "qb": "Drake Maye",
+       "total": 72,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "MIA",
+       "home": false,
+       "us": 24,
+       "them": 19,
+       "res": "W",
+       "qb": "Drake Maye",
+       "total": 43,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-22",
+       "week": 7,
+       "opp": "CHI",
+       "home": false,
+       "us": 24,
+       "them": 30,
+       "res": "L",
+       "qb": "Drake Maye",
+       "total": 54,
+       "totalLine": 50.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "NYJ",
+       "home": true,
+       "us": 26,
+       "them": 19,
+       "res": "W",
+       "qb": "Drake Maye",
+       "total": 45,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_HOU_PIT",
@@ -888,7 +4906,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "HOU",
+     "record": "4-6",
+     "games": 10,
+     "ppg": 25.9,
+     "oppg": 22.2,
+     "ppg5": 29.8,
+     "oppg5": 22.0,
+     "overs5": 4,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-19",
+       "week": 11,
+       "opp": "IND",
+       "home": true,
+       "us": 26,
+       "them": 3,
+       "res": "W",
+       "qb": "C.J. Stroud",
+       "total": 29,
+       "totalLine": 44.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "CLE",
+       "home": false,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "C.J. Stroud",
+       "total": 51,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "LAC",
+       "home": false,
+       "us": 44,
+       "them": 22,
+       "res": "W",
+       "qb": "C.J. Stroud",
+       "total": 66,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "NYG",
+       "home": true,
+       "us": 21,
+       "them": 27,
+       "res": "L",
+       "qb": "C.J. Stroud",
+       "total": 48,
+       "totalLine": 42.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "JAX",
+       "home": false,
+       "us": 34,
+       "them": 31,
+       "res": "W",
+       "qb": "C.J. Stroud",
+       "total": 65,
+       "totalLine": 42.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "PIT",
+     "record": "7-4",
+     "games": 11,
+     "ppg": 21.9,
+     "oppg": 18.7,
+     "ppg5": 20.8,
+     "oppg5": 15.6,
+     "overs5": 1,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-27",
+       "week": 12,
+       "opp": "DEN",
+       "home": true,
+       "us": 27,
+       "them": 5,
+       "res": "W",
+       "qb": "Mason Rudolph",
+       "total": 32,
+       "totalLine": 36.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "PHI",
+       "home": false,
+       "us": 16,
+       "them": 19,
+       "res": "L",
+       "qb": "Aaron Rodgers",
+       "total": 35,
+       "totalLine": 37.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "CIN",
+       "home": false,
+       "us": 18,
+       "them": 38,
+       "res": "L",
+       "qb": "Aaron Rodgers",
+       "total": 56,
+       "totalLine": 49.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "CLE",
+       "home": true,
+       "us": 27,
+       "them": 6,
+       "res": "W",
+       "qb": "Aaron Rodgers",
+       "total": 33,
+       "totalLine": 38.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "NO",
+       "home": false,
+       "us": 16,
+       "them": 10,
+       "res": "W",
+       "qb": "Aaron Rodgers",
+       "total": 26,
+       "totalLine": 43.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_DAL_SEA",
@@ -914,7 +5100,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "DAL",
+     "record": "5-7",
+     "games": 12,
+     "ppg": 31.2,
+     "oppg": 29.2,
+     "ppg5": 37.2,
+     "oppg5": 34.2,
+     "overs5": 4,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-26",
+       "week": 12,
+       "opp": "PHI",
+       "home": true,
+       "us": 38,
+       "them": 39,
+       "res": "L",
+       "qb": "Dak Prescott",
+       "total": 77,
+       "totalLine": 49.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "TEN",
+       "home": true,
+       "us": 51,
+       "them": 30,
+       "res": "W",
+       "qb": "Dak Prescott",
+       "total": 81,
+       "totalLine": 55.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "SF",
+       "home": true,
+       "us": 40,
+       "them": 46,
+       "res": "L",
+       "qb": "Dak Prescott",
+       "total": 86,
+       "totalLine": 55.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "IND",
+       "home": false,
+       "us": 27,
+       "them": 23,
+       "res": "W",
+       "qb": "Dak Prescott",
+       "total": 50,
+       "totalLine": 51.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "ARI",
+       "home": true,
+       "us": 30,
+       "them": 33,
+       "res": "L",
+       "qb": "Dak Prescott",
+       "total": 63,
+       "totalLine": 54.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "SEA",
+     "record": "6-4",
+     "games": 10,
+     "ppg": 22.3,
+     "oppg": 17.5,
+     "ppg5": 17.8,
+     "oppg5": 14.0,
+     "overs5": 1,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "LV",
+       "home": false,
+       "us": 21,
+       "them": 13,
+       "res": "W",
+       "qb": "Sam Darnold",
+       "total": 34,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "ARI",
+       "home": true,
+       "us": 17,
+       "them": 3,
+       "res": "W",
+       "qb": "Drew Lock",
+       "total": 20,
+       "totalLine": 39.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-02",
+       "week": 8,
+       "opp": "CHI",
+       "home": true,
+       "us": 17,
+       "them": 34,
+       "res": "L",
+       "qb": "Sam Darnold",
+       "total": 51,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "KC",
+       "home": true,
+       "us": 20,
+       "them": 3,
+       "res": "W",
+       "qb": "Sam Darnold",
+       "total": 23,
+       "totalLine": 43.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-15",
+       "week": 6,
+       "opp": "DEN",
+       "home": false,
+       "us": 14,
+       "them": 17,
+       "res": "L",
+       "qb": "Drew Lock",
+       "total": 31,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_MIN_NE",
@@ -940,7 +5294,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "MIN",
+     "record": "7-3",
+     "games": 10,
+     "ppg": 18.6,
+     "oppg": 16.1,
+     "ppg5": 15.4,
+     "oppg5": 19.4,
+     "overs5": 1,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "SF",
+       "home": false,
+       "us": 10,
+       "them": 35,
+       "res": "L",
+       "qb": "Kirk Cousins",
+       "total": 45,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "GB",
+       "home": false,
+       "us": 30,
+       "them": 10,
+       "res": "W",
+       "qb": "Kirk Cousins",
+       "total": 40,
+       "totalLine": 42.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-09",
+       "week": 9,
+       "opp": "BUF",
+       "home": true,
+       "us": 6,
+       "them": 23,
+       "res": "L",
+       "qb": "Carson Wentz",
+       "total": 29,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "DET",
+       "home": false,
+       "us": 15,
+       "them": 19,
+       "res": "L",
+       "qb": "Kyler Murray",
+       "total": 34,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "IND",
+       "home": true,
+       "us": 16,
+       "them": 10,
+       "res": "W",
+       "qb": "Kyler Murray",
+       "total": 26,
+       "totalLine": 41.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "NE",
+     "record": "5-5",
+     "games": 10,
+     "ppg": 22.1,
+     "oppg": 24.2,
+     "ppg5": 22.2,
+     "oppg5": 29.6,
+     "overs5": 4,
+     "covers5": 0,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "DET",
+       "home": false,
+       "us": 10,
+       "them": 35,
+       "res": "L",
+       "qb": "Drake Maye",
+       "total": 45,
+       "totalLine": 50.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "GB",
+       "home": true,
+       "us": 27,
+       "them": 45,
+       "res": "L",
+       "qb": "Drake Maye",
+       "total": 72,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "MIA",
+       "home": false,
+       "us": 24,
+       "them": 19,
+       "res": "W",
+       "qb": "Drake Maye",
+       "total": 43,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-22",
+       "week": 7,
+       "opp": "CHI",
+       "home": false,
+       "us": 24,
+       "them": 30,
+       "res": "L",
+       "qb": "Drake Maye",
+       "total": 54,
+       "totalLine": 50.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "NYJ",
+       "home": true,
+       "us": 26,
+       "them": 19,
+       "res": "W",
+       "qb": "Drake Maye",
+       "total": 45,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_TB_BAL",
@@ -966,7 +5488,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "TB",
+     "record": "3-7",
+     "games": 10,
+     "ppg": 22.3,
+     "oppg": 20.9,
+     "ppg5": 24.6,
+     "oppg5": 19.4,
+     "overs5": 4,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "DET",
+       "home": false,
+       "us": 21,
+       "them": 31,
+       "res": "L",
+       "qb": "Baker Mayfield",
+       "total": 52,
+       "totalLine": 48.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "CHI",
+       "home": false,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "Baker Mayfield",
+       "total": 51,
+       "totalLine": 47.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "ATL",
+       "home": true,
+       "us": 16,
+       "them": 0,
+       "res": "W",
+       "qb": "Baker Mayfield",
+       "total": 16,
+       "totalLine": 42.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "CAR",
+       "home": false,
+       "us": 43,
+       "them": 13,
+       "res": "W",
+       "qb": "Baker Mayfield",
+       "total": 56,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "PIT",
+       "home": true,
+       "us": 19,
+       "them": 26,
+       "res": "L",
+       "qb": "Jalon Daniels",
+       "total": 45,
+       "totalLine": 38.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "BAL",
+     "record": "4-7",
+     "games": 11,
+     "ppg": 22.0,
+     "oppg": 26.7,
+     "ppg5": 17.2,
+     "oppg5": 32.4,
+     "overs5": 4,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "CAR",
+       "home": false,
+       "us": 33,
+       "them": 35,
+       "res": "L",
+       "qb": "Jacoby Brissett",
+       "total": 68,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-16",
+       "week": 10,
+       "opp": "LAC",
+       "home": true,
+       "us": 20,
+       "them": 23,
+       "res": "L",
+       "qb": "Tyler Huntley",
+       "total": 43,
+       "totalLine": 39.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-05",
+       "week": 9,
+       "opp": "JAX",
+       "home": true,
+       "us": 10,
+       "them": 33,
+       "res": "L",
+       "qb": "Joe Fagnano",
+       "total": 43,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "BUF",
+       "home": false,
+       "us": 10,
+       "them": 36,
+       "res": "L",
+       "qb": "Lamar Jackson",
+       "total": 46,
+       "totalLine": 54.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "CIN",
+       "home": true,
+       "us": 13,
+       "them": 35,
+       "res": "L",
+       "qb": "Tyler Huntley",
+       "total": 48,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_NO_CAR",
@@ -992,7 +5682,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "NO",
+     "record": "3-7",
+     "games": 10,
+     "ppg": 21.5,
+     "oppg": 25.7,
+     "ppg5": 19.4,
+     "oppg5": 21.2,
+     "overs5": 2,
+     "covers5": 2,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "CHI",
+       "home": false,
+       "us": 13,
+       "them": 21,
+       "res": "L",
+       "qb": "Tyler Shough",
+       "total": 34,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "CAR",
+       "home": true,
+       "us": 17,
+       "them": 20,
+       "res": "L",
+       "qb": "Tyler Shough",
+       "total": 37,
+       "totalLine": 48.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "CLE",
+       "home": true,
+       "us": 23,
+       "them": 22,
+       "res": "W",
+       "qb": "Tyler Shough",
+       "total": 45,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "PIT",
+       "home": true,
+       "us": 10,
+       "them": 16,
+       "res": "L",
+       "qb": "Tyler Shough",
+       "total": 26,
+       "totalLine": 43.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "NYG",
+       "home": false,
+       "us": 34,
+       "them": 27,
+       "res": "W",
+       "qb": "Tyler Shough",
+       "total": 61,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "CAR",
+     "record": "5-5",
+     "games": 10,
+     "ppg": 25.4,
+     "oppg": 26.9,
+     "ppg5": 21.6,
+     "oppg5": 29.2,
+     "overs5": 3,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "BAL",
+       "home": true,
+       "us": 35,
+       "them": 33,
+       "res": "W",
+       "qb": "Bryce Young",
+       "total": 68,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "NO",
+       "home": false,
+       "us": 20,
+       "them": 17,
+       "res": "W",
+       "qb": "Bryce Young",
+       "total": 37,
+       "totalLine": 48.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "DEN",
+       "home": true,
+       "us": 21,
+       "them": 26,
+       "res": "L",
+       "qb": "Bryce Young",
+       "total": 47,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-29",
+       "week": 8,
+       "opp": "GB",
+       "home": false,
+       "us": 19,
+       "them": 27,
+       "res": "L",
+       "qb": "Bryce Young",
+       "total": 46,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "TB",
+       "home": true,
+       "us": 13,
+       "them": 43,
+       "res": "L",
+       "qb": "Bryce Young",
+       "total": 56,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_ATL_CLE",
@@ -1018,7 +5876,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "ATL",
+     "record": "3-7",
+     "games": 10,
+     "ppg": 20.1,
+     "oppg": 25.8,
+     "ppg5": 16.4,
+     "oppg5": 27.2,
+     "overs5": 2,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "KC",
+       "home": true,
+       "us": 13,
+       "them": 35,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 48,
+       "totalLine": 47.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "CIN",
+       "home": true,
+       "us": 17,
+       "them": 34,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 51,
+       "totalLine": 52.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "TB",
+       "home": false,
+       "us": 0,
+       "them": 16,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 16,
+       "totalLine": 42.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "SF",
+       "home": true,
+       "us": 29,
+       "them": 20,
+       "res": "W",
+       "qb": "Michael Penix Jr.",
+       "total": 49,
+       "totalLine": 49.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "CHI",
+       "home": true,
+       "us": 23,
+       "them": 31,
+       "res": "L",
+       "qb": "Michael Penix Jr.",
+       "total": 54,
+       "totalLine": 51.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "CLE",
+     "record": "6-4",
+     "games": 10,
+     "ppg": 18.8,
+     "oppg": 22.0,
+     "ppg5": 19.0,
+     "oppg5": 21.6,
+     "overs5": 3,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "HOU",
+       "home": true,
+       "us": 27,
+       "them": 24,
+       "res": "W",
+       "qb": "Deshaun Watson",
+       "total": 51,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "NO",
+       "home": false,
+       "us": 22,
+       "them": 23,
+       "res": "L",
+       "qb": "Shedeur Sanders",
+       "total": 45,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "PIT",
+       "home": false,
+       "us": 6,
+       "them": 27,
+       "res": "L",
+       "qb": "Deshaun Watson",
+       "total": 33,
+       "totalLine": 38.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "TEN",
+       "home": false,
+       "us": 27,
+       "them": 24,
+       "res": "W",
+       "qb": "Deshaun Watson",
+       "total": 51,
+       "totalLine": 36.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "BAL",
+       "home": true,
+       "us": 13,
+       "them": 10,
+       "res": "W",
+       "qb": "Deshaun Watson",
+       "total": 23,
+       "totalLine": 39.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_TEN_DET",
@@ -1044,7 +6070,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "TEN",
+     "record": "1-9",
+     "games": 10,
+     "ppg": 19.7,
+     "oppg": 29.0,
+     "ppg5": 27.8,
+     "oppg5": 36.2,
+     "overs5": 5,
+     "covers5": 2,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "DAL",
+       "home": false,
+       "us": 30,
+       "them": 51,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 81,
+       "totalLine": 55.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "JAX",
+       "home": true,
+       "us": 23,
+       "them": 40,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 63,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "CIN",
+       "home": false,
+       "us": 36,
+       "them": 43,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 79,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "CLE",
+       "home": true,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "Cam Ward",
+       "total": 51,
+       "totalLine": 36.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "IND",
+       "home": false,
+       "us": 26,
+       "them": 20,
+       "res": "W",
+       "qb": "Cam Ward",
+       "total": 46,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "DET",
+     "record": "8-3",
+     "games": 11,
+     "ppg": 29.4,
+     "oppg": 23.5,
+     "ppg5": 27.8,
+     "oppg5": 18.8,
+     "overs5": 2,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-26",
+       "week": 12,
+       "opp": "CHI",
+       "home": true,
+       "us": 35,
+       "them": 39,
+       "res": "L",
+       "qb": "Jared Goff",
+       "total": 74,
+       "totalLine": 56.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "TB",
+       "home": true,
+       "us": 31,
+       "them": 21,
+       "res": "W",
+       "qb": "Jared Goff",
+       "total": 52,
+       "totalLine": 48.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "NE",
+       "home": true,
+       "us": 35,
+       "them": 10,
+       "res": "W",
+       "qb": "Jared Goff",
+       "total": 45,
+       "totalLine": 50.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "MIA",
+       "home": false,
+       "us": 19,
+       "them": 9,
+       "res": "W",
+       "qb": "Jared Goff",
+       "total": 28,
+       "totalLine": 49.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "MIN",
+       "home": true,
+       "us": 19,
+       "them": 15,
+       "res": "W",
+       "qb": "Jared Goff",
+       "total": 34,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_CHI_MIA",
@@ -1070,7 +6264,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "CHI",
+     "record": "9-2",
+     "games": 11,
+     "ppg": 27.4,
+     "oppg": 21.1,
+     "ppg5": 30.2,
+     "oppg5": 22.6,
+     "overs5": 4,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-26",
+       "week": 12,
+       "opp": "DET",
+       "home": false,
+       "us": 39,
+       "them": 35,
+       "res": "W",
+       "qb": "Caleb Williams",
+       "total": 74,
+       "totalLine": 56.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "NO",
+       "home": true,
+       "us": 21,
+       "them": 13,
+       "res": "W",
+       "qb": "Caleb Williams",
+       "total": 34,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "TB",
+       "home": true,
+       "us": 27,
+       "them": 24,
+       "res": "W",
+       "qb": "Caleb Williams",
+       "total": 51,
+       "totalLine": 47.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-02",
+       "week": 8,
+       "opp": "SEA",
+       "home": false,
+       "us": 34,
+       "them": 17,
+       "res": "W",
+       "qb": "Caleb Williams",
+       "total": 51,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-22",
+       "week": 7,
+       "opp": "NE",
+       "home": true,
+       "us": 30,
+       "them": 24,
+       "res": "W",
+       "qb": "Caleb Williams",
+       "total": 54,
+       "totalLine": 50.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "MIA",
+     "record": "1-9",
+     "games": 10,
+     "ppg": 15.7,
+     "oppg": 25.0,
+     "ppg5": 17.4,
+     "oppg5": 23.6,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "BUF",
+       "home": false,
+       "us": 9,
+       "them": 26,
+       "res": "L",
+       "qb": "Kyle McCord",
+       "total": 35,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "IND",
+       "home": false,
+       "us": 22,
+       "them": 24,
+       "res": "L",
+       "qb": "Kyle McCord",
+       "total": 46,
+       "totalLine": 37.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "DET",
+       "home": true,
+       "us": 9,
+       "them": 19,
+       "res": "L",
+       "qb": "Malik Willis",
+       "total": 28,
+       "totalLine": 49.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "NE",
+       "home": true,
+       "us": 19,
+       "them": 24,
+       "res": "L",
+       "qb": "Malik Willis",
+       "total": 43,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "NYJ",
+       "home": false,
+       "us": 28,
+       "them": 25,
+       "res": "W",
+       "qb": "Malik Willis",
+       "total": 53,
+       "totalLine": 39.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_DEN_NYJ",
@@ -1096,7 +6458,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "DEN",
+     "record": "8-3",
+     "games": 11,
+     "ppg": 21.9,
+     "oppg": 21.5,
+     "ppg5": 25.4,
+     "oppg5": 22.4,
+     "overs5": 4,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-27",
+       "week": 12,
+       "opp": "PIT",
+       "home": false,
+       "us": 5,
+       "them": 27,
+       "res": "L",
+       "qb": "Bo Nix",
+       "total": 32,
+       "totalLine": 36.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "LV",
+       "home": true,
+       "us": 38,
+       "them": 24,
+       "res": "W",
+       "qb": "Bo Nix",
+       "total": 62,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "CAR",
+       "home": false,
+       "us": 26,
+       "them": 21,
+       "res": "W",
+       "qb": "Bo Nix",
+       "total": 47,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "KC",
+       "home": true,
+       "us": 28,
+       "them": 24,
+       "res": "W",
+       "qb": "Bo Nix",
+       "total": 52,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "ARI",
+       "home": false,
+       "us": 30,
+       "them": 16,
+       "res": "W",
+       "qb": "Bo Nix",
+       "total": 46,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "NYJ",
+     "record": "3-8",
+     "games": 11,
+     "ppg": 20.1,
+     "oppg": 25.3,
+     "ppg5": 21.8,
+     "oppg5": 31.2,
+     "overs5": 3,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "LAC",
+       "home": false,
+       "us": 27,
+       "them": 24,
+       "res": "W",
+       "qb": "Geno Smith",
+       "total": 51,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "BUF",
+       "home": true,
+       "us": 12,
+       "them": 31,
+       "res": "L",
+       "qb": "Geno Smith",
+       "total": 43,
+       "totalLine": 50.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "KC",
+       "home": false,
+       "us": 12,
+       "them": 35,
+       "res": "L",
+       "qb": "Geno Smith",
+       "total": 47,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "LV",
+       "home": true,
+       "us": 33,
+       "them": 38,
+       "res": "L",
+       "qb": "Geno Smith",
+       "total": 71,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "MIA",
+       "home": true,
+       "us": 25,
+       "them": 28,
+       "res": "L",
+       "qb": "Geno Smith",
+       "total": 53,
+       "totalLine": 39.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_IND_PHI",
@@ -1122,7 +6652,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "IND",
+     "record": "3-8",
+     "games": 11,
+     "ppg": 19.2,
+     "oppg": 27.0,
+     "ppg5": 13.4,
+     "oppg5": 26.6,
+     "overs5": 2,
+     "covers5": 2,
+     "last5": [
+      {
+       "date": "2026-11-19",
+       "week": 11,
+       "opp": "HOU",
+       "home": false,
+       "us": 3,
+       "them": 26,
+       "res": "L",
+       "qb": "Daniel Jones",
+       "total": 29,
+       "totalLine": 44.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "MIA",
+       "home": true,
+       "us": 24,
+       "them": 22,
+       "res": "W",
+       "qb": "Daniel Jones",
+       "total": 46,
+       "totalLine": 37.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "DAL",
+       "home": true,
+       "us": 23,
+       "them": 27,
+       "res": "L",
+       "qb": "Daniel Jones",
+       "total": 50,
+       "totalLine": 51.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "JAX",
+       "home": false,
+       "us": 7,
+       "them": 42,
+       "res": "L",
+       "qb": "Daniel Jones",
+       "total": 49,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "MIN",
+       "home": false,
+       "us": 10,
+       "them": 16,
+       "res": "L",
+       "qb": "Daniel Jones",
+       "total": 26,
+       "totalLine": 41.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "PHI",
+     "record": "4-7",
+     "games": 11,
+     "ppg": 18.7,
+     "oppg": 25.0,
+     "ppg5": 20.0,
+     "oppg5": 27.6,
+     "overs5": 2,
+     "covers5": 2,
+     "last5": [
+      {
+       "date": "2026-11-26",
+       "week": 12,
+       "opp": "DAL",
+       "home": false,
+       "us": 39,
+       "them": 38,
+       "res": "W",
+       "qb": "Joe Milton III",
+       "total": 77,
+       "totalLine": 49.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "PIT",
+       "home": true,
+       "us": 19,
+       "them": 16,
+       "res": "W",
+       "qb": "Joe Milton III",
+       "total": 35,
+       "totalLine": 37.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "NYG",
+       "home": true,
+       "us": 11,
+       "them": 19,
+       "res": "L",
+       "qb": "Joe Milton III",
+       "total": 30,
+       "totalLine": 38.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "WAS",
+       "home": false,
+       "us": 10,
+       "them": 27,
+       "res": "L",
+       "qb": "Tanner McKee",
+       "total": 37,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-26",
+       "week": 7,
+       "opp": "DAL",
+       "home": true,
+       "us": 21,
+       "them": 38,
+       "res": "L",
+       "qb": "Jalen Hurts",
+       "total": 59,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_HOU_WAS",
@@ -1148,7 +6846,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "HOU",
+     "record": "4-6",
+     "games": 10,
+     "ppg": 25.9,
+     "oppg": 22.2,
+     "ppg5": 29.8,
+     "oppg5": 22.0,
+     "overs5": 4,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-19",
+       "week": 11,
+       "opp": "IND",
+       "home": true,
+       "us": 26,
+       "them": 3,
+       "res": "W",
+       "qb": "C.J. Stroud",
+       "total": 29,
+       "totalLine": 44.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "CLE",
+       "home": false,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "C.J. Stroud",
+       "total": 51,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "LAC",
+       "home": false,
+       "us": 44,
+       "them": 22,
+       "res": "W",
+       "qb": "C.J. Stroud",
+       "total": 66,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "NYG",
+       "home": true,
+       "us": 21,
+       "them": 27,
+       "res": "L",
+       "qb": "C.J. Stroud",
+       "total": 48,
+       "totalLine": 42.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "JAX",
+       "home": false,
+       "us": 34,
+       "them": 31,
+       "res": "W",
+       "qb": "C.J. Stroud",
+       "total": 65,
+       "totalLine": 42.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "WAS",
+     "record": "4-5-1",
+     "games": 10,
+     "ppg": 21.8,
+     "oppg": 24.3,
+     "ppg5": 20.6,
+     "oppg5": 18.8,
+     "overs5": 1,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-23",
+       "week": 11,
+       "opp": "CIN",
+       "home": true,
+       "us": 22,
+       "them": 20,
+       "res": "W",
+       "qb": "Jayden Daniels",
+       "total": 42,
+       "totalLine": 54.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-12",
+       "week": 10,
+       "opp": "NYG",
+       "home": false,
+       "us": 24,
+       "them": 21,
+       "res": "W",
+       "qb": "Jayden Daniels",
+       "total": 45,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "LA",
+       "home": true,
+       "us": 13,
+       "them": 20,
+       "res": "L",
+       "qb": "Jayden Daniels",
+       "total": 33,
+       "totalLine": 48.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "PHI",
+       "home": true,
+       "us": 27,
+       "them": 10,
+       "res": "W",
+       "qb": "Jayden Daniels",
+       "total": 37,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-19",
+       "week": 6,
+       "opp": "SF",
+       "home": false,
+       "us": 17,
+       "them": 23,
+       "res": "L",
+       "qb": "Jayden Daniels",
+       "total": 40,
+       "totalLine": 51.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_LAC_LV",
@@ -1174,7 +7040,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "LAC",
+     "record": "1-9",
+     "games": 10,
+     "ppg": 16.8,
+     "oppg": 26.6,
+     "ppg5": 16.8,
+     "oppg5": 27.4,
+     "overs5": 3,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "NYJ",
+       "home": true,
+       "us": 24,
+       "them": 27,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 51,
+       "totalLine": 43.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-16",
+       "week": 10,
+       "opp": "BAL",
+       "home": false,
+       "us": 23,
+       "them": 20,
+       "res": "W",
+       "qb": "Justin Herbert",
+       "total": 43,
+       "totalLine": 39.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "HOU",
+       "home": true,
+       "us": 22,
+       "them": 44,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 66,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "LA",
+       "home": false,
+       "us": 9,
+       "them": 24,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 33,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "KC",
+       "home": false,
+       "us": 6,
+       "them": 22,
+       "res": "L",
+       "qb": "Justin Herbert",
+       "total": 28,
+       "totalLine": 41.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "LV",
+     "record": "4-7",
+     "games": 11,
+     "ppg": 25.0,
+     "oppg": 29.7,
+     "ppg5": 22.6,
+     "oppg5": 33.0,
+     "overs5": 4,
+     "covers5": 1,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "DEN",
+       "home": false,
+       "us": 24,
+       "them": 38,
+       "res": "L",
+       "qb": "Fernando Mendoza",
+       "total": 62,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "SEA",
+       "home": true,
+       "us": 13,
+       "them": 21,
+       "res": "L",
+       "qb": "Fernando Mendoza",
+       "total": 34,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "SF",
+       "home": false,
+       "us": 17,
+       "them": 38,
+       "res": "L",
+       "qb": "Kirk Cousins",
+       "total": 55,
+       "totalLine": 51.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "NYJ",
+       "home": false,
+       "us": 38,
+       "them": 33,
+       "res": "W",
+       "qb": "Kirk Cousins",
+       "total": 71,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "LA",
+       "home": true,
+       "us": 21,
+       "them": 35,
+       "res": "L",
+       "qb": "Kirk Cousins",
+       "total": 56,
+       "totalLine": 49.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_KC_CIN",
@@ -1200,7 +7234,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "KC",
+     "record": "8-3",
+     "games": 11,
+     "ppg": 25.5,
+     "oppg": 16.0,
+     "ppg5": 27.6,
+     "oppg5": 14.6,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-26",
+       "week": 12,
+       "opp": "BUF",
+       "home": false,
+       "us": 10,
+       "them": 13,
+       "res": "L",
+       "qb": "Patrick Mahomes",
+       "total": 23,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "P"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "ARI",
+       "home": true,
+       "us": 34,
+       "them": 7,
+       "res": "W",
+       "qb": "Patrick Mahomes",
+       "total": 41,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "ATL",
+       "home": false,
+       "us": 35,
+       "them": 13,
+       "res": "W",
+       "qb": "Patrick Mahomes",
+       "total": 48,
+       "totalLine": 47.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "NYJ",
+       "home": true,
+       "us": 35,
+       "them": 12,
+       "res": "W",
+       "qb": "Patrick Mahomes",
+       "total": 47,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "DEN",
+       "home": false,
+       "us": 24,
+       "them": 28,
+       "res": "L",
+       "qb": "Patrick Mahomes",
+       "total": 52,
+       "totalLine": 41.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "CIN",
+     "record": "7-3",
+     "games": 10,
+     "ppg": 29.8,
+     "oppg": 21.5,
+     "ppg5": 34.0,
+     "oppg5": 21.2,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-23",
+       "week": 11,
+       "opp": "WAS",
+       "home": false,
+       "us": 20,
+       "them": 22,
+       "res": "L",
+       "qb": "Joe Burrow",
+       "total": 42,
+       "totalLine": 54.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "PIT",
+       "home": true,
+       "us": 38,
+       "them": 18,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 56,
+       "totalLine": 49.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "ATL",
+       "home": false,
+       "us": 34,
+       "them": 17,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 51,
+       "totalLine": 52.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "TEN",
+       "home": true,
+       "us": 43,
+       "them": 36,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 79,
+       "totalLine": 45.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "BAL",
+       "home": false,
+       "us": 35,
+       "them": 13,
+       "res": "W",
+       "qb": "Joe Burrow",
+       "total": 48,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_NYG_SEA",
@@ -1226,7 +7428,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "NYG",
+     "record": "6-3-1",
+     "games": 10,
+     "ppg": 22.6,
+     "oppg": 21.4,
+     "ppg5": 23.4,
+     "oppg5": 21.6,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "JAX",
+       "home": true,
+       "us": 23,
+       "them": 18,
+       "res": "W",
+       "qb": "J.J. McCarthy",
+       "total": 41,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-12",
+       "week": 10,
+       "opp": "WAS",
+       "home": true,
+       "us": 21,
+       "them": 24,
+       "res": "L",
+       "qb": "J.J. McCarthy",
+       "total": 45,
+       "totalLine": 40.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "PHI",
+       "home": false,
+       "us": 19,
+       "them": 11,
+       "res": "W",
+       "qb": "J.J. McCarthy",
+       "total": 30,
+       "totalLine": 38.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "HOU",
+       "home": false,
+       "us": 27,
+       "them": 21,
+       "res": "W",
+       "qb": "J.J. McCarthy",
+       "total": 48,
+       "totalLine": 42.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-18",
+       "week": 6,
+       "opp": "NO",
+       "home": true,
+       "us": 27,
+       "them": 34,
+       "res": "L",
+       "qb": "Jameis Winston",
+       "total": 61,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "L"
+      }
+     ]
+    },
+    "home": {
+     "team": "SEA",
+     "record": "6-4",
+     "games": 10,
+     "ppg": 22.3,
+     "oppg": 17.5,
+     "ppg5": 17.8,
+     "oppg5": 14.0,
+     "overs5": 1,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "LV",
+       "home": false,
+       "us": 21,
+       "them": 13,
+       "res": "W",
+       "qb": "Sam Darnold",
+       "total": 34,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "ARI",
+       "home": true,
+       "us": 17,
+       "them": 3,
+       "res": "W",
+       "qb": "Drew Lock",
+       "total": 20,
+       "totalLine": 39.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-02",
+       "week": 8,
+       "opp": "CHI",
+       "home": true,
+       "us": 17,
+       "them": 34,
+       "res": "L",
+       "qb": "Sam Darnold",
+       "total": 51,
+       "totalLine": 46.5,
+       "ou": "O",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "KC",
+       "home": true,
+       "us": 20,
+       "them": 3,
+       "res": "W",
+       "qb": "Sam Darnold",
+       "total": 23,
+       "totalLine": 43.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-15",
+       "week": 6,
+       "opp": "DEN",
+       "home": false,
+       "us": 14,
+       "them": 17,
+       "res": "L",
+       "qb": "Drew Lock",
+       "total": 31,
+       "totalLine": 40.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_LA_SF",
@@ -1252,7 +7622,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "LA",
+     "record": "7-4",
+     "games": 11,
+     "ppg": 24.9,
+     "oppg": 18.2,
+     "ppg5": 27.8,
+     "oppg5": 12.4,
+     "overs5": 2,
+     "covers5": 5,
+     "last5": [
+      {
+       "date": "2026-11-25",
+       "week": 12,
+       "opp": "GB",
+       "home": true,
+       "us": 26,
+       "them": 13,
+       "res": "W",
+       "qb": "Matthew Stafford",
+       "total": 39,
+       "totalLine": 43.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "ARI",
+       "home": false,
+       "us": 34,
+       "them": 6,
+       "res": "W",
+       "qb": "Matthew Stafford",
+       "total": 40,
+       "totalLine": 38.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "WAS",
+       "home": false,
+       "us": 20,
+       "them": 13,
+       "res": "W",
+       "qb": "Matthew Stafford",
+       "total": 33,
+       "totalLine": 48.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "LAC",
+       "home": true,
+       "us": 24,
+       "them": 9,
+       "res": "W",
+       "qb": "Matthew Stafford",
+       "total": 33,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "LV",
+       "home": false,
+       "us": 35,
+       "them": 21,
+       "res": "W",
+       "qb": "Matthew Stafford",
+       "total": 56,
+       "totalLine": 49.5,
+       "ou": "O",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "SF",
+     "record": "9-1",
+     "games": 10,
+     "ppg": 31.6,
+     "oppg": 20.6,
+     "ppg5": 32.4,
+     "oppg5": 22.6,
+     "overs5": 3,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "MIN",
+       "home": true,
+       "us": 35,
+       "them": 10,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 45,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "DAL",
+       "home": false,
+       "us": 46,
+       "them": 40,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 86,
+       "totalLine": 55.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "LV",
+       "home": true,
+       "us": 38,
+       "them": 17,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 55,
+       "totalLine": 51.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "ATL",
+       "home": false,
+       "us": 20,
+       "them": 29,
+       "res": "L",
+       "qb": "Brock Purdy",
+       "total": 49,
+       "totalLine": 49.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-10-19",
+       "week": 6,
+       "opp": "WAS",
+       "home": true,
+       "us": 23,
+       "them": 17,
+       "res": "W",
+       "qb": "Brock Purdy",
+       "total": 40,
+       "totalLine": 51.5,
+       "ou": "U",
+       "ats": "L"
+      }
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_BUF_GB",
@@ -1278,7 +7816,175 @@
    "overOdds": null,
    "underOdds": null,
    "awayML": null,
-   "homeML": null
+   "homeML": null,
+   "form": {
+    "away": {
+     "team": "BUF",
+     "record": "10-1",
+     "games": 11,
+     "ppg": 29.6,
+     "oppg": 19.8,
+     "ppg5": 25.8,
+     "oppg5": 9.4,
+     "overs5": 0,
+     "covers5": 4,
+     "last5": [
+      {
+       "date": "2026-11-26",
+       "week": 12,
+       "opp": "KC",
+       "home": true,
+       "us": 13,
+       "them": 10,
+       "res": "W",
+       "qb": "Josh Allen",
+       "total": 23,
+       "totalLine": 46.5,
+       "ou": "U",
+       "ats": "P"
+      },
+      {
+       "date": "2026-11-22",
+       "week": 11,
+       "opp": "MIA",
+       "home": true,
+       "us": 26,
+       "them": 9,
+       "res": "W",
+       "qb": "Josh Allen",
+       "total": 35,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "NYJ",
+       "home": false,
+       "us": 31,
+       "them": 12,
+       "res": "W",
+       "qb": "Josh Allen",
+       "total": 43,
+       "totalLine": 50.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-09",
+       "week": 9,
+       "opp": "MIN",
+       "home": false,
+       "us": 23,
+       "them": 6,
+       "res": "W",
+       "qb": "Josh Allen",
+       "total": 29,
+       "totalLine": 45.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-11-01",
+       "week": 8,
+       "opp": "BAL",
+       "home": true,
+       "us": 36,
+       "them": 10,
+       "res": "W",
+       "qb": "Josh Allen",
+       "total": 46,
+       "totalLine": 54.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    },
+    "home": {
+     "team": "GB",
+     "record": "6-5",
+     "games": 11,
+     "ppg": 21.7,
+     "oppg": 22.5,
+     "ppg5": 22.4,
+     "oppg5": 24.4,
+     "overs5": 1,
+     "covers5": 3,
+     "last5": [
+      {
+       "date": "2026-11-25",
+       "week": 12,
+       "opp": "LA",
+       "home": false,
+       "us": 13,
+       "them": 26,
+       "res": "L",
+       "qb": "Jordan Love",
+       "total": 39,
+       "totalLine": 43.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-15",
+       "week": 10,
+       "opp": "MIN",
+       "home": true,
+       "us": 10,
+       "them": 30,
+       "res": "L",
+       "qb": "Jordan Love",
+       "total": 40,
+       "totalLine": 42.5,
+       "ou": "U",
+       "ats": "L"
+      },
+      {
+       "date": "2026-11-08",
+       "week": 9,
+       "opp": "NE",
+       "home": false,
+       "us": 45,
+       "them": 27,
+       "res": "W",
+       "qb": "Jordan Love",
+       "total": 72,
+       "totalLine": 44.5,
+       "ou": "O",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-29",
+       "week": 8,
+       "opp": "CAR",
+       "home": true,
+       "us": 27,
+       "them": 19,
+       "res": "W",
+       "qb": "Jordan Love",
+       "total": 46,
+       "totalLine": 47.5,
+       "ou": "U",
+       "ats": "W"
+      },
+      {
+       "date": "2026-10-25",
+       "week": 7,
+       "opp": "DET",
+       "home": false,
+       "us": 17,
+       "them": 20,
+       "res": "L",
+       "qb": "Jordan Love",
+       "total": 37,
+       "totalLine": 55.5,
+       "ou": "U",
+       "ats": "W"
+      }
+     ]
+    }
+   }
   }
  ],
  "lastweek": [

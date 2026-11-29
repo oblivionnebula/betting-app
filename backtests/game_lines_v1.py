@@ -20,6 +20,11 @@ Grading uses the closing line and price in nflverse."""
 import csv, math, statistics as st, json, sys
 G=[r for r in csv.DictReader(open('../data/nflverse/games.csv')) if r['game_type']=='REG' and int(r['season'])>=2022]
 for r in G: r['s']=int(r['season'])
+import os
+OV=json.load(open('qb_overrides.json')) if os.path.exists('qb_overrides.json') else {}
+for r in G:
+    for k,v in OV.get(r['game_id'],{}).items():
+        if k.endswith('_qb_id') or k.endswith('_qb_name'): r[k]=v
 def f(x): return float(x) if x not in ('',None,'NA') else None
 G.sort(key=lambda r:(r['gameday'],r['game_id']))
 def payout(odds): o=f(odds) or -110; return 100*100/-o if o<0 else o

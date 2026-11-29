@@ -202,7 +202,8 @@ test('browser 390px: Our Picks cards look like Games cards (one question row, OU
     await first.locator('.more-btn').click();
     const more = first.locator('.more');
     const moreText = await more.innerText();
-    assert.match(moreText, /^Sportsbook way: (Over|Under) \d|^Sportsbook way: [A-Z]{2,3} /);
+    // Research (Why we like it / Why it could lose / last 5) comes first when a game has it (Nebula, 2026-11-29), then the sportsbook way.
+    assert.match(moreText, /(^|\n)Sportsbook way: (Over|Under) \d|(^|\n)Sportsbook way: [A-Z]{2,3} /);
     assert.match(moreText, /Chance it hits: (High|Medium|Low) — about \d+ in \d+/);
     // The Edge line and its note are hidden (Nebula, 2026-11-29).
     assert.doesNotMatch(moreText, /Edge|A likely winner can still be a bad price/);

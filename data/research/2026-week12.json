@@ -1,0 +1,140 @@
+{
+  "_about": "Hand-checked research for Week 12 practice picks (Nebula, 2026-11-29: 'give me detailed reasons, back it up'). 'for' = why the model likes it; 'against' = why it could lose. verdict: holds | shaky | skip. Numbers come from free nflverse scores; news facts come from the pages in sources (opened 2026-11-29). Practice only, never betting advice.",
+  "2026_12_NE_LAC": {
+    "checked": "2026-11-29T12:30:00Z",
+    "verdict": "skip",
+    "verdict_why": "Both starting quarterbacks are out. Our formula didn't know that.",
+    "for": {
+      "total": [
+        "Patriots gave up 29.6 points a game over their last 5",
+        "Patriots games went over the line in 4 of their last 5",
+        "Our formula expects about 46 points vs. a 36.5 line"
+      ],
+      "spread": [
+        "Chargers are 1-9 and covered just 1 of their last 5",
+        "Chargers score only 16.8 points a game this season"
+      ],
+      "ml": [
+        "Chargers are 1-9 and covered just 1 of their last 5",
+        "Patriots' average scoring margin is about 8 points better per game"
+      ]
+    },
+    "against": [
+      "Patriots QB Drake Maye is out; Tommy DeVito starts",
+      "Chargers QB Justin Herbert is out; DJ Uiagalelei makes his first NFL start",
+      "Our 46-point guess uses old scoring with both stars playing",
+      "36.5 is about the lowest total of the season — two backups explain it",
+      "Patriots covered 0 of their last 5 and lost 3 of 5"
+    ],
+    "sources": [
+      {"name": "Covers", "url": "https://www.covers.com/nfl/patriots-vs-chargers-prediction-picks-nov-29-2026"},
+      {"name": "NFL.com", "url": "https://www.nfl.com/news/chargers-justin-herbert-concussion-out-dj-uiagalelei-first-career-start-patriots"},
+      {"name": "Boston.com", "url": "https://www.boston.com/sports/new-england-patriots/2026/11/28/nfl-free-agent-qb-tua-tagovailoa-patriots/"}
+    ]
+  },
+  "2026_12_LV_CLE": {
+    "checked": "2026-11-29T12:30:00Z",
+    "verdict": "skip",
+    "verdict_why": "Heavy rain and gusty wind are forecast. Our formula can't see weather forecasts.",
+    "for": {
+      "total": [
+        "Raiders gave up 33 points a game over their last 5",
+        "Raiders games went over the line in 4 of their last 5",
+        "Our formula expects about 47 points vs. a 37.5 line"
+      ]
+    },
+    "against": [
+      "Forecast: near-100% rain at kickoff, gusts 21–37 mph",
+      "Rain and wind usually mean fewer passes and fewer points",
+      "Browns score only 18.8 points a game this season",
+      "Raiders start rookie QB Fernando Mendoza (0-2 as a starter)",
+      "Raiders star TE Brock Bowers is questionable (ankle)"
+    ],
+    "sources": [
+      {"name": "Yahoo Sports", "url": "https://sports.yahoo.com/nfl/articles/raiders-browns-sunday-night-game-005110122.html"},
+      {"name": "OverUnderWeather", "url": "https://overunderweather.com/nfl/sunday-night-football-weather"},
+      {"name": "Sports Illustrated", "url": "https://www.si.com/betting/brock-bowers-injury-update-betting-impact-for-raiders-vs-browns-in-nfl-week-12-2026"}
+    ]
+  },
+  "2026_12_SEA_SF": {
+    "checked": "2026-11-29T12:30:00Z",
+    "verdict": "shaky",
+    "verdict_why": "Our formula likes the 49ers partly by mistake — see the last reason against.",
+    "for": {
+      "ml": [
+        "49ers are 9-1 and score 31.6 points a game",
+        "Seahawks scored only 17.8 points a game over their last 5",
+        "49ers play at home (worth about 1.5 points)"
+      ],
+      "spread": [
+        "49ers are 9-1 and score 31.6 points a game",
+        "Seahawks scored only 17.8 points a game over their last 5"
+      ],
+      "total": [
+        "49ers games average about 52 total points this season"
+      ]
+    },
+    "against": [
+      "49ers QB Brock Purdy is out; Mac Jones starts",
+      "Jones went 5-3 as a starter in 2025 but barely played this season",
+      "Seattle's defense allowed only 14 points a game over its last 5",
+      "Bettors now favor Seattle by 1.5 — the price moved against us",
+      "Our formula wrongly counts Darnold's return as a Seattle downgrade"
+    ],
+    "sources": [
+      {"name": "OutKick", "url": "https://www.foxnews.com/outkick-sports/seahawks-49ers-matchup-changes-drastically-brock-purdy-ruled-out-sam-darnold-returns-injury"},
+      {"name": "NFL.com", "url": "https://www.nfl.com/news/brock-purdy-ankle-out-49ers-seahawks-mac-jones-start"}
+    ]
+  },
+  "2026_12_TEN_JAX": {
+    "checked": "2026-11-29T12:30:00Z",
+    "verdict": "holds",
+    "verdict_why": "The numbers back it up, but 13.5 points is a big margin and two Jaguars stars are out.",
+    "for": {
+      "spread": [
+        "Jaguars beat the Titans 40-23 two weeks ago",
+        "Titans are 1-9 and gave up 36.2 points a game over their last 5",
+        "Jaguars outscore opponents by about 12 points a game",
+        "Jaguars won 3 of their last 5 by 17+ points"
+      ],
+      "ml": [
+        "Jaguars are 7-3; Titans are 1-9",
+        "Jaguars beat the Titans 40-23 two weeks ago"
+      ]
+    },
+    "against": [
+      "Jaguars' top receiver Parker Washington is out (shoulder)",
+      "Jaguars' top runner Bhayshul Tuten is also out (ankle/foot)",
+      "Titans scored 27.8 points a game over their last 5",
+      "Winning by 14+ is hard even for good teams"
+    ],
+    "sources": [
+      {"name": "Sports Illustrated", "url": "https://si.com/betting/parker-washington-injury-update-betting-impact-for-titans-vs-jaguars-in-nfl-week-12-2026"},
+      {"name": "Heavy", "url": "https://heavy.com/sports/nfl/jacksonville-jaguars/jaguars-bhayshul-tuten-injury-out-titans-washington/"},
+      {"name": "DK Network", "url": "https://dknetwork.draftkings.com/2026/11/28/tennessee-titans-vs-jacksonville-jaguars-prediction-pick-for-nfl-week-12-on-sunday-11-29-26/"}
+    ]
+  },
+  "2026_12_BAL_HOU": {
+    "checked": "2026-11-29T12:30:00Z",
+    "verdict": "shaky",
+    "verdict_why": "The Ravens' slide is real, but we haven't checked this game's injury news yet.",
+    "for": {
+      "spread": [
+        "Ravens lost their last 5 games",
+        "Ravens gave up 32.4 points a game over their last 5",
+        "Ravens started 4 different QBs in their last 5 games",
+        "Texans scored 29.8 points a game over their last 5"
+      ],
+      "ml": [
+        "Ravens lost their last 5 games",
+        "Texans scored 29.8 points a game over their last 5"
+      ]
+    },
+    "against": [
+      "Texans are only 4-6 and lost 2 of their last 5",
+      "Winning by 7+ is a big ask for a 4-6 team",
+      "We haven't checked this game's injury news yet"
+    ],
+    "sources": []
+  }
+}

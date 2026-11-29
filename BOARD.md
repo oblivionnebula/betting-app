@@ -38,6 +38,10 @@ T18. [ ] **Fix flaky reload tests** — browser tests that reload the page lose 
    - Document the freshness (stale) rule for Nebula's review
    - Stack suggestion (planner may refine): a static site with no build step (plain HTML/CSS/JS) so Nebula can try it by downloading `index.html` from GitHub and opening it in her browser — no Terminal. Logic in plain JS modules tested with Node's built-in test runner (`node --test`).
 
+T19. [ ] **Freeze browser-test data** — several browser tests hard-code Broncos @ Steelers as an upcoming game and use the real clock, so they break once that game is played (5 failing on main on 2026-11-29 before any change; 10 after the data refresh). Load a frozen copy of app-data and a fixed clock in tests.
+T20. [ ] **Model v2 fixes found by Nebula's research ask (2026-11-29)** — totals ignore starting-QB changes; a returning starter can count as a "QB change" (Seattle/Darnold); no weather forecast before kickoff. Pre-register any fix before testing it.
+T21. [ ] **Weekly research notes** — fill `data/research/<season>-week<NN>.json` for each week's top 5 picks before Sunday (for/against bullets + sources), like week 12.
+
 ## Backlog — education roadmap (after E1–E6, blueprint order; spec `docs/specs/improvements-12.md`)
 - [x] **E7, E8 — Betting 101 lessons 4–9** — built in PR #10 (no-quiz format), in review.
 - [ ] **E11 — Price compare v2**: line-change effect (same bet at −2.5 vs −3.5), pick spread/total from a fictional board.
