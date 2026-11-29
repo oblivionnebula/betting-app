@@ -47,7 +47,35 @@ def add_leans(g):
                           total=dict(side=r.get('total_pick'), score=r.get('total_score'), edge=r.get('total_edge')),
                           ml=dict(side=r.get('ml_pick'), score=r.get('ml_score')))
     return g
-upcoming = [add_leans(game(r)) for r in rows if asof <= r['gameday'] <= end and r['result'] == '']
+# Research for "Why this pick" (Nebula, 2026-11-29): each team's record, points per game and last 5 games, from free nflverse scores and closing lines.
+def team_form(team, before):
+    played = sorted([r for r in rows if r['result'] != '' and r['gameday'] < before and team in (r['home_team'], r['away_team'])], key=lambda r: r['gameday'])
+    games_ = []
+    for r in played:
+        home = r['home_team'] == team; us, them = (intnum(r['home_score']), intnum(r['away_score'])) if home else (intnum(r['away_score']), intnum(r['home_score']))
+        line = num(r['spread_line']); tl = num(r['total_line']); tot = us + them
+        margin_vs_line = None if line is None else ((us - them) - line if home else (us - them) + line)
+        games_.append(dict(date=r['gameday'], week=int(r['week']), opp=r['away_team'] if home else r['home_team'], home=home, us=us, them=them,
+                           res='W' if us > them else 'L' if us < them else 'T', qb=(r['home_qb_name'] if home else r['away_qb_name']) or None,
+                           total=tot, totalLine=tl, ou=None if tl is None else ('O' if tot > tl else 'U' if tot < tl else 'P'),
+                           ats=None if margin_vs_line is None else ('W' if margin_vs_line > 0 else 'L' if margin_vs_line < 0 else 'P')))
+    if not games_: return None
+    w = sum(g['res'] == 'W' for g in games_); l = sum(g['res'] == 'L' for g in games_); t = len(games_) - w - l
+    l5 = games_[-5:]
+    avg = lambda xs: round(sum(xs) / len(xs), 1)
+    return dict(team=team, record=f"{w}-{l}" + (f"-{t}" if t else ''), games=len(games_), ppg=avg([g['us'] for g in games_]), oppg=avg([g['them'] for g in games_]),
+                ppg5=avg([g['us'] for g in l5]), oppg5=avg([g['them'] for g in l5]),
+                overs5=sum(g['ou'] == 'O' for g in l5), covers5=sum(g['ats'] == 'W' for g in l5), last5=list(reversed(l5)))
+import os
+RES_FILE = 'data/research/2026-week12.json'
+RESEARCH = json.load(open(RES_FILE)) if os.path.exists(RES_FILE) else {}
+def add_form(g):
+    g['form'] = dict(away=team_form(g['away'], g['date']), home=team_form(g['home'], g['date']))
+    r = RESEARCH.get(g['id'])
+    # Source names only: the app never holds outside web addresses (test 'loads nothing from the internet'); URLs stay in data/research/.
+    if r: g['research'] = dict({k: v for k, v in r.items() if k not in ('sources', 'checked')}, sources=[dict(name=x['name']) for x in r.get('sources', [])])
+    return g
+upcoming = [add_form(add_leans(game(r))) for r in rows if asof <= r['gameday'] <= end and r['result'] == '']
 lastweek = sorted([game(r) for r in rows if r['result'] != ''], key=lambda g: g['kickoff'])[-17:]
 
 graded = json.load(open('data/snapshots/2026_12_DEN_PIT-graded-receiving.json'))

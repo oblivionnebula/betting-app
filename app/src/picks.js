@@ -111,6 +111,44 @@
       (t.needed ? '. It needs ' + t.needed + '% to break even' : '') + '.';
   }
 
+
+  // ---- Research ("Why this pick", Nebula 2026-11-29): reasons for and against + each team's last 5 games ----
+  var VERDICT = { holds: '\u2705 Holds up', shaky: '\u26A0\uFE0F Shaky', skip: '\u274C Skip it' };
+  function verdictText(r) { return r && VERDICT[r.verdict] ? VERDICT[r.verdict] : ''; }
+  // One finished game in plain words: "W 40–23 vs TEN · 63 pts, Over" (market decides the extra).
+  function gameLine(x, market) {
+    var t = x.res + ' ' + x.us + '\u2013' + x.them + ' ' + (x.home ? 'vs ' : '@ ') + x.opp;
+    if (market === 'total' && x.ou) t += ' \u00B7 ' + x.total + ' pts, ' + ({ O: 'Over', U: 'Under', P: 'Push' })[x.ou] + ' ' + x.totalLine;
+    if (market === 'spread' && x.ats) t += ' \u00B7 ' + ({ W: 'covered', L: 'didn\'t cover', P: 'push' })[x.ats];
+    return t;
+  }
+  function formSummary(f, market) {
+    var t = f.record + ' \u00B7 last 5: scores ' + f.ppg5 + ', allows ' + f.oppg5 + ' a game';
+    if (market === 'total') t += ' \u00B7 Over in ' + f.overs5 + ' of 5';
+    if (market === 'spread') t += ' \u00B7 covered ' + f.covers5 + ' of 5';
+    return t;
+  }
+  function listHtml(items, cls) {
+    return '<ul class="' + cls + '">' + items.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>';
+  }
+  function researchHtml(p) {
+    var g = p.g, r = g.research, f = g.form || {}, h = '';
+    var pros = r && r.for ? (r.for[p.market] || []) : [];
+    if (pros.length) h += '<p class="why-head">Why we like it</p>' + listHtml(pros, 'why-list why-for');
+    if (r && r.against && r.against.length) h += '<p class="why-head">Why it could lose</p>' + listHtml(r.against, 'why-list why-against');
+    [['away', g.awayName], ['home', g.homeName]].forEach(function (s) {
+      var t = f[s[0]];
+      if (!t || !t.last5 || !t.last5.length) return;
+      h += '<p class="why-head">' + esc(nickname(s[1])) + ' \u2014 last 5 games</p><p class="small muted">' + esc(formSummary(t, p.market)) + '</p>';
+      h += listHtml(t.last5.map(function (x) { return gameLine(x, p.market); }), 'why-list why-games num');
+    });
+    if (f.away || f.home) h += '<p class="small muted">Scores and lines: nflverse (free, open data). Newest game first.</p>';
+    var src = r && r.sources ? r.sources.filter(function (s) { return s && s.name; }) : [];
+    if (src.length) h += '<p class="small muted why-src">News checked: ' + src.map(function (s) { return esc(s.name); }).join(' \u00B7 ') + '</p>';
+    else if (r) h += '<p class="small muted why-src">News for this game not checked yet.</p>';
+    return h;
+  }
+
   // ---- DOM ----
   function finalFor(data) {
     var byId = {};
@@ -138,6 +176,8 @@
     }
     var why = pickReason(p);
     if (why) h += '<p class="pick-reason">' + esc(why) + '</p>';
+    var vt = verdictText(g.research);
+    if (vt) h += '<p class="pick-verdict v-' + esc(g.research.verdict) + '"><b>Research check: ' + esc(vt) + '</b>' + (g.research.verdict_why ? ' \u2014 ' + esc(g.research.verdict_why) : '') + '</p>';
     if (final) {
       var r = resultOf(p, final);
       h += '<p class="pick-result"><span class="chip st-' + r + '">' + RESULT[r] + '</span> <span class="num">Final: ' + teams.badgeHtml(g.away, { text: true }) + ' ' + final.away + ', ' + teams.badgeHtml(g.home, { text: true }) + ' ' + final.home + '</span></p>';
@@ -148,7 +188,8 @@
     }
     h += '<div class="pick-news-lines" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div>';
         // Details only: the date, game, pick and grade are already on the card above (one pick per card).
-    var d = '<p class="pick-line">Sportsbook way: <b class="num">' + esc(bookText(p)) + '</b></p>';
+    var d = researchHtml(p);
+    d += '<p class="pick-line">Sportsbook way: <b class="num">' + esc(bookText(p)) + '</b></p>';
     if (!final && over) d += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
     else if (!final && l) d += render.learnBox('<p>' + esc(marketText(l.odds)) + '</p>', 'What the market thinks');
     if (c) d += '<p class="small pick-chance-more">' + esc(plain.chanceDetail(c, p.market)) + '</p>';
@@ -209,5 +250,5 @@
   }
 
   return { start: start, topPicks: topPicks, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, bookText: bookText, gradeText: gradeText, nickname: nickname,
-    marketText: marketText, plainPick: plainPick, chanceOf: chanceOf, pickReason: pickReason, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
+    marketText: marketText, plainPick: plainPick, chanceOf: chanceOf, pickReason: pickReason, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX, gameLine: gameLine, formSummary: formSummary, researchHtml: researchHtml, verdictText: verdictText };
 });

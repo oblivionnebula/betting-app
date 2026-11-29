@@ -63,3 +63,8 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 - **Lessons get an optional short quiz** at the end (people can skip it; "Done" doesn't require it). Replaces the earlier "no quizzes" choice.
 - **Keep teaching text short:** lesson explanations and quiz explanations as easy bullet points, not paragraphs.
 - Answers Q1/Q4 of report 2026-11-28 in spirit: Mythbusters may keep quick True/False taps (same "little quiz" idea), with bullet-point answers.
+
+## 2026-11-29 (Nebula live) — Every pick explains itself
+- Nebula: picks must give detailed, researched reasons, not "the price is wrong". Each Our Picks card now shows a **Research check** (✅ Holds up / ⚠️ Shaky / ❌ Skip it + one line why), and Show me more opens with **Why we like it**, **Why it could lose**, and **both teams' last 5 games** (score, plus Over/Under or covered for that kind of pick). Scores from free nflverse; news facts hand-checked from opened pages (`data/research/2026-week12.json`, source URLs kept there; the app shows source names only).
+- The model's pick is still recorded as-is (so its test record stays honest); the Research check is our human second opinion on top.
+- Starting-QB changes the free schedule hasn't caught up with go in `backtests/qb_overrides.json` (only the QB field; pre-registered rules unchanged).

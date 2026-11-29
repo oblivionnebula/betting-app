@@ -190,7 +190,8 @@ test('browser 390px: Our Picks opens first with news per game and Add to slip; N
     // Show me more has details only: no second date, game title, pick line or grade line.
     const more = first.locator('.more');
     const moreText = await more.innerText();
-    assert.match(moreText, /^Sportsbook way: (Over|Under) \d|^Sportsbook way: [A-Z]{2,3} /);
+    // Research (Why we like it / Why it could lose / last 5) comes first when a game has it (Nebula, 2026-11-29), then the sportsbook way.
+    assert.match(moreText, /(^|\n)Sportsbook way: (Over|Under) \d|(^|\n)Sportsbook way: [A-Z]{2,3} /);
     assert.doesNotMatch(moreText, /Our (practice )?pick|Grade [A-F]|model lean|Evidence score|P[SD]T/);
     assert.equal(await more.locator('.pick-when, .pick-game, .pick-grade, .pick-badge').count(), 0);
     assert.equal((text.match(/Grade [BC] ·/g) || []).length, 1);

@@ -731,3 +731,14 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
   .calc-ex-row, .calc-ex-text { margin: 0; }
   .calc-ex .btn-primary { width: auto; padding: 12px 22px; }
 }
+
+/* "Why this pick" research (Nebula, 2026-11-29) */
+.pick-verdict { font-size: 15px; margin: 6px 0 4px; padding: 8px 10px; border-radius: 10px; background: var(--surface-2, rgba(255,255,255,.04)); }
+.pick-verdict.v-skip { border-left: 3px solid #ff5d5d; }
+.pick-verdict.v-shaky { border-left: 3px solid #ffc83d; }
+.pick-verdict.v-holds { border-left: 3px solid #A3FF12; }
+.why-head { font-weight: 700; margin: 12px 0 4px; }
+.why-list { margin: 0 0 6px; padding-left: 20px; }
+.why-list li { margin: 2px 0; }
+.why-games li { font-variant-numeric: tabular-nums; }
+.why-src a { color: inherit; text-decoration: underline; }
