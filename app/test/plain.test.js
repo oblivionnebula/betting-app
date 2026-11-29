@@ -123,12 +123,11 @@ test('chanceDetail: moneylines say "checked on 2,750 past games"; spreads, total
   assert.doesNotMatch(P.chanceDetail(P.noVigChance(-120, null), 'prop'), /checked on/);
 });
 
-test('edge line: "Edge: not proven yet" while MODEL_PROVEN is false; no lock/guarantee words', () => {
+test('edge line hidden (Nebula, 2026-11-29); MODEL_PROVEN still false; no lock/guarantee words', () => {
   assert.equal(P.MODEL_PROVEN, false);
-  assert.equal(P.edgeLine(), 'Edge: not proven yet');
-  assert.equal(P.edgeLine(true), '');
-  assert.equal(P.EDGE_NOTE, 'A likely winner can still be a bad price. Edge means our chance beats the price\'s break-even.');
-  [P.EDGE_NOTE, P.COIN_FLIP_NOTE, P.chanceLine(P.noVigChance(-500, 400))].forEach((t) => assert.doesNotMatch(t, /lock|bet this|guarantee|sure thing/i));
+  assert.equal(P.edgeLine, undefined);
+  assert.equal(P.EDGE_NOTE, undefined);
+  [P.COIN_FLIP_NOTE, P.chanceLine(P.noVigChance(-500, 400))].forEach((t) => assert.doesNotMatch(t, /lock|bet this|guarantee|sure thing/i));
 });
 
 test('glossary: Moneyline, Spread and Total point at the Games page; Edge has story, screen and rule', () => {

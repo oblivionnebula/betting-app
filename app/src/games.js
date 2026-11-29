@@ -15,14 +15,16 @@
   }
   // One side of a plain row: "Steelers · $100 wins $205 +". Tapping it adds that line to the practice slip (slip-ui.js).
   // Only lines with a valid price get a button.
-  function sideBtn(g, market, side, text, o, isPick) {
+  // isLikely: Our Picks' "Most likely" tile (Nebula, 2026-11-29), same outline and tag style with "MOST LIKELY" instead of "OUR PICK".
+  function sideBtn(g, market, side, text, o, isPick, isLikely) {
     var leg = slip ? slip.lineLeg(g, market, side) : null, win = plain.winOn(o), book = bookLine(g, market, side);
     var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$100 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>') +
       (book ? '<span class="side-book num">' + esc(book) + '</span>' : '');
     if (!leg || !win) return '<span class="side-add is-off">' + inner + '</span>';
     // Our practice pick: lime outline + "OUR PICK" tag (Nebula, 2026-11-28). Lime fill (.is-in) still means "in your slip".
-    return '<button type="button" class="slip-add side-add' + (isPick ? ' is-pick' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
-      ' aria-label="' + (isPick ? 'Our practice pick. ' : '') + 'Add ' + esc(leg.label) + ' to slip">' + (isPick ? '<span class="pick-tag" aria-hidden="true">Our pick</span>' : '') + inner + '<span class="side-plus" aria-hidden="true">+</span></button>';
+    var cls = isLikely ? ' is-likely' : isPick ? ' is-pick' : '', tag = isLikely ? 'Most likely' : isPick ? 'Our pick' : '';
+    return '<button type="button" class="slip-add side-add' + cls + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
+      ' aria-label="' + (tag ? (isLikely ? 'Most likely. ' : 'Our practice pick. ') : '') + 'Add ' + esc(leg.label) + ' to slip">' + (tag ? '<span class="pick-tag" aria-hidden="true">' + tag + '</span>' : '') + inner + '<span class="side-plus" aria-hidden="true">+</span></button>';
   }
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? odds.formatOdds(n).replace(/\d.*$/, '') + Math.abs(n) : 'PK'; }
   // The same bet the way a sportsbook app writes it (Nebula, 2026-11-28): "DEN −248", "DEN −4.5  −118", "O 37.5  −101".
@@ -137,12 +139,15 @@
   function isPickSide(g, market, side) { var l = lean(g, market); return !!(l && l.side === side); }
   // One plain question row with its two tiles. market: 'ml' | 'spread' | 'total'. '' when that line isn't posted.
   // Shared with Our Picks (picks.js) so both screens draw the same tiles (Nebula, 2026-11-29).
-  function questionRow(g, market) {
+  // likelySide ('HOME' | 'AWAY', moneyline only): tag that tile MOST LIKELY and show no OUR PICK tag in this row.
+  function questionRow(g, market, likelySide) {
     var a = nick(g.awayName), hn = nick(g.homeName);
     function q(label, left, right) { return '<div class="plain-row"><p class="q-label">' + label + '</p><div class="q-sides">' + left + right + '</div></div>'; }
     if (market === 'ml') {
       if (!(g.awayML && g.homeML)) return '';
-      return q('Who wins?' + qTag('moneyline', 'Moneyline'), sideBtn(g, 'moneyline', 'AWAY', a, g.awayML, isPickSide(g, 'ml', 'AWAY')), sideBtn(g, 'moneyline', 'HOME', hn, g.homeML, isPickSide(g, 'ml', 'HOME')));
+      var lk = !!likelySide;
+      return q('Who wins?' + qTag('moneyline', 'Moneyline'), sideBtn(g, 'moneyline', 'AWAY', a, g.awayML, !lk && isPickSide(g, 'ml', 'AWAY'), likelySide === 'AWAY'),
+        sideBtn(g, 'moneyline', 'HOME', hn, g.homeML, !lk && isPickSide(g, 'ml', 'HOME'), likelySide === 'HOME'));
     }
     if (market === 'spread') {
       if (g.spread === null || g.spread === undefined) return '';

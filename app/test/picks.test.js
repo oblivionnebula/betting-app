@@ -204,10 +204,9 @@ test('browser 390px: Our Picks cards look like Games cards (one question row, OU
     const moreText = await more.innerText();
     assert.match(moreText, /^Sportsbook way: (Over|Under) \d|^Sportsbook way: [A-Z]{2,3} /);
     assert.match(moreText, /Chance it hits: (High|Medium|Low) — about \d+ in \d+/);
-    assert.match(moreText, /Edge: not proven yet/);
-    assert.equal((await first.locator('.pick-conf-note').innerText()).trim(), 'A likely winner can still be a bad price. Edge means our chance beats the price\'s break-even.');
-    assert.equal(await first.locator('.pick-edge .term[data-term="edge"]').count(), 1);
-    assert.equal(await first.locator('.pick-conf-note .term[data-term="break-even"]').count(), 1);
+    // The Edge line and its note are hidden (Nebula, 2026-11-29).
+    assert.doesNotMatch(moreText, /Edge|A likely winner can still be a bad price/);
+    assert.equal(await body.locator('.pick-edge, .pick-conf-note').count(), 0);
     assert.equal(await more.locator('.pick-reason').count(), 1);
     assert.ok((await more.locator('.pick-reason').innerText()).split(/\s+/).length <= 12);
     assert.match(moreText, /The betting market gives this about \d+% \(from the [−+]\d+ price\)\./);

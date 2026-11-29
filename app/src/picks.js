@@ -1,4 +1,6 @@
-// Learn > Our Picks: this week's top practice picks, strongest model lean (score) first, each with only the news for that game.
+// Learn > Our Picks. First "Most likely" (Nebula, 2026-11-29): this week's moneyline favorites by the market's no-vig chance,
+// graded by how often favorites at that price won in 2016–2025 (data.mostLikely, scripts/most_likely.py).
+// Then our model's practice picks, strongest model lean (score) first, each with only the news for that game.
 // The picks are exactly the ones outlined on the Games cards (games.js lean/grade, game-line model v1). Nothing new is modeled here.
 // Practice only: the "+" on each tile uses the same practice slip as the Games cards (slip-ui.js). News text goes on screen with textContent only (news.js).
 (function (root, factory) {
@@ -53,6 +55,38 @@
       return a.order - b.order;
     }).slice(0, n || MAX);
   }
+  // ---- Most likely (Nebula, 2026-11-29) ----
+  // The history bucket for a favorite's price (data.mostLikely.buckets, not "All favorites"). Null when none fits.
+  function bucketFor(price, buckets) {
+    if (typeof price !== 'number' || !isFinite(price)) return null;
+    return (buckets || []).filter(function (b) {
+      return b.label !== 'All favorites' && typeof b.max === 'number' && price <= b.max && (b.min === null || b.min === undefined || price >= b.min);
+    })[0] || null;
+  }
+  // This week's games that haven't kicked off: the moneyline favorite (higher no-vig chance), highest chance first, top n (default 5).
+  // Equal prices (no favorite) and prices with no history bucket are left out.
+  function mostLikely(list, now, finalFor, buckets, n) {
+    list = list || [];
+    var wk = currentWeek(list, now, finalFor), out = [];
+    list.forEach(function (g) {
+      var k = Date.parse(g.kickoff);
+      if (weekOf(g) !== wk || isNaN(k) || now >= k || (finalFor && finalFor(g.id))) return;
+      if (!odds.isValidAmericanOdds(g.awayML) || !odds.isValidAmericanOdds(g.homeML) || g.awayML === g.homeML) return;
+      var side = g.homeML < g.awayML ? 'HOME' : 'AWAY', price = side === 'HOME' ? g.homeML : g.awayML;
+      var c = plain.noVigChance(price, side === 'HOME' ? g.awayML : g.homeML), b = bucketFor(price, buckets);
+      if (c && b) out.push({ g: g, side: side, price: price, p: c.p, bucket: b });
+    });
+    return out.sort(function (a, b) { return b.p - a.p || (Date.parse(a.g.kickoff) - Date.parse(b.g.kickoff)); }).slice(0, n || MAX);
+  }
+  // "Hits about 81% of the time" / "Money: about −$1.56 per $100 bet over time".
+  function hitText(b) { return 'Hits about ' + Math.round(b.winPct) + '% of the time'; }
+  function moneyText(b) { return 'Money: about ' + (b.per100 < 0 ? '−' : '+') + plain.money(Math.abs(b.per100)) + ' per $100 bet over time'; }
+  function likelyCardHtml(m) {
+    return '<article class="card ml-card" data-ml-game="' + esc(m.g.id) + '">' + games.gameHead(m.g) + games.questionRow(m.g, 'ml', m.side) +
+      '<p class="ml-hit"><span class="small muted">In past games at this price</span><b>' + esc(hitText(m.bucket)) + '</b></p>' +
+      '<p class="small ml-money">' + esc(moneyText(m.bucket)) + '</p></article>';
+  }
+
   function nickname(name) { var w = String(name || '').trim().split(/\s+/); return w[w.length - 1] || ''; }
   // "Steelers to win", "Over 37.5 total points", "Broncos −4.5".
   function pickText(p) {
@@ -130,10 +164,6 @@
     var d = '<p class="pick-line">Sportsbook way: <b class="num">' + esc(bookText(p)) + '</b></p>';
     var c = chanceOf(p);
     if (c) d += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
-    if (plain.edgeLine()) {
-      d += '<p class="pick-conf pick-edge">' + term('edge', 'Edge') + ': <b>not proven yet</b></p>';
-      d += '<p class="small muted pick-conf-note">A likely winner can still be a bad price. ' + term('edge', 'Edge') + ' means our chance beats the price\'s ' + term('break-even', 'break-even') + '.</p>';
-    }
     var why = pickReason(p);
     if (why) d += '<p class="pick-reason">' + esc(why) + '</p>';
     if (!final && over) d += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
@@ -161,7 +191,13 @@
     var body = doc.getElementById('picks-body');
     if (!body) return [];
     var ff = finalFor(data), picks = topPicks(data.upcoming || [], now, ff);
+    var likely = mostLikely(data.upcoming || [], now, ff, data.mostLikely ? data.mostLikely.buckets : []);
     var h = '<p class="learn learn-line picks-honest" role="note">\uD83E\uDDE0 ' + esc(HONEST) + '</p>';
+    if (likely.length) {
+      h += '<h2 class="day-head picks-section" id="ml-head">Most likely</h2>';
+      likely.forEach(function (m) { h += likelyCardHtml(m); });
+      h += '<h2 class="day-head picks-section" id="model-head">Our model\'s picks (still testing)</h2>';
+    }
     h += render.moreHtml(render.moreId('picks-head'), '<p class="small">Strongest ' + term('model-lean', 'model lean') + ' first. Each pick shows how that kind of pick did in testing.</p>');
     if (!picks.length) h += '<p class="muted">No picks this week yet.</p>';
     picks.forEach(function (p) { h += cardHtml(p, data, now, ff); });
@@ -172,7 +208,7 @@
       b.classList.toggle('is-in', store.has(b.getAttribute('data-slip-game') + '|' + b.getAttribute('data-slip-market') + '|' + b.getAttribute('data-slip-side')));
     });
     drawNews(doc, now);
-    return picks;
+    return picks.concat(likely);
   }
 
   // Our Picks comes first and opens by default when there are picks; otherwise its segment stays hidden and Games stays the default.
@@ -189,6 +225,6 @@
     doc.addEventListener('bl-finals', function () { try { render_(doc, data, Date.now()); } catch (e) { /* never break the app */ } });
   }
 
-  return { start: start, topPicks: topPicks, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, bookText: bookText, nickname: nickname,
+  return { start: start, topPicks: topPicks, mostLikely: mostLikely, bucketFor: bucketFor, hitText: hitText, moneyText: moneyText, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, bookText: bookText, nickname: nickname,
     marketText: marketText, chanceOf: chanceOf, pickReason: pickReason, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
 });
