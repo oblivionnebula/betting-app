@@ -1,0 +1,3 @@
+ticket_id,season,week,leg1_game_id,leg1_team,leg2_game_id,leg2_team,built_at,ticket_result,pl_120,pl_130
+2026_12_T1,2026,12,2026_12_SEA_SF,SF,,,2026-11-28T01:14:02+00:00,unpaired,,
+2026_13_T1,2026,13,2026_13_KC_LA,KC,,,2026-11-28T01:14:02+00:00,unpaired,,
