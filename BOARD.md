@@ -13,6 +13,7 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 - [ ] **AI tutor** = T13 below: needs Nebula's OK (cost per question; must run on a server, no key in the app).
 
 ## Ready
+W1. [ ] **(TOP — Nebula 2026-11-29) "Why this pick" in football terms** — on every Our Picks card (Most likely + model picks) add 3–5 short bullets saying WHY in football words, built only from free nflverse data (`data/nflverse/games.csv`): records, last-5 results (W/L + score), points scored/allowed per game, home/away record; model picks also say what the model expects and the team-strength numbers behind it. Never invented; no "lock"/guarantees; one line that reasons are not proof.
 **Education roadmap (blueprint "12 Improvements", 2026-11-28).** Spec: `docs/specs/improvements-12.md` — read its "Ground rules" and "Shared lesson framework" first. Practice/education only, made-up example prices, progress in `localStorage` key `bl.learn.v1` inside try/catch, no accounts.
 E24. [ ] **(TOP — Nebula 2026-11-28) Optional quiz + bullet-point lessons** — rewrite each Betting 101 lesson's explanation as 3–5 short bullets (same facts, fewer words; keep each lesson's Rule); add an optional "Quick quiz" (2–3 questions, one-line bullet "why") at the end of each lesson, skippable, best score saved in `bl.learn.v1`; "Mark as done" still works without the quiz.
 E4. [ ] **Mythbusters** — 7 cards with True/False taps, answer as 2–3 bullets (unblocked by Nebula's quiz decision).
