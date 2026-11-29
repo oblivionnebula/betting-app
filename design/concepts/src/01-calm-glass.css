@@ -1,0 +1,36 @@
+/* 1. Calm Glass — Apple-calm: frosted layers, depth, slow springs. Lime for one thing per screen. */
+.k-calm-glass .scr{background:#0A0A0A}
+/* Static soft light behind the glass so the blur has something to show (never animated). */
+.k-calm-glass .body{background:
+  radial-gradient(420px 320px at 85% 8%, rgba(120,130,150,.28), transparent 70%),
+  radial-gradient(380px 300px at 0% 55%, rgba(163,255,18,.07), transparent 70%),
+  radial-gradient(420px 360px at 100% 100%, rgba(90,100,120,.22), transparent 70%), #0A0A0A;
+  background-attachment:local;padding-left:18px;padding-right:18px}
+.k-calm-glass .hd-bg{background:rgba(18,18,18,.55);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid rgba(255,255,255,.06)}
+.k-calm-glass .hd-shade{background:rgba(0,0,0,.72);border-bottom:1px solid rgba(255,255,255,.08)}
+.k-calm-glass .ft{background:rgba(10,10,10,.6);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-top-color:rgba(255,255,255,.06)}
+.k-calm-glass .ttl{font-size:34px;letter-spacing:-.02em;margin-top:8px !important}
+.k-calm-glass .card{background:rgba(30,30,30,.6);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.08);border-radius:24px;padding:24px}
+.k-calm-glass .lesson{padding:18px 20px !important}
+.k-calm-glass .lesson .n{background:rgba(255,255,255,.07);color:#F2F2F2;border-radius:50%}
+.k-calm-glass .hero h2{font-weight:800;letter-spacing:-.02em;font-size:24px}
+.k-calm-glass .big{font-size:28px;letter-spacing:-.02em}
+.k-calm-glass .calc-pct{color:var(--lime)}
+.k-calm-glass .calc .btn{background:#F2F2F2 !important}
+.k-calm-glass .chip{border-color:rgba(255,255,255,.12);background:rgba(255,255,255,.03)}
+.k-calm-glass .chip-pill{background:#F2F2F2;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.k-calm-glass .ourpick{background:rgba(163,255,18,.08)}
+.k-calm-glass .pick .btn{background:#F2F2F2 !important}
+.k-calm-glass .pick .btn.added{background:var(--lime) !important}
+.k-calm-glass .pick-row{background:rgba(255,255,255,.05) !important}
+.k-calm-glass .pick-row.added{background:var(--lime) !important}
+.k-calm-glass .dim{background:rgba(0,0,0,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.k-calm-glass .sheet{background:rgba(36,36,36,.72);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border-color:rgba(255,255,255,.1)}
+.k-calm-glass .leg{background:rgba(255,255,255,.07)}
+.k-calm-glass .tip{background:rgba(242,242,242,.96)}
+/* Intro: lime flask fills bottom-to-top under a faint outline. */
+.k-calm-glass .intro{background:#0A0A0A}
+.k-calm-glass .intro-mark{overflow:hidden}
+.k-calm-glass .intro-mark .cover{position:absolute;inset:0;background:#0A0A0A}
+.k-calm-glass .intro-mark .ghost{color:#F2F2F2;opacity:.14}
+.k-calm-glass .intro-word{font-size:40px}

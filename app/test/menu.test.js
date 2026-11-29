@@ -295,3 +295,32 @@ test('menu: Expected Value Classroom opens Betting 101 lesson 10; Sportsbook Sim
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('menu (E26): at 360px, EV Classroom and Sportsbook Simulator work twice in a row, from Progress and from inside another lesson', { skip }, async () => {
+  const { page, context, errors } = await openPage(360);
+  const go = async (area) => { await page.click('#menu-btn'); await page.click('[data-menu-go="' + area + '"]'); };
+  const notCovered = (sel) => page.$eval(sel, (e) => { const r = e.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + 4, r.top + r.height / 2); return (hit === e || e.contains(hit)) && r.bottom <= window.innerHeight; });
+  async function ev(tag) {
+    assert.equal(await page.textContent('#lesson-title'), 'Expected value', tag);
+    assert.equal(await focusedId(page), 'lesson-title', tag + ': focus on heading');
+    assert.ok(await notCovered('#lesson-title'), tag + ': heading on screen, not under the top bar');
+  }
+  async function cmp(tag) {
+    assert.ok(await page.locator('#screen-calc').isVisible(), tag);
+    assert.equal(await focusedId(page), 'compare-title', tag + ': focus on heading');
+    assert.ok(await notCovered('#compare-title'), tag + ': heading on screen, not under the top bar');
+  }
+  await go('ev-class'); await ev('first');
+  await go('ev-class'); await ev('twice');
+  await go('compare'); await cmp('first');
+  await go('compare'); await cmp('twice');
+  await page.click('.tab[data-tab="progress"]'); await go('ev-class'); await ev('from Progress');
+  await page.click('.tab[data-tab="progress"]'); await go('compare'); await cmp('from Progress');
+  await go('start'); await page.click('[data-lesson-back] >> nth=0');
+  await page.click('[data-lesson-open]:not([data-lesson-open="expected-value"]) >> nth=0');
+  assert.notEqual(await page.textContent('#lesson-title'), 'Expected value');
+  await go('ev-class'); await ev('from another lesson');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scroll');
+  assert.deepEqual(errors, []);
+  await context.close();
+});

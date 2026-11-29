@@ -1,0 +1,32 @@
+/* 5. Arcade — playful. Chunky rounded pieces with a solid "button edge" (static), tokens, confetti. */
+.k-arcade .scr,.k-arcade .hd-bg,.k-arcade .ft{background:#0A0A0A}
+.k-arcade .hd-bg{border-bottom:0}
+.k-arcade .ft{border-top:0}
+.k-arcade .ttl{font-size:36px;letter-spacing:-.03em}
+.k-arcade .card{background:#1F1F1F;border:0;border-radius:24px;box-shadow:0 4px 0 #141414}
+.k-arcade .hero h2{font-weight:800;font-size:23px;letter-spacing:-.02em}
+.k-arcade .lesson{padding:16px !important;grid-template-columns:52px 1fr}
+.k-arcade .lesson .n{width:52px;height:52px;border-radius:50%;background:var(--lime);color:#0A0A0A;font-size:18px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.k-arcade .lesson:nth-child(2) .n{background:#F2F2F2}
+.k-arcade .lesson:nth-child(3) .n{background:#2E2E2E;color:var(--lime)}
+.k-arcade .lesson .lt{font-weight:800}
+.k-arcade .calc{background:#262626}
+.k-arcade .big{font-size:30px;letter-spacing:-.02em}
+.k-arcade .calc-pct{display:inline-block;background:var(--lime);color:#0A0A0A;border-radius:12px;padding:0 8px}
+.k-arcade .btn{border-radius:18px;min-height:54px;font-weight:800 !important;font-size:17px !important;box-shadow:0 5px 0 #5E9409}
+.k-arcade .btn:active{transform:translateY(3px) scale(.97) !important}
+.k-arcade .ourpick{border-radius:0 16px 16px 0}
+.k-arcade .chips{gap:8px}
+.k-arcade .chip{border-radius:20px;border:0;background:#2E2E2E;color:#B8B8BE;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
+.k-arcade .chip-pill{border-radius:20px;left:calc((100% - 16px)/3 + 8px);width:calc((100% - 16px)/3);box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+.k-arcade .pick-row{border-radius:20px;background:#2A2A2A !important;min-height:62px}
+.k-arcade .pick-row .plus{background:var(--lime);color:#0A0A0A;border:0;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+.k-arcade .tag{border-radius:8px}
+.k-arcade .sheet{border-radius:32px;background:#1F1F1F;border:0}
+.k-arcade .leg{border-radius:18px;background:#2A2A2A}
+.k-arcade .sh-close{border-radius:22px}
+.k-arcade .token{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#0A0A0A;font:800 14px/1 Inter,sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22),0 0 0 3px #0A0A0A}
+.k-arcade .fly-y>.token{width:56px}
+.k-arcade .confetti{position:absolute;width:8px;height:8px;border-radius:2px}
+.k-arcade .intro-word{font-size:44px}
+.k-arcade .intro-mark{width:140px;height:140px}

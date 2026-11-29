@@ -1,0 +1,41 @@
+/* 3. Editorial — magazine. Big Barlow headlines, hairline rules, lots of air. */
+.k-editorial .scr,.k-editorial .hd-bg,.k-editorial .ft{background:#0A0A0A}
+.k-editorial .body{padding-left:20px;padding-right:20px}
+.k-editorial .hd-bg{border-bottom-color:#373737}
+.k-editorial .ft{border-top-color:#373737}
+.k-editorial .bfont,.k-editorial .ttl,.k-editorial .mega,.k-editorial .lesson .n,.k-editorial .big{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800 !important;text-transform:uppercase}
+.k-editorial .ttl{font-size:88px;line-height:.84;letter-spacing:-.005em;margin:6px 0 18px !important}
+.k-editorial .scr:not([data-m="a"]) .ttl{font-size:80px}
+.k-editorial .scr:not([data-m="a"]) .ttl .ln{display:inline-block;margin-right:.18em;vertical-align:top}
+.k-editorial .ttl .ln>span{padding-top:2px}
+.k-editorial .card{background:none;border:0;border-top:1px solid #373737;border-radius:0;padding:18px 0;margin:0 !important}
+.k-editorial .hero{padding:0 0 18px}
+.k-editorial .hero h2{font:700 26px/1.15 Inter,sans-serif;letter-spacing:-.02em}
+.k-editorial .lesson{grid-template-columns:64px 1fr;padding:16px 0 !important}
+.k-editorial .lesson .n{background:none;width:auto;height:auto;font-size:48px;line-height:.9;color:#F2F2F2;place-items:start}
+.k-editorial .lesson:first-child .n{color:var(--lime)}
+.k-editorial .lesson .lt{font-size:18px}
+.k-editorial .calc{border-top:3px solid #F2F2F2}
+.k-editorial .big{font-size:64px;line-height:.9;letter-spacing:-.005em;margin:2px 0 8px !important}
+.k-editorial .big .arr{color:#8A8A8A}
+.k-editorial .big .calc-pct{color:var(--lime)}
+.k-editorial .big .term{display:block;font:600 16px/1.3 Inter,sans-serif !important;text-transform:none;margin-top:6px}
+.k-editorial .btn{border-radius:2px}
+.k-editorial .pick,.k-editorial .game{border-top:3px solid #F2F2F2}
+.k-editorial .match{font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.k-editorial .ourpick{border-radius:0;font-size:17px}
+.k-editorial .mega{display:flex;align-items:baseline;gap:12px;font-size:120px;line-height:.82;letter-spacing:-.01em;margin:4px 0 6px !important}
+.k-editorial .mega .mega-n{color:var(--lime);display:inline-block;min-width:.5em}
+.k-editorial .chance{font-size:16px}
+.k-editorial .chip{border-radius:2px;border-color:#373737}
+.k-editorial .chip-pill{border-radius:2px;background:#F2F2F2}
+.k-editorial .pick-row{border-radius:2px;background:#161616 !important}
+.k-editorial .plus{border-radius:2px !important}
+.k-editorial .sheet{border-radius:2px;left:0;right:0;bottom:0;border:0;border-top:3px solid var(--lime);background:#141414;padding-bottom:30px}
+.k-editorial .leg{border-radius:2px}
+.k-editorial .intro{align-items:flex-start;justify-content:flex-end;padding:0 24px 150px;gap:14px}
+.k-editorial .intro-mark{width:64px;height:64px}
+.k-editorial .intro-word{font-size:112px;line-height:.84;text-align:left}
+.k-editorial .intro .rule{display:block;width:100%;height:4px;background:var(--lime);transform-origin:0 50%}
+.k-editorial .intro .issue{font:700 13px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B8B8BE}
+.k-editorial .skip{left:24px;text-align:left}

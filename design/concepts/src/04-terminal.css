@@ -1,0 +1,68 @@
+/* 4. Terminal — trading desk. Dense, live, serious. Inter 600 13px; numbers tabular 800 lime. */
+.k-terminal .scr{background:#000;font:600 13px/1.45 Inter,sans-serif}
+.k-terminal .hd-bg,.k-terminal .ft{background:#000;border-color:#1F1F1F}
+.k-terminal .body{background:#000;padding:153px 12px 88px}
+.k-terminal .num,.k-terminal .pct{font-weight:800;font-variant-numeric:tabular-nums}
+.k-terminal .ticker{position:absolute;top:111px;left:0;right:0;height:32px;z-index:5;display:flex;align-items:center;background:#0A0A0A;border-bottom:1px solid #1F1F1F;overflow:hidden}
+.k-terminal .tk-lbl{flex:none;position:relative;z-index:1;height:100%;display:grid;place-items:center;padding:0 10px;background:var(--lime);color:#000;font:800 10px/1 Inter,sans-serif;letter-spacing:.08em}
+.k-terminal .tk-view{flex:1;overflow:hidden;white-space:nowrap}
+.k-terminal .tk-track{display:inline-flex;animation:tk-loop 40s linear infinite;will-change:transform}
+.k-terminal .tk-track span{padding:0 14px;font:600 12px/32px Inter,sans-serif;color:#8A8A8A;border-right:1px solid #1F1F1F}
+.k-terminal .tk-track b{color:#F2F2F2;font-weight:800;font-variant-numeric:tabular-nums;margin:0 4px}
+.k-terminal .tk-track .up{color:#10B981}
+.k-terminal .tk-track .dn{color:#F43F5E}
+@keyframes tk-loop{to{transform:translateX(-50%)}}
+.rm .k-terminal .tk-track{animation:none}
+.k-terminal .ttl{font:800 13px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#8A8A8A;display:flex;align-items:center;gap:8px;margin:4px 0 12px !important}
+.k-terminal .ttl::before{content:"";width:8px;height:8px;background:var(--lime)}
+.k-terminal .card{background:#0F0F0F;border:1px solid #1F1F1F;border-radius:4px;padding:14px;margin:0 0 8px !important}
+.k-terminal .hero{padding:2px 2px 6px}
+.k-terminal .hero h2{font:800 20px/1.2 Inter,sans-serif;margin-bottom:2px}
+.k-terminal .hero p{color:#8A8A8A}
+.k-terminal .lessons{border:1px solid #1F1F1F;border-radius:4px;margin-bottom:8px;overflow:hidden}
+.k-terminal .lesson{background:#0F0F0F;border:0;border-bottom:1px solid #1F1F1F;border-radius:0;margin:0 !important;padding:12px 14px !important;grid-template-columns:34px 1fr}
+.k-terminal .lesson:last-child{border-bottom:0}
+.k-terminal .lesson .n{width:auto;height:auto;background:none;place-items:start;font-size:13px}
+.k-terminal .lesson .lt{font-size:14px}
+.k-terminal .lesson .ld{font-size:12px;color:#8A8A8A}
+.k-terminal .eyebrow{font-size:10px;color:#8A8A8A;letter-spacing:.12em}
+.k-terminal .big{font-size:30px;letter-spacing:-.01em}
+.k-terminal .big .term{font-size:13px;font-weight:600 !important;color:#B8B8BE}
+.k-terminal .calc-pct{color:var(--lime)}
+.k-terminal .calc-note{color:#8A8A8A}
+.k-terminal .btn{border-radius:4px;min-height:44px;font-size:14px !important;margin-top:12px !important}
+.k-terminal .match{font-size:14px;margin-bottom:10px !important;padding-bottom:10px;border-bottom:1px solid #1F1F1F}
+.k-terminal .ourpick{border-radius:0 4px 4px 0;font-size:14px;padding:10px 12px}
+.k-terminal .chance{font-size:13px}
+.k-terminal .chips{gap:4px}
+.k-terminal .chip,.k-terminal .chip-pill{border-radius:4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.k-terminal .chip{border-color:#1F1F1F;color:#8A8A8A}
+.k-terminal .chip-pill{left:calc((100% - 8px)/3 + 4px);width:calc((100% - 8px)/3)}
+.k-terminal .note{font-size:12px;color:#8A8A8A}
+.k-terminal .way{display:flow-root;line-height:30px;padding:10px 0 0;border-top:1px solid #1F1F1F;margin-top:12px !important}
+.k-terminal .pick .way .pct{float:right;font-size:30px;line-height:30px;color:var(--lime)}
+.k-terminal .pct{color:var(--lime)}
+.k-terminal .spark{position:relative;height:56px;margin:6px 0 4px;border:1px solid #1F1F1F;border-radius:4px;overflow:hidden;background:#0A0A0A}
+.k-terminal .spark svg{position:absolute;inset:6px 0 14px;width:100%;height:36px}
+.k-terminal .spark-cover{position:absolute;inset:0;background:#0A0A0A}
+.k-terminal .spark-lbl{position:absolute;left:8px;bottom:4px;font:600 10px/1 Inter,sans-serif;color:#8A8A8A;letter-spacing:.06em;text-transform:uppercase}
+.k-terminal .ex{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.k-terminal .hint{font-size:13px;color:#8A8A8A}
+.k-terminal .wx{font-size:12px;color:#8A8A8A}
+.k-terminal .sec{font-size:10px;letter-spacing:.12em;color:#8A8A8A}
+.k-terminal .pick-row{border-radius:4px;min-height:52px;background:#141414 !important;border-width:1px !important;border-color:#1F1F1F !important;overflow:visible}
+.k-terminal .pick-row.ours{border:2px solid var(--lime) !important}
+.k-terminal .pick-row .pay{font-weight:800;color:#F2F2F2;font-size:13px}
+.k-terminal .pick-row .plus{border-radius:4px;width:44px;height:36px}
+.k-terminal .added .plus{width:auto}
+.k-terminal .added{outline-offset:2px}
+.k-terminal .blink{position:absolute;inset:-2px;border-radius:4px;background:var(--lime);opacity:0;pointer-events:none}
+.k-terminal .sheet{border-radius:6px;left:0;right:0;bottom:0;background:#0A0A0A;border:0;border-top:1px solid var(--lime);padding-bottom:30px}
+.k-terminal .sh-close{border-radius:4px}
+.k-terminal .leg{border-radius:4px;background:#141414;font-size:14px}
+.k-terminal .order{margin:10px 0 0 !important;font:800 13px/1.2 Inter,sans-serif;color:var(--lime);letter-spacing:.02em}
+.k-terminal .intro{background:#000}
+.k-terminal .intro-mark{width:96px;height:96px}
+.k-terminal .intro-word{font-size:40px}
+.k-terminal .boot{font:600 12px/1.6 Inter,sans-serif;color:#8A8A8A;text-align:left;width:220px;font-variant-numeric:tabular-nums}
+.k-terminal .boot b{color:var(--lime);font-weight:800}
