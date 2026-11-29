@@ -4,7 +4,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { pathToFileURL } = require('url');
 const P = require('../src/plain.js');
 const games = require('../src/games.js');
 const picks = require('../src/picks.js');
@@ -12,7 +11,7 @@ const picks = require('../src/picks.js');
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 
 test('winOn: profit on a $100 bet by default, 2 decimals, ".00" dropped', () => {
   assert.equal(P.STAKE, 100);
@@ -124,12 +123,11 @@ test('chanceDetail: moneylines say "checked on 2,750 past games"; spreads, total
   assert.doesNotMatch(P.chanceDetail(P.noVigChance(-120, null), 'prop'), /checked on/);
 });
 
-test('edge line: "Edge: not proven yet" while MODEL_PROVEN is false; no lock/guarantee words', () => {
+test('edge line hidden (Nebula, 2026-11-29); MODEL_PROVEN still false; no lock/guarantee words', () => {
   assert.equal(P.MODEL_PROVEN, false);
-  assert.equal(P.edgeLine(), 'Edge: not proven yet');
-  assert.equal(P.edgeLine(true), '');
-  assert.equal(P.EDGE_NOTE, 'A likely winner can still be a bad price. Edge means our chance beats the price\'s break-even.');
-  [P.EDGE_NOTE, P.COIN_FLIP_NOTE, P.chanceLine(P.noVigChance(-500, 400))].forEach((t) => assert.doesNotMatch(t, /lock|bet this|guarantee|sure thing/i));
+  assert.equal(P.edgeLine, undefined);
+  assert.equal(P.EDGE_NOTE, undefined);
+  [P.COIN_FLIP_NOTE, P.chanceLine(P.noVigChance(-500, 400))].forEach((t) => assert.doesNotMatch(t, /lock|bet this|guarantee|sure thing/i));
 });
 
 test('glossary: Moneyline, Spread and Total point at the Games page; Edge has story, screen and rule', () => {
@@ -179,12 +177,8 @@ test('spread and total in words; short reason; bad-weather line', () => {
   assert.deepEqual(games.weatherFlags({ temp: 40, wind: 16, gust: 20, rainChance: 70 }), { rain: true, wind: true, cold: false });
 });
 
-test('Our Picks: plain pick text and a reason of 12 words or fewer', () => {
+test('Our Picks: a reason of 12 words or fewer', () => {
   const g = { awayName: 'Denver Broncos', homeName: 'Pittsburgh Steelers', spread: -4.5, total: 37.5, leans: { projTotal: 44 } };
-  assert.equal(picks.plainPick({ g, market: 'ml', side: 'HOME' }), 'Steelers win');
-  assert.equal(picks.plainPick({ g, market: 'spread', side: 'AWAY' }), 'Broncos win by 5+');
-  assert.equal(picks.plainPick({ g, market: 'spread', side: 'HOME' }), 'Steelers win or lose by 4 or less');
-  assert.equal(picks.plainPick({ g, market: 'total', side: 'OVER' }), 'More than 37.5 total points');
   assert.equal(picks.pickReason({ g, market: 'total', side: 'OVER' }), 'We expect about 44 points, more than the 37.5 line.');
   ['ml', 'spread', 'total'].forEach((m) => ['HOME', 'AWAY', 'OVER'].forEach((side) => {
     assert.ok(picks.pickReason({ g, market: m, side }).split(/\s+/).length <= 12);

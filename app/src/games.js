@@ -15,14 +15,16 @@
   }
   // One side of a plain row: "Steelers · $100 wins $205 +". Tapping it adds that line to the practice slip (slip-ui.js).
   // Only lines with a valid price get a button.
-  function sideBtn(g, market, side, text, o, isPick) {
+  // isLikely: Our Picks' "Most likely" tile (Nebula, 2026-11-29), same outline and tag style with "MOST LIKELY" instead of "OUR PICK".
+  function sideBtn(g, market, side, text, o, isPick, isLikely) {
     var leg = slip ? slip.lineLeg(g, market, side) : null, win = plain.winOn(o), book = bookLine(g, market, side);
     var inner = '<span class="side-name">' + esc(text) + '</span>' + (win ? '<span class="side-win">$100 wins <b class="num">' + esc(win) + '</b></span>' : '<span class="side-win muted">No price yet</span>') +
       (book ? '<span class="side-book num">' + esc(book) + '</span>' : '');
     if (!leg || !win) return '<span class="side-add is-off">' + inner + '</span>';
     // Our practice pick: lime outline + "OUR PICK" tag (Nebula, 2026-11-28). Lime fill (.is-in) still means "in your slip".
-    return '<button type="button" class="slip-add side-add' + (isPick ? ' is-pick' : '') + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
-      ' aria-label="' + (isPick ? 'Our practice pick. ' : '') + 'Add ' + esc(leg.label) + ' to slip">' + (isPick ? '<span class="pick-tag" aria-hidden="true">Our pick</span>' : '') + inner + '<span class="side-plus" aria-hidden="true">+</span></button>';
+    var cls = isLikely ? ' is-likely' : isPick ? ' is-pick' : '', tag = isLikely ? 'Most likely' : isPick ? 'Our pick' : '';
+    return '<button type="button" class="slip-add side-add' + cls + '" data-slip-game="' + esc(g.id) + '" data-slip-market="' + market + '" data-slip-side="' + side + '"' +
+      ' aria-label="' + (tag ? (isLikely ? 'Most likely. ' : 'Our practice pick. ') : '') + 'Add ' + esc(leg.label) + ' to slip">' + (tag ? '<span class="pick-tag" aria-hidden="true">' + tag + '</span>' : '') + inner + '<span class="side-plus" aria-hidden="true">+</span></button>';
   }
   function signed(n) { return n > 0 ? '+' + n : n < 0 ? odds.formatOdds(n).replace(/\d.*$/, '') + Math.abs(n) : 'PK'; }
   // The same bet the way a sportsbook app writes it (Nebula, 2026-11-28): "DEN −248", "DEN −4.5  −118", "O 37.5  −101".
@@ -135,26 +137,40 @@
 
   function nick(name) { var w = String(name || '').trim().split(/\s+/); return w[w.length - 1] || ''; }
   function isPickSide(g, market, side) { var l = lean(g, market); return !!(l && l.side === side); }
-  // The three plain questions. Odds, %, grades and the why live in Show me more.
-  function plainRows(g) {
-    var a = nick(g.awayName), hn = nick(g.homeName), h = '';
+  // One plain question row with its two tiles. market: 'ml' | 'spread' | 'total'. '' when that line isn't posted.
+  // Shared with Our Picks (picks.js) so both screens draw the same tiles (Nebula, 2026-11-29).
+  // likelySide ('HOME' | 'AWAY', moneyline only): tag that tile MOST LIKELY and show no OUR PICK tag in this row.
+  function questionRow(g, market, likelySide) {
+    var a = nick(g.awayName), hn = nick(g.homeName);
     function q(label, left, right) { return '<div class="plain-row"><p class="q-label">' + label + '</p><div class="q-sides">' + left + right + '</div></div>'; }
-    if (g.awayML && g.homeML) h += q('Who wins?' + qTag('moneyline', 'Moneyline'), sideBtn(g, 'moneyline', 'AWAY', a, g.awayML, isPickSide(g, 'ml', 'AWAY')), sideBtn(g, 'moneyline', 'HOME', hn, g.homeML, isPickSide(g, 'ml', 'HOME')));
-    if (g.spread !== null && g.spread !== undefined) {
-      h += q((g.spread === 0 ? 'Who wins?' : 'Win by ' + plain.winBy(g.spread) + '+?') + qTag('spread', 'Spread'),
+    if (market === 'ml') {
+      if (!(g.awayML && g.homeML)) return '';
+      var lk = !!likelySide;
+      return q('Who wins?' + qTag('moneyline', 'Moneyline'), sideBtn(g, 'moneyline', 'AWAY', a, g.awayML, !lk && isPickSide(g, 'ml', 'AWAY'), likelySide === 'AWAY'),
+        sideBtn(g, 'moneyline', 'HOME', hn, g.homeML, !lk && isPickSide(g, 'ml', 'HOME'), likelySide === 'HOME'));
+    }
+    if (market === 'spread') {
+      if (g.spread === null || g.spread === undefined) return '';
+      return q((g.spread === 0 ? 'Who wins?' : 'Win by ' + plain.winBy(g.spread) + '+?') + qTag('spread', 'Spread'),
         sideBtn(g, 'spread', 'AWAY', plain.spreadSide(a, g.spread), g.awaySpreadOdds, isPickSide(g, 'spread', 'AWAY')),
         sideBtn(g, 'spread', 'HOME', plain.spreadSide(hn, -g.spread), g.homeSpreadOdds, isPickSide(g, 'spread', 'HOME')));
     }
-    if (g.total !== null && g.total !== undefined) {
-      h += q('Total points: more or less than <span class="num">' + esc(g.total) + '</span>?' + qTag('total', 'Total (Over/Under)'),
+    if (market === 'total') {
+      if (g.total === null || g.total === undefined) return '';
+      return q('Total points: more or less than <span class="num">' + esc(g.total) + '</span>?' + qTag('total', 'Total (Over/Under)'),
         sideBtn(g, 'total', 'OVER', 'More', g.overOdds, isPickSide(g, 'total', 'OVER')), sideBtn(g, 'total', 'UNDER', 'Less', g.underOdds, isPickSide(g, 'total', 'UNDER')));
     }
-    return h;
+    return '';
+  }
+  // The three plain questions. Odds, %, grades and the why live in Show me more.
+  function plainRows(g) { return questionRow(g, 'ml') + questionRow(g, 'spread') + questionRow(g, 'total'); }
+  // Team-colour edge + "Broncos @ Steelers · Fri, Nov 27 · 12:00 PM PST" title (also used by Our Picks).
+  function gameHead(g) {
+    return teams.edgeHtml(g.away, g.home) + '<h2 class="game-title">' + teams.badgeHtml(g.away) + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></h2>';
   }
 
   function gameCard(g) {
-    var h = '<article class="card game-card" data-game="' + esc(g.id) + '">' + teams.edgeHtml(g.away, g.home);
-    h += '<h2 class="game-title">' + teams.badgeHtml(g.away) + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></h2>';
+    var h = '<article class="card game-card" data-game="' + esc(g.id) + '">' + gameHead(g);
     if (g.final) {
       h += '<p class="final num">Final: ' + teams.badgeHtml(g.away) + esc(g.awayName) + ' ' + g.final.away + ', ' + teams.badgeHtml(g.home) + esc(g.homeName) + ' ' + g.final.home + '</p>';
     }
@@ -259,5 +275,5 @@
   }
 
   // lean/grade/TESTED are shared with Our Picks (picks.js) so both screens mark the same picks the same way.
-  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, plainRows: plainRows, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
+  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, plainRows: plainRows, questionRow: questionRow, gameHead: gameHead, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });

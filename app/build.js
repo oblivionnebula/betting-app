@@ -50,10 +50,11 @@ function withoutPrices(data) {
 }
 
 // opts: { public: true } for the public site; { public: true, prices: true } keeps the prices.
+// opts.dataFile: use another app-data JSON (tests use a frozen copy so a data refresh doesn't break them).
 function buildHtml(opts) {
   opts = opts || {};
   const demo = JSON.parse(read(DEMO)); // fails loudly if the sample is broken JSON
-  let data = JSON.parse(read(DATA)); // real games/results/backtests (scripts/build_app_data.py)
+  let data = JSON.parse(read(opts.dataFile || DATA)); // real games/results/backtests (scripts/build_app_data.py)
   if (opts.public && !opts.prices) data = withoutPrices(data);
   const parts = ['// Demo snapshot (from app/samples/demo-snapshot.json)\nwindow.BL_DEMO = ' + safeInline(JSON.stringify(demo)) + ';',
     '// Real data (from app/samples/app-data.json)\nwindow.BL_DATA = ' + safeInline(JSON.stringify(data)) + ';'];

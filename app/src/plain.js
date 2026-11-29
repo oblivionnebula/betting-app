@@ -31,9 +31,8 @@
   }
   function chanceOfOdds(o) { return odds.isValidAmericanOdds(o) ? chanceWord(odds.breakEven(o)) : ''; }
 
-  // MODEL_PROVEN (Nebula, 2026-11-28): while false, every pick shows "Edge: not proven yet" (the game-line model
-  // lost its pre-registered backtest: 42.7%–47.7%). Flip to true ONLY when DECISIONS.md records a model
-  // passing a pre-registered test.
+  // MODEL_PROVEN (Nebula, 2026-11-28): while false, confidence stays "Low" (the game-line model lost its pre-registered
+  // backtest: 42.7%–47.7%). Flip to true ONLY when DECISIONS.md records a model passing a pre-registered test.
   var MODEL_PROVEN = false;
   // Old single "Our confidence" word from the grade. No longer shown on cards (replaced by the two lines below);
   // kept for backwards compatibility.
@@ -46,9 +45,8 @@
     return proven || word === 'No pick' ? word : 'Low';
   }
 
-  // ---- Two honest lines on every pick (Nebula, 2026-11-28) ----
-  // Line 1 "Chance it hits": the market's own chance for this side with the sportsbook's cut removed (no-vig).
-  // Line 2 "Edge: not proven yet": a likely winner can still be a bad price.
+  // ---- "Chance it hits" (Nebula, 2026-11-28): the market's own chance for this side with the sportsbook's cut removed (no-vig).
+  // The second line, "Edge: not proven yet", is hidden on pick cards (Nebula, 2026-11-29); the Edge glossary entry stays.
   // The market's chance for one side: both sides' implied % divided by their sum. With only this side's price,
   // its implied % (cut still in) and approx: true. Null when this side has no valid price.
   function noVigChance(o, other) {
@@ -99,12 +97,6 @@
       : 'Chance it hits: ' + pct + ', from the market\'s price with the sportsbook\'s cut taken out' + (market === 'ml' ? ' (checked on 2,750 past games).' : '.');
     return market === 'ml' ? t : t + ' ' + COIN_FLIP_NOTE;
   }
-  // '' once a model passes (wording for a proven edge is a later decision for Nebula).
-  var EDGE_NOTE = 'A likely winner can still be a bad price. Edge means our chance beats the price\'s break-even.';
-  function edgeLine(proven) {
-    if (proven === undefined) proven = MODEL_PROVEN;
-    return proven ? '' : 'Edge: not proven yet';
-  }
 
   // One plain question per prop. The line is rounded DOWN (42.5 → "more than 42"), which reads the same for a .5 line.
   function propQuestion(market, player, line) {
@@ -148,6 +140,6 @@
   return { money: money, STAKE: STAKE, winOn: winOn, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, chanceLead: chanceLead, chanceChips: chanceChips, confidenceWord: confidenceWord,
     MODEL_PROVEN: MODEL_PROVEN, CONFIDENCE_NOTE: CONFIDENCE_NOTE,
     noVigChance: noVigChance, chanceBand: chanceBand, aboutFraction: aboutFraction, chanceLine: chanceLine, chanceDetail: chanceDetail,
-    COIN_FLIP_NOTE: COIN_FLIP_NOTE, EDGE_NOTE: EDGE_NOTE, edgeLine: edgeLine,
+    COIN_FLIP_NOTE: COIN_FLIP_NOTE,
     propQuestion: propQuestion, spreadSide: spreadSide, winBy: winBy, shortText: shortText, badWeatherLine: badWeatherLine };
 });

@@ -4,12 +4,11 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const { pathToFileURL } = require('url');
 
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 
 let browser;
 test.before(async () => { if (playwright) browser = await playwright.chromium.launch(); });
@@ -239,16 +238,14 @@ test('Games: our practice pick has a 2px lime outline, an OUR PICK tag and says 
   await context.close();
 });
 
-test('Our Picks: the "Our practice pick" line sits in a lime-tinted box (no side stripe)', { skip }, async () => {
+test('Our Picks: the picked side is the same 2px lime OUR PICK tile as on Games', { skip }, async () => {
   const { page, context, errors } = await openPage();
   const shown = await page.evaluate(() => !document.querySelector('.seg[data-tab="picks"]').hidden);
   if (shown) {
     await page.click('.tab[data-tab="learn"]');
     await page.click('.seg[data-tab="picks"]');
-    const b = await page.$eval('#screen-picks .pick-big.pick-ours', (e) => ({ l: getComputedStyle(e).borderLeftWidth, r: getComputedStyle(e).borderRightWidth, c: getComputedStyle(e).borderTopColor, bg: getComputedStyle(e).backgroundColor, t: e.textContent }));
-    assert.equal(b.l, b.r, 'same border all round'); assert.equal(b.c, 'rgba(163, 255, 18, 0.35)'); assert.equal(b.bg, 'rgba(163, 255, 18, 0.1)'); assert.match(b.t, /^Our practice pick: /);
-    // The chance shows as ten chips lit to the chance, next to the sentence.
-    assert.equal(await page.locator('#screen-picks .chance-chips').first().locator('.chip-dot').count(), 10);
+    const b = await page.$eval('#screen-picks .slip-add.side-add.is-pick', (e) => ({ w: getComputedStyle(e).borderTopWidth, c: getComputedStyle(e).borderTopColor, t: e.querySelector('.pick-tag').textContent }));
+    assert.equal(b.w, '2px'); assert.equal(b.c, 'rgb(163, 255, 18)'); assert.equal(b.t, 'Our pick');
   }
   assert.deepEqual(errors, []);
   await context.close();

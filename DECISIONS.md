@@ -69,3 +69,10 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 - Barlow Condensed now used for all headings (was wordmark only); Inter stays for reading. Lime, logo and black unchanged.
 - New: chance chips on Our Picks; press/slide/bump motion; intros fold after the first visit; first-time tip moved into the Props intro; "Paste JSON" → "Paste data".
 - Chance wording: when the fraction's band differs from the real chance, say "a bit under/over" (no "Low — about 1 in 2"). Bands themselves unchanged (Quant's calibration).
+
+## 2026-11-29 (Nebula live)
+- App data refreshed to today (Sun Nov 29) from free nflverse prices; game-line model v1 re-run on today's lines.
+- **Our Picks looks like the game cards:** the square tiles with the lime "OUR PICK" box (who wins / win by X / more or less), easy to read, few words. The wordier Our Picks layout is replaced.
+- **Hide the "Edge: not proven yet" line** on pick cards (Nebula, 2026-11-29). The single "Practice picks. Not proven yet" note at the top of Our Picks stays.
+- **New "Most likely" picks** (Nebula, 2026-11-29): the market's favorite in each game (no-vig chance from consensus moneylines), strongest first, graded by **how often that kind of pick hits** (shown big) with the average money result per $100 shown small, from free nflverse history 2016–2025. Our own model's picks stay as a separate, clearly labeled set. Tests are not tuned until something "works" (that would be overfitting).
+- The 2026-11-29 Our Picks decisions (square tiles, hidden Edge line, Most likely picks) supersede the 2026-11-28 signature pass's pick box and chance chips on Our Picks where they overlap; the rest of the signature pass stays.
