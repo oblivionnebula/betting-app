@@ -5,13 +5,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { pathToFileURL } = require('url');
 
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 const DEMO_TEXT = fs.readFileSync(path.join(__dirname, '..', 'samples', 'demo-snapshot.json'), 'utf8');
 
 let browser;
@@ -445,9 +444,9 @@ test('Design v3: 4 tabs with icons and labels; segments switch Games/Props and R
   assert.deepEqual(tabs.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress']);
   assert.ok(tabs.every((x) => x.svg && x.h >= 44));
   assert.ok(await page.locator('#screen-picks').isVisible(), 'opens on Learn > Our Picks when there are picks');
-  assert.deepEqual(await page.$$eval('.seg-row[aria-label="Learn"] .seg:not([hidden])', (els) => els.map((e) => e.textContent)).then((x) => x.slice(0, 3)), ['Our Picks', 'Games', 'Props']);
+  assert.deepEqual(await page.$$eval('.seg-row[aria-label="Learn"] .seg:not([hidden])', (els) => els.map((e) => e.textContent)).then((x) => x.slice(0, 4)), ['Start here', 'Our Picks', 'Games', 'Props']);
   const active = await page.$eval('.tab[aria-current="page"]', (e) => getComputedStyle(e).color);
-  assert.equal(active, 'rgb(59, 130, 246)');
+  assert.equal(active, 'rgb(242, 242, 242)');
   await page.click('.seg[data-tab="props"]');
   assert.ok(await page.locator('#screen-props').isVisible());
   assert.ok(await page.locator('#screen-games').isHidden());
@@ -461,7 +460,7 @@ test('Design v3: 4 tabs with icons and labels; segments switch Games/Props and R
   await context.close();
 });
 
-test('Design v3: sliders show odds, break-even and payout side by side in mono', { skip }, async () => {
+test('Design v3: sliders show odds, break-even and payout side by side in Inter 800 tabular', { skip }, async () => {
   const { page, context, errors } = await openPage({ stayHome: true });
   await page.click('.tab[data-tab="calculators"]');
   assert.equal(await page.textContent('#ro-odds'), '−110');
@@ -474,7 +473,8 @@ test('Design v3: sliders show odds, break-even and payout side by side in mono',
   assert.equal(await page.textContent('#ro-pay'), '$220.00');
   assert.equal(await page.locator('#be-table tr.on').count(), 1);
   const fam = await page.$eval('#ro-be', (e) => getComputedStyle(e).fontFamily);
-  assert.match(fam, /JetBrains Mono/);
+  assert.match(fam, /Inter/);
+  assert.equal(await page.$eval('#ro-be', (e) => getComputedStyle(e).fontWeight), '800');
   const tnum = await page.$eval('#ro-be', (e) => getComputedStyle(e).fontVariantNumeric);
   assert.match(tnum, /tabular-nums/);
   // Keyboard works on the slider.
@@ -503,21 +503,63 @@ test('Design v3: Glossary lists every word, search filters, tap opens the sheet 
   await context.close();
 });
 
-test('Design v3: fonts are bundled and used (headings Jakarta, body Inter, numbers JetBrains Mono)', { skip }, async () => {
+test('Brand v1: fonts are bundled and used (Barlow Condensed wordmark, Inter everywhere), lime accent', { skip }, async () => {
   const { page, context } = await openPage({ stayHome: true });
   await page.evaluate(() => document.fonts.ready);
   const f = await page.evaluate(() => ({
     h: getComputedStyle(document.querySelector('.group-head h1')).fontFamily,
+    hw: getComputedStyle(document.querySelector('.group-head h1')).fontWeight,
+    word: getComputedStyle(document.querySelector('.topbar .brand-name')).fontFamily,
     body: getComputedStyle(document.body).fontFamily,
-    jakarta: document.fonts.check('700 20px "Plus Jakarta Sans"'),
-    inter: document.fonts.check('400 16px Inter'),
-    mono: document.fonts.check('600 16px "JetBrains Mono"'),
+    barlow: document.fonts.check("800 16px 'Barlow Condensed'"),
+    inter: document.fonts.check('800 16px Inter') && document.fonts.check('400 16px Inter') && document.fonts.check('600 16px Inter') && document.fonts.check('700 16px Inter'),
     bg: getComputedStyle(document.body).backgroundColor,
+    icon: getComputedStyle(document.querySelector('.topbar .lab-brand-icon')).color,
+    favicon: !!document.querySelector('link[rel="icon"][href^="data:image/svg+xml"]'),
   }));
-  assert.match(f.h, /Plus Jakarta Sans/); assert.match(f.body, /^Inter|"Inter"/);
-  assert.ok(f.jakarta && f.inter && f.mono, JSON.stringify(f));
-  assert.equal(f.bg, 'rgb(11, 14, 20)');
+  assert.match(f.h, /Inter/); assert.equal(f.hw, '800'); assert.match(f.word, /Barlow Condensed/); assert.match(f.body, /^Inter|"Inter"/);
+  assert.ok(f.barlow && f.inter, JSON.stringify(f));
+  assert.equal(f.bg, 'rgb(10, 10, 10)');
+  assert.equal(f.icon, 'rgb(163, 255, 18)');
+  assert.ok(f.favicon, 'favicon is the inline flask SVG');
+  const fontFaces = await page.evaluate(() => [...document.fonts].map((x) => x.family.replace(/["']/g, '') + ' ' + x.weight).sort());
+  assert.deepEqual(fontFaces, ['Barlow Condensed 800', 'Inter 400', 'Inter 600', 'Inter 700', 'Inter 800']);
   await context.close();
+});
+
+test('Brand v1: Start here shows "Understand the odds", three cards, and Try the calculator opens Calculators at +150', { skip }, async () => {
+  for (const width of [390, 1280]) {
+    const { page, context, errors } = await openPage({ stayHome: true, viewport: { width, height: 900 } });
+    await page.click('.seg[data-tab="start"]');
+    assert.equal(await page.textContent('.hero-title'), 'Understand the odds');
+    assert.equal(await page.textContent('.hero-sub'), 'Learn how odds, probability, and risk work.');
+    assert.deepEqual(await page.$$eval('.hero-card h4', (els) => els.map((e) => e.textContent)), ['Read the odds', 'Find implied probability', 'Understand risk']);
+    const tops = await page.$$eval('.hero-card', (els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+    if (width >= 900) assert.equal(new Set(tops).size, 1, 'three columns on desktop'); else assert.equal(new Set(tops).size, 3, 'stacked on phones');
+    assert.match(await page.innerText('.calc-ex'), /\+150[\s\S]*40%[\s\S]*implied probability[\s\S]*At \+150, you'd need to win 40% of the time to break even\./);
+    assert.equal(await page.$eval('.calc-ex-pct b', (e) => getComputedStyle(e).color), 'rgb(163, 255, 18)');
+    assert.equal(await page.locator('.lesson-row[data-lesson-open="american-odds"]').count(), 1, 'lesson list still below');
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scroll');
+    // The header brand fits beside ? and % with no clipping.
+    const fit = await page.evaluate(() => {
+      const b = document.querySelector('.topbar .brand-link').getBoundingClientRect(), q = document.querySelector('#fab-help').getBoundingClientRect();
+      const n = document.querySelector('.topbar .brand-name');
+      return { gap: q.left - b.right, clip: n.scrollWidth > n.clientWidth };
+    });
+    assert.ok(fit.gap >= 0 && !fit.clip, JSON.stringify(fit));
+    await page.click('.calc-ex .btn-primary');
+    assert.ok(await page.locator('#screen-calc').isVisible(), 'Calculators opened');
+    assert.equal(await page.getAttribute('.tab[data-tab="calculators"]', 'aria-current'), 'page');
+    assert.equal(await page.textContent('#ro-odds'), '+150');
+    assert.equal(await page.textContent('#ro-be'), '40.0%');
+    // The brand goes back to Learn; the "Read the odds" card opens lesson 1.
+    await page.click('.topbar .brand-link');
+    assert.ok(await page.locator('#screen-start').isVisible());
+    await page.click('.hero-card [data-lesson-link="american-odds"]');
+    assert.ok(await page.locator('#lesson-title').isVisible());
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
 });
 
 test('Design v3: tapping an underlined word on a phone opens the bottom sheet', { skip }, async () => {
@@ -536,7 +578,7 @@ test('Games: our picks are outlined with a why box and an honest test record', {
   assert.match(await page.textContent('#screen-games'), /In testing this rule went/);
   assert.match(await page.textContent('#screen-games .honest'), /not/);
   const border = await page.$eval('#screen-games .bet-row.pick', (e) => getComputedStyle(e).borderTopColor);
-  assert.equal(border, 'rgb(59, 130, 246)');
+  assert.equal(border, 'rgb(163, 255, 18)');
   assert.deepEqual(errors, []);
   await context.close();
 });

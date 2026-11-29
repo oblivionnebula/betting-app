@@ -37,3 +37,35 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 ## 2026-11-27 (~2:30pm PT, Nebula live)
 - Live score/weather + NFL news added to the app. Inside the private Claude link, Claude refreshes them through the app's shared database (hourly scheduled task, web search only, zero EndzoneAPI calls).
 - **Nebula chose a public GitHub Pages site** in a separate public repo holding only the built app, so it updates itself: ESPN's free scoreboard every 30s during games (quarter + time left), Open-Meteo weather, news from news.json. Public build = `node app/build.js --public` (prices left out by default; `--with-prices` keeps them) — Nebula is deciding on prices after the data-rights check.
+
+## 2026-11-28 — Model search (pre-registered, free nflverse data, 0 credits)
+- 7 hypotheses from the research review (research/model-research-2026-11-28.md) were pre-registered before running (branch research/models-2026-11-28). Test window 2016–2025, Bonferroni p < 0.007.
+- **None passed.** Wong teaser legs 76.4% vs 73.85% needed at −120 (p 0.10, one season = 46% of profit); home dogs 51.4%; division unders 50.9%; division road team 51.3%; wind ≥15 mph unders 54.7% on 193 bets (underpowered); bye fade 48.6%; moneylines are fairly priced (all buckets lose after vig).
+- `MODEL_PROVEN` stays false; every pick shows confidence "Low". Watch list: teasers (paper-track at real prices), wind as a game-card factor, props line movement (needs Nebula's OK for EndzoneAPI credits).
+
+## 2026-11-28 (Nebula live)
+- Confidence = two lines: 'Chance it hits' (market no-vig probability; High ≥65%, Medium 50–65%, Low <50%; moneylines calibrated on 2,750 test games 2016–25) + 'Edge: not proven yet' until a pre-registered model passes. Team-color badges instead of logos/photos (no logo license). Sportsbook notation shown under the plain '$10 wins' lines.
+
+## 2026-11-28 — Model search round 2
+- 6 rules pre-registered before running (`backtests/round2_preregistration.md`); rain (#6) skipped because the Open-Meteo archive isn't approved. Bar: p < 0.00185 (27 tests counted), at least 6 of 10 test seasons positive, and still above break-even with the best season removed. Test window 2016–25, actual closing prices.
+- **None passed, and all lost money:** season overreaction 49.2%, big-win fade 50.6%, extreme-totals over 48.0%, new-QB underdog 51.2% (closest), EPA rating 50.8% on 1,072 bets, turnover luck 48.2%. Break-even is about 51.9%. Details: `backtests/round2_report.md`.
+- `MODEL_PROVEN` stays false. Next: forward paper-tracking with CLV. Prop line movement needs Nebula's OK for credits, and rain needs her OK for the archive. Closing-line game rules look efficient.
+
+## 2026-11-28 — Education roadmap
+- 2026-11-28 — Nebula uploaded '12 Improvements' blueprint; adopted as the education roadmap; first 6 tasks Ready. Spec: `docs/specs/improvements-12.md`; tasks E1–E6 on `BOARD.md`. AI tutor still needs Nebula's OK (T13); MMA/UFC is later.
+
+## 2026-11-28 (Nebula live) — Font and public prices
+- ~~Headlines switch to **Anton** (bold, condensed, "street"); Inter stays for body text, JetBrains Mono for numbers. Plus Jakarta Sans removed.~~ Replaced by brand v1 below.
+- **Brand v1 (Nebula, 2026-11-28):** Nebula supplied her own logo and design spec. FTS flask logo (lime) in the header and as the favicon, neon lime accent #A3FF12, Barlow Condensed 800 for the wordmark only, Inter everywhere else (titles 800, headings 700, nav 600, body 400, buttons 700, odds/results 800 tabular). Anton and JetBrains Mono removed. Learn > Start here opens with "Understand the odds" (three cards + calculator example).
+- **Public site includes prices** (Nebula's call, accepting the data-rights risk): build it with `node app/build.js --public --with-prices`.
+
+## 2026-11-28 (Nebula, reply to morning report)
+- **Lessons get an optional short quiz** at the end (people can skip it; "Done" doesn't require it). Replaces the earlier "no quizzes" choice.
+- **Keep teaching text short:** lesson explanations and quiz explanations as easy bullet points, not paragraphs.
+- Answers Q1/Q4 of report 2026-11-28 in spirit: Mythbusters may keep quick True/False taps (same "little quiz" idea), with bullet-point answers.
+
+## 2026-11-29 (Nebula live)
+- App data refreshed to today (Sun Nov 29) from free nflverse prices; game-line model v1 re-run on today's lines.
+- **Our Picks looks like the game cards:** the square tiles with the lime "OUR PICK" box (who wins / win by X / more or less), easy to read, few words. The wordier Our Picks layout is replaced.
+- **Hide the "Edge: not proven yet" line** on pick cards (Nebula, 2026-11-29). The single "Practice picks. Not proven yet" note at the top of Our Picks stays.
+- **New "Most likely" picks** (Nebula, 2026-11-29): the market's favorite in each game (no-vig chance from consensus moneylines), strongest first, graded by **how often that kind of pick hits** (shown big) with the average money result per $100 shown small, from free nflverse history 2016–2025. Our own model's picks stay as a separate, clearly labeled set. Tests are not tuned until something "works" (that would be overfitting).

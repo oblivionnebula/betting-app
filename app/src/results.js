@@ -1,8 +1,8 @@
 // Results and Backtest tabs: our real, honest track record and every test we've run.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'));
-  else { root.BL = root.BL || {}; root.BL.results = factory(root.BL.odds, root.BL.render); }
-})(this, function (odds, render) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds'), require('./render'), require('./teams'));
+  else { root.BL = root.BL || {}; root.BL.results = factory(root.BL.odds, root.BL.render, root.BL.teams); }
+})(this, function (odds, render, teams) {
   'use strict';
   var esc = render.esc, term = render.term;
 
@@ -24,7 +24,7 @@
     h += '<h2 class="eyebrow">Locked before kickoff · ' + esc(R.forward.length ? R.forward[0].game : '') + '</h2>';
     h += '<p class="small">Receiving yards, locked at 2:45am PT on Nov 27. ' + term('evidence-score', 'Grades') + ' are capped at B until the rule is proven.</p>';
     R.forward.forEach(function (p) {
-      h += '<article class="card"><div class="card-top"><span class="small">' + esc(p.team || '') + '</span>' + chip('Waiting for the final') + '</div>' +
+      h += '<article class="card"><div class="card-top"><span class="small">' + teams.badgeHtml(p.team) + esc(p.team ? teams.get(p.team).name : '') + '</span>' + chip('Waiting for the final') + '</div>' +
         '<h3 class="pick-title">' + esc(p.player) + ': ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
         '<p class="small">' + term('evidence-score', 'Grade ' + p.grade + ' · ' + p.score + '/100') + '</p>' +
         '<ul class="why">' + p.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
@@ -35,7 +35,7 @@
     h += '<p class="small">Graded as if before kickoff (only earlier games used), then compared with what happened. Record: <strong class="num">' + won + '–' + (lb.length - won) + '</strong>.</p>';
     lb.forEach(function (p) {
       h += '<article class="card"><div class="card-top"><span class="small">' + esc(p.game) + '</span>' + chip(p.result) + '</div>' +
-        '<h3 class="pick-title">' + esc(p.player) + ' (' + esc(p.team) + '): ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
+        '<h3 class="pick-title">' + teams.badgeHtml(teams.codeOf(p.team)) + esc(p.player) + ' (' + esc(p.team) + '): ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
         '<p class="small">Grade ' + esc(p.grade) + ' · actual <strong class="num">' + p.actual + ' yards</strong></p><p class="small">' + esc(p.note) + '</p></article>';
     });
 
@@ -47,10 +47,22 @@
     return h;
   }
 
+  // "Most likely (favorites)" (Nebula, 2026-11-29): how often the moneyline favorite won, by its price. Hit rate big, money small.
+  function mostLikelyBlock(ml) {
+    if (!ml || !ml.buckets || !ml.buckets.length) return '';
+    return '<article class="card ml-backtest"><h3 class="pick-title">Most likely (favorites)</h3><p class="small">' + esc(ml.source) + '</p>' +
+      ml.buckets.map(function (b) {
+        var money = (b.per100 < 0 ? '−' : '+') + '$' + Math.abs(b.per100).toFixed(2);
+        return '<div class="ml-bt-row"><span>' + esc(b.label) + '</span><span class="num big">' + b.winPct.toFixed(1) + '%</span>' +
+          '<span class="small">Money: <span class="num">' + money + '</span> per $100 bet · <span class="num">' + b.games.toLocaleString() + '</span> games</span></div>';
+      }).join('') + '</article>';
+  }
+
   function renderBacktests(data) {
     var h = '<p class="lede">Every rule we\'ve tested, including the ones that failed. A rule is only "proven" after ' +
       '<strong>55%+ over 200+ bets it has never seen</strong>.</p>';
     h += render.learnBox('<p>How to read it: ' + term('hit-rate', 'Win %') + ' has to beat ' + term('break-even', 'what the price needs') + '. ' + term('backtest', 'What is a backtest?') + '</p>', 'What this means');
+    h += mostLikelyBlock(data.mostLikely);
     data.backtests.forEach(function (b, i) {
       var n = b.won + b.lost, p = n ? b.won / n : 0, se = Math.sqrt(p * (1 - p) / n);
       var lo = Math.max(0, p - 1.96 * se), hi = Math.min(1, p + 1.96 * se);

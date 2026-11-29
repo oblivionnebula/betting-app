@@ -5,7 +5,6 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { pathToFileURL } = require('url');
 const P = require('../src/props-real.js');
 const render = require('../src/render.js');
 const { buildHtml, withoutPrices } = require('../build.js');
@@ -13,7 +12,7 @@ const { buildHtml, withoutPrices } = require('../build.js');
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 const DATA = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'samples', 'app-data.json'), 'utf8'));
 const CSS = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8');
 const BRAIN = '\u{1F9E0}';

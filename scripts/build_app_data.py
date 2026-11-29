@@ -59,10 +59,15 @@ forward = [dict(player=p['player'], team=p['team'], side=p['side'], line=p['line
 REAL_PROPS = [('Bo Nix', 'player_pass_yds'), ('Jonah Coleman', 'player_rush_yds'), ('Jaylen Waddle', 'player_reception_yds'),
               ('Darnell Washington', 'player_reception_yds'), ('Courtland Sutton', 'player_receptions'), ('DK Metcalf', 'player_anytime_td')]
 snap = json.load(open('data/snapshots/2026-11-27-DEN_PIT-props.json'))
+# Each player's team (latest week he played), from the free nflverse weekly stats, for his team-color avatar.
+import gzip
+player_team = {}
+for r in sorted(csv.DictReader(gzip.open('data/nflverse/stats_player_week_2026.csv.gz', 'rt')), key=lambda r: int(r['week'] or 0)):
+    player_team[r['player_id']] = r['team']
 def real_prop(name, market):
     r = next(p for p in snap['props'] if p['player_name'] == name and p['market'] == market and p['bookmaker'] == 'betmgm')
     g = next((p for p in graded['picks'] if market == 'player_reception_yds' and p['player'] == name and p['line'] == r['line'] and p['grade'] != 'PASS'), None)
-    out = dict(player=name, market=market, line=r['line'], over=r['over_odds'], under=r['under_odds'], book='BetMGM', captured=r['captured_at'])
+    out = dict(player=name, team=player_team.get(r['gsis_id'], ''), market=market, line=r['line'], over=r['over_odds'], under=r['under_odds'], book='BetMGM', captured=r['captured_at'])
     if g:
         out['graded'] = dict(side=g['side'], grade=g['grade'], score=g.get('score'), why=g['why'], tested=g.get('tested_record'),
                              watch=[w.replace('Outdoor game — check wind/rain before kickoff.', 'Outdoor game: the live forecast is on the Games tab and updates automatically.') for w in g['watch']])
@@ -104,5 +109,8 @@ lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has ne
 out = dict(asof=asof, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek,
            results=dict(forward=forward, lookback=lookback, gamelines_lastweek=dict(spread='3–5', total='3–4', moneyline='4–5', pnl=-498)),
            backtests=backtests, lab=lab, realProps=real_props)
+# "Most likely" picks (Nebula, 2026-11-29): how often the moneyline favorite won, by its price (scripts/most_likely.py).
+from most_likely import buckets as most_likely_buckets
+out['mostLikely'] = most_likely_buckets()
 json.dump(out, open('app/samples/app-data.json', 'w'), indent=1)
 print('upcoming', len(upcoming), '| last week', len(lastweek), '| forward picks', len(forward), '| real props', len(props_cards))

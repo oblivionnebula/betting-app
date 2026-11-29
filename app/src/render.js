@@ -31,6 +31,28 @@
     try { return new Intl.DateTimeFormat('en-US', opts).format(new Date(iso)); } catch (e) { return iso; }
   }
 
+  // Every game time in the app, in Pacific time with the zone (Nebula is in Las Vegas): "Sun, Nov 29 · 1:25 PM PST".
+  // The zone comes from Intl, so summer dates say PDT.
+  var PACIFIC = 'America/Los_Angeles';
+  function ptParts(iso, opts) {
+    var d = new Date(iso), out = {};
+    if (isNaN(d.getTime())) return null;
+    try {
+      new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: PACIFIC }, opts)).formatToParts(d).forEach(function (x) { out[x.type] = x.value; });
+    } catch (e) { return null; }
+    return out;
+  }
+  function kickoffText(iso) {
+    var p = ptParts(iso, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    if (!p) return '';
+    return p.weekday + ', ' + p.month + ' ' + p.day + ' · ' + p.hour + ':' + p.minute + ' ' + p.dayPeriod + ' ' + p.timeZoneName;
+  }
+  // The day a game is played, in Pacific time: "Sunday, November 29" (Games day headings).
+  function kickoffDay(iso) {
+    var p = ptParts(iso, { weekday: 'long', month: 'long', day: 'numeric' });
+    return p ? p.weekday + ', ' + p.month + ' ' + p.day : '';
+  }
+
   function formatDay(dateOnly) {
     return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(dateOnly + 'T12:00:00Z'));
   }
@@ -107,7 +129,7 @@
     h += '<div class="card-top"><div class="chip-row">' + chip + '</div>' + (isDemo ? '<span class="tag-demo">DEMO</span>' : '') + '</div>';
     if (c.verdict === 'pass') h += '<p class="pass-reason">' + esc(c.passReason) + '</p>';
     h += '<h2 class="player" id="name-' + id + '">' + esc(mk.player_name) + '</h2>';
-    h += '<p class="meta">' + esc(g.away) + ' @ ' + esc(g.home) + ' · Kickoff <span class="num">' + esc(formatWhen(g.kickoff, tz)) + '</span></p>';
+    h += '<p class="meta">' + esc(g.away) + ' @ ' + esc(g.home) + ' · Kickoff <span class="num">' + esc(kickoffText(g.kickoff)) + '</span></p>';
     h += '<p class="market">' + term(c.prop.term, c.prop.label) + ' · ' + term('over-under', sideWord(mk.side)) + ' ' +
       term('line', String(mk.line), 'num big') + '</p>';
     h += '<div class="price">' + priceHtml(mk.american_odds, c.breakEven) + ' <span class="book">' + term('sportsbook', c.bookLabel) + '</span></div>';
@@ -238,7 +260,15 @@
     b += '<h3 class="eyebrow">On this screen</h3><p>' + esc(t.screen) + '</p>';
     b += '<p class="rule">' + esc(t.rule) + '</p>';
     h += learnBox(b);
+    if (t.technical) h += '<h3 class="eyebrow">The exact meaning</h3><p class="gloss-technical">' + esc(t.technical) + '</p>';
+    if (t.misconception) h += '<h3 class="eyebrow">Common mix-up</h3><p class="gloss-mixup">' + esc(t.misconception) + '</p>';
     if (t.formula) h += '<p class="formula-label">The math</p><code class="formula">' + esc(t.formula) + '</code>';
+    var related = (t.related || []).filter(function (k) { return glossary.TERMS[k]; });
+    if (related.length) {
+      h += '<h3 class="eyebrow">Related words</h3><ul class="words gloss-related">' + related.map(function (k) {
+        return '<li><button type="button" class="word" data-open-term="' + k + '">' + esc(glossary.TERMS[k].term) + '</button></li>';
+      }).join('') + '</ul>';
+    }
     h += '<p class="small muted">Video explainer coming soon</p>';
     return h;
   }
@@ -250,7 +280,7 @@
   }
 
   return {
-    esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen, learnBox: learnBox, priceHtml: priceHtml,
+    esc: esc, term: term, helpQ: helpQ, formatWhen: formatWhen, kickoffText: kickoffText, kickoffDay: kickoffDay, PACIFIC: PACIFIC, learnBox: learnBox, priceHtml: priceHtml,
     moreId: moreId, moreHtml: moreHtml, moreNodes: moreNodes, toggleMore: toggleMore, isOpen: isOpen, setOpen: setOpen, MORE: MORE, LESS: LESS,
     renderStatus: renderStatus, renderCard: renderCard, renderCards: renderCards, renderDetail: renderDetail,
     renderHelpEntry: renderHelpEntry, renderWordsList: renderWordsList

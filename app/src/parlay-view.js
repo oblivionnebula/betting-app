@@ -75,14 +75,14 @@
   function renderFourLegExample() {
     var legOdds = -110, n = 4;
     var legBe = odds.breakEven(legOdds);
-    var r = parlay.calculateParlay([{ odds: legOdds }, { odds: legOdds }, { odds: legOdds }, { odds: legOdds }], '10');
+    var r = parlay.calculateParlay([{ odds: legOdds }, { odds: legOdds }, { odds: legOdds }, { odds: legOdds }], '100');
     var at55 = parlay.allLegsChance(0.55, n), at50 = parlay.allLegsChance(0.5, n);
     var pct = function (p) { return '<span class="num">' + odds.formatPct(p, 2) + '</span>'; };
     var h = '<span class="tag-demo">EXAMPLE</span>';
     h += '<p>Imagine four separate bets, each at <span class="num">' + odds.formatOdds(legOdds) + '</span>. On its own, each one needs to win ' +
       pct(legBe) + ' of the time to break even.</p>';
     h += '<p>Join them into one four-leg ' + term('parlay', 'parlay') + ' and the price becomes <span class="num">' + parlay.formatAmerican(r.american) +
-      '</span>: a $10 bet would pay <span class="num">' + parlay.formatMoney(r.profit) + '</span> profit. That sounds great, but now all four must win, ' +
+      '</span>: a $100 bet would pay <span class="num">' + parlay.formatMoney(r.profit) + '</span> profit. That sounds great, but now all four must win, ' +
       'so it needs to hit ' + pct(r.breakEven) + ' of the time to break even.</p>';
     h += '<table class="ex-table"><caption class="small">How often all four win</caption>' +
       '<thead><tr><th scope="col">If each leg wins</th><th scope="col">All four win</th><th scope="col">Needed</th></tr></thead><tbody>' +

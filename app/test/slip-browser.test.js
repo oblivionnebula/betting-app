@@ -14,7 +14,7 @@ let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 const ALLOWED_HOSTS = ['api.open-meteo.com', 'site.api.espn.com']; // weather + public scoreboard, as before
 const XSS = '<img src=x onerror="window.__xss=1">';
 
@@ -48,8 +48,8 @@ test('slip: add 2 lines from a game card -> slip -> parlay odds -> ticket with w
   const adds = await card(page).locator('.slip-add').evaluateAll((bs) => bs.map((b) => {
     const r = b.getBoundingClientRect(); return { label: b.getAttribute('aria-label'), w: r.width, h: r.height };
   }));
-  assert.deepEqual(adds.map((a) => a.label), ['Add DEN ML to slip', 'Add PIT ML to slip', 'Add DEN −4.5 to slip', 'Add PIT +4.5 to slip',
-    'Add Over 37.5 to slip', 'Add Under 37.5 to slip']);
+  assert.deepEqual(adds.map((a) => a.label), ['Add DEN ML to slip', 'Our practice pick. Add PIT ML to slip', 'Add DEN −4.5 to slip', 'Add PIT +4.5 to slip',
+    'Our practice pick. Add Over 37.5 to slip', 'Add Under 37.5 to slip']);
   assert.ok(adds.every((a) => a.w >= 44 && a.h >= 44), JSON.stringify(adds));
 
   await card(page).getByLabel('Add PIT +4.5 to slip').click();
@@ -71,10 +71,10 @@ test('slip: add 2 lines from a game card -> slip -> parlay odds -> ticket with w
   assert.match(await sheet.innerText(), /Your practice slip/);
   assert.equal(await sheet.locator('.slip-legs .leg').count(), 2);
   await page.click('.mode-btn[data-mode="parlay"]');
-  const expected = parlay.calculateParlay([{ odds: -102 }, { odds: -101 }], '10');
-  // Simple view: "Bet $10 → could win $X" + a chance word; combined odds and % only after "Show me more".
+  const expected = parlay.calculateParlay([{ odds: -102 }, { odds: -101 }], '100');
+  // Simple view: "Bet $100 → could win $X" + a chance word; combined odds and % only after "Show me more".
   const plainOut = await page.innerText('#slip-out');
-  assert.ok(plainOut.includes('Bet $10 → could win ' + plain.money(expected.profit)), plainOut);
+  assert.ok(plainOut.includes('Bet $100 → could win ' + plain.money(expected.profit)), plainOut);
   assert.ok(plainOut.includes('Chance: ' + plain.chanceWord(expected.breakEven)), plainOut);
   assert.doesNotMatch(plainOut, /%|Combined odds/);
   assert.doesNotMatch(await sheet.locator('.slip-legs').innerText(), /%|[−+]\d{3}/);
@@ -87,10 +87,10 @@ test('slip: add 2 lines from a game card -> slip -> parlay odds -> ticket with w
   assert.match(await sheet.innerText(), /Every extra leg stacks the house edge — parlays usually cost more over time\./);
   // Singles: per-leg profit + total.
   await page.click('.mode-btn[data-mode="singles"]');
-  assert.match(await page.innerText('#slip-out'), /\$9\.80[\s\S]*\$9\.90[\s\S]*Total\s+stake\s*\$20\.00/);
+  assert.match(await page.innerText('#slip-out'), /\$98\.04[\s\S]*\$99\.01[\s\S]*Total\s+stake\s*\$200\.00/);
   await page.fill('#slip-stake', '5000');
   assert.match(await page.innerText('#slip-out'), /between \$1 and \$1,000/);
-  await page.fill('#slip-stake', '10');
+  await page.fill('#slip-stake', '100');
   await page.click('.mode-btn[data-mode="parlay"]');
 
   await page.click('#slip-make');

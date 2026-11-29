@@ -69,7 +69,7 @@
   // ---- Slip sheet ----
   function mode() { return store.legs.length < 2 ? 'singles' : store.mode; }
 
-  // Plain view first ("Bet $10 → could win $X" + a chance word); combined odds, % and the math sit in "Show me more".
+  // Plain view first ("Bet $100 → could win $X" + a chance word); combined odds, % and the math sit in "Show me more".
   function slipOutHtml() {
     var m = mode(), r = S.slipResult(store.legs, m, store.stake);
     if (!r.ok) return '<p class="import-msg error">' + esc(r.error) + '</p>';
@@ -115,10 +115,10 @@
   function slipHtml() {
     var legs = store.legs, n = legs.length, m = mode();
     var h = '<h2 class="sheet-title" id="sheet-title">Your practice slip</h2><p class="small">Simulated. No real bets, no money, no sportsbook.</p>';
-    if (!n) return h + '<p class="empty">Your slip is empty. Tap + next to any line on Learn → Games.</p>';
+    if (!n) return h + '<p class="empty slip-empty">Your slip is empty. Tap + on any game to add a practice pick.</p>';
     h += '<ol class="legs slip-legs">' + legs.map(function (l) {
-      return '<li class="leg"><p class="leg-title">' + esc(l.label) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
-        '<div class="slip-leg-row"><p class="price">$10 wins <b class="num">' + esc(BL.plain.winOn10(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
+      return '<li class="leg"><p class="leg-title">' + legLabel(l) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
+        '<div class="slip-leg-row"><p class="price">$100 wins <b class="num">' + esc(BL.plain.winOn(l.odds)) + '</b> <span class="chance">' + esc(BL.plain.chanceOfOdds(l.odds)) + '</span></p>' +
         '<button type="button" class="btn btn-ghost slip-remove" data-leg="' + esc(l.id) + '" aria-label="Remove ' + esc(l.label) + '">Remove</button></div></li>';
     }).join('') + '</ol>';
     h += '<div class="seg-row" role="group" aria-label="Bet type">' +
@@ -135,6 +135,12 @@
     return h;
   }
 
+  // "DEN −4.5" with the team code as a team-color badge (same text). Labels without a team stay plain.
+  function legLabel(l) {
+    var t = typeof l.team === 'string' ? l.team : '', b = t && BL.teams ? BL.teams.badgeHtml(t, { text: true }) : '';
+    return b && l.label.indexOf(t + ' ') === 0 ? b + esc(l.label.slice(t.length)) : esc(l.label);
+  }
+
   // ---- The practice ticket (this app's own look; not any sportsbook's) ----
   function ticketHtml(t) {
     var h = '<article class="ticket" aria-label="Practice ticket ' + esc(t.no) + '">';
@@ -143,7 +149,7 @@
     h += '<p class="ticket-meta"><span class="num">No. ' + esc(t.no) + '</span><br>' + esc(S.whenText(t.createdAt)) + '</p>';
     h += '<p class="ticket-type">' + esc(S.typeText(t)) + '</p>';
     h += '<ol class="ticket-legs">' + t.legs.map(function (l) {
-      return '<li><span class="tl-label">' + esc(l.label) + '</span>' + (l.game ? '<span class="small">' + esc(l.game) + '</span>' : '') +
+      return '<li><span class="tl-label">' + legLabel(l) + '</span>' + (l.game ? '<span class="small">' + esc(l.game) + '</span>' : '') +
         '<span class="tl-odds">' + plainOdds(l.odds) + '</span></li>';
     }).join('') + '</ol>';
     h += '<dl class="ticket-sum">' +
@@ -158,7 +164,7 @@
   function ticketSheetHtml(view) {
     return '<h2 class="sheet-title" id="sheet-title">Your practice ticket</h2>' + ticketHtml(view.ticket) +
       '<div class="slip-actions">' +
-      '<button type="button" id="tk-save" class="btn btn-primary"' + (view.saved ? ' disabled' : '') + '>' + (view.saved ? 'Saved to My tickets' : 'Save to My tickets') + '</button>' +
+      '<button type="button" id="tk-save" class="btn btn-primary"' + (view.saved ? ' disabled' : '') + '>' + (view.saved ? 'Saved to My Practice Bets' : 'Save to My Practice Bets') + '</button>' +
       '<button type="button" id="tk-image" class="btn btn-secondary">Save image</button>' +
       '<button type="button" id="tk-copy" class="btn btn-secondary">Copy as text</button></div>' +
       '<p id="tk-msg" class="import-msg" role="status" aria-live="polite"></p><div id="tk-image-box"></div>';
@@ -175,8 +181,8 @@
     tickets.push(view.ticket);
     persist();
     view.saved = true;
-    var b = $('#tk-save'); b.disabled = true; b.textContent = 'Saved to My tickets';
-    $('#tk-msg').textContent = stored ? 'Saved. Find it in Progress → Tickets.' : 'Saved for this visit (this browser won\'t let the app keep it after you close the page). Find it in Progress → Tickets.';
+    var b = $('#tk-save'); b.disabled = true; b.textContent = 'Saved to My Practice Bets';
+    $('#tk-msg').textContent = stored ? 'Saved. Find it in the ≡ menu → My Practice Bets.' : 'Saved for this visit (this browser won\'t let the app keep it after you close the page). Find it in the ≡ menu → My Practice Bets.';
     renderTickets();
   }
 
@@ -191,40 +197,40 @@
     c.width = W * k; c.height = H * k;
     var x = c.getContext('2d');
     x.scale(k, k);
-    var HEAD = "'Plus Jakarta Sans', sans-serif", BODY = "'Inter', sans-serif", MONO = "'JetBrains Mono', monospace";
-    x.fillStyle = '#0B0E14'; x.fillRect(0, 0, W, H);
-    x.fillStyle = '#141923'; x.strokeStyle = '#232B3A'; x.lineWidth = 1;
+    var WORD = "'Barlow Condensed', 'Arial Narrow', sans-serif", HEAD = "'Inter', sans-serif", BODY = "'Inter', sans-serif", MONO = "'Inter', sans-serif";
+    x.fillStyle = '#0A0A0A'; x.fillRect(0, 0, W, H);
+    x.fillStyle = '#161616'; x.strokeStyle = '#373737'; x.lineWidth = 1;
     x.beginPath();
     if (x.roundRect) x.roundRect(20.5, 20.5, W - 41, H - 41, 16); else x.rect(20.5, 20.5, W - 41, H - 41);
     x.fill(); x.stroke();
     var L = 52, R = W - 52, y = 74;
     function text(s, px, font, color, align) { x.font = font; x.fillStyle = color; x.textAlign = align || 'left'; x.fillText(s, px, y); }
-    function rule() { x.fillStyle = '#232B3A'; x.fillRect(L, y, R - L, 1); }
-    text(S.BRAND, L, '700 17px ' + HEAD, '#3B82F6'); y += 44;
-    text('PRACTICE TICKET', L, '800 34px ' + HEAD, '#F3F5F8'); y += 34;
-    text('No. ' + t.no, L, '600 16px ' + MONO, '#94A3B8'); y += 26;
-    text(S.whenText(t.createdAt), L, '400 16px ' + BODY, '#94A3B8'); y += 24;
+    function rule() { x.fillStyle = '#373737'; x.fillRect(L, y, R - L, 1); }
+    text(S.BRAND.toUpperCase(), L, '800 20px ' + WORD, '#A3FF12'); y += 44;
+    text('PRACTICE TICKET', L, '800 34px ' + HEAD, '#F2F2F2'); y += 34;
+    text('No. ' + t.no, L, '600 16px ' + MONO, '#B8B8BE'); y += 26;
+    text(S.whenText(t.createdAt), L, '400 16px ' + BODY, '#B8B8BE'); y += 24;
     rule(); y += 36;
-    text(S.typeText(t), L, '700 20px ' + HEAD, '#F3F5F8'); y += 18;
+    text(S.typeText(t), L, '700 20px ' + HEAD, '#F2F2F2'); y += 18;
     t.legs.forEach(function (l) {
       y += 32;
       var o = fmtOdds(l.odds), p = pct(BL.odds.breakEven(l.odds));
-      x.font = '600 18px ' + MONO; var ow = x.measureText(o + '  ' + p).width;
-      x.font = '600 20px ' + BODY; text(fit(x, l.label, R - L - ow - 24), L, '600 20px ' + BODY, '#F3F5F8');
-      text(p, R, '600 18px ' + MONO, '#93C5FD', 'right');
-      x.font = '600 18px ' + MONO; text(o, R - x.measureText('  ' + p).width, '600 18px ' + MONO, '#F3F5F8', 'right');
+      x.font = '800 18px ' + MONO; var ow = x.measureText(o + '  ' + p).width;
+      x.font = '600 20px ' + BODY; text(fit(x, l.label, R - L - ow - 24), L, '600 20px ' + BODY, '#F2F2F2');
+      text(p, R, '800 18px ' + MONO, '#A3FF12', 'right');
+      x.font = '800 18px ' + MONO; text(o, R - x.measureText('  ' + p).width, '800 18px ' + MONO, '#F2F2F2', 'right');
       y += 26;
-      x.font = '400 15px ' + BODY; text(fit(x, l.game || '', R - L), L, '400 15px ' + BODY, '#94A3B8');
+      x.font = '400 15px ' + BODY; text(fit(x, l.game || '', R - L), L, '400 15px ' + BODY, '#B8B8BE');
       y += 26; rule();
     });
     y += 40;
-    function row(label, val, color) { text(label, L, '500 17px ' + BODY, '#94A3B8'); text(val, R, '600 18px ' + MONO, color || '#F3F5F8', 'right'); y += 38; }
+    function row(label, val, color) { text(label, L, '400 17px ' + BODY, '#B8B8BE'); text(val, R, '800 18px ' + MONO, color || '#F2F2F2', 'right'); y += 38; }
     if (t.type === 'parlay') row('Combined odds', BL.parlay.formatAmerican(t.american));
     row('Stake (pretend)', S.stakeText(t));
     row('Potential payout', money(t.payout));
-    row('Needs to win', S.needsText(t), '#93C5FD');
+    row('Needs to win', S.needsText(t), '#A3FF12');
     y += 6; rule(); y += 30;
-    text(S.FOOTER, L, '400 14px ' + BODY, '#94A3B8');
+    text(S.FOOTER, L, '400 14px ' + BODY, '#B8B8BE');
     // Watermark across the whole ticket.
     x.save();
     x.translate(W / 2, H / 2); x.rotate(-Math.atan2(H - 80, W - 80) * 0.75);
@@ -333,7 +339,7 @@
     h += '<p class="small">' + esc(S.whenText(t.createdAt)) + ' · ' + esc(S.typeText(t)) + '</p>';
     h += '<ol class="tk-legs">' + t.legs.map(function (l, i) {
       var r = g.results[i], manual = !l.gameId || l.market === 'prop';
-      var li = '<li><div class="tk-leg-top"><span class="tk-leg-label">' + esc(l.label) + '</span><span class="chip st-' + r + '">' + STATUS[r] + '</span></div>' +
+      var li = '<li><div class="tk-leg-top"><span class="tk-leg-label">' + legLabel(l) + '</span><span class="chip st-' + r + '">' + STATUS[r] + '</span></div>' +
         '<p class="small">' + (l.game ? esc(l.game) + ' · ' : '') + plainOdds(l.odds) + '</p>';
       if (manual) {
         li += '<div class="tk-grade-row" role="group" aria-label="Result for ' + esc(l.label) + '">' + ['won', 'lost', 'push'].map(function (x) {
@@ -363,7 +369,7 @@
     regrade();
     var h = tallyHtml(S.tally(tickets, finalFor, new Date()));
     if (!stored) h += '<p class="small">This browser won\'t let the app save, so tickets last until you close this page.</p>';
-    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My tickets".</p>';
+    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My Practice Bets".</p>';
     h += S.newestFirst(tickets).map(ticketItemHtml).join('');
     box.innerHTML = h;
   }

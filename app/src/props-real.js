@@ -3,12 +3,12 @@
 // Every sentence is generated from the card's own data. Pure functions (no DOM), so tests can check the words.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory(require('./odds.js'), require('./render.js'), require('./plain.js'));
+    module.exports = factory(require('./odds.js'), require('./render.js'), require('./plain.js'), require('./teams.js'));
   } else {
     root.BL = root.BL || {};
-    root.BL.propsReal = factory(root.BL.odds, root.BL.render, root.BL.plain);
+    root.BL.propsReal = factory(root.BL.odds, root.BL.render, root.BL.plain, root.BL.teams);
   }
-})(this, function (odds, render, plain) {
+})(this, function (odds, render, plain, teams) {
   'use strict';
   var esc = render.esc, term = render.term;
 
@@ -84,11 +84,11 @@
     return '<span class="side-price">' + term('over-under', word) + ' ' + render.priceHtml(o, odds.breakEven(o)) + '</span>';
   }
 
-  // Collapsed card: "YES → bet $10, win $8.33" + a chance word. Odds and % stay in Show me more.
+  // Collapsed card: "YES → bet $100, win $83.33" + a chance word. Odds and % stay in Show me more.
   function sideRow(word, o) {
-    var win = plain.winOn10(o);
+    var win = plain.winOn(o);
     if (!win) return '';
-    return '<p class="yn-row"><span class="yn-side">' + word + ' \u2192</span> <span>bet $10, win <b class="num">' + esc(win) + '</b></span>' +
+    return '<p class="yn-row"><span class="yn-side">' + word + ' \u2192</span> <span>bet $100, win <b class="num">' + esc(win) + '</b></span>' +
       '<span class="chance">' + esc(plain.chanceOfOdds(o)) + '</span></p>';
   }
 
@@ -99,7 +99,7 @@
       ? '<span class="chip chip-look">' + term('evidence-score', 'Grade ' + g.grade + (g.score !== null && g.score !== undefined ? ' · ' + g.score + '/100' : ''), 'on-chip') + '</span>'
       : '<span class="chip chip-wait">Learning example — not graded</span>';
     var h = '<div class="card-top"><span class="small">' + esc(rp.game) + ' · ' + esc(rp.day) + '</span>' + chip + '</div>';
-    h += '<p class="player">' + esc(p.player) + '</p>';
+    h += '<p class="player">' + teams.badgeHtml(p.team) + esc(p.player) + '</p>';
     h += '<p class="market">' + term(t.term, t.label) + (t.yesNo ? '' : ' · ' + term('line', String(p.line), 'num big')) + '</p>';
     h += '<div class="price">' + (t.yesNo ? sidePrice('Yes', p.over) : sidePrice('Over', p.over) + sidePrice('Under', p.under)) +
       ' <span class="book">' + term('sportsbook', p.book) + '</span></div>';
@@ -115,6 +115,9 @@
   function cardHtml(p, i, rp) {
     var t = TYPES[p.market], id = 'rp-' + i;
     var h = '<article class="card prop-real" id="' + id + '" aria-labelledby="' + id + '-name">';
+    // Who: initials avatar + team badge in his team's colors (no photos). Both drawn by CSS, with names for screen readers,
+    // so the card still reads as the question first.
+    h += '<p class="prop-who">' + teams.avatarHtml(p.player, p.team) + teams.badgeHtml(p.team) + '</p>';
     h += '<h2 class="plain-q" id="' + id + '-name">' + esc(plain.propQuestion(p.market, p.player, p.line)) + '</h2>';
     var rows = sideRow('YES', p.over) + (t.yesNo ? '' : sideRow('NO', p.under));
     h += rows || '<p class="small muted">No price for this one yet.</p>';

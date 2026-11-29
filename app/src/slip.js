@@ -12,12 +12,12 @@
   'use strict';
 
   var STORE_KEY = 'fts.tickets.v1';
-  var MIN_STAKE = 1, MAX_STAKE = 1000, DEFAULT_STAKE = '10';
+  var MIN_STAKE = 1, MAX_STAKE = 1000, DEFAULT_STAKE = '100';
   var WEEK_BUDGET = { low: 50, high: 100 };
   var DUPLICATE = 'Already in your parlay slip.';
   var CONFLICT = 'Those two can\'t both win.';
   var TOO_MANY = 'A parlay here can have at most ' + parlay.MAX_LEGS + ' legs.';
-  var STAKE_ERROR = 'Stake needs to be between $1 and $1,000 (pretend money), like 10.';
+  var STAKE_ERROR = 'Stake needs to be between $1 and $1,000 (pretend money), like 100.';
   var HONEST = 'Every extra leg stacks the house edge — parlays usually cost more over time.';
   var WATERMARK = 'PRACTICE — NOT A REAL BET';
   var BRAND = 'FOR THE STREETS · BETTING LAB';
@@ -235,7 +235,7 @@
   function whenText(iso) {
     var d = new Date(iso);
     if (isNaN(d.getTime())) return '';
-    return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' });
+    return d.toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/Los_Angeles', timeZoneName: 'short' }); // Pacific, like every time in the app
   }
   function typeText(t) {
     return t.type === 'parlay' ? 'Parlay · ' + t.legs.length + ' legs' : 'Single bets · ' + t.legs.length + (t.legs.length === 1 ? ' bet' : ' bets');
