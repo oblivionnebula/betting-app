@@ -1,0 +1,47 @@
+{
+  "schema": "practice-picks-v1",
+  "type": "Live paper pick (practice only, no real money)",
+  "made_at": "2026-11-29T03:30:00Z",
+  "made_by": "Claude with Nebula (live session, Sat Nov 28 PT)",
+  "prices": {
+    "sportsbook": "bet365 (not BetMGM)",
+    "as_of": "2026-11-27T23:22:00Z",
+    "source": "FOX Sports",
+    "source_url": "https://www.foxsports.com/stories/nfl/2026-nfl-odds-week-12-lines-spreads-results-all-16-games",
+    "note": "Prices are 2 days old; check your own app before kickoff — they may have moved."
+  },
+  "method": "Market favorites only. 'Chance it hits' = the sportsbook's own no-vig probability. No model of ours has passed a backtest, so Edge = not proven.",
+  "edge": "not proven",
+  "parlays": [
+    {
+      "id": "wk12-parlay-safe",
+      "name": "Safe 2-leg",
+      "legs": [
+        {"game_id": "2026_12_TEN_JAX", "kickoff": "2026-11-29T18:00:00Z", "bet": "Jaguars to win (moneyline)", "odds": -1100, "chance_it_hits": 0.880},
+        {"game_id": "2026_12_NO_CIN", "kickoff": "2026-11-29T18:00:00Z", "bet": "Bengals to win (moneyline)", "odds": -600, "chance_it_hits": 0.825}
+      ],
+      "stake_example": 10,
+      "profit_if_win": 2.73,
+      "chance_all_hit": 0.726,
+      "fair_profit_if_no_house_edge": 3.77,
+      "result": null
+    },
+    {
+      "id": "wk12-parlay-main",
+      "name": "Main 3-leg",
+      "legs": [
+        {"game_id": "2026_12_TEN_JAX", "kickoff": "2026-11-29T18:00:00Z", "bet": "Jaguars to win (moneyline)", "odds": -1100, "chance_it_hits": 0.880},
+        {"game_id": "2026_12_NO_CIN", "kickoff": "2026-11-29T18:00:00Z", "bet": "Bengals to win (moneyline)", "odds": -600, "chance_it_hits": 0.825},
+        {"game_id": "2026_12_WAS_ARI", "kickoff": "2026-11-29T21:25:00Z", "bet": "Commanders to win (moneyline)", "odds": -340, "chance_it_hits": 0.741, "why": "Cardinals start backup QB Josh Johnson"}
+      ],
+      "stake_example": 10,
+      "profit_if_win": 6.47,
+      "chance_all_hit": 0.538,
+      "fair_profit_if_no_house_edge": 8.59,
+      "result": null
+    }
+  ],
+  "watch_only": [
+    {"idea": "Wong teaser leg: 49ers +1.5 teased to +7.5 (home underdog, low total)", "game_id": "2026_12_SEA_SF", "why_not_played": "A teaser needs 2 legs; no second qualifying leg on Sunday. Paper-track the leg only."}
+  ]
+}
