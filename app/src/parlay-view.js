@@ -24,7 +24,7 @@
   // legs: [{ id, label, odds, game, result, note }]
   function renderLegs(legs) {
     if (!legs.length) {
-      return '<p class="empty">No legs yet. Add one below, or tap "Add to parlay" on a Best Props card.</p>';
+      return '<p class="empty">No legs yet. Add one below, tap + next to a line on Learn → Games, or tap "Add to parlay" on a Best Props card.</p>';
     }
     return '<ol class="legs">' + legs.map(function (l, i) {
       var pushed = l.result === 'push';
@@ -75,14 +75,14 @@
   function renderFourLegExample() {
     var legOdds = -110, n = 4;
     var legBe = odds.breakEven(legOdds);
-    var r = parlay.calculateParlay([{ odds: legOdds }, { odds: legOdds }, { odds: legOdds }, { odds: legOdds }], '10');
+    var r = parlay.calculateParlay([{ odds: legOdds }, { odds: legOdds }, { odds: legOdds }, { odds: legOdds }], '100');
     var at55 = parlay.allLegsChance(0.55, n), at50 = parlay.allLegsChance(0.5, n);
     var pct = function (p) { return '<span class="num">' + odds.formatPct(p, 2) + '</span>'; };
     var h = '<span class="tag-demo">EXAMPLE</span>';
     h += '<p>Imagine four separate bets, each at <span class="num">' + odds.formatOdds(legOdds) + '</span>. On its own, each one needs to win ' +
       pct(legBe) + ' of the time to break even.</p>';
     h += '<p>Join them into one four-leg ' + term('parlay', 'parlay') + ' and the price becomes <span class="num">' + parlay.formatAmerican(r.american) +
-      '</span>: a $10 bet would pay <span class="num">' + parlay.formatMoney(r.profit) + '</span> profit. That sounds great, but now all four must win, ' +
+      '</span>: a $100 bet would pay <span class="num">' + parlay.formatMoney(r.profit) + '</span> profit. That sounds great, but now all four must win, ' +
       'so it needs to hit ' + pct(r.breakEven) + ' of the time to break even.</p>';
     h += '<table class="ex-table"><caption class="small">How often all four win</caption>' +
       '<thead><tr><th scope="col">If each leg wins</th><th scope="col">All four win</th><th scope="col">Needed</th></tr></thead><tbody>' +
@@ -93,8 +93,8 @@
       Math.round(at55 * 100) + ' times out of 100. You lose the whole bet the other ' + (100 - Math.round(at55 * 100)) + '.</p>';
     h += '<p>If each leg is really a coin flip (50%), all four win just ' + pct(at50) + ' of the time — less than the ' + pct(r.breakEven) +
       ' needed, because the sportsbook\'s cut is charged on every leg.</p>';
-    h += '<p class="rule">Bigger payout, smaller chance. A parlay is only as good as every single leg.</p>';
-    h += '<p class="small">This assumes the four legs are not connected (different games). Same-game legs can move together, and the simple math can be wrong.</p>';
+    h += render.learnBox('<p class="rule">Bigger payout, smaller chance. A parlay is only as good as every single leg.</p>' +
+      '<p>This assumes the four legs are not connected (different games). Same-game legs can move together, and the simple math can be wrong.</p>', 'What this means');
     return h;
   }
 

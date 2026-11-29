@@ -19,5 +19,7 @@ Everything on screen is **demo data**: made-up players, teams and prices. Nothin
 
 ## For builders
 - Source lives in `app/src/` (plain JavaScript, no packages). `app/index.html` is generated: run `node app/build.js` after any change.
+- Public site version: `node app/build.js --public` writes `dist/public/index.html` without real sportsbook prices (`--public --with-prices` keeps them). `dist/` is not committed.
+- Lesson videos live in `app/videos/` as separate files (never inlined into `index.html`); `--public` copies them to `dist/public/videos/`. If the videos folder isn't next to `index.html`, the video box simply hides.
 - Tests: `node --test` from the repo root. A test fails if `app/index.html` is out of date.
 - Snapshot format: `docs/snapshot-format.md`. Freshness rule: `docs/freshness-rule.md`.
