@@ -64,6 +64,12 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 - **Keep teaching text short:** lesson explanations and quiz explanations as easy bullet points, not paragraphs.
 - Answers Q1/Q4 of report 2026-11-28 in spirit: Mythbusters may keep quick True/False taps (same "little quiz" idea), with bullet-point answers.
 
+## 2026-11-28 (~6am, Nebula live)
+- **Phone app first, website later.** Every screen is built and checked at phone width first; desktop layout is a later pass.
+- **Tonight's night shift empties the menu's "Coming soon" list:** wire Expected Value Classroom and Sportsbook Simulator to what's already built, then Mythbusters, Bankroll Academy, Line Movement Academy (optional quizzes, E24, stay queued).
+- Betting 101 lessons each end with a 1-minute video (woman's voice "af_heart", made in-house with Kokoro, free); written lesson first, then video.
+- **(~6:15am) Design must "wow":** Nebula finds the current look too plain/corporate and wants intentional motion and an Apple-level, carefully thought-out experience. Tonight the team builds **10 design concepts** (live phone prototypes in one gallery) for her to choose from before anything is rebuilt; this comes before the "Coming soon" features.
+
 ## 2026-11-29 (Nebula live)
 - App data refreshed to today (Sun Nov 29) from free nflverse prices; game-line model v1 re-run on today's lines.
 - **Our Picks looks like the game cards:** the square tiles with the lime "OUR PICK" box (who wins / win by X / more or less), easy to read, few words. The wordier Our Picks layout is replaced.

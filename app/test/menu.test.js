@@ -91,7 +91,7 @@ test('menu: groups, Learning Center first, coming-soon items are not clickable',
   assert.deepEqual(await page.$$eval('#menu-nav .menu-group', (els) => els.map((e) => e.textContent)), ['Learn', 'Practice', 'Track', 'Coming soon']);
   const labels = await page.$$eval('#menu-nav li:not([hidden]) .menu-label', (els) => els.map((e) => e.textContent));
   assert.equal(labels[0], 'Learning Center');
-  ['Glossary', 'Bet Slip', 'My Practice Bets', 'Games', 'Props', 'Parlay Builder', 'Odds Calculator', 'Results', 'Backtest'].forEach((l) => assert.ok(labels.includes(l), l));
+  ['Glossary', 'Expected Value Classroom', 'Sportsbook Simulator', 'Bet Slip', 'My Practice Bets', 'Games', 'Props', 'Parlay Builder', 'Odds Calculator', 'Results', 'Backtest'].forEach((l) => assert.ok(labels.includes(l), l));
   assert.ok(!labels.includes('Lab'), 'Lab stays hidden until it is turned on');
   assert.ok(!labels.includes('My Tickets'), 'renamed to My Practice Bets');
   const practice = await page.$$eval('#menu-nav .menu-list[aria-labelledby="menu-g1"] li:not([hidden]) .menu-label', (els) => els.map((e) => e.textContent));
@@ -99,7 +99,10 @@ test('menu: groups, Learning Center first, coming-soon items are not clickable',
   assert.ok(await page.locator('.menu-main').isVisible());
   const soon = page.locator('.menu-soon');
   assert.deepEqual(await soon.locator('.menu-label').allTextContents(),
-    ['Expected Value Classroom', 'Mythbusters', 'Sportsbook Simulator', 'Bankroll Academy', 'Line Movement Academy']);
+    ['Bankroll Academy', 'Line Movement Academy']);
+  const learn = await page.$$eval('#menu-nav .menu-list[aria-labelledby="menu-g0"] button.menu-item .menu-label', (els) => els.map((e) => e.textContent));
+  assert.deepEqual(learn, ['Learning Center', 'Glossary', 'Expected Value Classroom', 'Sportsbook Simulator', 'Mythbusters'], 'built areas are real buttons under Learn');
+  assert.equal(await page.locator('#menu-nav .menu-list:not(.menu-soon-list) .menu-chip').count(), 0, 'no Soon chip on working items');
   assert.equal(await soon.locator('button, a, [tabindex]').count(), 0, 'nothing in Coming soon can be tapped or focused');
   assert.equal(await soon.locator('.menu-chip').first().textContent(), 'Soon');
   await soon.first().click();
@@ -247,6 +250,76 @@ test('Our Picks: the picked side is the same 2px lime OUR PICK tile as on Games'
     const b = await page.$eval('#screen-picks .slip-add.side-add.is-pick', (e) => ({ w: getComputedStyle(e).borderTopWidth, c: getComputedStyle(e).borderTopColor, t: e.querySelector('.pick-tag').textContent }));
     assert.equal(b.w, '2px'); assert.equal(b.c, 'rgb(163, 255, 18)'); assert.equal(b.t, 'Our pick');
   }
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('menu: Expected Value Classroom opens Betting 101 lesson 10; Sportsbook Simulator opens Compare two prices (keyboard, 390px)', { skip }, async () => {
+  const { page, context, errors } = await openPage(390);
+  // Keyboard only: open the menu, focus the item, press Enter.
+  async function goKey(area) {
+    await page.focus('#menu-btn');
+    await page.keyboard.press('Enter');
+    assert.equal(await isOpen(page), true, area + ': menu open');
+    await page.focus('[data-menu-go="' + area + '"]');
+    await page.keyboard.press('Enter');
+    assert.equal(await isOpen(page), false, area + ': menu closed');
+  }
+  async function current() {
+    await page.click('#menu-btn');
+    const c = await page.$$eval('[data-menu-go][aria-current="page"]', (els) => els.map((e) => e.getAttribute('data-menu-go')));
+    await page.keyboard.press('Escape');
+    return c;
+  }
+  const inView = (sel) => page.$eval(sel, (e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; });
+
+  await goKey('ev-class');
+  assert.ok(await page.locator('#screen-start').isVisible());
+  assert.equal(await page.getAttribute('.seg[data-tab="start"]', 'aria-current'), 'page');
+  assert.equal(await page.textContent('#lesson-title'), 'Expected value');
+  assert.equal(await focusedId(page), 'lesson-title', 'focus on the lesson heading');
+  assert.ok(await inView('#lesson-title'), 'lesson heading on screen');
+  assert.ok(await page.locator('#ev-odds').isVisible(), 'EV calculator is there');
+  assert.deepEqual(await current(), ['ev-class']);
+
+  await goKey('compare');
+  assert.ok(await page.locator('#screen-calc').isVisible());
+  assert.equal(await page.getAttribute('.tab[data-tab="calculators"]', 'aria-current'), 'page');
+  assert.equal(await page.textContent('#compare-title'), 'Compare two prices');
+  assert.equal(await focusedId(page), 'compare-title', 'focus on the Compare two prices heading');
+  assert.ok(await inView('#compare-title'), 'Compare two prices heading on screen');
+  assert.ok(await page.locator('#compare-mount').isVisible());
+  assert.deepEqual(await current(), ['compare']);
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scroll');
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('menu (E26): at 360px, EV Classroom and Sportsbook Simulator work twice in a row, from Progress and from inside another lesson', { skip }, async () => {
+  const { page, context, errors } = await openPage(360);
+  const go = async (area) => { await page.click('#menu-btn'); await page.click('[data-menu-go="' + area + '"]'); };
+  const notCovered = (sel) => page.$eval(sel, (e) => { const r = e.getBoundingClientRect(); const hit = document.elementFromPoint(r.left + 4, r.top + r.height / 2); return (hit === e || e.contains(hit)) && r.bottom <= window.innerHeight; });
+  async function ev(tag) {
+    assert.equal(await page.textContent('#lesson-title'), 'Expected value', tag);
+    assert.equal(await focusedId(page), 'lesson-title', tag + ': focus on heading');
+    assert.ok(await notCovered('#lesson-title'), tag + ': heading on screen, not under the top bar');
+  }
+  async function cmp(tag) {
+    assert.ok(await page.locator('#screen-calc').isVisible(), tag);
+    assert.equal(await focusedId(page), 'compare-title', tag + ': focus on heading');
+    assert.ok(await notCovered('#compare-title'), tag + ': heading on screen, not under the top bar');
+  }
+  await go('ev-class'); await ev('first');
+  await go('ev-class'); await ev('twice');
+  await go('compare'); await cmp('first');
+  await go('compare'); await cmp('twice');
+  await page.click('.tab[data-tab="progress"]'); await go('ev-class'); await ev('from Progress');
+  await page.click('.tab[data-tab="progress"]'); await go('compare'); await cmp('from Progress');
+  await go('start'); await page.click('[data-lesson-back] >> nth=0');
+  await page.click('[data-lesson-open]:not([data-lesson-open="expected-value"]) >> nth=0');
+  assert.notEqual(await page.textContent('#lesson-title'), 'Expected value');
+  await go('ev-class'); await ev('from another lesson');
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth), 'no sideways scroll');
   assert.deepEqual(errors, []);
   await context.close();
 });

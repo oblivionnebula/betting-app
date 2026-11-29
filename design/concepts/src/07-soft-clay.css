@@ -1,0 +1,43 @@
+/* 7. Soft Clay — soft 3D. Raised, pressable pieces; the shadows are static layers (never animated). */
+.k-soft-clay .scr,.k-soft-clay .hd-bg,.k-soft-clay .ft{background:#141414}
+.k-soft-clay .hd-bg,.k-soft-clay .ft{border:0}
+.k-soft-clay .hd-btns{background:#1C1C1C;border-radius:24px;padding:0 2px;margin-right:6px;box-shadow:6px 8px 16px rgba(0,0,0,.55),-3px -3px 10px rgba(255,255,255,.03),inset 1px 1px 0 rgba(255,255,255,.07)}
+.k-soft-clay .ttl{font-size:34px;letter-spacing:-.03em}
+.k-soft-clay .card{background:#1C1C1C;border:0;border-radius:24px;box-shadow:10px 12px 24px rgba(0,0,0,.6),-6px -6px 16px rgba(255,255,255,.03),inset 1px 1px 0 rgba(255,255,255,.07),inset -2px -3px 8px rgba(0,0,0,.35)}
+.k-soft-clay .hero{background:none;box-shadow:none;padding:0 4px}
+.k-soft-clay .hero h2{font-weight:800}
+.k-soft-clay .lesson{grid-template-columns:52px 1fr;gap:2px 16px;padding:16px 18px !important;margin-bottom:16px !important}
+.k-soft-clay .lesson .n{width:52px;height:52px;border-radius:18px;background:var(--lime);color:#141414;font-size:17px;box-shadow:4px 6px 12px rgba(0,0,0,.5),inset 2px 2px 0 rgba(255,255,255,.55),inset -3px -4px 6px rgba(40,70,0,.35)}
+.k-soft-clay .lesson:nth-child(2) .n{background:#E9E9EC}
+.k-soft-clay .lesson:nth-child(3) .n{background:#2A2A2A;color:var(--lime);box-shadow:4px 6px 12px rgba(0,0,0,.5),inset 2px 2px 0 rgba(255,255,255,.1),inset -3px -4px 6px rgba(0,0,0,.4)}
+.k-soft-clay .lesson .lt{font-weight:800}
+.k-soft-clay .calc{margin-top:6px !important}
+.k-soft-clay .big{font-size:30px}
+.k-soft-clay .calc-pct{display:inline-block;padding:0 10px;border-radius:14px;background:#141414;color:var(--lime);box-shadow:inset 3px 3px 6px rgba(0,0,0,.6),inset -2px -2px 4px rgba(255,255,255,.04)}
+.k-soft-clay .btn{border-radius:22px;min-height:56px;font-weight:800 !important;font-size:17px !important;box-shadow:6px 10px 20px rgba(0,0,0,.55),inset 2px 3px 0 rgba(255,255,255,.55),inset -3px -5px 8px rgba(40,70,0,.4)}
+.k-soft-clay .tb{border-radius:9px}
+.k-soft-clay .ourpick{border-radius:6px 18px 18px 6px;box-shadow:inset 2px 2px 6px rgba(0,0,0,.35)}
+.k-soft-clay .chips{gap:10px}
+.k-soft-clay .chip{position:relative;overflow:hidden;border:0;border-radius:22px;background:#232323;color:#B8B8BE;box-shadow:4px 6px 12px rgba(0,0,0,.5),-2px -2px 6px rgba(255,255,255,.03),inset 1px 1px 0 rgba(255,255,255,.08)}
+.k-soft-clay .chip .shade{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 4px 5px 10px rgba(0,0,0,.7),inset -2px -2px 4px rgba(255,255,255,.04);opacity:0;pointer-events:none}
+.k-soft-clay .chip-pill{left:calc((100% - 20px)/3 + 10px);width:calc((100% - 20px)/3);border-radius:22px;box-shadow:inset 3px 4px 8px rgba(40,70,0,.55),inset -2px -2px 4px rgba(255,255,255,.4)}
+.k-soft-clay .pick-row{border-radius:22px;background:#232323 !important;min-height:62px;box-shadow:5px 7px 14px rgba(0,0,0,.5),inset 1px 1px 0 rgba(255,255,255,.07)}
+.k-soft-clay .pick-row .plus{width:46px;height:46px;border:0;background:var(--lime);color:#141414;font-weight:800;border-radius:23px;box-shadow:3px 5px 10px rgba(0,0,0,.5),inset 2px 2px 0 rgba(255,255,255,.55),inset -2px -4px 6px rgba(40,70,0,.4)}
+.k-soft-clay .added .plus{width:auto}
+.k-soft-clay .tag{border-radius:8px;box-shadow:2px 3px 6px rgba(0,0,0,.5)}
+.k-soft-clay .sheet{border:0;border-radius:34px;background:#1E1E1E;box-shadow:0 -10px 40px rgba(0,0,0,.6),inset 1px 1px 0 rgba(255,255,255,.08)}
+.k-soft-clay .leg{border-radius:18px;background:#141414;box-shadow:inset 3px 4px 8px rgba(0,0,0,.6),inset -2px -2px 4px rgba(255,255,255,.04)}
+.k-soft-clay .sh-close{border-radius:22px;background:#2A2A2A !important;box-shadow:3px 4px 8px rgba(0,0,0,.5),inset 1px 1px 0 rgba(255,255,255,.08)}
+.k-soft-clay .tip{border-radius:16px}
+/* The ball that rolls into the slip. */
+.k-soft-clay .ball{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#141414;font:800 14px/1 Inter,sans-serif;box-shadow:inset 3px 4px 0 rgba(255,255,255,.55),inset -4px -6px 10px rgba(40,70,0,.45),4px 6px 12px rgba(0,0,0,.55)}
+.k-soft-clay .fly-y>.ball{width:54px}
+/* Intro: a clay tile lifted off the table; two static shadow layers cross-fade. */
+.k-soft-clay .intro{background:#141414;gap:34px}
+.k-soft-clay .lift{position:relative;width:156px;height:156px}
+.k-soft-clay .intro-mark{position:relative;z-index:1;width:156px;height:156px;border-radius:46px;background:#1E1E1E;box-shadow:inset 2px 2px 0 rgba(255,255,255,.08),inset -4px -6px 14px rgba(0,0,0,.45)}
+.k-soft-clay .intro-mark svg{inset:30px;width:96px;height:96px}
+.k-soft-clay .sh-near,.k-soft-clay .sh-far{position:absolute;left:50%;border-radius:50%;pointer-events:none}
+.k-soft-clay .sh-near{width:150px;height:26px;margin-left:-75px;bottom:-8px;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,0))}
+.k-soft-clay .sh-far{width:190px;height:44px;margin-left:-95px;bottom:-34px;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0))}
+.k-soft-clay .intro-word{font-size:42px}

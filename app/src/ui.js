@@ -92,7 +92,12 @@
   var MENU = [
     { title: 'Learn', items: [
       { area: 'start', label: 'Learning Center', sub: 'Understand the odds + Betting 101', main: true, icon: '<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5"/><path d="M22 9.5v5"/>' },
-      { area: 'glossary', label: 'Glossary', icon: '<path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11"/>' }] },
+      { area: 'glossary', label: 'Glossary', icon: '<path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11"/>' },
+      // These two open screens that already exist: Betting 101 lesson 10, and the Compare two prices card on Calculators (E26).
+      { area: 'ev-class', label: 'Expected Value Classroom', sub: 'Betting 101 · Expected value', icon: '<path d="M4 19.5h16"/><path d="M7 16v-4M12 16V7M17 16v-6"/>' },
+      { area: 'compare', label: 'Sportsbook Simulator', sub: 'Compare two prices', icon: '<rect x="3.5" y="6" width="7" height="12" rx="1.5"/><rect x="13.5" y="6" width="7" height="12" rx="1.5"/><path d="M6 10h2M16 10h2"/>' },
+      // Learning Center > Mythbusters (E4): seven True / False myth cards.
+      { area: 'myths', label: 'Mythbusters', sub: '7 myths · True or False', icon: '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6"/><path d="M12 17h.01" stroke-width="2.5"/>' }] },
     { title: 'Practice', items: [
       // Bet Slip opens the practice slip sheet (slip-ui.js); the badge is its number of legs (Nebula, 2026-11-28).
       { area: 'slip', label: 'Bet Slip', sub: 'Your picks · pretend money', count: true, icon: '<path d="M6 3.5h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/>' },
@@ -109,7 +114,7 @@
       { area: 'lab', label: 'Lab', showIf: '#tab-lab', icon: '<path d="M9 3h6M10 3v6l-5.5 9.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/><path d="M7.5 15h9"/>' }] }
   ];
   // Planned learning areas (docs/specs/improvements-12.md). Shown, not clickable.
-  var MENU_SOON = ['Expected Value Classroom', 'Mythbusters', 'Sportsbook Simulator', 'Bankroll Academy', 'Line Movement Academy'];
+  var MENU_SOON = ['Bankroll Academy', 'Line Movement Academy'];
   var menuReturn = null;
 
   function menuHtml() {
@@ -156,6 +161,25 @@
     closeMenu();
     if (area === 'slip') return openSheet({ type: 'slip' }, $('#menu-btn'));
     if (area === 'calc') return selectTab('calculators');
+    if (area === 'ev-class') { // Learning Center, then lesson 10 (open() focuses and scrolls to the lesson title)
+      selectTab('start');
+      if (BL.lessonNav) BL.lessonNav.open('expected-value');
+      currentArea = 'ev-class';
+      return;
+    }
+    if (area === 'myths') { // Learning Center, then Mythbusters (openMyths() focuses and scrolls to its heading)
+      selectTab('start');
+      if (BL.lessonNav) BL.lessonNav.openMyths();
+      currentArea = 'myths';
+      return;
+    }
+    if (area === 'compare') {
+      selectTab('calculators');
+      currentArea = 'compare';
+      var h = $('#compare-title');
+      h.focus({ preventScroll: true });
+      return h.scrollIntoView({ block: 'start' });
+    }
     selectTab(area === 'parlay' ? 'practice' : area);
     if (area === 'parlay') {
       currentArea = 'parlay';

@@ -1,0 +1,58 @@
+/* 8. One Lime — ultra-minimal. Black, white, grey, and exactly one lime thing on screen. */
+.k-one-lime .scr,.k-one-lime .hd-bg,.k-one-lime .ft{background:#000}
+.k-one-lime .hd-bg{border-bottom-color:#141414}
+.k-one-lime .ft{border-top:0;color:#8A8A8A;font-weight:400;letter-spacing:.04em}
+.k-one-lime .brand svg{color:#F2F2F2}
+.k-one-lime .scr[data-m="a"] .brand svg{color:var(--lime)}
+.k-one-lime .bw small{color:#8A8A8A;font-weight:400}
+.k-one-lime .body{padding-left:24px;padding-right:24px}
+.k-one-lime .ttl{font:400 44px/1.05 Inter,sans-serif;letter-spacing:-.045em;margin:12px 0 28px !important}
+.k-one-lime .card{background:none;border:0;border-top:1px solid #1F1F1F;border-radius:0;padding:22px 0;margin:0 !important}
+.k-one-lime .hero{margin:0 0 28px !important}
+.k-one-lime .hero h2{font:400 22px/1.3 Inter,sans-serif;letter-spacing:-.01em}
+.k-one-lime .hero p,.k-one-lime .lesson .ld,.k-one-lime .calc-note,.k-one-lime .note,.k-one-lime .hint,.k-one-lime .wx{color:#8A8A8A}
+.k-one-lime .lesson{grid-template-columns:40px 1fr;gap:2px 10px;padding:18px 0 !important}
+.k-one-lime .lesson .n{width:auto;height:auto;background:none;color:#F2F2F2;font:800 15px/1 Inter,sans-serif;place-items:start;align-self:start;padding-top:3px}
+.k-one-lime .lesson .lt{font:400 17px/1.3 Inter,sans-serif}
+.k-one-lime .calc{border-bottom:1px solid #1F1F1F;margin-top:28px !important}
+.k-one-lime .eyebrow{font-weight:400;color:#8A8A8A}
+.k-one-lime .big{font-weight:800;font-size:34px;letter-spacing:-.03em}
+.k-one-lime .big .term{font-weight:400 !important;color:#F2F2F2}
+.k-one-lime .btn{background:none !important;color:#F2F2F2 !important;border:1px solid #F2F2F2;border-radius:28px;font-weight:400 !important;min-height:52px}
+.k-one-lime .scr[data-m="b"] .add{background:#F2F2F2 !important;color:#000 !important;font-weight:600 !important}
+.k-one-lime .match{font-weight:400}
+.k-one-lime .ourpick{font-size:17px;margin:4px 0 22px !important;padding:14px 16px;border-radius:0}
+.k-one-lime .ourpick.mono{border-left-color:#F2F2F2;background:#111}
+.k-one-lime .chance{margin-bottom:12px !important}
+.k-one-lime .chip{border-color:#262626;color:#8A8A8A;font-weight:400}
+.k-one-lime .chip-pill{background:#F2F2F2;color:#000;font-weight:600}
+.k-one-lime .pct{font-weight:800}
+.k-one-lime .ex{color:#5C5C5C;font-weight:400}
+.k-one-lime .sec{font-weight:400;color:#8A8A8A}
+.k-one-lime .pick-row{background:none !important;border:1px solid #262626 !important;border-radius:30px;padding-left:22px !important;min-height:62px}
+.k-one-lime .pick-row .tm{font-weight:600}
+.k-one-lime .pick-row .pay{color:#8A8A8A}
+.k-one-lime .pick-row .plus{border:1px solid #F2F2F2;color:#F2F2F2;font-weight:400}
+.k-one-lime .pick-row.ours{border:1.5px solid var(--lime) !important}
+.k-one-lime .pick-row .tag{left:22px}
+.k-one-lime .pick-row.mono{border-color:#262626 !important}
+.k-one-lime .pick-row.mono .tag{background:#F2F2F2;color:#000}
+/* After the hand-off the badge is the only lime thing, so "in your slip" is white, not lime. */
+.k-one-lime .added,.k-one-lime .scr .pick-row.added.added{background:#F2F2F2 !important;color:#000 !important;outline-color:#F2F2F2;border-color:#F2F2F2 !important}
+.k-one-lime .added .tag{background:#000;color:#F2F2F2}
+/* "In your slip" keeps a check mark, so the meaning doesn't rely on colour. */
+.k-one-lime .added .plus{display:flex;align-items:center;gap:6px}
+.k-one-lime .btn.added::before,.k-one-lime .added .plus::before{content:"";flex:none;width:10px;height:5px;margin:-3px 8px 0 0;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.k-one-lime .added .plus::before{margin-right:0}
+.k-one-lime .sheet{left:0;right:0;bottom:0;border-radius:24px 24px 0 0;background:#0A0A0A;border:0;border-top:1px solid #262626;padding:12px 24px 34px}
+.k-one-lime .grab{background:#333}
+.k-one-lime .sh-title{font-weight:400}
+.k-one-lime .sh-close{background:none !important;border:1px solid #333 !important}
+.k-one-lime .leg{background:none;border-top:1px solid #1F1F1F;border-radius:0;padding:14px 0}
+.k-one-lime .dim{background:rgba(0,0,0,.7)}
+/* Intro: only the flask. */
+.k-one-lime .intro{background:none}
+.k-one-lime .intro .cover{position:absolute;inset:0;background:#000}
+.k-one-lime .intro-word{display:none}
+.k-one-lime .intro-mark{width:120px;height:120px}
+.k-one-lime .skip{color:#5C5C5C;font-weight:400}
