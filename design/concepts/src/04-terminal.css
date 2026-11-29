@@ -40,12 +40,12 @@
 .k-terminal .chip-pill{left:calc((100% - 8px)/3 + 4px);width:calc((100% - 8px)/3)}
 .k-terminal .note{font-size:12px;color:#8A8A8A}
 .k-terminal .way{display:flow-root;line-height:30px;padding:10px 0 0;border-top:1px solid #1F1F1F;margin-top:12px !important}
-.k-terminal .pick .way .pct{float:right;font-size:30px;line-height:30px;color:var(--lime)}
+.k-terminal .pick .way .pct{margin-left:4px;font-size:30px;line-height:30px;vertical-align:-4px;color:var(--lime)}
 .k-terminal .pct{color:var(--lime)}
 .k-terminal .spark{position:relative;height:56px;margin:6px 0 4px;border:1px solid #1F1F1F;border-radius:4px;overflow:hidden;background:#0A0A0A}
 .k-terminal .spark svg{position:absolute;inset:6px 0 14px;width:100%;height:36px}
 .k-terminal .spark-cover{position:absolute;inset:0;background:#0A0A0A}
-.k-terminal .spark-lbl{position:absolute;left:8px;bottom:4px;font:600 10px/1 Inter,sans-serif;color:#8A8A8A;letter-spacing:.06em;text-transform:uppercase}
+.k-terminal .spark-lbl{position:absolute;left:8px;bottom:4px;font:600 10px/1 Inter,sans-serif;color:#A0A0A0}
 .k-terminal .ex{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .k-terminal .hint{font-size:13px;color:#8A8A8A}
 .k-terminal .wx{font-size:12px;color:#8A8A8A}

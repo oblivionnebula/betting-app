@@ -1,8 +1,8 @@
 (function () {
   // Example prices only (each with its break-even %). Arrows are decoration for the "live" feel; prices are made up.
-  var TICKS = [['NE', '+155', '39.2%', 'up'], ['LAC', '−180', '64.3%', 'dn'], ['Line', '−110', '52.4%', 'up'], ['Line', '+120', '45.5%', 'dn'], ['Line', '+150', '40.0%', 'up'], ['Line', '−200', '66.7%', 'dn']];
+  var TICKS = [['NE', '+155', '39.2%', 'up'], ['LAC', '−180', '64.3%', ''], ['Line', '−110', '52.4%', 'up'], ['Line', '+120', '45.5%', 'dn'], ['Line', '+150', '40.0%', 'up'], ['Line', '−200', '66.7%', 'dn']];
   var tickHTML = TICKS.map(function (t) {
-    return '<span>' + t[0] + '<b>' + t[1] + '</b>' + t[2] + ' <i class="' + t[3] + '">' + (t[3] === 'up' ? '▲' : '▼') + '</i></span>';
+    return '<span>' + t[0] + '<b>' + t[1] + '</b>' + t[2] + (t[3] ? ' <i class="' + t[3] + '">' + (t[3] === 'up' ? '▲' : '▼') + '</i>' : '') + '</span>';
   }).join('');
   var FADE = [{ opacity: 0 }, { opacity: 1 }];
 
@@ -15,7 +15,7 @@
       c.$('.hd').insertAdjacentHTML('afterend', '<div class="ticker" aria-label="Example prices"><span class="tk-lbl">EXAMPLE PRICES</span><div class="tk-view"><div class="tk-track" aria-hidden="true">' + tickHTML + tickHTML + '</div></div></div>');
       var way = c.$('.pick .way');
       if (way) {
-        way.insertAdjacentHTML('afterend', '<div class="spark" aria-hidden="true"><svg viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#A3FF12" stroke-width="2" vector-effect="non-scaling-stroke" points="0,30 30,28 55,29 80,24 110,25 140,19 165,21 190,15 215,16 240,10 270,11 300,6"/></svg><i class="spark-cover"></i><span class="spark-lbl">LAC price path · example</span></div>');
+        way.insertAdjacentHTML('afterend', '<div class="spark" aria-hidden="true"><svg viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#A3FF12" stroke-width="2" vector-effect="non-scaling-stroke" points="0,30 30,28 55,29 80,24 110,25 140,19 165,21 190,15 215,16 240,10 270,11 300,6"/></svg><i class="spark-cover"></i><span class="spark-lbl">How this price moved (example)</span></div>');
       }
       c.$$('.pick-row').forEach(function (r) { r.insertAdjacentHTML('afterbegin', '<i class="blink" aria-hidden="true"></i>'); });
       var intro = c.$('.intro');

@@ -18,7 +18,7 @@
     id: '10', slug: 'cinematic', name: 'Cinematic', tag: 'film',
     why: ['Every screen change feels like a cut in a film.',
       'Letterbox bars open on the logo, the game row grows into the pick card, and the camera slowly pushes in before your pick flies to the slip.'],
-    breaks: '',
+    breaks: 'Barlow headlines, all-caps titles.',
     decorate: function (m, c) {
       c.scr.insertAdjacentHTML('beforeend', '<i class="lb t" aria-hidden="true"></i><i class="lb b" aria-hidden="true"></i>');
       c.$('.ttl').insertAdjacentHTML('beforebegin', '<p class="scene">' + SCENES[m] + '</p>');

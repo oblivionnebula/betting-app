@@ -7,7 +7,7 @@
     id: '02', slug: 'night-neon', name: 'Night Neon', tag: 'Vegas night, tasteful',
     why: ['It feels like walking into a lit room at night, but only lime glows.',
       'The logo flickers on like a neon sign, the chance chips light up in turn, and your pick leaves a light trail.'],
-    breaks: 'glow (DESIGN.md says no glow).',
+    breaks: 'glow (DESIGN.md says no glow), and Barlow Condensed beyond the wordmark.',
     decorate: function (m, c) {
       var flask = c.H.flask;
       c.$('.brand').insertAdjacentHTML('afterbegin', flask.replace('class="flask"', 'class="flask fglow" aria-hidden="true"'));

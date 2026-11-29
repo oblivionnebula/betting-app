@@ -110,7 +110,7 @@
       }
       if (m === 'b') {
         var card = c.$('.pick'), deck = deckify(card);
-        deck.insertAdjacentHTML('afterend', '<div class="deck-ctl"><button type="button" class="next">← Next</button><p class="deck-hint">Drag the card: right adds it to your slip, left shows the next one.</p></div>');
+        deck.insertAdjacentHTML('afterend', '<div class="deck-ctl"><button type="button" class="next">← Next</button><p class="deck-hint">Swipe right to add · left for the next one.</p></div>');
         draggable(c, card, card.querySelector('.btn.add'), function (from) { next(c, card, from); });
         c.$('.next').addEventListener('click', function () { if (!card.dataset.busy) next(c, card); });
       }

@@ -16,9 +16,11 @@
 .k-arcade .btn{border-radius:18px;min-height:54px;font-weight:800 !important;font-size:17px !important;box-shadow:0 5px 0 #5E9409}
 .k-arcade .btn:active{transform:translateY(3px) scale(.97) !important}
 .k-arcade .ourpick{border-radius:0 16px 16px 0}
-.k-arcade .chips{gap:8px}
-.k-arcade .chip{border-radius:20px;border:0;background:#2E2E2E;color:#B8B8BE;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
-.k-arcade .chip-pill{border-radius:20px;left:calc((100% - 16px)/3 + 8px);width:calc((100% - 16px)/3);box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+.k-arcade .chips{justify-content:center;gap:18px}
+/* Chance chips are round token coins, like the lesson coins on the Opening. */
+.k-arcade .chip,.k-arcade .chip-pill{flex:none;width:76px;height:76px;border-radius:50%;font-size:14px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.k-arcade .chip{border:0;background:#2E2E2E;color:#B8B8BE}
+.k-arcade .chip-pill{top:0;bottom:auto;left:calc(50% - 38px)}
 .k-arcade .pick-row{border-radius:20px;background:#2A2A2A !important;min-height:62px}
 .k-arcade .pick-row .plus{background:var(--lime);color:#0A0A0A;border:0;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
 .k-arcade .tag{border-radius:8px}

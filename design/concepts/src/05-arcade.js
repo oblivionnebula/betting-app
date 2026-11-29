@@ -24,7 +24,7 @@
     id: '05', slug: 'arcade', name: 'Arcade', tag: 'playful',
     why: ['Learning feels like a game you’re winning.',
       'The logo bounces in, chance chips drop like tokens, and your pick tosses into the slip with a burst of confetti.'],
-    breaks: '',
+    breaks: 'solid button edges and card shadows (DESIGN.md says no heavy shadows).',
     play: {
       a: function (c) {
         var E = c.E;

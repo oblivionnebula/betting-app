@@ -40,6 +40,10 @@
 /* After the hand-off the badge is the only lime thing, so "in your slip" is white, not lime. */
 .k-one-lime .added,.k-one-lime .scr .pick-row.added.added{background:#F2F2F2 !important;color:#000 !important;outline-color:#F2F2F2;border-color:#F2F2F2 !important}
 .k-one-lime .added .tag{background:#000;color:#F2F2F2}
+/* "In your slip" keeps a check mark, so the meaning doesn't rely on colour. */
+.k-one-lime .added .plus{display:flex;align-items:center;gap:6px}
+.k-one-lime .btn.added::before,.k-one-lime .added .plus::before{content:"";flex:none;width:10px;height:5px;margin:-3px 8px 0 0;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.k-one-lime .added .plus::before{margin-right:0}
 .k-one-lime .sheet{left:0;right:0;bottom:0;border-radius:24px 24px 0 0;background:#0A0A0A;border:0;border-top:1px solid #262626;padding:12px 24px 34px}
 .k-one-lime .grab{background:#333}
 .k-one-lime .sh-title{font-weight:400}

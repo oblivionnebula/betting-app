@@ -331,12 +331,12 @@ button{font:inherit;color:inherit}
 .k-terminal .chip-pill{left:calc((100% - 8px)/3 + 4px);width:calc((100% - 8px)/3)}
 .k-terminal .note{font-size:12px;color:#8A8A8A}
 .k-terminal .way{display:flow-root;line-height:30px;padding:10px 0 0;border-top:1px solid #1F1F1F;margin-top:12px !important}
-.k-terminal .pick .way .pct{float:right;font-size:30px;line-height:30px;color:var(--lime)}
+.k-terminal .pick .way .pct{margin-left:4px;font-size:30px;line-height:30px;vertical-align:-4px;color:var(--lime)}
 .k-terminal .pct{color:var(--lime)}
 .k-terminal .spark{position:relative;height:56px;margin:6px 0 4px;border:1px solid #1F1F1F;border-radius:4px;overflow:hidden;background:#0A0A0A}
 .k-terminal .spark svg{position:absolute;inset:6px 0 14px;width:100%;height:36px}
 .k-terminal .spark-cover{position:absolute;inset:0;background:#0A0A0A}
-.k-terminal .spark-lbl{position:absolute;left:8px;bottom:4px;font:600 10px/1 Inter,sans-serif;color:#8A8A8A;letter-spacing:.06em;text-transform:uppercase}
+.k-terminal .spark-lbl{position:absolute;left:8px;bottom:4px;font:600 10px/1 Inter,sans-serif;color:#A0A0A0}
 .k-terminal .ex{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .k-terminal .hint{font-size:13px;color:#8A8A8A}
 .k-terminal .wx{font-size:12px;color:#8A8A8A}
@@ -376,9 +376,11 @@ button{font:inherit;color:inherit}
 .k-arcade .btn{border-radius:18px;min-height:54px;font-weight:800 !important;font-size:17px !important;box-shadow:0 5px 0 #5E9409}
 .k-arcade .btn:active{transform:translateY(3px) scale(.97) !important}
 .k-arcade .ourpick{border-radius:0 16px 16px 0}
-.k-arcade .chips{gap:8px}
-.k-arcade .chip{border-radius:20px;border:0;background:#2E2E2E;color:#B8B8BE;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
-.k-arcade .chip-pill{border-radius:20px;left:calc((100% - 16px)/3 + 8px);width:calc((100% - 16px)/3);box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
+.k-arcade .chips{justify-content:center;gap:18px}
+/* Chance chips are round token coins, like the lesson coins on the Opening. */
+.k-arcade .chip,.k-arcade .chip-pill{flex:none;width:76px;height:76px;border-radius:50%;font-size:14px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.22)}
+.k-arcade .chip{border:0;background:#2E2E2E;color:#B8B8BE}
+.k-arcade .chip-pill{top:0;bottom:auto;left:calc(50% - 38px)}
 .k-arcade .pick-row{border-radius:20px;background:#2A2A2A !important;min-height:62px}
 .k-arcade .pick-row .plus{background:var(--lime);color:#0A0A0A;border:0;font-weight:800;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22)}
 .k-arcade .tag{border-radius:8px}
@@ -399,6 +401,7 @@ button{font:inherit;color:inherit}
 .k-street-poster .badge{border-radius:0;box-shadow:0 0 0 2px #000}
 .k-street-poster .ttl,.k-street-poster .hero h2,.k-street-poster .lesson .n,.k-street-poster .lesson .lt,.k-street-poster .big,.k-street-poster .btn,.k-street-poster .sh-title,.k-street-poster .stamp,.k-street-poster .pf2,.k-street-poster .match{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800 !important;text-transform:uppercase}
 .k-street-poster .ttl{display:inline;font-size:84px;line-height:.98;letter-spacing:0;background:var(--lime);color:#000;padding:2px 10px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.k-street-poster .scr[data-m="b"] .ttl{background:#F2F2F2}
 .k-street-poster .ttl-wrap{margin:0 0 18px;line-height:.98}
 .k-street-poster .card{background:#000;border:2px solid #F2F2F2;border-radius:0;padding:18px}
 .k-street-poster .hero{border:0;padding:0}
@@ -536,6 +539,10 @@ button{font:inherit;color:inherit}
 /* After the hand-off the badge is the only lime thing, so "in your slip" is white, not lime. */
 .k-one-lime .added,.k-one-lime .scr .pick-row.added.added{background:#F2F2F2 !important;color:#000 !important;outline-color:#F2F2F2;border-color:#F2F2F2 !important}
 .k-one-lime .added .tag{background:#000;color:#F2F2F2}
+/* "In your slip" keeps a check mark, so the meaning doesn't rely on colour. */
+.k-one-lime .added .plus{display:flex;align-items:center;gap:6px}
+.k-one-lime .btn.added::before,.k-one-lime .added .plus::before{content:"";flex:none;width:10px;height:5px;margin:-3px 8px 0 0;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.k-one-lime .added .plus::before{margin-right:0}
 .k-one-lime .sheet{left:0;right:0;bottom:0;border-radius:24px 24px 0 0;background:#0A0A0A;border:0;border-top:1px solid #262626;padding:12px 24px 34px}
 .k-one-lime .grab{background:#333}
 .k-one-lime .sh-title{font-weight:400}
@@ -1036,7 +1043,7 @@ G.register({
     id: '02', slug: 'night-neon', name: 'Night Neon', tag: 'Vegas night, tasteful',
     why: ['It feels like walking into a lit room at night, but only lime glows.',
       'The logo flickers on like a neon sign, the chance chips light up in turn, and your pick leaves a light trail.'],
-    breaks: 'glow (DESIGN.md says no glow).',
+    breaks: 'glow (DESIGN.md says no glow), and Barlow Condensed beyond the wordmark.',
     decorate: function (m, c) {
       var flask = c.H.flask;
       c.$('.brand').insertAdjacentHTML('afterbegin', flask.replace('class="flask"', 'class="flask fglow" aria-hidden="true"'));
@@ -1171,9 +1178,9 @@ G.register({
 /* 04-terminal */
 (function () {
   // Example prices only (each with its break-even %). Arrows are decoration for the "live" feel; prices are made up.
-  var TICKS = [['NE', '+155', '39.2%', 'up'], ['LAC', '−180', '64.3%', 'dn'], ['Line', '−110', '52.4%', 'up'], ['Line', '+120', '45.5%', 'dn'], ['Line', '+150', '40.0%', 'up'], ['Line', '−200', '66.7%', 'dn']];
+  var TICKS = [['NE', '+155', '39.2%', 'up'], ['LAC', '−180', '64.3%', ''], ['Line', '−110', '52.4%', 'up'], ['Line', '+120', '45.5%', 'dn'], ['Line', '+150', '40.0%', 'up'], ['Line', '−200', '66.7%', 'dn']];
   var tickHTML = TICKS.map(function (t) {
-    return '<span>' + t[0] + '<b>' + t[1] + '</b>' + t[2] + ' <i class="' + t[3] + '">' + (t[3] === 'up' ? '▲' : '▼') + '</i></span>';
+    return '<span>' + t[0] + '<b>' + t[1] + '</b>' + t[2] + (t[3] ? ' <i class="' + t[3] + '">' + (t[3] === 'up' ? '▲' : '▼') + '</i>' : '') + '</span>';
   }).join('');
   var FADE = [{ opacity: 0 }, { opacity: 1 }];
 
@@ -1186,7 +1193,7 @@ G.register({
       c.$('.hd').insertAdjacentHTML('afterend', '<div class="ticker" aria-label="Example prices"><span class="tk-lbl">EXAMPLE PRICES</span><div class="tk-view"><div class="tk-track" aria-hidden="true">' + tickHTML + tickHTML + '</div></div></div>');
       var way = c.$('.pick .way');
       if (way) {
-        way.insertAdjacentHTML('afterend', '<div class="spark" aria-hidden="true"><svg viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#A3FF12" stroke-width="2" vector-effect="non-scaling-stroke" points="0,30 30,28 55,29 80,24 110,25 140,19 165,21 190,15 215,16 240,10 270,11 300,6"/></svg><i class="spark-cover"></i><span class="spark-lbl">LAC price path · example</span></div>');
+        way.insertAdjacentHTML('afterend', '<div class="spark" aria-hidden="true"><svg viewBox="0 0 300 36" preserveAspectRatio="none"><polyline fill="none" stroke="#A3FF12" stroke-width="2" vector-effect="non-scaling-stroke" points="0,30 30,28 55,29 80,24 110,25 140,19 165,21 190,15 215,16 240,10 270,11 300,6"/></svg><i class="spark-cover"></i><span class="spark-lbl">How this price moved (example)</span></div>');
       }
       c.$$('.pick-row').forEach(function (r) { r.insertAdjacentHTML('afterbegin', '<i class="blink" aria-hidden="true"></i>'); });
       var intro = c.$('.intro');
@@ -1272,7 +1279,7 @@ G.register({
     id: '05', slug: 'arcade', name: 'Arcade', tag: 'playful',
     why: ['Learning feels like a game you’re winning.',
       'The logo bounces in, chance chips drop like tokens, and your pick tosses into the slip with a burst of confetti.'],
-    breaks: '',
+    breaks: 'solid button edges and card shadows (DESIGN.md says no heavy shadows).',
     play: {
       a: function (c) {
         var E = c.E;
@@ -1668,7 +1675,7 @@ G.register({
       }
       if (m === 'b') {
         var card = c.$('.pick'), deck = deckify(card);
-        deck.insertAdjacentHTML('afterend', '<div class="deck-ctl"><button type="button" class="next">← Next</button><p class="deck-hint">Drag the card: right adds it to your slip, left shows the next one.</p></div>');
+        deck.insertAdjacentHTML('afterend', '<div class="deck-ctl"><button type="button" class="next">← Next</button><p class="deck-hint">Swipe right to add · left for the next one.</p></div>');
         draggable(c, card, card.querySelector('.btn.add'), function (from) { next(c, card, from); });
         c.$('.next').addEventListener('click', function () { if (!card.dataset.busy) next(c, card); });
       }
@@ -1772,7 +1779,7 @@ G.register({
     id: '10', slug: 'cinematic', name: 'Cinematic', tag: 'film',
     why: ['Every screen change feels like a cut in a film.',
       'Letterbox bars open on the logo, the game row grows into the pick card, and the camera slowly pushes in before your pick flies to the slip.'],
-    breaks: '',
+    breaks: 'Barlow headlines, all-caps titles.',
     decorate: function (m, c) {
       c.scr.insertAdjacentHTML('beforeend', '<i class="lb t" aria-hidden="true"></i><i class="lb b" aria-hidden="true"></i>');
       c.$('.ttl').insertAdjacentHTML('beforebegin', '<p class="scene">' + SCENES[m] + '</p>');
