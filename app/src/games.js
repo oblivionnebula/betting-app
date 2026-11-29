@@ -135,26 +135,37 @@
 
   function nick(name) { var w = String(name || '').trim().split(/\s+/); return w[w.length - 1] || ''; }
   function isPickSide(g, market, side) { var l = lean(g, market); return !!(l && l.side === side); }
-  // The three plain questions. Odds, %, grades and the why live in Show me more.
-  function plainRows(g) {
-    var a = nick(g.awayName), hn = nick(g.homeName), h = '';
+  // One plain question row with its two tiles. market: 'ml' | 'spread' | 'total'. '' when that line isn't posted.
+  // Shared with Our Picks (picks.js) so both screens draw the same tiles (Nebula, 2026-11-29).
+  function questionRow(g, market) {
+    var a = nick(g.awayName), hn = nick(g.homeName);
     function q(label, left, right) { return '<div class="plain-row"><p class="q-label">' + label + '</p><div class="q-sides">' + left + right + '</div></div>'; }
-    if (g.awayML && g.homeML) h += q('Who wins?' + qTag('moneyline', 'Moneyline'), sideBtn(g, 'moneyline', 'AWAY', a, g.awayML, isPickSide(g, 'ml', 'AWAY')), sideBtn(g, 'moneyline', 'HOME', hn, g.homeML, isPickSide(g, 'ml', 'HOME')));
-    if (g.spread !== null && g.spread !== undefined) {
-      h += q((g.spread === 0 ? 'Who wins?' : 'Win by ' + plain.winBy(g.spread) + '+?') + qTag('spread', 'Spread'),
+    if (market === 'ml') {
+      if (!(g.awayML && g.homeML)) return '';
+      return q('Who wins?' + qTag('moneyline', 'Moneyline'), sideBtn(g, 'moneyline', 'AWAY', a, g.awayML, isPickSide(g, 'ml', 'AWAY')), sideBtn(g, 'moneyline', 'HOME', hn, g.homeML, isPickSide(g, 'ml', 'HOME')));
+    }
+    if (market === 'spread') {
+      if (g.spread === null || g.spread === undefined) return '';
+      return q((g.spread === 0 ? 'Who wins?' : 'Win by ' + plain.winBy(g.spread) + '+?') + qTag('spread', 'Spread'),
         sideBtn(g, 'spread', 'AWAY', plain.spreadSide(a, g.spread), g.awaySpreadOdds, isPickSide(g, 'spread', 'AWAY')),
         sideBtn(g, 'spread', 'HOME', plain.spreadSide(hn, -g.spread), g.homeSpreadOdds, isPickSide(g, 'spread', 'HOME')));
     }
-    if (g.total !== null && g.total !== undefined) {
-      h += q('Total points: more or less than <span class="num">' + esc(g.total) + '</span>?' + qTag('total', 'Total (Over/Under)'),
+    if (market === 'total') {
+      if (g.total === null || g.total === undefined) return '';
+      return q('Total points: more or less than <span class="num">' + esc(g.total) + '</span>?' + qTag('total', 'Total (Over/Under)'),
         sideBtn(g, 'total', 'OVER', 'More', g.overOdds, isPickSide(g, 'total', 'OVER')), sideBtn(g, 'total', 'UNDER', 'Less', g.underOdds, isPickSide(g, 'total', 'UNDER')));
     }
-    return h;
+    return '';
+  }
+  // The three plain questions. Odds, %, grades and the why live in Show me more.
+  function plainRows(g) { return questionRow(g, 'ml') + questionRow(g, 'spread') + questionRow(g, 'total'); }
+  // Team-colour edge + "Broncos @ Steelers · Fri, Nov 27 · 12:00 PM PST" title (also used by Our Picks).
+  function gameHead(g) {
+    return teams.edgeHtml(g.away, g.home) + '<h2 class="game-title">' + teams.badgeHtml(g.away) + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></h2>';
   }
 
   function gameCard(g) {
-    var h = '<article class="card game-card" data-game="' + esc(g.id) + '">' + teams.edgeHtml(g.away, g.home);
-    h += '<h2 class="game-title">' + teams.badgeHtml(g.away) + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></h2>';
+    var h = '<article class="card game-card" data-game="' + esc(g.id) + '">' + gameHead(g);
     if (g.final) {
       h += '<p class="final num">Final: ' + teams.badgeHtml(g.away) + esc(g.awayName) + ' ' + g.final.away + ', ' + teams.badgeHtml(g.home) + esc(g.homeName) + ' ' + g.final.home + '</p>';
     }
@@ -259,5 +270,5 @@
   }
 
   // lean/grade/TESTED are shared with Our Picks (picks.js) so both screens mark the same picks the same way.
-  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, plainRows: plainRows, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
+  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, plainRows: plainRows, questionRow: questionRow, gameHead: gameHead, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });

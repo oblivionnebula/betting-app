@@ -457,11 +457,10 @@ body.menu-open { overflow: hidden; }
 .news-tchip .small { color: var(--text-secondary); }
 
 /* Learn > Our Picks (picks.js) */
-.pick-when { color: var(--text-secondary); white-space: nowrap; }
 .pick-line { font-size: 17px; margin: 0 0 4px; }
-.pick-grade { margin: -2px 0 6px; }
+.pick-grade { margin: 8px 0 0; }
+.pick-status { margin: 0 0 4px; }
 .pick-result { margin: 8px 0; }
-.slip-add.pick-add { width: auto; height: auto; min-height: 44px; flex: none; border-radius: 999px; padding: 0 18px; margin: 10px 0 4px; font: 600 15px var(--font-body); }
 .pick-news { border-top: 1px solid var(--border-subtle); margin-top: 12px; padding-top: 4px; }
 .news-compact { margin: 6px 0 10px; }
 .news-chead { font-weight: 600; margin: 0 0 4px; overflow-wrap: anywhere; }
@@ -606,14 +605,8 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .book-legend { margin: 0; }
 .side-plus { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-strong); font: 600 16px/1 var(--font-body); }
-.pick-matchup { margin: 0 0 2px; }
-.pick-big { font: 700 23px/1.25 var(--font-heading); letter-spacing: -0.01em; margin: 0 0 6px; }
-.pick-big b { font-weight: 800; }
-/* Our Picks: the pick line itself gets the same lime as the Games outline (Nebula, 2026-11-28). */
-.pick-big.pick-ours { border-left: 4px solid var(--accent-primary); background: var(--accent-primary-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 8px 12px; }
 .pick-conf, .pick-reason { font-size: 16px; margin: 0 0 4px; }
 .pick-reason { color: var(--text-secondary); }
-.pick-news-line { font-size: 15px; margin: 6px 0 0; }
 .news-sowhat { font-size: 16px; margin: 4px 0 0; }
 .news-effects { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 4px; font-size: 14px; }
 .slip-plain { font-size: 18px; margin: 4px 0; }
@@ -635,7 +628,7 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .prop-who .tbadge { margin: 0; }
 .news-wholine { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 /* Thin two-color edge on game cards: away team left, home team right. */
-.game-card { position: relative; overflow: hidden; }
+.game-card, .pick-card { position: relative; overflow: hidden; }
 .team-edge { position: absolute; left: 0; right: 0; top: 0; height: 3px; display: flex; pointer-events: none; }
 .team-edge i { flex: 1; }
 

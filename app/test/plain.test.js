@@ -178,12 +178,8 @@ test('spread and total in words; short reason; bad-weather line', () => {
   assert.deepEqual(games.weatherFlags({ temp: 40, wind: 16, gust: 20, rainChance: 70 }), { rain: true, wind: true, cold: false });
 });
 
-test('Our Picks: plain pick text and a reason of 12 words or fewer', () => {
+test('Our Picks: a reason of 12 words or fewer', () => {
   const g = { awayName: 'Denver Broncos', homeName: 'Pittsburgh Steelers', spread: -4.5, total: 37.5, leans: { projTotal: 44 } };
-  assert.equal(picks.plainPick({ g, market: 'ml', side: 'HOME' }), 'Steelers win');
-  assert.equal(picks.plainPick({ g, market: 'spread', side: 'AWAY' }), 'Broncos win by 5+');
-  assert.equal(picks.plainPick({ g, market: 'spread', side: 'HOME' }), 'Steelers win or lose by 4 or less');
-  assert.equal(picks.plainPick({ g, market: 'total', side: 'OVER' }), 'More than 37.5 total points');
   assert.equal(picks.pickReason({ g, market: 'total', side: 'OVER' }), 'We expect about 44 points, more than the 37.5 line.');
   ['ml', 'spread', 'total'].forEach((m) => ['HOME', 'AWAY', 'OVER'].forEach((side) => {
     assert.ok(picks.pickReason({ g, market: m, side }).split(/\s+/).length <= 12);
