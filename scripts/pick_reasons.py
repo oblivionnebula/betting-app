@@ -110,7 +110,7 @@ def margin_parts(r, rating, qbs):
     qb = {}
     for t, key, name in ((h, 'home_qb_id', 'home_qb_name'), (a, 'away_qb_id', 'away_qb_name')):
         L = qbs.get((SEASON, t), [])
-        if L and r[key] and r[key] != st.mode(L): qb[t] = r[name] or 'a new starter'
+        if L and r[key] and r[key] != st.mode(L): qb[t] = dict(name=r[name] or '', starts=L.count(r[key]), games=len(L))
     qbadj = (-3 if h in qb else 0) + (3 if a in qb else 0)
     return dict(home=rating(h), away=rating(a), field=1.5, rest=rest, qb=qb, total=rating(h) - rating(a) + 1.5 + rest + qbadj)
 
@@ -144,6 +144,22 @@ def football(me, op, S, home_side):
             text = '%s have %s %d games in a row.' % (t['n'], 'won' if s['streakRes'] == 'W' else 'lost', s['streak'])
             out.append((text if good else WATCH + text, good))
     return out
+
+
+def qb_line(qb, team_n, good, n=14):
+    """Model v1 takes 3 points off a team whose listed starter isn't its most common starter this season.
+    Says who loses the points and the real start count, e.g. 'Our model subtracts 3 points: Darnold started
+    just 4 of 10 Seahawks games.' Full name if it fits in n words (with any Watch out), else last name, else without "just"."""
+    words = [w for w in qb['name'].split() if w.rstrip('.') not in ('Jr', 'Sr', 'II', 'III', 'IV')]
+    names = ([qb['name'], words[-1]] if words else ['their listed starter'])
+    lead = ('Our' if good else 'our') + ' model subtracts 3 points: '
+    tries = []
+    for who in names:
+        if qb['starts']: tries += [lead + '%s started just %d of %d %s games.' % (who, qb['starts'], qb['games'], team_n),
+                                   lead + '%s started %d of %d %s games.' % (who, qb['starts'], qb['games'], team_n)]
+        else: tries += [lead + "%s hasn't started a %s game this season." % (who, team_n), lead + "%s hasn't started for the %s yet." % (who, team_n)]
+    pre = 0 if good else len(WATCH.split())
+    return next((t for t in tries if len(t.split()) + pre <= n), tries[-1])
 
 
 def choose_model(first, factors, items, n=5):
@@ -207,7 +223,7 @@ def why(r, g, S, TG, rating, qbs, names, gl=None):
             factors = []
             for code, qb in parts['qb'].items():
                 n = team['HOME' if code == h else 'AWAY']['n']
-                factors.append(labeled("%s' quarterback %s isn't their usual starter: minus 3 points." % (n, qb), n != me['n']))
+                factors.append(labeled(qb_line(qb, n, n != me['n']), n != me['n']))
             if parts['rest']:
                 more = 'HOME' if parts['rest'] > 0 else 'AWAY'
                 days = abs((num(r['home_rest']) or 7) - (num(r['away_rest']) or 7))
