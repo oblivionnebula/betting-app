@@ -47,10 +47,22 @@
     return h;
   }
 
+  // "Most likely (favorites)" (Nebula, 2026-11-29): how often the moneyline favorite won, by its price. Hit rate big, money small.
+  function mostLikelyBlock(ml) {
+    if (!ml || !ml.buckets || !ml.buckets.length) return '';
+    return '<article class="card ml-backtest"><h3 class="pick-title">Most likely (favorites)</h3><p class="small">' + esc(ml.source) + '</p>' +
+      ml.buckets.map(function (b) {
+        var money = (b.per100 < 0 ? '−' : '+') + '$' + Math.abs(b.per100).toFixed(2);
+        return '<div class="ml-bt-row"><span>' + esc(b.label) + '</span><span class="num big">' + b.winPct.toFixed(1) + '%</span>' +
+          '<span class="small">Money: <span class="num">' + money + '</span> per $100 bet · <span class="num">' + b.games.toLocaleString() + '</span> games</span></div>';
+      }).join('') + '</article>';
+  }
+
   function renderBacktests(data) {
     var h = '<p class="lede">Every rule we\'ve tested, including the ones that failed. A rule is only "proven" after ' +
       '<strong>55%+ over 200+ bets it has never seen</strong>.</p>';
     h += render.learnBox('<p>How to read it: ' + term('hit-rate', 'Win %') + ' has to beat ' + term('break-even', 'what the price needs') + '. ' + term('backtest', 'What is a backtest?') + '</p>', 'What this means');
+    h += mostLikelyBlock(data.mostLikely);
     data.backtests.forEach(function (b, i) {
       var n = b.won + b.lost, p = n ? b.won / n : 0, se = Math.sqrt(p * (1 - p) / n);
       var lo = Math.max(0, p - 1.96 * se), hi = Math.min(1, p + 1.96 * se);

@@ -63,3 +63,9 @@ Every decision Nebula makes, newest at the bottom, so the team never re-asks.
 - **Lessons get an optional short quiz** at the end (people can skip it; "Done" doesn't require it). Replaces the earlier "no quizzes" choice.
 - **Keep teaching text short:** lesson explanations and quiz explanations as easy bullet points, not paragraphs.
 - Answers Q1/Q4 of report 2026-11-28 in spirit: Mythbusters may keep quick True/False taps (same "little quiz" idea), with bullet-point answers.
+
+## 2026-11-29 (Nebula live)
+- App data refreshed to today (Sun Nov 29) from free nflverse prices; game-line model v1 re-run on today's lines.
+- **Our Picks looks like the game cards:** the square tiles with the lime "OUR PICK" box (who wins / win by X / more or less), easy to read, few words. The wordier Our Picks layout is replaced.
+- **Hide the "Edge: not proven yet" line** on pick cards (Nebula, 2026-11-29). The single "Practice picks. Not proven yet" note at the top of Our Picks stays.
+- **New "Most likely" picks** (Nebula, 2026-11-29): the market's favorite in each game (no-vig chance from consensus moneylines), strongest first, graded by **how often that kind of pick hits** (shown big) with the average money result per $100 shown small, from free nflverse history 2016–2025. Our own model's picks stay as a separate, clearly labeled set. Tests are not tuned until something "works" (that would be overfitting).

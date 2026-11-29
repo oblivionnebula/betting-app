@@ -1,0 +1,16 @@
+game_id,season,game_type,away_moneyline,home_moneyline,result
+a1,2020,REG,-400,320,-3
+a2,2020,REG,300,-350,-10
+a3,2020,REG,-300,240,-1
+b1,2021,REG,-250,200,-1
+b2,2021,REG,170,-200,5
+c1,2022,REG,150,-150,3
+c2,2022,REG,-100,-120,-7
+c3,2022,REG,165,-199,-2
+skip_equal,2022,REG,-110,-110,3
+skip_tie,2022,REG,-150,130,0
+skip_post,2022,POST,-200,170,3
+skip_2015,2015,REG,-200,170,3
+skip_2026,2026,REG,-200,170,3
+skip_noline,2023,REG,,-150,3
+skip_noresult,2025,REG,-150,130,
