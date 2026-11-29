@@ -5,13 +5,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
-const { pathToFileURL } = require('url');
 const glossary = require('../src/glossary.js');
 
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
-const FILE_URL = pathToFileURL(path.join(__dirname, '..', 'index.html')).href;
+const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 const TPL = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.template.html'), 'utf8');
 const PAGES = ['start', 'picks', 'games', 'props', 'news', 'calc', 'glossary', 'results', 'backtest', 'tickets', 'lab'];
 

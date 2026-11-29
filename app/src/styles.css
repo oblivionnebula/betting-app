@@ -459,11 +459,16 @@ body.menu-open { overflow: hidden; }
 .news-tchip .small { color: var(--text-secondary); }
 
 /* Learn > Our Picks (picks.js) */
-.pick-when { color: var(--text-secondary); white-space: nowrap; }
 .pick-line { font-size: 17px; margin: 0 0 4px; }
-.pick-grade { margin: -2px 0 6px; }
+.pick-grade { margin: 8px 0 0; }
+/* "Most likely" cards (Nebula, 2026-11-29): one big hit-rate line, one small money line. */
+.ml-hit { margin: 10px 0 0; display: flex; flex-direction: column; }
+.ml-hit b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ml-money { margin: 2px 0 0; color: var(--text-secondary); }
+.ml-bt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--border-subtle); }
+.ml-bt-row .small { grid-column: 1 / -1; color: var(--text-secondary); }
+.pick-status { margin: 0 0 4px; }
 .pick-result { margin: 8px 0; }
-.slip-add.pick-add { width: auto; height: auto; min-height: 44px; flex: none; border-radius: 999px; padding: 0 18px; margin: 10px 0 4px; font: 600 15px var(--font-body); }
 .pick-news { border-top: 1px solid var(--border-subtle); margin-top: 12px; padding-top: 4px; }
 .news-compact { margin: 6px 0 10px; }
 .news-chead { font-weight: 600; margin: 0 0 4px; overflow-wrap: anywhere; }
@@ -594,8 +599,9 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .side-add.is-off { color: var(--text-secondary); }
 .slip-add.side-add.is-in { background: var(--accent-primary); border-color: var(--accent-primary); color: var(--accent-on); }
 /* Our practice pick = 2px lime outline + "OUR PICK" tag (Nebula, 2026-11-28). In your slip = lime fill. Both = fill plus an outer lime ring. */
-.slip-add.side-add.is-pick { border: 2px solid var(--accent-primary); padding: 7px 35px 7px 9px; }
-.slip-add.side-add.is-pick.is-in { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
+/* Our Picks' "Most likely" tile (Nebula, 2026-11-29) reuses the same outline and tag with "MOST LIKELY". */
+.slip-add.side-add.is-pick, .slip-add.side-add.is-likely { border: 2px solid var(--accent-primary); padding: 7px 35px 7px 9px; }
+.slip-add.side-add.is-pick.is-in, .slip-add.side-add.is-likely.is-in { outline: 2px solid var(--accent-primary); outline-offset: 2px; }
 .pick-tag { display: inline-block; font: 700 10px/1.2 var(--font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-on);
   background: var(--accent-primary); border-radius: 4px; padding: 2px 5px; margin-bottom: 2px; }
 .slip-add.side-add.is-in .pick-tag { background: var(--accent-on); color: var(--accent-primary); }
@@ -608,14 +614,8 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .book-legend { margin: 0; }
 .side-plus { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%;
   display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-strong); font: 600 16px/1 var(--font-body); }
-.pick-matchup { margin: 0 0 2px; }
-.pick-big { font: 700 23px/1.25 var(--font-heading); letter-spacing: -0.01em; margin: 0 0 6px; }
-.pick-big b { font-weight: 800; }
-/* Our Picks: the pick line itself gets the same lime as the Games outline (Nebula, 2026-11-28). */
-.pick-big.pick-ours { border-left: 4px solid var(--accent-primary); background: var(--accent-primary-soft); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 8px 12px; }
 .pick-conf, .pick-reason { font-size: 16px; margin: 0 0 4px; }
 .pick-reason { color: var(--text-secondary); }
-.pick-news-line { font-size: 15px; margin: 6px 0 0; }
 .news-sowhat { font-size: 16px; margin: 4px 0 0; }
 .news-effects { list-style: none; padding: 0; margin: 10px 0; display: grid; gap: 4px; font-size: 14px; }
 .slip-plain { font-size: 18px; margin: 4px 0; }
@@ -637,7 +637,7 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .prop-who .tbadge { margin: 0; }
 .news-wholine { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 /* Thin two-color edge on game cards: away team left, home team right. */
-.game-card { position: relative; overflow: hidden; }
+.game-card, .pick-card { position: relative; overflow: hidden; }
 .team-edge { position: absolute; left: 0; right: 0; top: 0; height: 3px; display: flex; pointer-events: none; }
 .team-edge i { flex: 1; }
 

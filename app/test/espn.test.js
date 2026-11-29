@@ -144,6 +144,7 @@ test('public build: no prices by default, prices with --with-prices; normal buil
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 
+const FIXTURE_DATA = path.join(__dirname, 'fixtures', 'app-data.json'); // frozen data (see fixture-app.js), so a data refresh doesn't break these
 // Serves the public build plus news.json on 127.0.0.1, so "same site" really is the same site.
 function serve(html, newsJson) {
   const server = http.createServer((req, res) => {
@@ -157,7 +158,7 @@ function serve(html, newsJson) {
 
 test('browser (public site): ESPN score with quarter and time left, news.json, Props without prices, only allowed hosts', { skip: playwright ? false : 'playwright not available' }, async () => {
   const story = { id: 'pit-qb', headline: 'Rudolph starts', category: 'qb', teams: [{ code: 'PIT', effect: 'Backup QB.' }], published_at: new Date().toISOString(), updated_at: new Date().toISOString() };
-  const server = await serve(buildHtml({ public: true }), [story]);
+  const server = await serve(buildHtml({ public: true, dataFile: FIXTURE_DATA }), [story]);
   const origin = 'http://127.0.0.1:' + server.address().port;
   const browser = await playwright.chromium.launch();
   try {
@@ -216,7 +217,7 @@ test('browser (public site): ESPN score with quarter and time left, news.json, P
 });
 
 test('browser (public site): no news.json → News stays hidden', { skip: playwright ? false : 'playwright not available' }, async () => {
-  const server = await serve(buildHtml({ public: true }), null);
+  const server = await serve(buildHtml({ public: true, dataFile: FIXTURE_DATA }), null);
   const origin = 'http://127.0.0.1:' + server.address().port;
   const browser = await playwright.chromium.launch();
   try {
