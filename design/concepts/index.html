@@ -390,6 +390,240 @@ button{font:inherit;color:inherit}
 .k-arcade .confetti{position:absolute;width:8px;height:8px;border-radius:2px}
 .k-arcade .intro-word{font-size:44px}
 .k-arcade .intro-mark{width:140px;height:140px}
+/* 06-street-poster */
+/* 6. Street Poster — brutalist. Black, white, lime blocks, no radius, 2px white borders, huge Barlow. */
+.k-street-poster .scr,.k-street-poster .hd-bg,.k-street-poster .ft{background:#000}
+.k-street-poster .hd-bg{border-bottom:2px solid #F2F2F2}
+.k-street-poster .ft{border-top:2px solid #F2F2F2;color:#F2F2F2;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.k-street-poster .ib{border-radius:0}
+.k-street-poster .badge{border-radius:0;box-shadow:0 0 0 2px #000}
+.k-street-poster .ttl,.k-street-poster .hero h2,.k-street-poster .lesson .n,.k-street-poster .lesson .lt,.k-street-poster .big,.k-street-poster .btn,.k-street-poster .sh-title,.k-street-poster .stamp,.k-street-poster .pf2,.k-street-poster .match{font-family:'Barlow Condensed','Arial Narrow',sans-serif !important;font-weight:800 !important;text-transform:uppercase}
+.k-street-poster .ttl{display:inline;font-size:84px;line-height:.98;letter-spacing:0;background:var(--lime);color:#000;padding:2px 10px 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.k-street-poster .ttl-wrap{margin:0 0 18px;line-height:.98}
+.k-street-poster .card{background:#000;border:2px solid #F2F2F2;border-radius:0;padding:18px}
+.k-street-poster .hero{border:0;padding:0}
+.k-street-poster .hero h2{font-size:38px;line-height:.95;margin-bottom:6px}
+.k-street-poster .hero p{color:#F2F2F2}
+.k-street-poster .lessons{display:grid;gap:0}
+.k-street-poster .lesson{margin:0 0 -2px !important;grid-template-columns:56px 1fr;padding:14px 16px !important}
+.k-street-poster .lesson .n{width:56px;height:56px;border-radius:0;background:#F2F2F2;color:#000;font-size:34px}
+.k-street-poster .lesson:first-child .n{background:var(--lime)}
+.k-street-poster .lesson .lt{font-size:25px;line-height:1}
+.k-street-poster .lesson .ld{color:#D4D4D4}
+.k-street-poster .calc{margin-top:14px !important;background:var(--lime);border-color:var(--lime);color:#000}
+.k-street-poster .calc .eyebrow,.k-street-poster .calc .calc-note,.k-street-poster .calc .big .arr,.k-street-poster .calc .big .term{color:#000}
+.k-street-poster .big{font-size:64px;line-height:.9;margin:4px 0 6px !important}
+.k-street-poster .big .term{display:block;font:700 16px/1.3 Inter,sans-serif !important;text-transform:none}
+.k-street-poster .btn{border-radius:0;font-size:26px !important;min-height:56px;letter-spacing:.02em}
+.k-street-poster .calc .btn{background:#000 !important;color:var(--lime) !important}
+.k-street-poster .match{font-size:24px;line-height:1}
+.k-street-poster .tb{border-radius:0}
+.k-street-poster .ourpick{border-radius:0;background:var(--lime);color:#000;border-left-color:#F2F2F2;font-size:17px}
+.k-street-poster .chip,.k-street-poster .chip-pill{border-radius:0}
+.k-street-poster .chip{border:2px solid #F2F2F2;color:#F2F2F2}
+.k-street-poster .note{color:#D4D4D4}
+.k-street-poster .ex{color:#B8B8BE;text-transform:uppercase;letter-spacing:.1em}
+.k-street-poster .pick-row{border-radius:0;background:#000 !important;border:2px solid #F2F2F2 !important}
+.k-street-poster .pick-row.ours{border-color:var(--lime) !important}
+.k-street-poster .pick-row .plus{border-radius:0;border-width:2px}
+.k-street-poster .tag{border-radius:0;font-size:11px}
+.k-street-poster .added{outline-offset:0;outline-color:#F2F2F2}
+.k-street-poster .scr .pick-row.added.added{border-color:var(--lime) !important}
+.k-street-poster .sheet{left:0;right:0;bottom:0;border-radius:0;border:0;border-top:2px solid #000;background:#F2F2F2;color:#000;padding-bottom:32px}
+.k-street-poster .grab{border-radius:0;background:#000}
+.k-street-poster .sh-title{font-size:25px}
+.k-street-poster .sh-title span{color:#000}
+.k-street-poster .sh-close{border-radius:0;background:#000 !important;color:#F2F2F2}
+.k-street-poster .leg{position:relative;border-radius:0;background:var(--lime);color:#000;font-size:17px}
+.k-street-poster .sh-small,.k-street-poster .sh-empty{color:#333}
+.k-street-poster .tip{border-radius:0;border:2px solid #000}
+/* The stamp: black ink on lime, rotated -6deg. */
+.k-street-poster .stamp{position:absolute;z-index:3;right:10px;top:-18px;padding:2px 10px 0;border:3px solid #000;background:var(--lime);color:#000;font-size:30px;line-height:1;letter-spacing:.04em;transform:rotate(-6deg);pointer-events:none}
+.k-street-poster .leg .stamp{top:auto;bottom:-10px;right:14px;font-size:26px}
+/* Intro: three hard-cut frames (logo, wordmark, then the screen). */
+.k-street-poster .intro{background:#000}
+.k-street-poster .intro>.intro-mark,.k-street-poster .intro>.intro-word{display:none}
+.k-street-poster .pf{position:absolute;inset:0;display:grid;place-items:center}
+.k-street-poster .pf1{background:var(--lime);color:#000}
+.k-street-poster .pf1 svg{width:250px;height:250px}
+.k-street-poster .pf2{background:#F2F2F2;color:#000;font-size:128px;line-height:.8;text-align:left;padding:0 22px;align-content:center;justify-items:start;opacity:0}
+.k-street-poster .pf2 i{font-style:normal;display:block;background:#000;color:var(--lime);padding:6px 8px 0;margin-top:8px}
+.k-street-poster .skip{z-index:2;color:#000;font-weight:800}
+/* 07-soft-clay */
+/* 7. Soft Clay — soft 3D. Raised, pressable pieces; the shadows are static layers (never animated). */
+.k-soft-clay .scr,.k-soft-clay .hd-bg,.k-soft-clay .ft{background:#141414}
+.k-soft-clay .hd-bg,.k-soft-clay .ft{border:0}
+.k-soft-clay .hd-btns{background:#1C1C1C;border-radius:24px;padding:0 2px;margin-right:6px;box-shadow:6px 8px 16px rgba(0,0,0,.55),-3px -3px 10px rgba(255,255,255,.03),inset 1px 1px 0 rgba(255,255,255,.07)}
+.k-soft-clay .ttl{font-size:34px;letter-spacing:-.03em}
+.k-soft-clay .card{background:#1C1C1C;border:0;border-radius:24px;box-shadow:10px 12px 24px rgba(0,0,0,.6),-6px -6px 16px rgba(255,255,255,.03),inset 1px 1px 0 rgba(255,255,255,.07),inset -2px -3px 8px rgba(0,0,0,.35)}
+.k-soft-clay .hero{background:none;box-shadow:none;padding:0 4px}
+.k-soft-clay .hero h2{font-weight:800}
+.k-soft-clay .lesson{grid-template-columns:52px 1fr;gap:2px 16px;padding:16px 18px !important;margin-bottom:16px !important}
+.k-soft-clay .lesson .n{width:52px;height:52px;border-radius:18px;background:var(--lime);color:#141414;font-size:17px;box-shadow:4px 6px 12px rgba(0,0,0,.5),inset 2px 2px 0 rgba(255,255,255,.55),inset -3px -4px 6px rgba(40,70,0,.35)}
+.k-soft-clay .lesson:nth-child(2) .n{background:#E9E9EC}
+.k-soft-clay .lesson:nth-child(3) .n{background:#2A2A2A;color:var(--lime);box-shadow:4px 6px 12px rgba(0,0,0,.5),inset 2px 2px 0 rgba(255,255,255,.1),inset -3px -4px 6px rgba(0,0,0,.4)}
+.k-soft-clay .lesson .lt{font-weight:800}
+.k-soft-clay .calc{margin-top:6px !important}
+.k-soft-clay .big{font-size:30px}
+.k-soft-clay .calc-pct{display:inline-block;padding:0 10px;border-radius:14px;background:#141414;color:var(--lime);box-shadow:inset 3px 3px 6px rgba(0,0,0,.6),inset -2px -2px 4px rgba(255,255,255,.04)}
+.k-soft-clay .btn{border-radius:22px;min-height:56px;font-weight:800 !important;font-size:17px !important;box-shadow:6px 10px 20px rgba(0,0,0,.55),inset 2px 3px 0 rgba(255,255,255,.55),inset -3px -5px 8px rgba(40,70,0,.4)}
+.k-soft-clay .tb{border-radius:9px}
+.k-soft-clay .ourpick{border-radius:6px 18px 18px 6px;box-shadow:inset 2px 2px 6px rgba(0,0,0,.35)}
+.k-soft-clay .chips{gap:10px}
+.k-soft-clay .chip{position:relative;overflow:hidden;border:0;border-radius:22px;background:#232323;color:#B8B8BE;box-shadow:4px 6px 12px rgba(0,0,0,.5),-2px -2px 6px rgba(255,255,255,.03),inset 1px 1px 0 rgba(255,255,255,.08)}
+.k-soft-clay .chip .shade{position:absolute;inset:0;border-radius:inherit;box-shadow:inset 4px 5px 10px rgba(0,0,0,.7),inset -2px -2px 4px rgba(255,255,255,.04);opacity:0;pointer-events:none}
+.k-soft-clay .chip-pill{left:calc((100% - 20px)/3 + 10px);width:calc((100% - 20px)/3);border-radius:22px;box-shadow:inset 3px 4px 8px rgba(40,70,0,.55),inset -2px -2px 4px rgba(255,255,255,.4)}
+.k-soft-clay .pick-row{border-radius:22px;background:#232323 !important;min-height:62px;box-shadow:5px 7px 14px rgba(0,0,0,.5),inset 1px 1px 0 rgba(255,255,255,.07)}
+.k-soft-clay .pick-row .plus{width:46px;height:46px;border:0;background:var(--lime);color:#141414;font-weight:800;border-radius:23px;box-shadow:3px 5px 10px rgba(0,0,0,.5),inset 2px 2px 0 rgba(255,255,255,.55),inset -2px -4px 6px rgba(40,70,0,.4)}
+.k-soft-clay .added .plus{width:auto}
+.k-soft-clay .tag{border-radius:8px;box-shadow:2px 3px 6px rgba(0,0,0,.5)}
+.k-soft-clay .sheet{border:0;border-radius:34px;background:#1E1E1E;box-shadow:0 -10px 40px rgba(0,0,0,.6),inset 1px 1px 0 rgba(255,255,255,.08)}
+.k-soft-clay .leg{border-radius:18px;background:#141414;box-shadow:inset 3px 4px 8px rgba(0,0,0,.6),inset -2px -2px 4px rgba(255,255,255,.04)}
+.k-soft-clay .sh-close{border-radius:22px;background:#2A2A2A !important;box-shadow:3px 4px 8px rgba(0,0,0,.5),inset 1px 1px 0 rgba(255,255,255,.08)}
+.k-soft-clay .tip{border-radius:16px}
+/* The ball that rolls into the slip. */
+.k-soft-clay .ball{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#141414;font:800 14px/1 Inter,sans-serif;box-shadow:inset 3px 4px 0 rgba(255,255,255,.55),inset -4px -6px 10px rgba(40,70,0,.45),4px 6px 12px rgba(0,0,0,.55)}
+.k-soft-clay .fly-y>.ball{width:54px}
+/* Intro: a clay tile lifted off the table; two static shadow layers cross-fade. */
+.k-soft-clay .intro{background:#141414;gap:34px}
+.k-soft-clay .lift{position:relative;width:156px;height:156px}
+.k-soft-clay .intro-mark{position:relative;z-index:1;width:156px;height:156px;border-radius:46px;background:#1E1E1E;box-shadow:inset 2px 2px 0 rgba(255,255,255,.08),inset -4px -6px 14px rgba(0,0,0,.45)}
+.k-soft-clay .intro-mark svg{inset:30px;width:96px;height:96px}
+.k-soft-clay .sh-near,.k-soft-clay .sh-far{position:absolute;left:50%;border-radius:50%;pointer-events:none}
+.k-soft-clay .sh-near{width:150px;height:26px;margin-left:-75px;bottom:-8px;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,0))}
+.k-soft-clay .sh-far{width:190px;height:44px;margin-left:-95px;bottom:-34px;background:radial-gradient(closest-side,rgba(0,0,0,.6),rgba(0,0,0,0))}
+.k-soft-clay .intro-word{font-size:42px}
+/* 08-one-lime */
+/* 8. One Lime — ultra-minimal. Black, white, grey, and exactly one lime thing on screen. */
+.k-one-lime .scr,.k-one-lime .hd-bg,.k-one-lime .ft{background:#000}
+.k-one-lime .hd-bg{border-bottom-color:#141414}
+.k-one-lime .ft{border-top:0;color:#8A8A8A;font-weight:400;letter-spacing:.04em}
+.k-one-lime .brand svg{color:#F2F2F2}
+.k-one-lime .scr[data-m="a"] .brand svg{color:var(--lime)}
+.k-one-lime .bw small{color:#8A8A8A;font-weight:400}
+.k-one-lime .body{padding-left:24px;padding-right:24px}
+.k-one-lime .ttl{font:400 44px/1.05 Inter,sans-serif;letter-spacing:-.045em;margin:12px 0 28px !important}
+.k-one-lime .card{background:none;border:0;border-top:1px solid #1F1F1F;border-radius:0;padding:22px 0;margin:0 !important}
+.k-one-lime .hero{margin:0 0 28px !important}
+.k-one-lime .hero h2{font:400 22px/1.3 Inter,sans-serif;letter-spacing:-.01em}
+.k-one-lime .hero p,.k-one-lime .lesson .ld,.k-one-lime .calc-note,.k-one-lime .note,.k-one-lime .hint,.k-one-lime .wx{color:#8A8A8A}
+.k-one-lime .lesson{grid-template-columns:40px 1fr;gap:2px 10px;padding:18px 0 !important}
+.k-one-lime .lesson .n{width:auto;height:auto;background:none;color:#F2F2F2;font:800 15px/1 Inter,sans-serif;place-items:start;align-self:start;padding-top:3px}
+.k-one-lime .lesson .lt{font:400 17px/1.3 Inter,sans-serif}
+.k-one-lime .calc{border-bottom:1px solid #1F1F1F;margin-top:28px !important}
+.k-one-lime .eyebrow{font-weight:400;color:#8A8A8A}
+.k-one-lime .big{font-weight:800;font-size:34px;letter-spacing:-.03em}
+.k-one-lime .big .term{font-weight:400 !important;color:#F2F2F2}
+.k-one-lime .btn{background:none !important;color:#F2F2F2 !important;border:1px solid #F2F2F2;border-radius:28px;font-weight:400 !important;min-height:52px}
+.k-one-lime .scr[data-m="b"] .add{background:#F2F2F2 !important;color:#000 !important;font-weight:600 !important}
+.k-one-lime .match{font-weight:400}
+.k-one-lime .ourpick{font-size:17px;margin:4px 0 22px !important;padding:14px 16px;border-radius:0}
+.k-one-lime .ourpick.mono{border-left-color:#F2F2F2;background:#111}
+.k-one-lime .chance{margin-bottom:12px !important}
+.k-one-lime .chip{border-color:#262626;color:#8A8A8A;font-weight:400}
+.k-one-lime .chip-pill{background:#F2F2F2;color:#000;font-weight:600}
+.k-one-lime .pct{font-weight:800}
+.k-one-lime .ex{color:#5C5C5C;font-weight:400}
+.k-one-lime .sec{font-weight:400;color:#8A8A8A}
+.k-one-lime .pick-row{background:none !important;border:1px solid #262626 !important;border-radius:30px;padding-left:22px !important;min-height:62px}
+.k-one-lime .pick-row .tm{font-weight:600}
+.k-one-lime .pick-row .pay{color:#8A8A8A}
+.k-one-lime .pick-row .plus{border:1px solid #F2F2F2;color:#F2F2F2;font-weight:400}
+.k-one-lime .pick-row.ours{border:1.5px solid var(--lime) !important}
+.k-one-lime .pick-row .tag{left:22px}
+.k-one-lime .pick-row.mono{border-color:#262626 !important}
+.k-one-lime .pick-row.mono .tag{background:#F2F2F2;color:#000}
+/* After the hand-off the badge is the only lime thing, so "in your slip" is white, not lime. */
+.k-one-lime .added,.k-one-lime .scr .pick-row.added.added{background:#F2F2F2 !important;color:#000 !important;outline-color:#F2F2F2;border-color:#F2F2F2 !important}
+.k-one-lime .added .tag{background:#000;color:#F2F2F2}
+.k-one-lime .sheet{left:0;right:0;bottom:0;border-radius:24px 24px 0 0;background:#0A0A0A;border:0;border-top:1px solid #262626;padding:12px 24px 34px}
+.k-one-lime .grab{background:#333}
+.k-one-lime .sh-title{font-weight:400}
+.k-one-lime .sh-close{background:none !important;border:1px solid #333 !important}
+.k-one-lime .leg{background:none;border-top:1px solid #1F1F1F;border-radius:0;padding:14px 0}
+.k-one-lime .dim{background:rgba(0,0,0,.7)}
+/* Intro: only the flask. */
+.k-one-lime .intro{background:none}
+.k-one-lime .intro .cover{position:absolute;inset:0;background:#000}
+.k-one-lime .intro-word{display:none}
+.k-one-lime .intro-mark{width:120px;height:120px}
+.k-one-lime .skip{color:#5C5C5C;font-weight:400}
+/* 09-swipe-deck */
+/* 9. Swipe Deck — card stack. Picks are cards in your hand: drag, flick, spring back. */
+.k-swipe-deck .scr,.k-swipe-deck .hd-bg,.k-swipe-deck .ft{background:#0A0A0A}
+.k-swipe-deck .hd-bg{border-bottom:0}
+.k-swipe-deck .ttl{font-size:34px;letter-spacing:-.035em}
+.k-swipe-deck .card{background:#161616;border:1px solid #262626;border-radius:26px}
+.k-swipe-deck .hero{background:none;border:0;padding:0 2px}
+.k-swipe-deck .hero h2{font-weight:800}
+.k-swipe-deck .lesson{position:relative;border-radius:22px;grid-template-columns:48px 1fr}
+.k-swipe-deck .lesson .n{width:48px;height:62px;border-radius:12px;background:#0A0A0A;border:1px solid #333;font-size:17px}
+.k-swipe-deck .lesson:first-child .n{background:var(--lime);color:#0A0A0A;border-color:var(--lime)}
+.k-swipe-deck .lesson .lt{font-weight:800}
+.k-swipe-deck .big{font-size:30px;letter-spacing:-.02em}
+.k-swipe-deck .btn{border-radius:16px;font-weight:800 !important}
+.k-swipe-deck .chip,.k-swipe-deck .chip-pill{border-radius:14px}
+.k-swipe-deck .ourpick{border-radius:0 14px 14px 0}
+.k-swipe-deck .pick-row{border-radius:18px;background:#202020 !important}
+.k-swipe-deck .tag{border-radius:6px}
+/* The deck: the top card sits on two blank cards offset 8px down. */
+.k-swipe-deck .deck{position:relative;isolation:isolate;margin:0 0 30px}
+.k-swipe-deck .deck .card{margin:0 !important;z-index:2;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.k-swipe-deck .deck .card.dragging{cursor:grabbing}
+.k-swipe-deck .dk-ghost{position:absolute;inset:0;border-radius:26px;background:#121212;border:1px solid #232323;transform-origin:50% 100%;pointer-events:none}
+.k-swipe-deck .dk-ghost.g1{z-index:1;transform:translateY(8px) scale(.95)}
+.k-swipe-deck .dk-ghost.g2{z-index:0;transform:translateY(16px) scale(.9);background:#0E0E0E}
+.k-swipe-deck .sw-lbl{position:absolute;top:16px;z-index:5;padding:7px 12px 5px;border:3px solid;border-radius:12px;background:#161616;font:800 24px/1 Inter,sans-serif;letter-spacing:.08em;opacity:0;pointer-events:none}
+.k-swipe-deck .sw-lbl.sw-add{left:16px;color:var(--lime);border-color:var(--lime);transform:rotate(-12deg)}
+.k-swipe-deck .sw-lbl.sw-nx{right:16px;color:#F2F2F2;border-color:#F2F2F2;transform:rotate(12deg)}
+.k-swipe-deck .deck-ctl{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.k-swipe-deck .next{flex:none;min-height:48px;padding:0 20px !important;border-radius:24px;border:1px solid #373737 !important;background:#161616 !important;font-weight:700 !important}
+.k-swipe-deck .deck-hint{color:#B8B8BE;font-size:13px;line-height:1.35}
+.k-swipe-deck .sheet{border-radius:30px;background:#1A1A1A}
+.k-swipe-deck .dk-fly{position:absolute;margin:0 !important;z-index:1}
+/* Intro: a little deck that fans open, the flask on the top card. */
+.k-swipe-deck .dk{position:relative;width:170px;height:224px}
+.k-swipe-deck .dk .dk-ghost{border-radius:28px;background:#161616;border-color:#2A2A2A}
+.k-swipe-deck .dk .intro-mark{position:absolute;inset:0;width:auto;height:auto;border-radius:28px;background:#1C1C1C;border:1px solid #333;z-index:2}
+.k-swipe-deck .dk .intro-mark svg{inset:auto;left:30px;top:52px;width:110px;height:110px}
+.k-swipe-deck .intro-word{font-size:40px}
+/* 10-cinematic */
+/* 10. Cinematic — every screen change feels like a film cut. Letterbox bars, title cards, slow push-ins. */
+.k-cinematic .scr,.k-cinematic .hd-bg,.k-cinematic .ft{background:#000}
+.k-cinematic .hd-bg{border-bottom-color:#141414}
+.k-cinematic .ft{border-top-color:#141414;letter-spacing:.14em;text-transform:uppercase;font-size:11px}
+.k-cinematic .scene{font:700 11px/1 Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--lime);margin:4px 0 10px !important;display:flex;align-items:center;gap:10px}
+.k-cinematic .scene::after{content:"";flex:1;height:1px;background:#262626}
+.k-cinematic .ttl{font:800 64px/.9 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:0 0 22px !important;transform-origin:0 100%}
+.k-cinematic .card{background:#0A0A0A;border:1px solid #1F1F1F;border-radius:14px}
+.k-cinematic .hero{background:none;border:0;padding:0}
+.k-cinematic .hero h2{font-weight:600;letter-spacing:-.01em}
+.k-cinematic .lesson{border-radius:14px}
+.k-cinematic .lesson .n{background:none;border:1px solid #2A2A2A;border-radius:50%;color:#F2F2F2;font-weight:700}
+.k-cinematic .lesson:first-child .n{border-color:var(--lime);color:var(--lime)}
+.k-cinematic .big{font:800 44px/.95 'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase}
+.k-cinematic .big .calc-pct{color:var(--lime)}
+.k-cinematic .big .term{font:600 16px/1.3 Inter,sans-serif !important;text-transform:none}
+.k-cinematic .btn{border-radius:10px;letter-spacing:.04em}
+/* (b) shared element: the card's background is its own layer so it can grow out of the game row. */
+.k-cinematic .pick{background:none;border:0;isolation:isolate}
+.k-cinematic .cin-bg{position:absolute;inset:0;z-index:-1;border-radius:14px;background:#0B0B0B;border:1px solid #262626;transform-origin:50% 0;pointer-events:none}
+.k-cinematic .match{text-transform:uppercase;letter-spacing:.06em;font-size:14px}
+.k-cinematic .ourpick{border-radius:0}
+.k-cinematic .chip,.k-cinematic .chip-pill{border-radius:8px}
+.k-cinematic .pick-row{border-radius:10px;background:#111 !important}
+.k-cinematic .tag{border-radius:3px}
+.k-cinematic .sheet{left:0;right:0;bottom:0;border-radius:18px 18px 0 0;border:0;border-top:1px solid #262626;background:#0B0B0B;padding-bottom:30px}
+.k-cinematic .leg{border-radius:8px;background:#141414}
+/* Letterbox bars (above everything). Resting state: hidden (scaleY 0). */
+.k-cinematic .lb{position:absolute;left:0;right:0;height:50%;background:#000;z-index:31;pointer-events:none;transform:scaleY(0)}
+.k-cinematic .lb.t{top:0;transform-origin:50% 0}
+.k-cinematic .lb.b{bottom:0;transform-origin:50% 100%}
+.k-cinematic .intro{background:#000;gap:22px}
+.k-cinematic .intro-mark{width:150px;height:150px}
+.k-cinematic .intro-word{font-size:40px;letter-spacing:.16em;line-height:1}
+.k-cinematic .intro .line{display:block;width:160px;height:2px;background:var(--lime);transform-origin:50% 50%}
+.k-cinematic .intro .sub{font:700 11px/1 Inter,sans-serif;letter-spacing:.42em;text-transform:uppercase;color:#B8B8BE;margin-right:-.42em}
 </style>
 </head>
 <body>
@@ -1084,6 +1318,533 @@ G.register({
         var r = c.rect(c.$('.slip-btn'));
         confetti(c, r.x + r.w / 2, r.y + r.h / 2);
         return c.wait(180).then(function () { return c.openSheet({ dur: 520, easing: c.E.springSoft }); });
+      });
+    }
+  });
+})();
+/* 06-street-poster */
+(function () {
+  // Hard cuts: opacity jumps (no fade), and "slams" that land in 120ms with no soft ease.
+  var CUT = [{ opacity: 0 }, { opacity: 1 }];
+  function cut(c, el, delay) { return c.anim(el, CUT, { duration: 1, delay: delay || 0, easing: c.E.snap }); }
+  function slam(c, el, delay) {
+    return c.anim(el, [{ opacity: 0, transform: 'translateY(-24px)' }, { opacity: 1, offset: .01 }, { opacity: 1, transform: 'none' }], { duration: 120, delay: delay || 0, easing: 'linear' });
+  }
+  function shake(c, el) {
+    return c.anim(el, [{ transform: 'none' }, { transform: 'translateX(-2px)' }, { transform: 'translateX(2px)' }, { transform: 'translateX(-2px)' }, { transform: 'none' }], { duration: 160, easing: c.E.snap });
+  }
+  function stamp(c, host) {
+    var s = document.createElement('span');
+    s.className = 'stamp'; s.setAttribute('aria-hidden', 'true'); s.textContent = 'Added';
+    host.appendChild(s);
+    return c.anim(s, [{ opacity: 0, transform: 'rotate(-6deg) scale(1.6)' }, { opacity: 1, offset: .01 }, { opacity: 1, transform: 'rotate(-6deg) scale(1)' }], { duration: 100, easing: 'linear' });
+  }
+
+  G.register({
+    id: '06', slug: 'street-poster', name: 'Street Poster', tag: 'brutalist',
+    why: ['Loud and raw, like a poster pasted on a wall.',
+      'Screens hard-cut in, cards slam down with a little shake, and your pick gets stamped “ADDED” into the slip.'],
+    breaks: 'Hard square edges everywhere, and Barlow Condensed used far beyond the wordmark.',
+    decorate: function (m, c) {
+      var t = c.$('.ttl');
+      t.insertAdjacentHTML('beforebegin', '<div class="ttl-wrap"></div>');
+      t.previousElementSibling.appendChild(t);
+      var intro = c.$('.intro');
+      if (intro) intro.insertAdjacentHTML('afterbegin', '<div class="pf pf1" aria-hidden="true">' + c.H.flask + '</div><div class="pf pf2" aria-hidden="true"><span>For the<br>Streets<i>Betting Lab</i></span></div>');
+    },
+    play: {
+      a: function (c) {
+        return c.intro(function (el) {
+          var f1 = el.querySelector('.pf1'), f2 = el.querySelector('.pf2');
+          return c.wait(180).then(function () {
+            f1.style.opacity = '0'; f2.style.opacity = '1';
+            return c.wait(180);
+          }).then(function () { el.style.visibility = 'hidden'; });
+        }).then(function () {
+          cut(c, c.$('.hd'));
+          slam(c, c.$('.ttl-wrap'), 40);
+          cut(c, c.$('.hero'), 160);
+          c.$$('.lesson').forEach(function (l, i) { slam(c, l, 240 + i * 90); });
+          return slam(c, c.$('.calc'), 240 + 3 * 90).then(function () { return shake(c, c.$('.calc')); });
+        });
+      },
+      b: function (c) {
+        slam(c, c.$('.ttl-wrap'));
+        var pick = c.$('.pick');
+        c.$$('.chip').forEach(function (ch, i) { cut(c, ch, 260 + i * 90); });
+        c.anim(c.$('.chip-pill'), [{ opacity: 0, transform: 'scale(1.3)' }, { opacity: 1, offset: .01 }, { opacity: 1, transform: 'none' }], { duration: 100, delay: 560, easing: 'linear' });
+        return slam(c, pick, 120).then(function () { return shake(c, pick); });
+      },
+      c: function (c) {
+        slam(c, c.$('.ttl-wrap'));
+        cut(c, c.$('.hint'), 90);
+        var g = c.$('.game');
+        c.$$('.pick-row').forEach(function (r, i) { cut(c, r, 260 + i * 90); });
+        return slam(c, g, 140).then(function () { return shake(c, g); });
+      }
+    },
+    // The pick is stamped where you tapped, then stamped again into the slip.
+    add: function (c, btn) {
+      c.markAdded(btn);
+      var card = btn.closest('.card');
+      return stamp(c, btn).then(function () {
+        shake(c, card);
+        return c.wait(220);
+      }).then(function () {
+        c.bump();
+        var p = c.openSheet({ sheet: [{ transform: 'translateY(100%)' }, { transform: 'none' }], dim: [{ opacity: 0 }, { opacity: 1 }], dur: 120, easing: 'linear' });
+        var legs = c.$$('.sheet .leg'), leg = legs[legs.length - 1];
+        c.anim(leg, [{ opacity: 0 }, { opacity: 0, offset: .55 }, { opacity: 1, transform: 'scale(1.4)', offset: .56 }, { opacity: 1, transform: 'none' }], { duration: 230, easing: 'linear' });
+        return p.then(function () { return c.wait(110); }).then(function () {
+          stamp(c, leg);
+          return shake(c, c.$('.sheet'));
+        });
+      });
+    }
+  });
+})();
+/* 07-soft-clay */
+(function () {
+  var RISE = [{ opacity: 0, transform: 'translateY(22px) scale(.97)' }, { opacity: 1, transform: 'none' }];
+  // A soft press: the piece sinks (scale .94) while its inner-shade layer fades in, then springs back.
+  function press(c, el, shade, delay, stay) {
+    c.anim(el, [{ transform: 'none' }, { transform: 'scale(.94)', offset: .35 }, { transform: 'none' }], { duration: 380, delay: delay, easing: c.E.springSoft });
+    if (shade) return c.anim(shade, stay ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0 }, { opacity: 1, offset: .35 }, { opacity: 0 }], { duration: 380, delay: delay, fill: stay ? 'both' : 'backwards' });
+    return c.wait(delay + 380);
+  }
+  // Squish like soft clay: squash down, stretch up, settle.
+  function squish(c, el) {
+    return c.anim(el, [
+      { transform: 'none' },
+      { transform: 'scale(1.04,.9)', offset: .3 },
+      { transform: 'scale(.98,1.05)', offset: .65 },
+      { transform: 'none' }
+    ], { duration: 380, easing: 'cubic-bezier(.3,.7,.4,1)' });
+  }
+
+  G.register({
+    id: '07', slug: 'soft-clay', name: 'Soft Clay', tag: 'soft 3D',
+    why: ['Friendly and touchable: every button looks like you could press it.',
+      'The logo lifts off the table, chips press in like real keys, and your pick squishes, then rolls into the slip.'],
+    breaks: 'Soft shadows and raised “3D” surfaces (the app is flat today).',
+    decorate: function (m, c) {
+      c.$$('.chip').forEach(function (ch) { ch.insertAdjacentHTML('beforeend', '<i class="shade" aria-hidden="true"></i>'); });
+      var mark = c.$('.intro-mark');
+      if (mark) {
+        mark.insertAdjacentHTML('beforebegin', '<div class="lift"><i class="sh-near" aria-hidden="true"></i><i class="sh-far" aria-hidden="true"></i></div>');
+        mark.previousElementSibling.appendChild(mark);
+      }
+    },
+    play: {
+      a: function (c) {
+        var E = c.E;
+        return c.intro(function (el) {
+          var mark = el.querySelector('.intro-mark');
+          c.anim(mark, [{ opacity: 0, transform: 'scale(.9)' }, { opacity: 1, transform: 'scale(.96,.94)', offset: .3 }, { opacity: 1, transform: 'none' }], { duration: 380, easing: E.springSoft });
+          // Lift: tile rises 26px; the tight contact shadow fades out, the wide soft one fades in.
+          c.anim(mark, [{ transform: 'none' }, { transform: 'translateY(-26px)' }], { duration: 700, delay: 380, easing: E.spring, fill: 'forwards' });
+          c.anim(el.querySelector('.sh-near'), [{ opacity: 1, transform: 'scale(1)' }, { opacity: 0, transform: 'scale(.8)' }], { duration: 600, delay: 380, easing: E.apple, fill: 'forwards' });
+          c.anim(el.querySelector('.sh-far'), [{ opacity: 0, transform: 'scale(.7)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 380, easing: E.apple, fill: 'both' });
+          c.anim(el.querySelector('.intro-word'), [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 600, easing: E.springSoft });
+          c.anim(el.querySelector('.skip'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 300 });
+          return c.wait(1400);
+        }).then(function () {
+          c.anim(c.$('.hd'), [{ opacity: 0, transform: 'translateY(-10px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: E.springSoft });
+          c.stagger([c.$('.ttl'), c.$('.hero')], RISE, { duration: 600, delay: 60, easing: E.springSoft }, 70);
+          c.stagger(c.$$('.lesson .n'), [{ transform: 'scale(.5)' }, { transform: 'none' }], { duration: 560, delay: 380, easing: E.spring }, 90);
+          return c.stagger(c.$$('.lesson').concat([c.$('.calc')]), RISE, { duration: 650, delay: 200, easing: E.springSoft }, 90);
+        });
+      },
+      b: function (c) {
+        var E = c.E;
+        c.anim(c.$('.ttl'), RISE, { duration: 550, easing: E.springSoft });
+        c.anim(c.$('.pick'), RISE, { duration: 650, delay: 80, easing: E.springSoft });
+        var chips = c.$$('.chip'), t0 = 620;
+        // Each chip presses in turn; Medium stays pressed (the lime pill appears as it sinks).
+        chips.forEach(function (ch, i) { press(c, ch, ch.querySelector('.shade'), t0 + i * 170, false); });
+        c.anim(c.$('.chip-pill'), [{ opacity: 0, transform: 'scale(.94)' }, { opacity: 1, transform: 'scale(.94)', offset: .3 }, { opacity: 1, transform: 'none' }], { duration: 420, delay: t0 + 170 + 90, easing: E.springSoft });
+        return c.wait(t0 + 3 * 170 + 400);
+      },
+      c: function (c) {
+        var E = c.E;
+        c.anim(c.$('.ttl'), RISE, { duration: 550, easing: E.springSoft });
+        c.anim(c.$('.hint'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 120 });
+        c.anim(c.$('.game'), RISE, { duration: 650, delay: 100, easing: E.springSoft });
+        return c.stagger(c.$$('.pick-row'), RISE, { duration: 600, delay: 320, easing: E.springSoft }, 90);
+      }
+    },
+    // Squish, then a lime clay ball rolls along an arc into the slip; the slip button squashes as it lands.
+    add: function (c, btn) {
+      var label = btn.dataset.leg.indexOf('Patriots') === 0 ? 'NE' : 'LAC';
+      var from = btn.querySelector('.plus') || btn;
+      return squish(c, btn).then(function () {
+        return c.fly(from, {
+          dur: 620, endScale: .5, rotate: 540, easing: 'cubic-bezier(.5,-0.35,.85,.6)',
+          clone: function () { var b = document.createElement('span'); b.className = 'ball'; b.textContent = label; return b; }
+        });
+      }).then(function () {
+        c.markAdded(btn); c.bump();
+        c.anim(c.slipBtn(), [{ transform: 'none' }, { transform: 'scale(1.18,.82)', offset: .3 }, { transform: 'scale(.94,1.06)', offset: .65 }, { transform: 'none' }], { duration: 420, easing: 'ease-out' });
+        return c.wait(140).then(function () { return c.openSheet({ dur: 600, easing: c.E.springSoft }); });
+      });
+    }
+  });
+})();
+/* 08-one-lime */
+(function () {
+  var FADE = [{ opacity: 0 }, { opacity: 1 }];
+  // Text appears line by line: opacity only, 90ms apart.
+  function lines(c, els, delay) {
+    return c.stagger(els.filter(Boolean), FADE, { duration: 500, delay: delay || 0, easing: 'ease-out' }, 90);
+  }
+  function kids(el) { return el ? Array.prototype.slice.call(el.children) : []; }
+
+  G.register({
+    id: '08', slug: 'one-lime', name: 'One Lime', tag: 'ultra-minimal',
+    why: ['Black, white, and exactly one lime thing on screen, so your eye always knows where to go.',
+      'The flask appears alone, then glides into the header; when you add a pick, the lime thing itself travels into your slip.'],
+    breaks: '',
+    decorate: function (m, c) {
+      var intro = c.$('.intro');
+      if (intro) intro.insertAdjacentHTML('afterbegin', '<i class="cover" aria-hidden="true"></i>');
+    },
+    play: {
+      a: function (c) {
+        var E = c.E, el = c.$('.intro'), mark = el.querySelector('.intro-mark'), cover = el.querySelector('.cover');
+        var hf = c.$('.hd .brand svg'), started = false, done = false;
+        hf.style.opacity = '0';
+        var a = c.rect(mark), b = c.rect(hf);
+        var dx = (b.x + b.w / 2) - (a.x + a.w / 2), dy = (b.y + b.h / 2) - (a.y + a.h / 2), k = b.w / a.w;
+        function reveal() {
+          if (started) return; started = true;
+          var items = [c.$('.ttl'), c.$('.hero h2'), c.$('.hero p')].concat(c.$$('.lesson'), kids(c.$('.calc')));
+          lines(c, items, 120);
+        }
+        function finish() {
+          if (done) return; done = true;
+          hf.style.opacity = ''; el.remove(); reveal();
+        }
+        el.addEventListener('click', finish, { once: true });
+        c.anim(el.querySelector('.skip'), FADE, { duration: 400, delay: 300 });
+        // 1) the flask alone fades in (900ms); 2) FLIP into the header (600ms) while the black cover lifts.
+        return c.anim(mark, [{ opacity: 0, transform: 'scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'ease-out' }).then(function () {
+          if (done) return;
+          reveal();
+          c.anim(el.querySelector('.skip'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+          c.anim(cover, [{ opacity: 1 }, { opacity: 0 }], { duration: 600, easing: E.apple, fill: 'forwards' });
+          return c.anim(mark, [{ transform: 'none' }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + k + ')' }], { duration: 600, easing: E.apple, fill: 'forwards' });
+        }).then(finish);
+      },
+      b: function (c) {
+        return lines(c, [c.$('.ttl')].concat(kids(c.$('.pick'))));
+      },
+      c: function (c) {
+        return lines(c, [c.$('.ttl'), c.$('.hint'), c.$('.game .match'), c.$('.wx'), c.$('.sec')].concat(c.$$('.pick-row'), [c.$('.game .way'), c.$('.game .ex')]));
+      }
+    },
+    // The lime "hand-off": the one lime thing flies to the slip, the screen goes monochrome, then the badge lights.
+    add: function (c, btn) {
+      var lime = btn.classList.contains('ours') ? btn : c.$('.pick .ourpick');
+      var from = lime || btn;
+      var p = c.fly(from, { dur: 700, endScale: .12, easing: 'cubic-bezier(.45,0,.2,1)' });
+      if (lime) lime.classList.add('mono');
+      return p.then(function () { return c.wait(120); }).then(function () {
+        c.markAdded(btn); c.bump();
+        return c.wait(260).then(function () { return c.openSheet({ dur: 500 }); });
+      });
+    }
+  });
+})();
+/* 09-swipe-deck */
+(function () {
+  var GHOSTS = '<i class="dk-ghost g2" aria-hidden="true"></i><i class="dk-ghost g1" aria-hidden="true"></i>';
+  var LABELS = '<span class="sw-lbl sw-add" aria-hidden="true">ADD</span><span class="sw-lbl sw-nx" aria-hidden="true">NEXT</span>';
+  var DEAL = [{ opacity: 0, transform: 'translateY(16px) scale(.9)' }, { opacity: 1, transform: 'none' }];
+  var THRESH = 110;
+
+  function deckify(card) {
+    card.insertAdjacentHTML('beforebegin', '<div class="deck">' + GHOSTS + '</div>');
+    card.previousElementSibling.appendChild(card);
+    card.insertAdjacentHTML('afterbegin', LABELS);
+    return card.parentNode;
+  }
+  function labels(card, x) {
+    card.querySelector('.sw-lbl.sw-add').style.opacity = Math.max(0, Math.min(1, x / THRESH));
+    card.querySelector('.sw-lbl.sw-nx').style.opacity = Math.max(0, Math.min(1, -x / THRESH));
+  }
+
+  // Drag with spring-back. Right past the threshold = add (same as tapping the button), left = next.
+  function draggable(c, card, addBtn, onLeft) {
+    var sx = 0, sy = 0, dx = 0, id = null, on = false;
+    card.addEventListener('pointerdown', function (e) {
+      card._swallow = false;
+      if (card.dataset.busy) return;
+      sx = e.clientX; sy = e.clientY; dx = 0; on = false; id = e.pointerId;
+    });
+    card.addEventListener('pointermove', function (e) {
+      if (id !== e.pointerId) return;
+      var s = c.frame.s, mx = (e.clientX - sx) / s, my = (e.clientY - sy) / s;
+      if (!on) {
+        if (Math.abs(mx) > 8 && Math.abs(mx) > Math.abs(my)) {
+          on = true; card.classList.add('dragging');
+          card.getAnimations().forEach(function (a) { a.cancel(); });
+          try { card.setPointerCapture(e.pointerId); } catch (err) { /* ok */ }
+        } else if (Math.abs(my) > 10) id = null;
+        return;
+      }
+      dx = mx;
+      card.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 20) + 'deg)';
+      labels(card, dx);
+    });
+    function up(e) {
+      if (id !== e.pointerId) return;
+      id = null;
+      if (!on) return;
+      on = false; card._swallow = true; card.classList.remove('dragging');
+      if (dx > THRESH && addBtn && !addBtn.classList.contains('added')) {
+        card.dataset.swipeX = dx;
+        addBtn.click();
+        if (c.reduced) springBack(false);
+      } else if (dx < -THRESH && onLeft) {
+        onLeft(card.style.transform);
+      } else springBack(true);
+    }
+    function springBack(animate) {
+      var cur = card.style.transform, x = dx;
+      card.style.transform = ''; labels(card, 0);
+      if (!animate || c.reduced || !cur) return;
+      c.anim(card, [{ transform: cur }, { transform: 'translateX(' + (-x * .06) + 'px) rotate(' + (-x / 300) + 'deg)', offset: .55 }, { transform: 'none' }], { duration: 560, easing: c.E.springSoft });
+      var a = card.querySelector('.sw-lbl.sw-add'), n = card.querySelector('.sw-lbl.sw-nx');
+      c.anim(a, [{ opacity: Math.max(0, x / THRESH) }, { opacity: 0 }], 200);
+      c.anim(n, [{ opacity: Math.max(0, -x / THRESH) }, { opacity: 0 }], 200);
+    }
+    card.addEventListener('pointerup', up);
+    card.addEventListener('pointercancel', up);
+    // A drag must not also count as a tap on whatever was under the finger.
+    card.addEventListener('click', function (e) {
+      if (card._swallow && e.isTrusted) { card._swallow = false; e.stopPropagation(); e.preventDefault(); }
+    }, true);
+  }
+
+  // Flick the top card away, then deal it back on top (it's the only practice pick).
+  function next(c, card, from) {
+    var hint = c.$('.deck-hint');
+    var msg = function () { hint.textContent = 'That’s our only practice pick for now, so it’s back on top.'; };
+    if (c.reduced) { card.style.transform = ''; labels(card, 0); msg(); c.anim(hint, [{ opacity: 0 }, { opacity: 1 }], 150); return; }
+    card.dataset.busy = '1';
+    card.style.transform = ''; labels(card, 0);
+    var nx = card.querySelector('.sw-lbl.sw-nx');
+    c.anim(card, [{ transform: from || 'none' }, { transform: 'translateX(-470px) rotate(-12deg)' }], { duration: 320, easing: 'cubic-bezier(.5,0,.9,.6)', fill: 'forwards' });
+    c.anim(nx, [{ opacity: 1 }, { opacity: 1 }], { duration: 320 }).then(function () {
+      card.getAnimations().forEach(function (a) { a.cancel(); });
+      msg();
+      c.anim(hint, [{ opacity: 0 }, { opacity: 1 }], 300);
+      return c.anim(card, DEAL, { duration: 560, delay: 80, easing: c.E.springSoft });
+    }).then(function () { delete card.dataset.busy; });
+  }
+
+  // Little nudge so a first-timer sees the card can be dragged.
+  function nudge(c, card, delay) {
+    c.anim(card.querySelector('.sw-lbl.sw-add'), [{ opacity: 0 }, { opacity: .55, offset: .4 }, { opacity: 0 }], { duration: 760, delay: delay });
+    return c.anim(card, [{ transform: 'none' }, { transform: 'translateX(26px) rotate(1.3deg)', offset: .4 }, { transform: 'none' }], { duration: 760, delay: delay, easing: c.E.springSoft });
+  }
+  function dealIn(c, deck, card) {
+    var E = c.E, g = deck.querySelectorAll('.dk-ghost');
+    c.anim(g[0], [{ opacity: 0, transform: 'translateY(60px) scale(.9)' }, { opacity: 1, transform: 'translateY(16px) scale(.9)' }], { duration: 520, delay: 60, easing: E.springSoft });
+    c.anim(g[1], [{ opacity: 0, transform: 'translateY(60px) scale(.95)' }, { opacity: 1, transform: 'translateY(8px) scale(.95)' }], { duration: 520, delay: 140, easing: E.springSoft });
+    return c.anim(card, [{ opacity: 0, transform: 'translateY(70px) rotate(-4deg) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 640, delay: 220, easing: E.springSoft });
+  }
+
+  G.register({
+    id: '09', slug: 'swipe-deck', name: 'Swipe Deck', tag: 'card stack',
+    why: ['Picks feel like cards in your hand.',
+      'Drag a pick and it tilts and springs back; flick it right into your slip or left for the next one. Buttons do the same, so swiping is never required.'],
+    breaks: '',
+    decorate: function (m, c) {
+      var mark = c.$('.intro-mark');
+      if (mark) {
+        mark.insertAdjacentHTML('beforebegin', '<div class="dk">' + GHOSTS + '</div>');
+        mark.previousElementSibling.appendChild(mark);
+      }
+      if (m === 'b') {
+        var card = c.$('.pick'), deck = deckify(card);
+        deck.insertAdjacentHTML('afterend', '<div class="deck-ctl"><button type="button" class="next">← Next</button><p class="deck-hint">Drag the card: right adds it to your slip, left shows the next one.</p></div>');
+        draggable(c, card, card.querySelector('.btn.add'), function (from) { next(c, card, from); });
+        c.$('.next').addEventListener('click', function () { if (!card.dataset.busy) next(c, card); });
+      }
+      if (m === 'c') {
+        var game = c.$('.game'), d2 = deckify(game);
+        d2.insertAdjacentHTML('afterend', '<div class="deck-ctl"><p class="deck-hint">Or drag the card right to add our pick.</p></div>');
+        draggable(c, game, game.querySelector('.pick-row.ours'));
+      }
+    },
+    play: {
+      a: function (c) {
+        var E = c.E;
+        return c.intro(function (el) {
+          var g = el.querySelectorAll('.dk-ghost');
+          c.anim(el.querySelector('.dk'), [{ opacity: 0, transform: 'translateY(30px) scale(.9)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: E.springSoft });
+          c.anim(g[0], [{ transform: 'none' }, { transform: 'translateX(-38px) rotate(-12deg)' }], { duration: 700, delay: 380, easing: E.springSoft, fill: 'both' });
+          c.anim(g[1], [{ transform: 'none' }, { transform: 'translateX(38px) rotate(12deg)' }], { duration: 700, delay: 450, easing: E.springSoft, fill: 'both' });
+          c.anim(el.querySelector('.intro-mark'), [{ transform: 'none' }, { transform: 'translateY(-10px) scale(1.04)', offset: .4 }, { transform: 'none' }], { duration: 600, delay: 400, easing: E.springSoft });
+          c.anim(el.querySelector('.intro-word'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, delay: 620, easing: E.expo });
+          c.anim(el.querySelector('.skip'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 300 });
+          return c.wait(1400);
+        }).then(function () {
+          c.anim(c.$('.hd'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
+          c.stagger([c.$('.ttl'), c.$('.hero')], [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: E.expo }, 60);
+          // Lesson cards start as a fanned stack (-4 / 0 / 4deg) on the middle card, then deal out into the list.
+          var ls = c.$$('.lesson'), mid = ls[1].offsetTop, rot = [-4, 0, 4];
+          ls.forEach(function (l, i) { l.style.zIndex = String(3 - i); });
+          c.anim(c.$('.calc'), [{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 520, easing: E.springSoft });
+          return Promise.all(ls.map(function (l, i) {
+            var dy = mid - l.offsetTop;
+            return c.anim(l, [
+              { opacity: 0, transform: 'translateY(' + (dy + 40) + 'px) rotate(' + rot[i] + 'deg) scale(.92)' },
+              { opacity: 1, transform: 'translateY(' + dy + 'px) rotate(' + rot[i] + 'deg) scale(.97)', offset: .3 },
+              { opacity: 1, transform: 'none' }
+            ], { duration: 820, delay: 120 + i * 70, easing: E.springSoft });
+          }));
+        });
+      },
+      b: function (c) {
+        c.anim(c.$('.ttl'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: c.E.expo });
+        c.anim(c.$('.deck-ctl'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 700 });
+        var card = c.$('.pick');
+        return dealIn(c, c.$('.deck'), card).then(function () { return nudge(c, card, 250); });
+      },
+      c: function (c) {
+        c.anim(c.$('.ttl'), [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: c.E.expo });
+        c.anim(c.$('.hint'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 100 });
+        c.anim(c.$('.deck-ctl'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 700 });
+        var card = c.$('.game');
+        return dealIn(c, c.$('.deck'), card).then(function () { return nudge(c, card, 250); });
+      }
+    },
+    // The whole card shrinks into the slip; the card is dealt back on top, now marked "In your slip".
+    add: function (c, btn) {
+      var card = btn.closest('.card'), swiped = card.dataset.swipeX != null;
+      var start = swiped ? card.style.transform : 'none';
+      delete card.dataset.swipeX;
+      card.dataset.busy = '1';
+      card.getAnimations().forEach(function (a) { a.cancel(); });
+      card.style.transform = ''; labels(card, 0);
+      var r = c.rect(card), s = c.rect(c.slipBtn());
+      var tx = s.x + s.w / 2 - (r.x + r.w / 2), ty = s.y + s.h / 2 - (r.y + r.h / 2);
+      var cl = card.cloneNode(true);
+      cl.querySelectorAll('[data-add]').forEach(function (n) { n.removeAttribute('data-add'); });
+      cl.classList.add('dk-fly');
+      Object.assign(cl.style, { left: r.x + 'px', top: r.y + 'px', width: r.w + 'px', height: r.h + 'px', transform: '' });
+      cl.querySelector('.sw-lbl.sw-add').style.opacity = '1';
+      c.$('.fx').appendChild(cl);
+      card.style.opacity = '0';
+      var end = 'translate(' + tx + 'px,' + ty + 'px) scale(.06) rotate(16deg)';
+      var kf = swiped ? [{ transform: start }, { transform: end, opacity: 1, offset: .85 }, { transform: end, opacity: 0 }]
+        : [{ transform: 'none' }, { transform: 'translateY(-10px) scale(1.03) rotate(-1deg)', offset: .18 }, { transform: end, opacity: 1, offset: .88 }, { transform: end, opacity: 0 }];
+      return c.anim(cl, kf, { duration: swiped ? 520 : 680, easing: 'cubic-bezier(.45,0,.25,1)', fill: 'forwards' }).then(function () {
+        cl.remove();
+        c.markAdded(btn); c.bump();
+        card.style.opacity = '';
+        c.anim(card, DEAL, { duration: 560, easing: c.E.springSoft }).then(function () { delete card.dataset.busy; });
+        return c.wait(200).then(function () { return c.openSheet({ dur: 520, easing: c.E.springSoft }); });
+      });
+    }
+  });
+})();
+/* 10-cinematic */
+(function () {
+  var SCENES = { a: 'Scene 1 · Learn', b: 'Scene 2 · Our pick', c: 'Scene 3 · Games' };
+  var BAR = .1; // letterbox height as a share of each half (about 42px)
+
+  // Title card: big type eases back from a slight zoom, slowly, like an opening title.
+  function titleCard(c, delay) {
+    c.anim(c.$('.scene'), [{ opacity: 0, transform: 'translateX(-16px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: delay, easing: c.E.expo });
+    return c.anim(c.$('.ttl'), [{ opacity: 0, transform: 'scale(1.12)' }, { opacity: 1, transform: 'none' }], { duration: 1100, delay: delay + 80, easing: c.E.expo });
+  }
+  function bars(c, from, to, ms, easing, delay) {
+    return Promise.all(c.$$('.lb').map(function (b) {
+      return c.anim(b, [{ transform: 'scaleY(' + from + ')' }, { transform: 'scaleY(' + to + ')' }], { duration: ms, delay: delay || 0, easing: easing || c.E.expo, fill: to ? 'forwards' : 'backwards' });
+    }));
+  }
+  var RISE = [{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }];
+
+  G.register({
+    id: '10', slug: 'cinematic', name: 'Cinematic', tag: 'film',
+    why: ['Every screen change feels like a cut in a film.',
+      'Letterbox bars open on the logo, the game row grows into the pick card, and the camera slowly pushes in before your pick flies to the slip.'],
+    breaks: '',
+    decorate: function (m, c) {
+      c.scr.insertAdjacentHTML('beforeend', '<i class="lb t" aria-hidden="true"></i><i class="lb b" aria-hidden="true"></i>');
+      c.$('.ttl').insertAdjacentHTML('beforebegin', '<p class="scene">' + SCENES[m] + '</p>');
+      var pick = c.$('.pick');
+      if (pick) pick.insertAdjacentHTML('afterbegin', '<i class="cin-bg" aria-hidden="true"></i>');
+      var intro = c.$('.intro');
+      if (intro) {
+        var w = intro.querySelector('.intro-word');
+        w.innerHTML = 'For the Streets';
+        w.insertAdjacentHTML('afterend', '<i class="line" aria-hidden="true"></i><p class="sub">Betting Lab</p>');
+      }
+    },
+    play: {
+      a: function (c) {
+        var E = c.E;
+        // Bars start closed, open to a letterbox, hold, then slide fully away as the screen arrives.
+        var lb = c.$$('.lb');
+        lb.forEach(function (b) {
+          c.anim(b, [{ transform: 'scaleY(1)' }, { transform: 'scaleY(' + BAR + ')', offset: .4 }, { transform: 'scaleY(' + BAR + ')' }], { duration: 1500, easing: E.expo, fill: 'forwards' });
+        });
+        return c.intro(function (el) {
+          c.anim(el.querySelector('.intro-mark'), [{ opacity: 0, transform: 'scale(1.3)' }, { opacity: 1, offset: .25 }, { opacity: 1, transform: 'none' }], { duration: 1200, easing: E.expo });
+          c.anim(el.querySelector('.intro-word'), [{ opacity: 0, transform: 'scale(1.08)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 450, easing: E.expo });
+          c.anim(el.querySelector('.line'), [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 900, delay: 650, easing: E.expo });
+          c.anim(el.querySelector('.sub'), [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 850 });
+          c.anim(el.querySelector('.skip'), [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 500 });
+          return c.wait(1500);
+        }).then(function () {
+          lb.forEach(function (b) { b.getAnimations().forEach(function (a) { a.cancel(); }); });
+          bars(c, BAR, 0, 700, E.apple);
+          c.anim(c.$('.hd'), [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 100 });
+          titleCard(c, 120);
+          var items = [c.$('.hero')].concat(c.$$('.lesson'), [c.$('.calc')]);
+          return c.stagger(items, RISE, { duration: 1000, delay: 380, easing: E.expo }, 110);
+        });
+      },
+      b: function (c) {
+        var E = c.E, pick = c.$('.pick'), bg = c.$('.cin-bg'), match = pick.querySelector('.match');
+        // Shared element: start as a one-line game row (just the match line), then grow into the full card.
+        var rowH = match.offsetTop + match.offsetHeight + 18, k = rowH / pick.offsetHeight;
+        var rest = Array.prototype.slice.call(pick.children).filter(function (n) { return n !== bg && n !== match; });
+        titleCard(c, 0);
+        c.anim(match, [{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 200, easing: E.expo });
+        c.anim(bg, [{ opacity: 0, transform: 'scaleY(' + k + ')' }, { opacity: 1, transform: 'scaleY(' + k + ')', offset: .3 }, { opacity: 1, transform: 'scaleY(' + k + ')' }], { duration: 700, delay: 200 });
+        c.anim(bg, [{ transform: 'scaleY(' + k + ')' }, { transform: 'none' }], { duration: 850, delay: 900, easing: E.apple });
+        return c.stagger(rest, [{ opacity: 0, transform: 'translateY(-' + 18 + 'px)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 1050, easing: E.expo }, 55);
+      },
+      c: function (c) {
+        var E = c.E;
+        titleCard(c, 0);
+        c.anim(c.$('.hint'), [{ opacity: 0 }, { opacity: 1 }], { duration: 700, delay: 400 });
+        return c.anim(c.$('.game'), RISE, { duration: 1100, delay: 300, easing: E.expo });
+      }
+    },
+    // Slow push-in on the pick (letterbox closes in), then the fly; the camera pulls back as the slip rises.
+    add: function (c, btn) {
+      var E = c.E, card = btn.closest('.card');
+      var others = c.$$('[data-add]').filter(function (n) { return n !== btn && card.contains(n); });
+      bars(c, 0, BAR, 700, E.apple);
+      others.forEach(function (o) { c.anim(o, [{ opacity: 1 }, { opacity: .35 }], { duration: 700, fill: 'forwards' }); });
+      var o = c.rect(btn), cr = c.rect(card);
+      card.style.transformOrigin = (o.x + o.w / 2 - cr.x) + 'px ' + (o.y + o.h / 2 - cr.y) + 'px';
+      return c.anim(card, [{ transform: 'none' }, { transform: 'scale(1.04)' }], { duration: 800, easing: E.expo, fill: 'forwards' }).then(function () {
+        return c.fly(btn, { dur: 650 });
+      }).then(function () {
+        c.markAdded(btn); c.bump();
+        others.forEach(function (n) { n.getAnimations().forEach(function (a) { a.cancel(); }); c.anim(n, [{ opacity: .35 }, { opacity: 1 }], 500); });
+        card.getAnimations().forEach(function (a) { a.cancel(); });
+        c.anim(card, [{ transform: 'scale(1.04)' }, { transform: 'none' }], { duration: 700, easing: E.apple });
+        c.$$('.lb').forEach(function (b) { b.getAnimations().forEach(function (a) { a.cancel(); }); });
+        bars(c, BAR, 0, 600, E.apple);
+        return c.openSheet({ dur: 650, easing: E.apple });
       });
     }
   });

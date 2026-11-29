@@ -1,0 +1,38 @@
+/* 9. Swipe Deck — card stack. Picks are cards in your hand: drag, flick, spring back. */
+.k-swipe-deck .scr,.k-swipe-deck .hd-bg,.k-swipe-deck .ft{background:#0A0A0A}
+.k-swipe-deck .hd-bg{border-bottom:0}
+.k-swipe-deck .ttl{font-size:34px;letter-spacing:-.035em}
+.k-swipe-deck .card{background:#161616;border:1px solid #262626;border-radius:26px}
+.k-swipe-deck .hero{background:none;border:0;padding:0 2px}
+.k-swipe-deck .hero h2{font-weight:800}
+.k-swipe-deck .lesson{position:relative;border-radius:22px;grid-template-columns:48px 1fr}
+.k-swipe-deck .lesson .n{width:48px;height:62px;border-radius:12px;background:#0A0A0A;border:1px solid #333;font-size:17px}
+.k-swipe-deck .lesson:first-child .n{background:var(--lime);color:#0A0A0A;border-color:var(--lime)}
+.k-swipe-deck .lesson .lt{font-weight:800}
+.k-swipe-deck .big{font-size:30px;letter-spacing:-.02em}
+.k-swipe-deck .btn{border-radius:16px;font-weight:800 !important}
+.k-swipe-deck .chip,.k-swipe-deck .chip-pill{border-radius:14px}
+.k-swipe-deck .ourpick{border-radius:0 14px 14px 0}
+.k-swipe-deck .pick-row{border-radius:18px;background:#202020 !important}
+.k-swipe-deck .tag{border-radius:6px}
+/* The deck: the top card sits on two blank cards offset 8px down. */
+.k-swipe-deck .deck{position:relative;isolation:isolate;margin:0 0 30px}
+.k-swipe-deck .deck .card{margin:0 !important;z-index:2;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none;box-shadow:0 18px 40px rgba(0,0,0,.55)}
+.k-swipe-deck .deck .card.dragging{cursor:grabbing}
+.k-swipe-deck .dk-ghost{position:absolute;inset:0;border-radius:26px;background:#121212;border:1px solid #232323;transform-origin:50% 100%;pointer-events:none}
+.k-swipe-deck .dk-ghost.g1{z-index:1;transform:translateY(8px) scale(.95)}
+.k-swipe-deck .dk-ghost.g2{z-index:0;transform:translateY(16px) scale(.9);background:#0E0E0E}
+.k-swipe-deck .sw-lbl{position:absolute;top:16px;z-index:5;padding:7px 12px 5px;border:3px solid;border-radius:12px;background:#161616;font:800 24px/1 Inter,sans-serif;letter-spacing:.08em;opacity:0;pointer-events:none}
+.k-swipe-deck .sw-lbl.sw-add{left:16px;color:var(--lime);border-color:var(--lime);transform:rotate(-12deg)}
+.k-swipe-deck .sw-lbl.sw-nx{right:16px;color:#F2F2F2;border-color:#F2F2F2;transform:rotate(12deg)}
+.k-swipe-deck .deck-ctl{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.k-swipe-deck .next{flex:none;min-height:48px;padding:0 20px !important;border-radius:24px;border:1px solid #373737 !important;background:#161616 !important;font-weight:700 !important}
+.k-swipe-deck .deck-hint{color:#B8B8BE;font-size:13px;line-height:1.35}
+.k-swipe-deck .sheet{border-radius:30px;background:#1A1A1A}
+.k-swipe-deck .dk-fly{position:absolute;margin:0 !important;z-index:1}
+/* Intro: a little deck that fans open, the flask on the top card. */
+.k-swipe-deck .dk{position:relative;width:170px;height:224px}
+.k-swipe-deck .dk .dk-ghost{border-radius:28px;background:#161616;border-color:#2A2A2A}
+.k-swipe-deck .dk .intro-mark{position:absolute;inset:0;width:auto;height:auto;border-radius:28px;background:#1C1C1C;border:1px solid #333;z-index:2}
+.k-swipe-deck .dk .intro-mark svg{inset:auto;left:30px;top:52px;width:110px;height:110px}
+.k-swipe-deck .intro-word{font-size:40px}

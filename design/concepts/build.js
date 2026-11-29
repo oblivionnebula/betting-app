@@ -12,6 +12,11 @@ const CONCEPTS = [
   '03-editorial',
   '04-terminal',
   '05-arcade',
+  '06-street-poster',
+  '07-soft-clay',
+  '08-one-lime',
+  '09-swipe-deck',
+  '10-cinematic',
 ];
 
 const SRC = path.join(__dirname, 'src');
