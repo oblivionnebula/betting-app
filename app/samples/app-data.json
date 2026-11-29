@@ -48,6 +48,34 @@
      "side": null,
      "score": null
     }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 13\u201321 at Bears",
+      "L 17\u201320 vs Panthers",
+      "W 23\u201322 vs Browns",
+      "L 10\u201316 vs Steelers",
+      "W 34\u201327 at Giants"
+     ],
+     "home": [
+      "L 20\u201322 at Commanders",
+      "W 38\u201318 vs Steelers",
+      "W 34\u201317 at Falcons",
+      "W 43\u201336 vs Titans",
+      "W 35\u201313 at Ravens"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Bengals: about 80% after removing the sportsbook's cut.",
+      "Bengals are 7\u20133 this season; Saints are 3\u20137.",
+      "Bengals won 4 of their last 5; Saints won 2 of 5.",
+      "Bengals score 29.8 and allow 21.5 a game; Saints score 21.5, allow 25.7.",
+      "Bengals are 3\u20131 at home this season."
+     ]
+    }
    }
   },
   {
@@ -95,6 +123,54 @@
     "ml": {
      "side": "HOME",
      "score": 71
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 33\u201335 at Panthers",
+      "L 20\u201323 vs Chargers",
+      "L 10\u201333 vs Jaguars",
+      "L 10\u201336 at Bills",
+      "L 13\u201335 vs Bengals"
+     ],
+     "home": [
+      "W 26\u20133 vs Colts",
+      "L 24\u201327 at Browns",
+      "W 44\u201322 at Chargers",
+      "L 21\u201327 vs Giants",
+      "W 34\u201331 at Jaguars"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Texans: about 72% after removing the sportsbook's cut.",
+      "Texans are 4\u20136 this season; Ravens are 4\u20137.",
+      "Watch out: Texans are only 1\u20134 at home this season.",
+      "Texans won 3 of their last 5; Ravens won 0 of 5.",
+      "Texans score 25.9 and allow 22.2 a game; Ravens score 22.0, allow 26.7."
+     ]
+    },
+    "spread": {
+     "side": "HOME",
+     "bullets": [
+      "Our model expects the Texans by about 12; the line says Texans by 6.5.",
+      "Team strength, points better than average: Ravens \u22123.4, Texans +3.5.",
+      "Ravens' listed quarterback, Jacoby Brissett, isn't their usual starter: minus 3 points.",
+      "Texans had 3 more days of rest: our model adds 0.8 points.",
+      "Texans are 4\u20136 this season; Ravens are 4\u20137."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: Texans win about 82 in 100 games like this; market says 72.",
+      "Team strength, points better than average: Ravens \u22123.4, Texans +3.5.",
+      "Ravens' listed quarterback, Jacoby Brissett, isn't their usual starter: minus 3 points.",
+      "Texans had 3 more days of rest: our model adds 0.8 points.",
+      "Texans are 4\u20136 this season; Ravens are 4\u20137."
+     ]
     }
    }
   },
@@ -144,6 +220,53 @@
      "side": "HOME",
      "score": 62
     }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 23\u201318 vs Jaguars",
+      "L 21\u201324 vs Commanders",
+      "W 19\u201311 at Eagles",
+      "W 27\u201321 at Texans",
+      "L 27\u201334 vs Saints"
+     ],
+     "home": [
+      "L 3\u201326 at Texans",
+      "W 24\u201322 vs Dolphins",
+      "L 23\u201327 vs Cowboys",
+      "L 7\u201342 at Jaguars",
+      "L 10\u201316 at Vikings"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Giants: about 67% after removing the sportsbook's cut.",
+      "Giants are 6\u20133\u20131 this season; Colts are 3\u20138.",
+      "Giants won 3 of their last 5; Colts won 1 of 5.",
+      "Giants score 22.6 and allow 21.4 a game; Colts score 19.2, allow 27.0.",
+      "Giants are 2\u20131\u20131 on the road this season."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: Colts win about 39 in 100 games like this; market says 33.",
+      "Team strength, points better than average: Giants +0.3, Colts \u22125.8.",
+      "Colts' listed quarterback, Anthony Richardson, isn't their usual starter: minus 3 points.",
+      "Giants' listed quarterback, J.J. McCarthy, isn't their usual starter: minus 3 points.",
+      "Watch out: Giants have the better record, 6\u20133\u20131 to 3\u20138."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 45 points; the over/under line is 41.5.",
+      "Giants games average 44.0 total points; Colts games average 46.2.",
+      "Giants score 22.6 a game; Colts allow 27.0.",
+      "Colts score 19.2 a game; Giants allow 21.4."
+     ]
+    }
    }
   },
   {
@@ -191,6 +314,54 @@
     "ml": {
      "side": "HOME",
      "score": 61
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 30\u201351 at Cowboys",
+      "L 23\u201340 vs Jaguars",
+      "L 36\u201343 at Bengals",
+      "L 24\u201327 vs Browns",
+      "W 26\u201320 at Colts"
+     ],
+     "home": [
+      "L 18\u201323 at Giants",
+      "W 40\u201323 at Titans",
+      "W 33\u201310 at Ravens",
+      "W 42\u20137 vs Colts",
+      "L 31\u201334 vs Texans"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Jaguars: about 88% after removing the sportsbook's cut.",
+      "Jaguars are 7\u20133 this season; Titans are 1\u20139.",
+      "Jaguars won 3 of their last 5; Titans won 1 of 5.",
+      "Jaguars score 28.7 and allow 16.7 a game; Titans score 19.7, allow 29.0.",
+      "Jaguars are 4\u20131 at home this season."
+     ]
+    },
+    "spread": {
+     "side": "HOME",
+     "bullets": [
+      "Our model expects the Jaguars by about 20; the line says Jaguars by 13.5.",
+      "Team strength, points better than average: Titans \u22128.3, Jaguars +10.0.",
+      "Jaguars are 7\u20133 this season; Titans are 1\u20139.",
+      "Jaguars won 3 of their last 5; Titans won 1 of 5.",
+      "Jaguars score 28.7 and allow 16.7 a game; Titans score 19.7, allow 29.0."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: Jaguars win about 93 in 100 games like this; market says 88.",
+      "Team strength, points better than average: Titans \u22128.3, Jaguars +10.0.",
+      "Jaguars are 7\u20133 this season; Titans are 1\u20139.",
+      "Jaguars won 3 of their last 5; Titans won 1 of 5.",
+      "Jaguars score 28.7 and allow 16.7 a game; Titans score 19.7, allow 29.0."
+     ]
     }
    }
   },
@@ -240,6 +411,53 @@
      "side": "HOME",
      "score": 75
     }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 27\u201324 at Chargers",
+      "L 12\u201331 vs Bills",
+      "L 12\u201335 at Chiefs",
+      "L 33\u201338 vs Raiders",
+      "L 25\u201328 vs Dolphins"
+     ],
+     "home": [
+      "L 9\u201326 at Bills",
+      "L 22\u201324 at Colts",
+      "L 9\u201319 vs Lions",
+      "L 19\u201324 vs Patriots",
+      "W 28\u201325 at Jets"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Jets: about 72% after removing the sportsbook's cut.",
+      "Jets are 3\u20138 this season; Dolphins are 1\u20139.",
+      "Watch out: Jets are only 2\u20134 on the road this season.",
+      "Jets won 1 of their last 5; Dolphins won 1 of 5.",
+      "Jets score 20.1 and allow 25.3 a game; Dolphins score 15.7, allow 25.0."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: Dolphins win about 39 in 100 games like this; market says 28.",
+      "Team strength, points better than average: Jets \u22125.1, Dolphins \u22127.4.",
+      "Dolphins' listed quarterback, Kyle McCord, isn't their usual starter: minus 3 points.",
+      "Dolphins won 1 of their last 5; Jets won 1 of 5.",
+      "Watch out: Jets have the better record, 3\u20138 to 1\u20139."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 44 points; the over/under line is 39.5.",
+      "Jets games average 45.4 total points; Dolphins games average 40.7.",
+      "Jets score 20.1 a game; Dolphins allow 25.0.",
+      "Dolphins score 15.7 a game; Jets allow 25.3."
+     ]
+    }
    }
   },
   {
@@ -287,6 +505,44 @@
     "ml": {
      "side": "AWAY",
      "score": 75
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 13\u201335 vs Chiefs",
+      "L 17\u201334 vs Bengals",
+      "L 0\u201316 at Buccaneers",
+      "W 29\u201320 vs 49ers",
+      "L 23\u201331 vs Bears"
+     ],
+     "home": [
+      "L 10\u201335 at 49ers",
+      "W 30\u201310 at Packers",
+      "L 6\u201323 vs Bills",
+      "L 15\u201319 at Lions",
+      "W 16\u201310 vs Colts"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Vikings: about 73% after removing the sportsbook's cut.",
+      "Vikings are 7\u20133 this season; Falcons are 3\u20137.",
+      "Vikings won 2 of their last 5; Falcons won 1 of 5.",
+      "Vikings score 18.6 and allow 16.1 a game; Falcons score 20.1, allow 25.8.",
+      "Vikings are 3\u20131 at home this season."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Falcons win about 38 in 100 games like this; market says 27.",
+      "Team strength, points better than average: Falcons \u22124.9, Vikings +2.3.",
+      "Vikings' listed quarterback, Kirk Cousins, isn't their usual starter: minus 3 points.",
+      "Falcons had 7 more days of rest: our model adds 1.5 points.",
+      "Falcons are 2\u20132 on the road this season."
+     ]
     }
    }
   },
@@ -336,6 +592,64 @@
      "side": "AWAY",
      "score": 85
     }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 10\u201335 at Lions",
+      "L 27\u201345 vs Packers",
+      "W 24\u201319 at Dolphins",
+      "L 24\u201330 at Bears",
+      "W 26\u201319 vs Jets"
+     ],
+     "home": [
+      "L 24\u201327 vs Jets",
+      "W 23\u201320 at Ravens",
+      "L 22\u201344 vs Texans",
+      "L 9\u201324 at Rams",
+      "L 6\u201322 at Chiefs"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Patriots: about 62% after removing the sportsbook's cut.",
+      "Patriots are 5\u20135 this season; Chargers are 1\u20139.",
+      "Watch out: Patriots are only 2\u20134 on the road this season.",
+      "Patriots won 2 of their last 5; Chargers won 1 of 5.",
+      "Patriots score 22.1 and allow 24.2 a game; Chargers score 16.8, allow 26.6."
+     ]
+    },
+    "spread": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model expects the Patriots by about 10; the line says Patriots by 3.",
+      "Team strength, points better than average: Patriots \u22120.5, Chargers \u22127.3.",
+      "Chargers' listed quarterback, DJ Uiagalelei, isn't their usual starter: minus 3 points.",
+      "Patriots had 7 more days of rest: our model adds 1.5 points.",
+      "Patriots are 5\u20135 this season; Chargers are 1\u20139."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Patriots win about 77 in 100 games like this; market says 62.",
+      "Team strength, points better than average: Patriots \u22120.5, Chargers \u22127.3.",
+      "Chargers' listed quarterback, DJ Uiagalelei, isn't their usual starter: minus 3 points.",
+      "Patriots had 7 more days of rest: our model adds 1.5 points.",
+      "Patriots are 5\u20135 this season; Chargers are 1\u20139."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 46 points; the over/under line is 36.5.",
+      "Patriots games average 46.3 total points; Chargers games average 43.4.",
+      "Patriots score 22.1 a game; Chargers allow 26.6.",
+      "Chargers score 16.8 a game; Patriots allow 24.2.",
+      "Indoor game: our model adds 1 point, since weather can't slow scoring."
+     ]
+    }
    }
   },
   {
@@ -383,6 +697,43 @@
     "ml": {
      "side": null,
      "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 22\u201320 vs Bengals",
+      "W 24\u201321 at Giants",
+      "L 13\u201320 vs Rams",
+      "W 27\u201310 vs Eagles",
+      "L 17\u201323 at 49ers"
+     ],
+     "home": [
+      "L 7\u201334 at Chiefs",
+      "L 6\u201334 vs Rams",
+      "L 3\u201317 at Seahawks",
+      "W 33\u201330 at Cowboys",
+      "L 16\u201330 vs Broncos"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Commanders: about 73% after removing the sportsbook's cut.",
+      "Commanders are 4\u20135\u20131 this season; Cardinals are 3\u20138.",
+      "Watch out: Commanders are only 1\u20133 on the road this season.",
+      "Commanders won 3 of their last 5; Cardinals won 1 of 5.",
+      "Commanders score 21.8 and allow 24.3 a game; Cardinals score 17.4, allow 29.4."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 46 points; the over/under line is 42.5.",
+      "Commanders games average 46.1 total points; Cardinals games average 46.7.",
+      "Commanders score 21.8 a game; Cardinals allow 29.4.",
+      "Cardinals score 17.4 a game; Commanders allow 24.3."
+     ]
     }
    }
   },
@@ -432,6 +783,64 @@
      "side": "HOME",
      "score": 83
     }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 21\u201313 at Raiders",
+      "W 17\u20133 vs Cardinals",
+      "L 17\u201334 vs Bears",
+      "W 20\u20133 vs Chiefs",
+      "L 14\u201317 at Broncos"
+     ],
+     "home": [
+      "W 35\u201310 vs Vikings",
+      "W 46\u201340 at Cowboys",
+      "W 38\u201317 vs Raiders",
+      "L 20\u201329 at Falcons",
+      "W 23\u201317 vs Commanders"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Seahawks: about 52% after removing the sportsbook's cut.",
+      "Seahawks are 2\u20132 on the road this season.",
+      "Watch out: 49ers have the better record, 9\u20131 to 6\u20134.",
+      "Watch out: 49ers won 4 of their last 5; Seahawks won 3.",
+      "Watch out: 49ers score 31.6, allow 20.6 a game; Seahawks score 22.3, allow 17.5."
+     ]
+    },
+    "spread": {
+     "side": "HOME",
+     "bullets": [
+      "Our model expects the 49ers by about 4; the line says Seahawks by 1.5.",
+      "Team strength, points better than average: Seahawks +4.6, 49ers +8.6.",
+      "49ers' listed quarterback, Mac Jones, isn't their usual starter: minus 3 points.",
+      "Seahawks' listed quarterback, Sam Darnold, isn't their usual starter: minus 3 points.",
+      "49ers are 9\u20131 this season; Seahawks are 6\u20134."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: 49ers win about 62 in 100 games like this; market says 48.",
+      "Team strength, points better than average: Seahawks +4.6, 49ers +8.6.",
+      "49ers' listed quarterback, Mac Jones, isn't their usual starter: minus 3 points.",
+      "Seahawks' listed quarterback, Sam Darnold, isn't their usual starter: minus 3 points.",
+      "49ers are 9\u20131 this season; Seahawks are 6\u20134."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 46 points; the over/under line is 40.5.",
+      "Seahawks games average 39.8 total points; 49ers games average 52.2.",
+      "Seahawks score 22.3 a game; 49ers allow 20.6.",
+      "Watch out: Seahawks games average only 39.8 points.",
+      "49ers score 31.6 a game; Seahawks allow 17.5."
+     ]
+    }
    }
   },
   {
@@ -479,6 +888,43 @@
     "ml": {
      "side": null,
      "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 24\u201338 at Broncos",
+      "L 13\u201321 vs Seahawks",
+      "L 17\u201338 at 49ers",
+      "W 38\u201333 at Jets",
+      "L 21\u201335 vs Rams"
+     ],
+     "home": [
+      "W 27\u201324 vs Texans",
+      "L 22\u201323 at Saints",
+      "L 6\u201327 at Steelers",
+      "W 27\u201324 at Titans",
+      "W 13\u201310 vs Ravens"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Browns: about 69% after removing the sportsbook's cut.",
+      "Browns are 6\u20134 this season; Raiders are 4\u20137.",
+      "Browns won 3 of their last 5; Raiders won 1 of 5.",
+      "Browns score 18.8 and allow 22.0 a game; Raiders score 25.0, allow 29.7.",
+      "Browns are 4\u20130 at home this season."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 47 points; the over/under line is 37.5.",
+      "Raiders games average 54.7 total points; Browns games average 40.8.",
+      "Raiders score 25.0 a game; Browns allow 22.0.",
+      "Browns score 18.8 a game; Raiders allow 29.7."
+     ]
     }
    }
   },
@@ -528,6 +974,44 @@
      "side": null,
      "score": null
     }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 35\u201333 vs Ravens",
+      "W 20\u201317 at Saints",
+      "L 21\u201326 vs Broncos",
+      "L 19\u201327 at Packers",
+      "L 13\u201343 vs Buccaneers"
+     ],
+     "home": [
+      "L 21\u201331 at Lions",
+      "L 24\u201327 at Bears",
+      "W 16\u20130 vs Falcons",
+      "W 43\u201313 at Panthers",
+      "L 19\u201326 vs Steelers"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Buccaneers: about 60% after removing the sportsbook's cut.",
+      "Buccaneers won 2 of their last 5; Panthers won 2 of 5.",
+      "Watch out: Panthers have the better record, 5\u20135 to 3\u20137.",
+      "Buccaneers score 22.3 and allow 20.9 a game; Panthers score 25.4, allow 26.9.",
+      "Watch out: Buccaneers are only 1\u20134 at home this season."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 47 points; the over/under line is 43.5.",
+      "Panthers games average 52.3 total points; Buccaneers games average 43.2.",
+      "Panthers score 25.4 a game; Buccaneers allow 20.9.",
+      "Watch out: Buccaneers games average only 43.2 points.",
+      "Buccaneers score 22.3 a game; Panthers allow 26.9."
+     ]
+    }
    }
   },
   {
@@ -575,6 +1059,34 @@
     "ml": {
      "side": null,
      "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 10\u201313 at Bills",
+      "W 34\u20137 vs Cardinals",
+      "W 35\u201313 at Falcons",
+      "W 35\u201312 vs Jets",
+      "L 24\u201328 at Broncos"
+     ],
+     "home": [
+      "W 26\u201313 vs Packers",
+      "W 34\u20136 at Cardinals",
+      "W 20\u201313 at Commanders",
+      "W 24\u20139 vs Chargers",
+      "W 35\u201321 at Raiders"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Chiefs: about 52% after removing the sportsbook's cut.",
+      "Chiefs are 8\u20133 this season; Rams are 7\u20134.",
+      "Watch out: Rams won 5 of their last 5; Chiefs won 3.",
+      "Chiefs score 25.5 and allow 16.0 a game; Rams score 24.9, allow 18.2.",
+      "Chiefs are 3\u20133 on the road this season."
+     ]
     }
    }
   },

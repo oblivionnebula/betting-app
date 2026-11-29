@@ -1,0 +1,229 @@
+"""Why this pick" in football words (Nebula, 2026-11-29). Free nflverse games.csv only, 0 credits.
+Every bullet is computed from this season's final scores (2026 regular season to date) or from the
+game-line model v1's own inputs (backtests/game_lines_v1.py). Nothing is invented: no injuries, no news.
+Each bullet is 14 words or fewer. A bullet that points against the pick starts with "Watch out:".
+Used by scripts/build_app_data.py: why(game, ...) -> {likely, spread, total, ml, last5} on each upcoming game."""
+import csv, statistics as st
+
+SEASON = 2026
+WATCH = 'Watch out: '
+
+
+def num(x):
+    try: return float(x)
+    except (TypeError, ValueError): return None
+
+
+def nick(name):
+    return str(name or '').split()[-1] if name else ''
+
+
+def one(x):
+    return '%.1f' % x
+
+
+def signed(x):
+    """+7.2 / −1.3 (true minus sign, like the app)."""
+    return ('+' if round(x, 1) >= 0 else '−') + one(abs(x))
+
+
+def load(path='data/nflverse/games.csv'):
+    return list(csv.DictReader(open(path)))
+
+
+# ---- This season's results, per team ----
+def team_games(rows, season=SEASON):
+    """{team: [dict(opp, home, pf, pa, date)]} for completed regular-season games, oldest first."""
+    out = {}
+    played = [r for r in rows if r['season'] == str(season) and r['game_type'] == 'REG' and r['result'] != '']
+    for r in sorted(played, key=lambda r: (r['gameday'], r['game_id'])):
+        hs, as_ = int(num(r['home_score'])), int(num(r['away_score']))
+        out.setdefault(r['home_team'], []).append(dict(opp=r['away_team'], home=True, pf=hs, pa=as_, date=r['gameday']))
+        out.setdefault(r['away_team'], []).append(dict(opp=r['home_team'], home=False, pf=as_, pa=hs, date=r['gameday']))
+    return out
+
+
+def res(x):
+    return 'W' if x['pf'] > x['pa'] else 'L' if x['pf'] < x['pa'] else 'T'
+
+
+def record(gs):
+    w = sum(res(x) == 'W' for x in gs); l = sum(res(x) == 'L' for x in gs); t = len(gs) - w - l
+    return w, l, t
+
+
+def rec_text(gs):
+    w, l, t = record(gs)
+    return '%d–%d' % (w, l) + ('–%d' % t if t else '')
+
+
+def win_pct(gs):
+    w, l, t = record(gs)
+    return (w + 0.5 * t) / len(gs) if gs else 0.0
+
+
+def stats(gs):
+    """Season numbers for one team: record, last 5, points per game, streak."""
+    n = len(gs)
+    last5 = gs[-5:]
+    streak = 0
+    for x in reversed(gs):
+        if res(x) != res(gs[-1]): break
+        streak += 1
+    return dict(games=n, record=rec_text(gs), pct=win_pct(gs), last5wins=sum(res(x) == 'W' for x in last5), last5n=len(last5),
+                pf=sum(x['pf'] for x in gs) / n if n else 0.0, pa=sum(x['pa'] for x in gs) / n if n else 0.0,
+                streak=streak, streakRes=res(gs[-1]) if gs else None,
+                home=[x for x in gs if x['home']], away=[x for x in gs if not x['home']])
+
+
+def last5_text(gs, names):
+    """Newest first: 'W 27–20 vs Bengals'."""
+    return ['%s %d–%d %s %s' % (res(x), x['pf'], x['pa'], 'vs' if x['home'] else 'at', nick(names.get(x['opp'], x['opp']))) for x in reversed(gs[-5:])]
+
+
+# ---- Game-line model v1 inputs (same formulas as backtests/game_lines_v1.py; checked against its proj_margin) ----
+def model_inputs(rows):
+    """Team strength ratings for SEASON right now, and the QB-starter lists, replaying v1 exactly."""
+    G = [r for r in rows if r['game_type'] == 'REG' and int(r['season']) >= 2022]
+    G.sort(key=lambda r: (r['gameday'], r['game_id']))
+    final_rating, hist, qbs = {}, {}, {}
+    for r in G:
+        if r['result'] == '': continue
+        s = int(r['season']); h, a = r['home_team'], r['away_team']; d = num(r['result'])
+        hist.setdefault((s, h), []).append(d - 1.5)
+        hist.setdefault((s, a), []).append(-d + 1.5)
+        for t, key in ((h, 'home_qb_id'), (a, 'away_qb_id')):
+            if r[key]: qbs.setdefault((s, t), []).append(r[key])
+        for t in (h, a):
+            L = hist[(s, t)]; final_rating[(s, t)] = (sum(L) + 3 * 0.5 * final_rating.get((s - 1, t), 0)) / (len(L) + 3)
+
+    def rating(t, s=SEASON):
+        L = hist.get((s, t), []); return (sum(L) + 3 * 0.5 * final_rating.get((s - 1, t), 0.0)) / (len(L) + 3)
+    return rating, qbs
+
+
+def margin_parts(r, rating, qbs):
+    """The pieces of v1's projected home margin for one games.csv row."""
+    h, a = r['home_team'], r['away_team']
+    rest = ((num(r['home_rest']) or 7) - (num(r['away_rest']) or 7)) * 0.25
+    rest = max(-1.5, min(1.5, rest))
+    qb = {}
+    for t, key, name in ((h, 'home_qb_id', 'home_qb_name'), (a, 'away_qb_id', 'away_qb_name')):
+        L = qbs.get((SEASON, t), [])
+        if L and r[key] and r[key] != st.mode(L): qb[t] = r[name] or 'a new starter'
+    qbadj = (-3 if h in qb else 0) + (3 if a in qb else 0)
+    return dict(home=rating(h), away=rating(a), field=1.5, rest=rest, qb=qb, total=rating(h) - rating(a) + 1.5 + rest + qbadj)
+
+
+# ---- Football comparisons (side = the picked team, other = its opponent) ----
+def football(me, op, S, home_side):
+    """[(text, supports_pick)] comparing the picked team (me) with the other team (op)."""
+    a, b = S[me['code']], S[op['code']]
+    out = []
+    if a['pct'] == b['pct']: out.append(('Both teams are %s this season.' % a['record'] if a['record'] == b['record'] else
+                                         '%s are %s this season; %s are %s.' % (me['n'], a['record'], op['n'], b['record']), True))
+    elif a['pct'] > b['pct']: out.append(('%s are %s this season; %s are %s.' % (me['n'], a['record'], op['n'], b['record']), True))
+    else: out.append((WATCH + '%s have the better record, %s to %s.' % (op['n'], b['record'], a['record']), False))
+    if a['last5wins'] >= b['last5wins']:
+        out.append(('%s won %d of their last %d; %s won %d of %d.' % (me['n'], a['last5wins'], a['last5n'], op['n'], b['last5wins'], b['last5n']), True))
+    else:
+        out.append((WATCH + '%s won %d of their last %d; %s won %d.' % (op['n'], b['last5wins'], b['last5n'], me['n'], a['last5wins']), False))
+    if a['pf'] - a['pa'] >= b['pf'] - b['pa']:
+        out.append(('%s score %s and allow %s a game; %s score %s, allow %s.' % (me['n'], one(a['pf']), one(a['pa']), op['n'], one(b['pf']), one(b['pa'])), True))
+    else:
+        out.append((WATCH + '%s score %s, allow %s a game; %s score %s, allow %s.' % (op['n'], one(b['pf']), one(b['pa']), me['n'], one(a['pf']), one(a['pa'])), False))
+    venue = a['home'] if home_side else a['away']
+    if venue:
+        where = 'at home' if home_side else 'on the road'
+        if win_pct(venue) >= 0.5: out.append(('%s are %s %s this season.' % (me['n'], rec_text(venue), where), True))
+        else: out.append((WATCH + '%s are only %s %s this season.' % (me['n'], rec_text(venue), where), False))
+    for t, s, mine in ((me, a, True), (op, b, False)):
+        if s['streak'] >= 3 and s['streakRes'] in ('W', 'L'):
+            good = (s['streakRes'] == 'W') == mine
+            text = '%s have %s %d games in a row.' % (t['n'], 'won' if s['streakRes'] == 'W' else 'lost', s['streak'])
+            out.append((text if good else WATCH + text, good))
+    return out
+
+
+def choose(first, items, n=5):
+    """first bullets always, then: best support, first watch-out, then the rest in order. 3-5 bullets."""
+    sup = [t for t, ok in items if ok]; wat = [t for t, ok in items if not ok]
+    order = sup[:1] + wat[:1] + sup[1:] + wat[1:]
+    return (first + order)[:n]
+
+
+def no_vig(o, other):
+    be = lambda x: -x / (-x + 100) if x < 0 else 100 / (x + 100)
+    return be(o) / (be(o) + be(other))
+
+
+def why(r, g, S, TG, rating, qbs, names, gl=None):
+    """Bullets for one upcoming game. r = games.csv row, g = the app's game dict, gl = model v1 row (or None)."""
+    h, a = g['home'], g['away']
+    if h not in S or a not in S: return None
+    team = {'HOME': dict(code=h, n=nick(g['homeName'])), 'AWAY': dict(code=a, n=nick(g['awayName']))}
+    other = {'HOME': 'AWAY', 'AWAY': 'HOME'}
+    out = dict(last5={'away': last5_text(TG[a], names), 'home': last5_text(TG[h], names)})
+    # Most likely: the market's favorite (shorter moneyline), same rule as picks.js mostLikely.
+    if isinstance(g.get('awayML'), int) and isinstance(g.get('homeML'), int) and g['awayML'] != g['homeML']:
+        side = 'HOME' if g['homeML'] < g['awayML'] else 'AWAY'
+        mine, theirs = (g['homeML'], g['awayML']) if side == 'HOME' else (g['awayML'], g['homeML'])
+        p = round(no_vig(mine, theirs) * 100)
+        first = ["The betting market favors the %s: about %d%% after removing the sportsbook's cut." % (team[side]['n'], p)]
+        out['likely'] = dict(side=side, bullets=choose(first, football(team[side], team[other[side]], S, side == 'HOME')))
+    L = g.get('leans')
+    if L and gl:
+        parts = margin_parts(r, rating, qbs)
+        if abs(parts['total'] - gl['proj_margin']) > 0.06:
+            raise ValueError('model v1 margin mismatch for %s: %.2f vs %s' % (g['id'], parts['total'], gl['proj_margin']))
+        pm = gl['proj_margin']
+        strength = 'Team strength, points better than average: %s %s, %s %s.' % (team['AWAY']['n'], signed(parts['away']), team['HOME']['n'], signed(parts['home']))
+        factors = []
+        for code, qb in parts['qb'].items():
+            n = team['HOME' if code == h else 'AWAY']['n']
+            factors.append("%s' listed quarterback, %s, isn't their usual starter: minus 3 points." % (n, qb))
+        if parts['rest']:
+            more = 'HOME' if parts['rest'] > 0 else 'AWAY'
+            days = abs((num(r['home_rest']) or 7) - (num(r['away_rest']) or 7))
+            factors.append('%s had %d more days of rest: our model adds %s points.' % (team[more]['n'], days, one(abs(parts['rest']))))
+        for m in ('spread', 'ml'):
+            side = (L.get(m) or {}).get('side')
+            if not side: continue
+            win = 'HOME' if pm > 0 else 'AWAY'
+            if m == 'spread':
+                sp = g['spread']; fav = 'HOME' if sp > 0 else 'AWAY'
+                line = 'the line says %s by %s.' % (team[fav]['n'], ('%g' % abs(sp))) if sp else 'the line calls it even.'
+                exp = 'Our model expects the %s by about %d; %s' % (team[win]['n'], round(abs(pm)), line) if round(abs(pm)) else 'Our model expects a very close game; ' + line
+            else:
+                mh = gl['model_home_win']; fh = gl['market_home_win']
+                mc, fc = (mh, fh) if side == 'HOME' else (1 - mh, 1 - fh)
+                exp = 'Our model: %s win about %d in 100 games like this; market says %d.' % (team[side]['n'], round(mc * 100), round(fc * 100))
+            out[m] = dict(side=side, bullets=choose([exp, strength] + factors[:2], football(team[side], team[other[side]], S, side == 'HOME')))
+        tside = (L.get('total') or {}).get('side')
+        if tside and gl.get('proj_total') is not None:
+            sa, sh = S[a], S[h]
+            na, nh = team['AWAY']['n'], team['HOME']['n']
+            b = ['Our model expects about %d points; the over/under line is %g.' % (round(gl['proj_total']), g['total']),
+                 '%s games average %s total points; %s games average %s.' % (na, one(sa['pf'] + sa['pa']), nh, one(sh['pf'] + sh['pa']))]
+            items = [('%s score %s a game; %s allow %s.' % (na, one(sa['pf']), nh, one(sh['pa'])), True),
+                     ('%s score %s a game; %s allow %s.' % (nh, one(sh['pf']), na, one(sa['pa'])), True)]
+            if r['roof'] in ('dome', 'closed'): items.append(("Indoor game: our model adds 1 point, since weather can't slow scoring.", True))
+            for n, s in ((na, sa), (nh, sh)):
+                avg = s['pf'] + s['pa']
+                if tside == 'OVER' and avg < g['total']: items.append((WATCH + '%s games average only %s points.' % (n, one(avg)), False))
+                if tside == 'UNDER' and avg > g['total']: items.append((WATCH + '%s games average %s points.' % (n, one(avg)), False))
+            out['total'] = dict(side=tside, bullets=choose(b, items))
+    return out
+
+
+def add_reasons(upcoming, names, path='data/nflverse/games.csv', gl_rows=None):
+    """Adds g['why'] to every upcoming game that has enough data. Returns the list."""
+    rows = load(path)
+    TG = team_games(rows)
+    S = {t: stats(gs) for t, gs in TG.items()}
+    rating, qbs = model_inputs(rows)
+    byid = {r['game_id']: r for r in rows}
+    for g in upcoming:
+        w = why(byid[g['id']], g, S, TG, rating, qbs, names, (gl_rows or {}).get(g['id']))
+        if w and set(w) - {'last5'}: g['why'] = w
+    return upcoming

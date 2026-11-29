@@ -81,10 +81,43 @@
   // "Hits about 81% of the time" / "Money: about −$1.56 per $100 bet over time".
   function hitText(b) { return 'Hits about ' + Math.round(b.winPct) + '% of the time'; }
   function moneyText(b) { return 'Money: about ' + (b.per100 < 0 ? '−' : '+') + plain.money(Math.abs(b.per100)) + ' per $100 bet over time'; }
+  // ---- "Why this pick" in football words (Nebula, 2026-11-29) ----
+  // Bullets come from the data build (scripts/pick_reasons.py): this season's scores and the model's own inputs. Never made up here.
+  var WHY_NOTE = 'Reasons explain the pick — they don\'t guarantee it.', WHY_SHOWN = 3, WATCH = 'Watch out:';
+  // The bullets for this game's pick (key 'likely' | 'spread' | 'total' | 'ml'), only when the side matches. [] otherwise.
+  function whyFor(g, key, side) {
+    var w = g && g.why && g.why[key];
+    return w && w.side === side && Array.isArray(w.bullets) ? w.bullets.slice(0, 5) : [];
+  }
+  function whyListHtml(list) {
+    return '<ul class="why why-list">' + list.map(function (t) {
+      t = String(t);
+      return t.indexOf(WATCH) === 0 ? '<li class="why-watch"><b>' + WATCH + '</b>' + esc(t.slice(WATCH.length)) + '</li>' : '<li>' + esc(t) + '</li>';
+    }).join('') + '</ul>';
+  }
+  function whyHtml(list) {
+    return list.length ? '<p class="why-label">Why</p>' + whyListHtml(list) + '<p class="small muted why-note">' + esc(WHY_NOTE) + '</p>' : '';
+  }
+  // "Raiders last 5 (newest first): L 24–38 at Broncos · W 38–33 at Jets …" for both teams.
+  function last5Html(g) {
+    var l = g.why && g.why.last5;
+    if (!l) return '';
+    return [['away', g.awayName], ['home', g.homeName]].map(function (x) {
+      return l[x[0]] && l[x[0]].length ? '<p class="small why-last5">' + esc(nickname(x[1]) + ' last ' + l[x[0]].length + ' (newest first): ' + l[x[0]].join(' · ')) + '</p>' : '';
+    }).join('');
+  }
+
+  // The first 3 Why bullets show on the card; the rest and both teams' last 5 scores are in Show me more.
   function likelyCardHtml(m) {
-    return '<article class="card ml-card" data-ml-game="' + esc(m.g.id) + '">' + games.gameHead(m.g) + games.questionRow(m.g, 'ml', m.side) +
+    var why = whyFor(m.g, 'likely', m.side);
+    var h = '<article class="card ml-card" data-ml-game="' + esc(m.g.id) + '">' + games.gameHead(m.g) + games.questionRow(m.g, 'ml', m.side) +
       '<p class="ml-hit"><span class="small muted">In past games at this price</span><b>' + esc(hitText(m.bucket)) + '</b></p>' +
-      '<p class="small ml-money">' + esc(moneyText(m.bucket)) + '</p></article>';
+      '<p class="small ml-money">' + esc(moneyText(m.bucket)) + '</p>';
+    if (why.length) {
+      h += whyHtml(why.slice(0, WHY_SHOWN));
+      h += render.moreHtml(render.moreId('ml-' + m.g.id), (why.length > WHY_SHOWN ? whyListHtml(why.slice(WHY_SHOWN)) : '') + last5Html(m.g));
+    }
+    return h + '</article>';
   }
 
   function nickname(name) { var w = String(name || '').trim().split(/\s+/); return w[w.length - 1] || ''; }
@@ -161,16 +194,19 @@
     h += games.questionRow(g, p.market);
     h += '<p class="small pick-grade">' + term('model-lean', 'Grade ' + p.grade) + '</p>';
     // Details only: the game, the pick and its grade are already on the card above.
-    var d = '<p class="pick-line">Sportsbook way: <b class="num">' + esc(bookText(p)) + '</b></p>';
+    // The Why list leads Show me more; old data without it falls back to the one-line reason.
+    var whyList = whyFor(g, p.market, p.side);
+    var d = whyHtml(whyList) + '<p class="pick-line">Sportsbook way: <b class="num">' + esc(bookText(p)) + '</b></p>';
     var c = chanceOf(p);
     if (c) d += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
-    var why = pickReason(p);
+    var why = whyList.length ? '' : pickReason(p);
     if (why) d += '<p class="pick-reason">' + esc(why) + '</p>';
     if (!final && over) d += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
     else if (!final && l) d += render.learnBox('<p>' + esc(marketText(l.odds)) + '</p>', 'What the market thinks');
     if (c) d += '<p class="small pick-chance-more">' + esc(plain.chanceDetail(c, p.market)) + '</p>';
     var tested = testedText(p.market, data.backtests);
     if (tested) d += '<p class="tested">' + esc(tested) + ' Not proven yet, so practice only.</p>';
+    d += last5Html(g);
     d += '<div class="pick-news"><p class="news-label">News for this game</p><div class="pick-news-list" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div></div>';
     h += render.moreHtml(render.moreId('pk-' + g.id + '-' + p.market), d);
     return h + '</article>';
@@ -226,5 +262,5 @@
   }
 
   return { start: start, topPicks: topPicks, mostLikely: mostLikely, bucketFor: bucketFor, hitText: hitText, moneyText: moneyText, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, bookText: bookText, nickname: nickname,
-    marketText: marketText, chanceOf: chanceOf, pickReason: pickReason, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
+    marketText: marketText, chanceOf: chanceOf, pickReason: pickReason, whyFor: whyFor, whyHtml: whyHtml, last5Html: last5Html, likelyCardHtml: likelyCardHtml, WHY_NOTE: WHY_NOTE, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
 });

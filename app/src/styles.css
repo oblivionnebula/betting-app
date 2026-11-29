@@ -463,6 +463,12 @@ body.menu-open { overflow: hidden; }
 .ml-hit { margin: 10px 0 0; display: flex; flex-direction: column; }
 .ml-hit b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .ml-money { margin: 2px 0 0; color: var(--text-secondary); }
+/* "Why this pick" (Nebula, 2026-11-29): green markers for reasons, rose for "Watch out:". */
+.why-label { margin: 12px 0 0; font-weight: 700; }
+.why-list { margin-top: 4px; }
+.why-list li.why-watch::marker { color: var(--status-loss); }
+.why-note { margin: 6px 0 0; }
+.why-last5 { margin: 6px 0 0; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .ml-bt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--border-subtle); }
 .ml-bt-row .small { grid-column: 1 / -1; color: var(--text-secondary); }
 .pick-status { margin: 0 0 4px; }

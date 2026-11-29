@@ -48,6 +48,9 @@ def add_leans(g):
                           ml=dict(side=r.get('ml_pick'), score=r.get('ml_score')))
     return g
 upcoming = [add_leans(game(r)) for r in rows if asof <= r['gameday'] <= end and r['result'] == '']
+# "Why this pick" bullets in football words (Nebula, 2026-11-29), from this season's scores and model v1's own inputs.
+from pick_reasons import add_reasons
+add_reasons(upcoming, TEAMS, gl_rows=GL)
 lastweek = sorted([game(r) for r in rows if r['result'] != ''], key=lambda g: g['kickoff'])[-17:]
 
 graded = json.load(open('data/snapshots/2026_12_DEN_PIT-graded-receiving.json'))
