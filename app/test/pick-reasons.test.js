@@ -118,16 +118,16 @@ test('the stored bullets are exactly what scripts/pick_reasons.py makes today (d
   data.upcoming.forEach((g) => assert.deepEqual(fresh[g.id] || undefined, g.why || undefined, g.id));
 });
 
-test('card: Most likely shows the first 3 bullets, the note once; the rest and last-5 scores sit in Show me more; Watch out is marked', () => {
-  const g = withWhy.find((x) => x.why.likely && x.why.likely.bullets.length > 3 && x.why.likely.bullets.some((b) => /^Watch out:/.test(b)) && x.why.likely.bullets.indexOf(x.why.likely.bullets.find((b) => /^Watch out:/.test(b))) < 3);
-  assert.ok(g, 'a sample game with a visible Watch out');
+test('card: Most likely face is unchanged; all Why bullets, the note once and last-5 scores lead "Why? Show me more"; Watch out is marked', () => {
+  const g = withWhy.find((x) => x.why.likely && x.why.likely.bullets.some((b) => /^Watch out:/.test(b)));
+  assert.ok(g, 'a sample game with a Watch out');
   const html = picks.likelyCardHtml({ g, side: g.why.likely.side, bucket: data.mostLikely.buckets[0] });
   const [card, more] = html.split('class="more-btn"');
-  assert.equal((card.match(/<li/g) || []).length, 3);
-  assert.equal((card.match(/Reasons explain the pick — they don&#39;t guarantee it\.|Reasons explain the pick — they don't guarantee it\./g) || []).length, 1);
+  assert.doesNotMatch(card, /why-|<li/, 'nothing from Why on the card face');
+  assert.match(more, /^ aria-expanded="false" aria-controls="more-ml-[^"]+" data-more="Why\? Show me more ▾">Why\? Show me more ▾<\/button><div class="more" id="more-ml-[^"]+" hidden><p class="why-label">Why<\/p><ul class="why why-list">/, 'Why leads the expand');
+  assert.equal((more.match(/<li/g) || []).length, g.why.likely.bullets.length);
   assert.equal((html.match(/why-note/g) || []).length, 1, 'note once per card');
-  assert.match(card, /<li class="why-watch"><b>Watch out:<\/b> /);
-  assert.equal((more.match(/<li/g) || []).length, g.why.likely.bullets.length - 3);
+  assert.match(more, /<li class="why-watch"><b>Watch out:<\/b> /);
   assert.match(more, /last 5 \(newest first\): [WLT] \d+–\d+ (vs|at) /);
   // No Why data (older files): the card is unchanged, no empty list.
   const bare = Object.assign({}, g); delete bare.why;
@@ -161,11 +161,24 @@ test('browser 390px on the real sample data: Why on every Our Picks card; model 
     assert.ok(await likely.count() >= 1);
     for (let i = 0; i < await likely.count(); i++) {
       const c = likely.nth(i);
-      const shown = c.locator(':scope > .why-list > li');
-      assert.equal(await shown.count(), 3, 'three bullets without a tap');
-      assert.ok(await shown.first().isVisible());
+      assert.equal(await c.locator(':scope > .why-list, :scope > .why-note, :scope > .why-label').count(), 0, 'card face unchanged');
+      assert.ok(await c.locator('.ml-hit').isVisible());
+      const btn = c.locator(':scope > .more-btn');
+      assert.equal((await btn.innerText()).trim(), 'Why? Show me more ▾');
+      assert.ok((await btn.boundingBox()).height >= 44, 'tap target');
+      assert.equal(await c.locator('.more .why-list > li').first().isVisible(), false, 'closed at first');
+      await btn.click();
+      const shown = c.locator('.more .why-list > li');
+      const n = await shown.count();
+      assert.ok(n >= 3 && n <= 5, 'bullets: ' + n);
+      assert.ok(await shown.first().isVisible(), 'the expand opens and shows the bullets');
       assert.match(await shown.first().innerText(), /^The betting market favors the \w+: about \d+% after removing the sportsbook's cut\.$/);
-      assert.equal((await c.locator(':scope > .why-note').innerText()).trim(), 'Reasons explain the pick — they don\'t guarantee it.');
+      assert.equal((await c.locator('.more .why-note').innerText()).trim(), 'Reasons explain the pick — they don\'t guarantee it.');
+      assert.equal(await c.locator('.more .why-last5').count(), 2);
+      assert.equal((await btn.innerText()).trim(), 'Show less ▴');
+      await btn.click();
+      assert.equal((await btn.innerText()).trim(), 'Why? Show me more ▾', 'label comes back when closed');
+      await btn.click();
       assert.doesNotMatch(await c.innerText(), /\block\b|bet this|chance to win/i);
     }
     const model = body.locator('.pick-card');

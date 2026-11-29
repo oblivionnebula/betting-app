@@ -76,9 +76,10 @@
   function moreId(s) { return 'more-' + String(s).replace(/[^A-Za-z0-9_-]/g, '-'); }
   function isOpen(id) { return opened[id] === true; }
   function setOpen(id, open) { opened[id] = !!open; }
-  function moreHtml(id, bodyHtml) {
+  // label (optional): the closed-state text instead of "Show me more ▾", e.g. "Why? Show me more ▾".
+  function moreHtml(id, bodyHtml, label) {
     var open = isOpen(id);
-    return '<button type="button" class="more-btn" aria-expanded="' + open + '" aria-controls="' + esc(id) + '">' + (open ? LESS : MORE) + '</button>' +
+    return '<button type="button" class="more-btn" aria-expanded="' + open + '" aria-controls="' + esc(id) + '"' + (label ? ' data-more="' + esc(label) + '"' : '') + '>' + esc(open ? LESS : (label || MORE)) + '</button>' +
       '<div class="more" id="' + esc(id) + '"' + (open ? '' : ' hidden') + '>' + bodyHtml + '</div>';
   }
   // Same thing built with DOM nodes (news.js puts untrusted text in with textContent only). Returns { button, box }.
@@ -94,7 +95,7 @@
     var id = btn.getAttribute('aria-controls'), open = btn.getAttribute('aria-expanded') !== 'true', box = doc.getElementById(id);
     setOpen(id, open);
     btn.setAttribute('aria-expanded', String(open));
-    btn.textContent = open ? LESS : MORE;
+    btn.textContent = open ? LESS : (btn.getAttribute('data-more') || MORE);
     if (box) box.hidden = !open;
   }
 

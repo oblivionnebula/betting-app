@@ -83,7 +83,7 @@
   function moneyText(b) { return 'Money: about ' + (b.per100 < 0 ? '−' : '+') + plain.money(Math.abs(b.per100)) + ' per $100 bet over time'; }
   // ---- "Why this pick" in football words (Nebula, 2026-11-29) ----
   // Bullets come from the data build (scripts/pick_reasons.py): this season's scores and the model's own inputs. Never made up here.
-  var WHY_NOTE = 'Reasons explain the pick — they don\'t guarantee it.', WHY_SHOWN = 3, WATCH = 'Watch out:';
+  var WHY_NOTE = 'Reasons explain the pick — they don\'t guarantee it.', WHY_MORE = 'Why? Show me more ▾', WATCH = 'Watch out:';
   // The bullets for this game's pick (key 'likely' | 'spread' | 'total' | 'ml'), only when the side matches. [] otherwise.
   function whyFor(g, key, side) {
     var w = g && g.why && g.why[key];
@@ -107,15 +107,14 @@
     }).join('');
   }
 
-  // The first 3 Why bullets show on the card; the rest and both teams' last 5 scores are in Show me more.
+  // Card face as before (Nebula, 2026-11-29); the whole Why list, the note and both teams' last 5 scores lead "Why? Show me more".
   function likelyCardHtml(m) {
     var why = whyFor(m.g, 'likely', m.side);
     var h = '<article class="card ml-card" data-ml-game="' + esc(m.g.id) + '">' + games.gameHead(m.g) + games.questionRow(m.g, 'ml', m.side) +
       '<p class="ml-hit"><span class="small muted">In past games at this price</span><b>' + esc(hitText(m.bucket)) + '</b></p>' +
       '<p class="small ml-money">' + esc(moneyText(m.bucket)) + '</p>';
     if (why.length) {
-      h += whyHtml(why.slice(0, WHY_SHOWN));
-      h += render.moreHtml(render.moreId('ml-' + m.g.id), (why.length > WHY_SHOWN ? whyListHtml(why.slice(WHY_SHOWN)) : '') + last5Html(m.g));
+      h += render.moreHtml(render.moreId('ml-' + m.g.id), whyHtml(why) + last5Html(m.g), WHY_MORE);
     }
     return h + '</article>';
   }
@@ -262,5 +261,5 @@
   }
 
   return { start: start, topPicks: topPicks, mostLikely: mostLikely, bucketFor: bucketFor, hitText: hitText, moneyText: moneyText, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, bookText: bookText, nickname: nickname,
-    marketText: marketText, chanceOf: chanceOf, pickReason: pickReason, whyFor: whyFor, whyHtml: whyHtml, last5Html: last5Html, likelyCardHtml: likelyCardHtml, WHY_NOTE: WHY_NOTE, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
+    marketText: marketText, chanceOf: chanceOf, pickReason: pickReason, whyFor: whyFor, whyHtml: whyHtml, last5Html: last5Html, likelyCardHtml: likelyCardHtml, WHY_NOTE: WHY_NOTE, WHY_MORE: WHY_MORE, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
 });
