@@ -14,11 +14,16 @@ Free data only, zero EndzoneAPI / connector calls, no keys:
 Wind: games.csv wind only. If it isn't known yet the wind factor gives no lean and the JSON says
 "wind not known yet" (the app's Open-Meteo forecast can fill it later). This script never calls Open-Meteo.
 
-Usage: python3 scripts/football_read.py [--season 2026] [--week 13] [--today YYYY-MM-DD]
-       (default week = the next week whose first game is after today)
+  data/nflverse/cache/play_by_play_<season>.csv.gz is downloaded again when older than 12 hours (--refresh-hours,
+                                                   --no-refresh); past seasons stay cached.
+  research/<season>-week<NN>-notes.json            optional Researcher notes (QB/injury/news, each with a source).
+                                                   Text only, never counted; notes without source_url are dropped.
+
+Usage: python3 scripts/football_read.py [--season 2026] [--week 13] [--today YYYY-MM-DD] [--no-refresh]
+       (default week = the earliest week that still has an unplayed game on or after today)
 Writes: data/football_read/<season>-week<NN>.json
 """
-import argparse, datetime, json, math, os, re, sys, urllib.request
+import argparse, datetime, decimal, json, math, os, re, sys, time, urllib.request
 from zoneinfo import ZoneInfo
 
 import pandas as pd
@@ -31,6 +36,8 @@ NV = os.path.join(ROOT, "data", "nflverse")
 CACHE = os.path.join(NV, "cache")
 BASE = "https://github.com/nflverse/nflverse-data/releases/download"
 PBP_FIRST = 2009
+REFRESH_HOURS = 12  # current-season play-by-play older than this is downloaded again
+NOTES_TYPES = ("qb", "injury", "news")
 ET = ZoneInfo("America/New_York")
 LABEL = "Practice"
 TOP_LINE = "Practice picks. Not proven yet."
@@ -68,6 +75,13 @@ def sg(x, d=2):
     return ("−" if round(x, d) < 0 else "+") + s
 
 
+def sg_even(x, d=2):
+    """Like sg, but a value that rounds to zero reads "even" (never "+0.00"). Halves round away from zero
+    (per-game margins over 8 games are often exact halves like 0.125, which plain rounding turns into 0.12)."""
+    q = float(decimal.Decimal(repr(float(x))).quantize(decimal.Decimal(1).scaleb(-d), decimal.ROUND_HALF_UP))
+    return "even" if q == 0 else sg(q, d)
+
+
 def cap(s):
     return s[:1].upper() + s[1:]
 
@@ -103,19 +117,51 @@ def kickoff(row):
 
 
 # ================================================================ data
-def cached(name, url):
+def iso_day(x):
+    """A gameday as a plain 'YYYY-MM-DD' string. football_factors compares dates as text, so this must hold."""
+    s = x.strftime("%Y-%m-%d") if hasattr(x, "strftime") else str(x)
+    assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", s), f"gameday not YYYY-MM-DD: {x!r}"
+    return s
+
+
+def cached(name, url, max_age_hours=None, now=None):
+    """Path to a cached download. Past seasons: download once, keep forever. With max_age_hours (the current
+    season, which grows every week) the file is downloaded again when it is older than that. If a refresh
+    fails, the old file is kept and a warning printed."""
     p = os.path.join(CACHE, name)
-    if not os.path.exists(p):
-        os.makedirs(CACHE, exist_ok=True)
-        urllib.request.urlretrieve(url, p)
+    if os.path.exists(p):
+        if max_age_hours is None:
+            return p
+        age = (now if now is not None else time.time()) - os.path.getmtime(p)
+        if age < max_age_hours * 3600:
+            return p
+    os.makedirs(CACHE, exist_ok=True)
+    tmp = p + ".part"
+    try:
+        urllib.request.urlretrieve(url, tmp)
+        os.replace(tmp, p)
+    except Exception as e:  # noqa: BLE001
+        if os.path.exists(tmp):
+            os.remove(tmp)
+        if not os.path.exists(p):
+            raise
+        print(f"WARNING: could not refresh {name} ({e}); using the cached copy.", file=sys.stderr)
     return p
 
 
-def load_inputs(season):
-    """Everything the shared factor code needs, built the way football_factors.py documents for live use."""
+def pbp_sources(season, refresh_hours=REFRESH_HOURS):
+    """(file name, url, max age in hours) per play-by-play year: only the current season gets a max age."""
+    return [(f"play_by_play_{y}.csv.gz", f"{BASE}/pbp/play_by_play_{y}.csv.gz",
+             refresh_hours if y == season else None) for y in range(PBP_FIRST, season + 1)]
+
+
+def load_inputs(season, refresh_hours=REFRESH_HOURS):
+    """Everything the shared factor code needs, built the way football_factors.py documents for live use.
+    The current season's play-by-play is re-downloaded when the cached copy is older than refresh_hours
+    (None = never); past seasons stay cached."""
     games = ff.prepare_games(pd.read_csv(os.path.join(NV, "games.csv"), low_memory=False))
-    pbp = pd.concat([ff.load_pbp_csv(cached(f"play_by_play_{y}.csv.gz", f"{BASE}/pbp/play_by_play_{y}.csv.gz"))
-                     for y in range(PBP_FIRST, season + 1)], ignore_index=True)
+    pbp = pd.concat([ff.load_pbp_csv(cached(*src)) for src in pbp_sources(season, refresh_hours)],
+                    ignore_index=True)
     hist = ff.build_history(ff.build_team_games(games, pbp), ff.build_qb_starts(games, pbp))
     seasons = sorted(set(int(s) for s in games.season.unique() if PBP_FIRST < s <= season))
     baselines = {S: ff.league_baselines(games, pbp, S) for S in seasons}
@@ -157,23 +203,85 @@ def injury_notes(inj, team, week, season):
                 source=INJ_SOURCE)
 
 
+def notes_path(season, week):
+    return os.path.join(ROOT, "research", f"{season}-week{week:02d}-notes.json")
+
+
+def load_notes(season, week, path=None):
+    """Researcher's sourced QB/injury/news notes: (status dict, {game_id: [note, ...]}).
+    Text only: notes never count. A note without a source_url is dropped. The URL is kept only as
+    `source_url` in the JSON (the app must not show raw URLs)."""
+    path = path or notes_path(season, week)
+    rel = os.path.relpath(path, ROOT)
+    if not os.path.exists(path):
+        return dict(available=False, file=rel, note="No research notes file for this week."), {}
+    with open(path) as f:
+        d = json.load(f)
+    if d.get("season") != season or d.get("week") != week:
+        return dict(available=False, file=rel, note=f"Notes file is for season {d.get('season')} week "
+                    f"{d.get('week')}, not this week; skipped."), {}
+    out, dropped, banned = {}, 0, []
+    for gid, notes in (d.get("games") or {}).items():
+        for n in notes or []:
+            url = n.get("source_url")
+            if not (isinstance(url, str) and url.startswith(("http://", "https://")) and n.get("text")):
+                dropped += 1
+                continue
+            if BANNED.search(f"{n.get('text')} {n.get('source_name') or ''} {url}"):
+                banned.append(f"{gid} {n.get('team')} {n.get('type')}")  # reword in the notes file to keep it
+                continue
+            out.setdefault(gid, []).append(dict(
+                team=ff.fix_team(n.get("team")) if n.get("team") else None,
+                type=n.get("type") if n.get("type") in NOTES_TYPES else "news",
+                text=str(n["text"]), source_name=n.get("source_name") or "source", source_url=url))
+    if banned:
+        print(f"WARNING: dropped {len(banned)} note(s) with a banned word (reword them): {', '.join(banned)}",
+              file=sys.stderr)
+    return dict(available=True, file=rel, checked=d.get("checked"), dropped_without_source=dropped,
+                dropped_banned_words=banned,
+                note="Sourced notes from the Researcher. Text only: notes never change a pick."), out
+
+
 # ================================================================ sentences (real numbers only)
-def factor_sentence(f, H, A, hq_name, aq_name, rd, qb_names):
+def usual_words(prev_qbs, usual):
+    """How often the usual starter started recently, worded truthfully (ties included)."""
+    ids = [q for q in prev_qbs or [] if ok(q)]
+    n, m = sum(q == usual for q in ids), len(ids)
+    if not m:
+        return "their usual starter"
+    if n * 2 > m:
+        return f"who started {n} of their last {m} games"
+    return f"who started {n} of their last {m} games (a split; he started more recently, so he counts as usual)"
+
+
+def with_sources(text, notes):
+    """Name the sources of matching QB notes. Neutral wording: a note may disagree with the nflverse listed
+    starter, so this never claims the source confirms the sentence."""
+    names = list(dict.fromkeys(n["source_name"] for n in notes or []))
+    return text + (f" QB news (see notes): {'; '.join(names)}." if names else "")
+
+
+def factor_sentence(f, H, A, hq_name, aq_name, rd, qb_names, qb_notes=None):
     k, x, lean = f["key"], f["inputs"], f["lean"]
     h, a = nick(H), nick(A)
     side_team = h if lean > 0 else a
     if k == "qb_change":
         hu, au = x["home_usual"], x["away_usual"]
+        qn = qb_notes or {}
         if lean:
-            t, qb, usual = (A, aq_name, au) if lean > 0 else (H, hq_name, hu)
-            return (f"{nick(t)} list {qb or 'a different QB'} as their starter, not {qb_names.get(usual, 'their usual starter')}, "
-                    f"who started most of their last 4 games. Listed starter from nflverse schedule; confirm in news.")
+            t, qb, usual, side = (A, aq_name, au, "away") if lean > 0 else (H, hq_name, hu, "home")
+            prev = (rd.get(side) or {}).get("prev_qbs")
+            return with_sources(
+                f"{nick(t)} list {qb or 'a different QB'} as their starter, not {qb_names.get(usual, 'their usual starter')}, "
+                f"{usual_words(prev, usual)}. Listed starter from nflverse schedule; confirm in news.", qn.get(t))
+        both = (qn.get(H) or []) + (qn.get(A) or [])
         if not ok(x["home_qb"]) or not ok(x["away_qb"]) or not ok(hu) or not ok(au):
-            return "Starting QB not listed yet for one or both teams."
+            return with_sources("Starting QB not listed yet for one or both teams.", both)
         hc, ac = x["home_qb"] != hu, x["away_qb"] != au
         if hc and ac:
-            return f"Both teams list a different QB from their usual starter ({hq_name}, {aq_name}); no lean."
-        return f"Both teams start their usual QB: {hq_name} for the {h}, {aq_name} for the {a}."
+            return with_sources(f"Both teams list a different QB from their usual starter ({hq_name}, {aq_name}); "
+                                f"no lean.", both)
+        return with_sources(f"Both teams start their usual QB: {hq_name} for the {h}, {aq_name} for the {a}.", both)
     if k == "epa_matchup":
         if f["value"] is None:
             return "Not enough play-by-play yet for EPA per play."
@@ -191,7 +299,7 @@ def factor_sentence(f, H, A, hq_name, aq_name, rd, qb_names):
     if k == "turnovers":
         if f["value"] is None:
             return "Not enough games yet for turnover margin."
-        return (f"Turnover margin per game, last 8: {h} {sg(x['home_margin'], 1)}, {a} {sg(x['away_margin'], 1)}."
+        return (f"Turnover margin per game, last 8: {h} {sg_even(x['home_margin'])}, {a} {sg_even(x['away_margin'])}."
                 + ("" if lean else " Too close to call (needs 0.5)."))
     if k == "red_zone_side":
         if f["value"] is None:
@@ -286,7 +394,8 @@ def win_line(f, team_code, H, A, hq_name, aq_name):
         return f"If the {me} keep out-gaining teams per play ({abs(v):.1f} yards better in this matchup), long drives add up."
     if k == "turnovers":
         m, o = (x["home_margin"], x["away_margin"]) if home else (x["away_margin"], x["home_margin"])
-        return (f"If the {me} keep their turnover edge ({sg(m, 1)} a game over their last 8, vs {sg(o, 1)} for the {op}), "
+        mt = "even" if sg_even(m) == "even" else f"{sg_even(m)} a game"
+        return (f"If the {me} keep their turnover edge ({mt} over their last 8, vs {sg_even(o)} for the {op}), "
                 f"they get extra possessions.")
     if k == "red_zone_side":
         r, d = (x["home_off"], x["home_def"]) if home else (x["away_off"], x["away_def"])
@@ -393,9 +502,12 @@ def spread_words(pick, H, sp):
 
 
 # ================================================================ one game
-def read_row(row, inputs, inj=None):
-    """The full football read for one games.csv row (dict). Leans/nets come only from ff.read_game."""
-    season, day = int(row["season"]), str(row["gameday"])
+def read_row(row, inputs, inj=None, notes=None):
+    """The full football read for one games.csv row (dict). Leans/nets come only from ff.read_game.
+    `notes` = this game's sourced research notes (text only, never counted)."""
+    row = dict(row)
+    row["gameday"] = day = iso_day(row["gameday"])
+    season = int(row["season"])
     ranks = inputs["ranks"].get(day)
     if ranks is None:
         ranks = inputs["ranks"][day] = ff.defense_ranks(inputs["hist"], day)
@@ -405,6 +517,11 @@ def read_row(row, inputs, inj=None):
     hq_name = val(row, "home_qb_name") or qbn.get(val(row, "home_qb_id"))
     aq_name = val(row, "away_qb_name") or qbn.get(val(row, "away_qb_id"))
     tested = row.get("game_type") == "REG" and row.get("location") == "Home"
+    notes = list(notes or [])
+    qb_notes = {}
+    for n in notes:
+        if n["type"] == "qb" and n["team"] in (H, A):
+            qb_notes.setdefault(n["team"], []).append(n)
 
     factors, even = [], {"side": 0, "total": 0}
     for f in rd["factors"]:
@@ -412,10 +529,14 @@ def read_row(row, inputs, inj=None):
                 else ("Over" if f["lean"] > 0 else "Under"))
         if lean is None:
             even[f["market"]] += 1
-        factors.append(dict(id=f["id"], key=f["key"], name=f["name"], market=f["market"], counts=True, lean=lean,
-                            value=r4(f["value"]), numbers={k: (r4(v) if isinstance(v, (int, float)) else v)
-                                                           for k, v in f["inputs"].items()},
-                            sentence=factor_sentence(f, H, A, hq_name, aq_name, rd, qbn)))
+        fd = dict(id=f["id"], key=f["key"], name=f["name"], market=f["market"], counts=True, lean=lean,
+                  value=r4(f["value"]), numbers={k: (r4(v) if isinstance(v, (int, float)) else v)
+                                                 for k, v in f["inputs"].items()},
+                  sentence=factor_sentence(f, H, A, hq_name, aq_name, rd, qbn, qb_notes))
+        if f["key"] == "qb_change" and qb_notes:
+            fd["sources"] = [dict(team=n["team"], source_name=n["source_name"], source_url=n["source_url"])
+                             for t in (H, A) for n in qb_notes.get(t, [])]
+        factors.append(fd)
     wind_known = ok(val(row, "wind"))
     roof = val(row, "roof")
     context = [dict(kind="home_field", counts=False,
@@ -483,39 +604,60 @@ def read_row(row, inputs, inj=None):
         wind_note=(None if wind_known or (isinstance(roof, str) and roof in ("dome", "closed")) else "wind not known yet"),
         factors=factors, factors_even=even, context=context, picks=picks, market=m,
         injuries={H: injury_notes(inj, H, int(row["week"]), season), A: injury_notes(inj, A, int(row["week"]), season)},
+        notes=notes, notes_note=("Sourced notes, text only: they never change a pick." if notes else None),
         _read=dict(side_net=rd["side_net"], total_net=rd["total_net"], side_pick=rd["side_pick"],
                    total_pick=rd["total_pick"], leans={f["key"]: f["lean"] for f in rd["factors"]}))
 
 
 # ================================================================ week
 def next_week(games, season, today):
-    s = games[games.season == season]
-    firsts = s.groupby("week").gameday.min()
-    later = firsts[firsts > today]
-    return int(later.index.min()) if len(later) else None
+    """Earliest week that still has an unplayed game on or after today (so a week's Sun/Mon games still get a
+    read after its Thursday game)."""
+    today = iso_day(today)
+    s = games[(games.season == season) & games.home_score.isna() & (games.gameday.astype(str) >= today)]
+    return int(s.week.min()) if len(s) else None
 
 
-def missing_results(games, season, week, today):
-    """Earlier games (before this week, already played by date) that still have no final score in games.csv."""
-    g = games[(games.season == season) & (games.week < week) & games.home_score.isna() & (games.gameday < today)]
-    return list(g.game_id)
+def missing_for_game(games, row):
+    """Games before this one's gameday that involve either team and have no final score yet (today's games and
+    earlier weeks included). Their numbers are not in this read."""
+    day = iso_day(row["gameday"])
+    teams = {ff.fix_team(row["home_team"]), ff.fix_team(row["away_team"])}
+    g = games[(games.season == int(row["season"])) & games.home_score.isna() & (games.gameday.astype(str) < day)
+              & (games.home_team.map(ff.fix_team).isin(teams) | games.away_team.map(ff.fix_team).isin(teams))]
+    return [dict(game_id=r.game_id, gameday=iso_day(r.gameday)) for r in g.itertuples()]
 
 
-def read_week(season, week, today, inputs=None):
+def missing_note(miss):
+    if not miss:
+        return None
+    names = ", ".join(f"{m['game_id']} ({datetime.date.fromisoformat(m['gameday']).strftime('%a %b %-d')})"
+                      for m in miss)
+    return (f"This read doesn't include {names}: no final score in games.csv yet. "
+            f"Refresh with scripts/fetch_nflverse.py and re-run after it's played.")
+
+
+def read_week(season, week, today, inputs=None, notes_file=None):
+    today = iso_day(today)
     inputs = inputs or load_inputs(season)
     games = inputs["games"]
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:00Z")
     rows = games[(games.season == season) & (games.week == week) & games.home_score.isna()]
     inj = load_injuries(season)
-    out_games = []
+    notes_status, notes = load_notes(season, week, notes_file)
+    out_games, miss = [], {}
     for row in rows.to_dict("records"):
         ko = kickoff(row)[0]
-        if row["gameday"] < today or ko <= now:
+        if iso_day(row["gameday"]) < today or ko <= now:
             continue  # already kicked off: not an upcoming game
-        g = read_row(row, inputs, inj)
+        g = read_row(row, inputs, inj, notes.get(row["game_id"]))
         g.pop("_read")
+        m = missing_for_game(games, row)
+        g["missing_results"] = [x["game_id"] for x in m]
+        g["missing_results_note"] = missing_note(m)
+        miss.update({x["game_id"]: x for x in m})
         out_games.append(g)
-    miss = missing_results(games, season, week, today)
+    miss = sorted(miss)
     return dict(
         version=ff.VERSION, label=LABEL, top_line=TOP_LINE, season=season, week=week, generated=today,
         rules="backtests/w2_preregistration.md (frozen); factor code scripts/football_factors.py (same as the backtest)",
@@ -528,9 +670,11 @@ def read_week(season, week, today, inputs=None):
                   injuries=(f"nflverse injuries_{season}.csv: notes only, never counted" if inj is not None else
                             f"nflverse injuries_{season}.csv not available: injury notes skipped"),
                   wind="games.csv only; 'wind not known yet' until the app's forecast fills it",
+                  notes=notes_status,
                   missing_results=miss,
                   missing_results_note=(f"{len(miss)} earlier game(s) have no final score in games.csv yet, so they are "
-                                        f"not in these numbers. Refresh with scripts/fetch_nflverse.py and re-run."
+                                        f"not in these numbers (see each game's missing_results_note). "
+                                        f"Refresh with scripts/fetch_nflverse.py and re-run."
                                         if miss else "")),
         games=out_games)
 
@@ -540,8 +684,11 @@ def main():
     ap.add_argument("--season", type=int, default=2026)
     ap.add_argument("--week", type=int)
     ap.add_argument("--today", default=datetime.date.today().isoformat())
+    ap.add_argument("--refresh-hours", type=float, default=REFRESH_HOURS,
+                    help="re-download this season's play-by-play if the cache is older than this (default 12)")
+    ap.add_argument("--no-refresh", action="store_true", help="never re-download; use the cached play-by-play")
     a = ap.parse_args()
-    inputs = load_inputs(a.season)
+    inputs = load_inputs(a.season, None if a.no_refresh else a.refresh_hours)
     week = a.week or next_week(inputs["games"], a.season, a.today)
     if week is None:
         sys.exit("No upcoming week found.")

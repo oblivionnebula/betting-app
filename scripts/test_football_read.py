@@ -183,6 +183,218 @@ class SampleGames(unittest.TestCase):
         self.assertIn("not available", without["injuries"]["KC"]["note"])
 
 
+def sched(rows):
+    """Tiny schedule for week/missing-result tests: (game_id, week, gameday, scored)."""
+    return ff.prepare_games(pd.DataFrame([dict(
+        game_id=gid, season=2026, week=wk, gameday=day, gametime="13:00", game_type="REG", location="Home",
+        away_team=gid.split("_")[2], home_team=gid.split("_")[3], home_score=(20 if done else None),
+        away_score=(17 if done else None), result=(3 if done else None)) for gid, wk, day, done in rows]))
+
+
+class DefaultWeek(unittest.TestCase):  # fix A
+    def test_week_with_unplayed_sun_mon_games_stays_default(self):
+        g = sched([("2026_12_CAR_TB", 12, "2026-11-30", False), ("2026_13_KC_LA", 13, "2026-12-03", False),
+                   ("2026_13_SF_NYG", 13, "2026-12-06", False), ("2026_13_DAL_SEA", 13, "2026-12-07", False),
+                   ("2026_14_MIN_NE", 14, "2026-12-10", False)])
+        self.assertEqual(fr.next_week(g, 2026, "2026-11-30"), 12)  # Monday night game today still counts
+        for d in ("2026-12-01", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06", "2026-12-07"):
+            self.assertEqual(fr.next_week(g, 2026, d), 13, d)
+        self.assertEqual(fr.next_week(g, 2026, "2026-12-08"), 14)
+        self.assertIsNone(fr.next_week(g, 2026, "2026-12-11"))
+
+    def test_scored_games_dont_count(self):
+        g = sched([("2026_13_KC_LA", 13, "2026-12-03", True), ("2026_13_SF_NYG", 13, "2026-12-06", True),
+                   ("2026_14_MIN_NE", 14, "2026-12-10", False)])
+        self.assertEqual(fr.next_week(g, 2026, "2026-12-03"), 14)
+
+
+class MissingResults(unittest.TestCase):  # fix B
+    def setUp(self):
+        self.g = sched([("2026_12_LV_CLE", 12, "2026-11-29", True), ("2026_12_CAR_TB", 12, "2026-11-30", False),
+                        ("2026_12_SEA_SF", 12, "2026-11-29", False),
+                        ("2026_13_CAR_MIN", 13, "2026-12-06", False), ("2026_13_LAC_TB", 13, "2026-12-06", False),
+                        ("2026_13_CIN_CLE", 13, "2026-12-06", False)])
+
+    def row(self, gid):
+        return self.g[self.g.game_id == gid].iloc[0].to_dict()
+
+    def test_todays_unplayed_game_is_flagged_for_both_teams(self):
+        for gid in ("2026_13_CAR_MIN", "2026_13_LAC_TB"):
+            m = fr.missing_for_game(self.g, self.row(gid))
+            self.assertEqual([x["game_id"] for x in m], ["2026_12_CAR_TB"], gid)
+            note = fr.missing_note(m)
+            self.assertIn("doesn't include 2026_12_CAR_TB (Mon Nov 30)", note)
+
+    def test_unrelated_and_scored_games_not_flagged(self):
+        self.assertEqual(fr.missing_for_game(self.g, self.row("2026_13_CIN_CLE")), [])  # CLE's game has a score
+        self.assertIsNone(fr.missing_note([]))
+
+    def test_same_or_later_day_not_flagged(self):
+        self.assertEqual(fr.missing_for_game(self.g, self.row("2026_12_CAR_TB")), [])
+
+
+class CacheRefresh(unittest.TestCase):  # fix C: no network, fake download + fake file age
+    def setUp(self):
+        import tempfile
+        self.tmp = tempfile.TemporaryDirectory()
+        self.old_cache, fr.CACHE = fr.CACHE, self.tmp.name
+        self.calls = []
+        self.old_get = fr.urllib.request.urlretrieve
+
+        def fake(url, path):
+            self.calls.append(url)
+            with open(path, "w") as f:
+                f.write("new")
+        fr.urllib.request.urlretrieve = fake
+
+    def tearDown(self):
+        fr.CACHE = self.old_cache
+        fr.urllib.request.urlretrieve = self.old_get
+        self.tmp.cleanup()
+
+    def put(self, name, hours_old, now=1_000_000_000):
+        p = os.path.join(self.tmp.name, name)
+        with open(p, "w") as f:
+            f.write("old")
+        os.utime(p, (now - hours_old * 3600, now - hours_old * 3600))
+        return p
+
+    def body(self, p):
+        with open(p) as f:
+            return f.read()
+
+    def test_missing_file_downloads(self):
+        p = fr.cached("x.gz", "u://x")
+        self.assertEqual((self.calls, self.body(p)), (["u://x"], "new"))
+
+    def test_past_season_never_refreshes(self):
+        self.put("p.gz", 24 * 365)
+        p = fr.cached("p.gz", "u://p", max_age_hours=None, now=1_000_000_000)
+        self.assertEqual((self.calls, self.body(p)), ([], "old"))
+
+    def test_current_season_fresh_kept_old_refreshed(self):
+        self.put("c.gz", 2)
+        self.assertEqual(self.body(fr.cached("c.gz", "u://c", 12, now=1_000_000_000)), "old")
+        self.put("c.gz", 13)
+        self.assertEqual(self.body(fr.cached("c.gz", "u://c", 12, now=1_000_000_000)), "new")
+        self.assertEqual(self.calls, ["u://c"])
+
+    def test_failed_refresh_keeps_old_copy(self):
+        def boom(url, path):
+            with open(path, "w") as f:
+                f.write("partial")
+            raise OSError("offline")
+        fr.urllib.request.urlretrieve = boom
+        self.put("c.gz", 30)
+        import contextlib, io
+        with contextlib.redirect_stderr(io.StringIO()):
+            p = fr.cached("c.gz", "u://c", 12, now=1_000_000_000)
+        self.assertEqual(self.body(p), "old")
+        self.assertFalse(os.path.exists(p + ".part"))
+        with self.assertRaises(OSError):
+            fr.cached("none.gz", "u://n", 12)
+
+    def test_only_current_season_gets_a_max_age(self):
+        src = fr.pbp_sources(2026)
+        self.assertEqual(len(src), 2026 - 2009 + 1)
+        self.assertEqual(src[-1][0], "play_by_play_2026.csv.gz")
+        self.assertEqual(src[-1][2], 12)
+        self.assertTrue(all(s[2] is None for s in src[:-1]))
+        self.assertIsNone(fr.pbp_sources(2026, None)[-1][2])  # --no-refresh
+
+
+NOTES = {"season": 2026, "week": 11, "checked": "2026-11-20", "games": {"2026_11_KC_MIA": [
+    {"team": "MIA", "type": "qb", "text": "Backup Guy will start; Mia Mi has a sprained ankle.",
+     "source_name": "Team site", "source_url": "https://example.com/mia-qb"},
+    {"team": "KC", "type": "injury", "text": "WR questionable.", "source_name": "Beat writer",
+     "source_url": "https://example.com/kc"},
+    {"team": "KC", "type": "news", "text": "No source here.", "source_name": "Rumor"},
+    {"team": "KC", "type": "qb", "text": "Empty url.", "source_name": "Blank", "source_url": ""},
+    {"team": "KC", "type": "qb", "text": "Not guaranteed to play.", "source_name": "Site",
+     "source_url": "https://example.com/x"}]}}
+
+
+class ResearchNotes(unittest.TestCase):  # fix D
+    @classmethod
+    def setUpClass(cls):
+        import tempfile
+        cls.inp = sample_inputs()
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.path = os.path.join(cls.tmp.name, "notes.json")
+        with open(cls.path, "w") as f:
+            json.dump(NOTES, f)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_load_drops_notes_without_source(self):
+        import contextlib, io
+        with contextlib.redirect_stderr(io.StringIO()):
+            status, notes = fr.load_notes(2026, 11, self.path)
+        self.assertTrue(status["available"])
+        self.assertEqual(status["dropped_without_source"], 2)
+        self.assertEqual(status["dropped_banned_words"], ["2026_11_KC_MIA KC qb"])  # whole file stays writable
+        self.assertEqual([n["source_name"] for n in notes["2026_11_KC_MIA"]], ["Team site", "Beat writer"])
+        self.assertFalse(fr.load_notes(2026, 12, self.path)[0]["available"])  # wrong week: skipped
+        self.assertFalse(fr.load_notes(2026, 11, self.path + ".missing")[0]["available"])
+
+    def test_notes_attached_text_only_and_qb_source_shown(self):
+        import contextlib, io
+        with contextlib.redirect_stderr(io.StringIO()):
+            notes = fr.load_notes(2026, 11, self.path)[1]["2026_11_KC_MIA"]
+        row = upcoming("MIA", "KC", home_qb_id="00-MIA2", home_qb_name="Backup Guy")
+        with_n, without = fr.read_row(row, self.inp, None, notes), fr.read_row(row, self.inp)
+        self.assertEqual(with_n["_read"], without["_read"])  # no votes
+        self.assertEqual(with_n["picks"], without["picks"])
+        self.assertEqual(len(with_n["notes"]), 2)
+        self.assertEqual(without["notes"], [])
+        q = [f for f in with_n["factors"] if f["key"] == "qb_change"][0]
+        self.assertTrue(q["sentence"].endswith("QB news (see notes): Team site."))
+        self.assertEqual(q["sources"], [dict(team="MIA", source_name="Team site", source_url="https://example.com/mia-qb")])
+        for f in with_n["factors"]:
+            self.assertNotIn("http", f["sentence"])
+        q0 = [f for f in without["factors"] if f["key"] == "qb_change"][0]
+        self.assertNotIn("QB news", q0["sentence"])
+        self.assertNotIn("sources", q0)
+
+
+class DatesAndWording(unittest.TestCase):  # fixes E and F
+    @classmethod
+    def setUpClass(cls):
+        cls.inp = sample_inputs()
+
+    def test_iso_day(self):
+        self.assertEqual(fr.iso_day(pd.Timestamp("2026-12-06")), "2026-12-06")
+        self.assertEqual(fr.iso_day("2026-12-06"), "2026-12-06")
+        with self.assertRaises(AssertionError):
+            fr.iso_day("2026-12-06 00:00:00")
+
+    def test_timestamp_gameday_reads_same_as_text(self):
+        a = fr.read_row(upcoming("MIA", "KC"), self.inp)
+        b = fr.read_row(upcoming("MIA", "KC", gameday=pd.Timestamp("2026-11-22")), self.inp)
+        self.assertEqual(a["_read"], b["_read"])
+
+    def test_usual_starter_tie_worded_as_split(self):
+        self.assertEqual(fr.usual_words(["a", "a", "a", "b"], "a"), "who started 3 of their last 4 games")
+        t = fr.usual_words(["a", "b", "a", "b"], "b")
+        self.assertIn("2 of their last 4", t)
+        self.assertIn("split", t)
+        self.assertNotIn("most", t)
+
+    def test_turnover_even_and_two_decimals(self):
+        self.assertEqual(fr.sg_even(0.0), "even")
+        self.assertEqual(fr.sg_even(-0.004), "even")
+        self.assertEqual(fr.sg_even(0.5), "+0.50")
+        f = dict(key="turnovers", lean=0, value=0.1, inputs=dict(home_margin=0.0, away_margin=-0.125))
+        s = fr.factor_sentence(f, "MIA", "KC", "x", "y", {}, {})
+        self.assertEqual(s, "Turnover margin per game, last 8: Dolphins even, Chiefs −0.13. Too close to call (needs 0.5).")
+        self.assertNotIn("0.0,", s)
+        w = fr.win_line(dict(key="turnovers", value=0.6, inputs=dict(home_margin=0.0, away_margin=-0.625)),
+                        "MIA", "MIA", "KC", "x", "y")
+        self.assertIn("turnover edge (even over their last 8, vs −0.63 for the Chiefs)", w)
+
+
 CACHE_OK = all(os.path.exists(os.path.join(fr.CACHE, f"play_by_play_{y}.csv.gz")) for y in range(2009, 2027))
 RESULTS = os.path.join(ROOT, "backtests", "w2_results.json")
 
