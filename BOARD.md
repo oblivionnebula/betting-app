@@ -14,9 +14,12 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 
 ## Ready
 W2. **(TOP — Nebula 2026-11-29) Football-first picks** — spec `docs/specs/w2-football-picks.md`. Picks come from a football read (QB, offense vs defense, turnovers, red zone, form, injuries, rest/travel, weather), market price shown beside it.
-  - W2a. [ ] (Quant) Pre-register factor rules in `backtests/w2_preregistration.md`, commit, then backtest 2016–2025. Ready.
-  - W2b. [ ] (Builder + Researcher) `scripts/football_read.py` + free nflverse injuries file + sourced news notes. Ready after W2a pre-registration is committed.
-  - W2c. [ ] (Builder + Quant) Before-kickoff paper log, grading, running record on screen. After W2b.
+  - W2a. [x] **In review (PR #16, night 2026-11-30).** Pre-registered (commit 87a73a5) then backtested 2016–2025: all 6 tests FAIL, all lose money (`backtests/w2_report.md`). Stays Practice.
+  - W2b. [x] **In review (PR #16).** `scripts/football_read.py` → `data/football_read/2026-week13.json` (14 games), sourced QB/injury notes `research/2026-week13-notes.json` (text only, no votes), `qb_warning` on NE/LAC/ARI/SF.
+  - W2c. [x] **In review (PR #16).** Append-only paper log `data/paper/football-picks.json` — week 13 logged before kickoff (31 bets + 11 No pick), grading + running record numbers (record goes on screen in W2d).
+  - W2e. [ ] **(DEADLINE Thu Dec 3) Data refresh so week 13 can be graded** — refresh `data/nflverse/games.csv` + stats, rebuild app data (`scripts/build_app_data.py`) so the pick-reasons tests agree, then `python3 scripts/paper_log.py grade` after finals (Dec 4–8). Ready.
+  - W2f. [ ] (Quant) **Pre-register a QB input correction** — use the Researcher's sourced starting-QB notes instead of the nflverse listed QB when they conflict (week 13: NE, LAC, ARI, SF). New version w2-v1.1, tested fresh; v1 log stays as is. Ready.
+  - W2g. [ ] Paper-log hardening — tamper test vs merge-base with main; top-level `line_source` + fetch time; clock without time zone; avg CLV ignores unchanged lines. Small. Ready.
   - W2d. [ ] (Designer → Builder + Teacher) Football read on Our Picks cards. Waiting on Nebula (Q1: where football picks sit).
 W1. [x] **"Why this pick" in football terms** — **In review (PR, night/2026-11-29-3).** Needed 3 review rounds (QB wording); Manager allowed a one-line final fix because Nebula was live. — on every Our Picks card (Most likely + model picks) add 3–5 short bullets saying WHY in football words, built only from free nflverse data (`data/nflverse/games.csv`): records, last-5 results (W/L + score), points scored/allowed per game, home/away record; model picks also say what the model expects and the team-strength numbers behind it. Never invented; no "lock"/guarantees; one line that reasons are not proof.
 **Education roadmap (blueprint "12 Improvements", 2026-11-28).** Spec: `docs/specs/improvements-12.md` — read its "Ground rules" and "Shared lesson framework" first. Practice/education only, made-up example prices, progress in `localStorage` key `bl.learn.v1` inside try/catch, no accounts.
