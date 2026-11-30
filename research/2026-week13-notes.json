@@ -172,6 +172,7 @@
         "team": "LAC",
         "type": "qb",
         "text": "NFL.com reported Justin Herbert was in the concussion protocol and would miss the Los Angeles Chargers' Nov 29, 2026 game, with DJ Uiagalelei starting; his status for Week 13 had not been reported.",
+        "conflicts_with_listed_qb": true,
         "source_name": "NFL.com",
         "source_url": "https://www.nfl.com/news/chargers-justin-herbert-concussion-out-dj-uiagalelei-first-career-start-patriots"
       },
@@ -201,7 +202,8 @@
       {
         "team": "SF",
         "type": "qb",
-        "text": "On Nov 29, 2026, ClutchPoints, citing ESPN's Adam Schefter, reported Brock Purdy missed Week 12 with an ankle sprain and is not guaranteed to return against the New York Giants, with Mac Jones starting in his place.",
+        "text": "On Nov 29, 2026, ClutchPoints, citing ESPN's Adam Schefter, reported Brock Purdy missed Week 12 with an ankle sprain and may not return against the New York Giants, with Mac Jones starting in his place.",
+        "conflicts_with_listed_qb": true,
         "source_name": "ClutchPoints",
         "source_url": "https://clutchpoints.com/nfl/san-francisco-49ers/49ers-rumors-adam-schefters-brock-purdy-injury-update-clouds-week-13-return"
       },
@@ -320,6 +322,7 @@
         "team": "ARI",
         "type": "qb",
         "text": "A Nov 29, 2026 power-rankings article says Josh Johnson made another start for the Arizona Cardinals in Week 12; Week 13's starter is not confirmed.",
+        "conflicts_with_listed_qb": true,
         "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
         "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
       },
@@ -357,6 +360,7 @@
         "team": "NE",
         "type": "qb",
         "text": "Drake Maye hurt his ankle on Nov 15, 2026 and is expected to be out indefinitely, so Tommy DeVito is the New England Patriots' starter, per the Boston Globe on Nov 16, 2026.",
+        "conflicts_with_listed_qb": true,
         "source_name": "Boston Globe",
         "source_url": "https://www.bostonglobe.com/2026/11/16/sports/drake-maye-injury"
       },

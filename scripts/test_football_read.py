@@ -359,6 +359,53 @@ class ResearchNotes(unittest.TestCase):  # fix D
         self.assertNotIn("sources", q0)
 
 
+class QbListedAndConflicts(unittest.TestCase):  # Reviewer round 1: items 1 and 2
+    @classmethod
+    def setUpClass(cls):
+        cls.inp = sample_inputs()
+
+    def qb(self, g):
+        return [f for f in g["factors"] if f["key"] == "qb_change"][0]["sentence"]
+
+    def test_no_lean_sentence_says_list_with_caveat(self):
+        s = self.qb(fr.read_row(upcoming("MIA", "KC"), self.inp))
+        self.assertTrue(s.startswith("Both teams list their usual QB: Mia Mi for the Dolphins, Kay Cee for the Chiefs."))
+        self.assertIn(fr.QB_CAVEAT, s)
+        self.assertNotIn("start their usual", s)
+        lean = self.qb(fr.read_row(upcoming("MIA", "KC", home_qb_id="00-MIA2", home_qb_name="Backup Guy"), self.inp))
+        self.assertIn(fr.QB_CAVEAT, lean)
+
+    def test_conflicting_qb_note_gives_warning_and_same_votes(self):
+        note = dict(team="KC", type="qb", text="Kay Cee is in the concussion protocol.", source_name="Site",
+                    source_url="https://example.com/kc", conflicts_with_listed_qb=True)
+        other = dict(note, team="MIA", text="Mia Mi starts.", conflicts_with_listed_qb=False)
+        row = upcoming("MIA", "KC")
+        warned, plain = fr.read_row(row, self.inp, None, [note, other]), fr.read_row(row, self.inp)
+        self.assertEqual(warned["qb_warning"], "Sourced news says Kay Cee may not start; this read still uses the "
+                                               "listed QB (frozen rules), so treat it with extra caution.")
+        self.assertEqual(warned["_read"], plain["_read"])
+        self.assertEqual(warned["picks"], plain["picks"])
+        self.assertIsNone(plain["qb_warning"])
+        self.assertIsNone(fr.read_row(row, self.inp, None, [other])["qb_warning"])
+        injury = dict(note, type="injury")  # only qb notes can raise the warning
+        self.assertIsNone(fr.read_row(row, self.inp, None, [injury])["qb_warning"])
+        both = fr.read_row(row, self.inp, None, [note, dict(other, conflicts_with_listed_qb=True)])
+        self.assertIn("Mia Mi and Kay Cee may not start", both["qb_warning"])
+
+    def test_flag_survives_loading(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "n.json")
+            with open(p, "w") as f:
+                json.dump({"season": 2026, "week": 11, "games": {"g": [
+                    {"team": "KC", "type": "qb", "text": "t", "source_name": "s", "source_url": "https://e.com",
+                     "conflicts_with_listed_qb": True},
+                    {"team": "KC", "type": "qb", "text": "t", "source_name": "s", "source_url": "https://e.com",
+                     "conflicts_with_listed_qb": "yes"}]}}, f)
+            n = fr.load_notes(2026, 11, p)[1]["g"]
+        self.assertEqual([x["conflicts_with_listed_qb"] for x in n], [True, False])  # only a real true counts
+
+
 class DatesAndWording(unittest.TestCase):  # fixes E and F
     @classmethod
     def setUpClass(cls):

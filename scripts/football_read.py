@@ -38,6 +38,7 @@ BASE = "https://github.com/nflverse/nflverse-data/releases/download"
 PBP_FIRST = 2009
 REFRESH_HOURS = 12  # current-season play-by-play older than this is downloaded again
 NOTES_TYPES = ("qb", "injury", "news")
+QB_CAVEAT = "Listed starter from nflverse schedule; confirm in news."
 ET = ZoneInfo("America/New_York")
 LABEL = "Practice"
 TOP_LINE = "Practice picks. Not proven yet."
@@ -233,7 +234,8 @@ def load_notes(season, week, path=None):
             out.setdefault(gid, []).append(dict(
                 team=ff.fix_team(n.get("team")) if n.get("team") else None,
                 type=n.get("type") if n.get("type") in NOTES_TYPES else "news",
-                text=str(n["text"]), source_name=n.get("source_name") or "source", source_url=url))
+                text=str(n["text"]), source_name=n.get("source_name") or "source", source_url=url,
+                conflicts_with_listed_qb=n.get("conflicts_with_listed_qb") is True))
     if banned:
         print(f"WARNING: dropped {len(banned)} note(s) with a banned word (reword them): {', '.join(banned)}",
               file=sys.stderr)
@@ -273,15 +275,16 @@ def factor_sentence(f, H, A, hq_name, aq_name, rd, qb_names, qb_notes=None):
             prev = (rd.get(side) or {}).get("prev_qbs")
             return with_sources(
                 f"{nick(t)} list {qb or 'a different QB'} as their starter, not {qb_names.get(usual, 'their usual starter')}, "
-                f"{usual_words(prev, usual)}. Listed starter from nflverse schedule; confirm in news.", qn.get(t))
+                f"{usual_words(prev, usual)}. {QB_CAVEAT}", qn.get(t))
         both = (qn.get(H) or []) + (qn.get(A) or [])
         if not ok(x["home_qb"]) or not ok(x["away_qb"]) or not ok(hu) or not ok(au):
             return with_sources("Starting QB not listed yet for one or both teams.", both)
         hc, ac = x["home_qb"] != hu, x["away_qb"] != au
         if hc and ac:
             return with_sources(f"Both teams list a different QB from their usual starter ({hq_name}, {aq_name}); "
-                                f"no lean.", both)
-        return with_sources(f"Both teams start their usual QB: {hq_name} for the {h}, {aq_name} for the {a}.", both)
+                                f"no lean. {QB_CAVEAT}", both)
+        return with_sources(f"Both teams list their usual QB: {hq_name} for the {h}, {aq_name} for the {a}. "
+                            f"{QB_CAVEAT}", both)
     if k == "epa_matchup":
         if f["value"] is None:
             return "Not enough play-by-play yet for EPA per play."
@@ -502,6 +505,17 @@ def spread_words(pick, H, sp):
 
 
 # ================================================================ one game
+def qb_warning(notes, H, A, hq_name, aq_name):
+    """Plain warning when a sourced QB note conflicts with the listed QB. Text only: votes never change."""
+    names = [(hq_name if t == H else aq_name) or f"the listed {nick(t)} QB"
+             for t in (H, A) if any(n["type"] == "qb" and n["team"] == t and n.get("conflicts_with_listed_qb")
+                                    for n in notes or [])]
+    if not names:
+        return None
+    return (f"Sourced news says {' and '.join(names)} may not start; this read still uses the listed QB "
+            f"(frozen rules), so treat it with extra caution.")
+
+
 def read_row(row, inputs, inj=None, notes=None):
     """The full football read for one games.csv row (dict). Leans/nets come only from ff.read_game.
     `notes` = this game's sourced research notes (text only, never counted)."""
@@ -605,6 +619,7 @@ def read_row(row, inputs, inj=None, notes=None):
         factors=factors, factors_even=even, context=context, picks=picks, market=m,
         injuries={H: injury_notes(inj, H, int(row["week"]), season), A: injury_notes(inj, A, int(row["week"]), season)},
         notes=notes, notes_note=("Sourced notes, text only: they never change a pick." if notes else None),
+        qb_warning=qb_warning(notes, H, A, hq_name, aq_name),
         _read=dict(side_net=rd["side_net"], total_net=rd["total_net"], side_pick=rd["side_pick"],
                    total_pick=rd["total_pick"], leans={f["key"]: f["lean"] for f in rd["factors"]}))
 

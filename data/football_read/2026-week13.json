@@ -24,9 +24,7 @@
    "file": "research/2026-week13-notes.json",
    "checked": "2026-11-30",
    "dropped_without_source": 0,
-   "dropped_banned_words": [
-    "2026_13_SF_NYG SF qb"
-   ],
+   "dropped_banned_words": [],
    "note": "Sourced notes from the Researcher. Text only: notes never change a pick."
   },
   "missing_results": [
@@ -65,7 +63,7 @@
       "home_qb": "00-0026498",
       "away_qb": "00-0033873"
      },
-     "sentence": "Both teams start their usual QB: Matthew Stafford for the Rams, Patrick Mahomes for the Chiefs. QB news (see notes): theScore game page (Packers at Rams, Nov 26, 2026); Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
+     "sentence": "Both teams list their usual QB: Matthew Stafford for the Rams, Patrick Mahomes for the Chiefs. Listed starter from nflverse schedule; confirm in news. QB news (see notes): theScore game page (Packers at Rams, Nov 26, 2026); Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
      "sources": [
       {
        "team": "LA",
@@ -431,38 +429,44 @@
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article names Patrick Mahomes as the Kansas City Chiefs' quarterback, with no injury mentioned.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "KC",
      "type": "injury",
      "text": "On Nov 27, 2026, ESPN listed Chiefs guard Trey Smith (a starting offensive lineman) as Questionable, meaning he may or may not play, with an ankle sprain.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "LA",
      "type": "qb",
      "text": "Matthew Stafford played quarterback for the Los Angeles Rams in their 26-13 win over the Green Bay Packers on Nov 26, 2026.",
      "source_name": "theScore game page (Packers at Rams, Nov 26, 2026)",
-     "source_url": "https://www.thescore.com/nfl/event/140740"
+     "source_url": "https://www.thescore.com/nfl/event/140740",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "LA",
      "type": "injury",
      "text": "On Nov 21, 2026, ESPN reported Rams star receiver Puka Nacua had knee (MCL) surgery and is on Injured Reserve, the list for players out for several weeks, with a 4-5 month recovery.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "LA",
      "type": "injury",
      "text": "On Nov 28, 2026, ESPN noted Rams receiver Davante Adams (hamstring, Injured Reserve) was not expected to start practicing again before Week 13.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": null,
    "missing_results": [],
    "missing_results_note": null
   },
@@ -496,7 +500,7 @@
       "home_qb": "00-0033537",
       "away_qb": "00-0036442"
      },
-     "sentence": "Both teams start their usual QB: Deshaun Watson for the Browns, Joe Burrow for the Bengals. QB news (see notes): theScore game page (Raiders at Browns, Nov 29, 2026); Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
+     "sentence": "Both teams list their usual QB: Deshaun Watson for the Browns, Joe Burrow for the Bengals. Listed starter from nflverse schedule; confirm in news. QB news (see notes): theScore game page (Raiders at Browns, Nov 29, 2026); Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
      "sources": [
       {
        "team": "CLE",
@@ -844,31 +848,36 @@
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article shows Joe Burrow as the Cincinnati Bengals' quarterback.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "CIN",
      "type": "injury",
      "text": "On Nov 29, 2026, ESPN listed Bengals receiver Tee Higgins as Out with a hamstring injury for that day's game against the New Orleans Saints.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "CLE",
      "type": "qb",
      "text": "Deshaun Watson played quarterback for the Cleveland Browns in their 16-13 loss to the Las Vegas Raiders on Nov 29, 2026, throwing for 270 yards.",
      "source_name": "theScore game page (Raiders at Browns, Nov 29, 2026)",
-     "source_url": "https://www.thescore.com/nfl/event/140745"
+     "source_url": "https://www.thescore.com/nfl/event/140745",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "CLE",
      "type": "injury",
      "text": "On Nov 29, 2026, ESPN called Browns receiver Denzel Boston (quad injury, Questionable) a long shot to play that week.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": null,
    "missing_results": [],
    "missing_results_note": null
   },
@@ -902,7 +911,7 @@
       "home_qb": "00-0039917",
       "away_qb": "00-0033106"
      },
-     "sentence": "Both teams start their usual QB: Michael Penix Jr. for the Falcons, Jared Goff for the Lions. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Bears at Lions, Nov 26, 2026).",
+     "sentence": "Both teams list their usual QB: Michael Penix Jr. for the Falcons, Jared Goff for the Lions. Listed starter from nflverse schedule; confirm in news. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Bears at Lions, Nov 26, 2026).",
      "sources": [
       {
        "team": "ATL",
@@ -1279,31 +1288,36 @@
      "type": "qb",
      "text": "Jared Goff played quarterback for the Detroit Lions in their 39-35 Thanksgiving loss to the Chicago Bears on Nov 26, 2026.",
      "source_name": "theScore game page (Bears at Lions, Nov 26, 2026)",
-     "source_url": "https://www.thescore.com/nfl/event/140741"
+     "source_url": "https://www.thescore.com/nfl/event/140741",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "DET",
      "type": "injury",
      "text": "Lions star pass rusher Aidan Hutchinson was placed on Injured Reserve with a knee injury on Nov 18, 2026, per ESPN.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "ATL",
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article names Michael Penix Jr. as the Atlanta Falcons' quarterback.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "ATL",
      "type": "injury",
      "text": "Falcons running back Brian Robinson Jr. has been on Injured Reserve with a hamstring injury since Nov 7, 2026, per ESPN.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": null,
    "missing_results": [],
    "missing_results_note": null
   },
@@ -1337,7 +1351,7 @@
       "home_qb": "00-0040743",
       "away_qb": "00-0036264"
      },
-     "sentence": "Both teams start their usual QB: Tyler Shough for the Saints, Jordan Love for the Packers. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Packers at Rams, Nov 26, 2026).",
+     "sentence": "Both teams list their usual QB: Tyler Shough for the Saints, Jordan Love for the Packers. Listed starter from nflverse schedule; confirm in news. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Packers at Rams, Nov 26, 2026).",
      "sources": [
       {
        "team": "NO",
@@ -1667,38 +1681,44 @@
      "type": "qb",
      "text": "Jordan Love played quarterback for the Green Bay Packers in their 26-13 loss to the Los Angeles Rams on Nov 26, 2026.",
      "source_name": "theScore game page (Packers at Rams, Nov 26, 2026)",
-     "source_url": "https://www.thescore.com/nfl/event/140740"
+     "source_url": "https://www.thescore.com/nfl/event/140740",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "GB",
      "type": "injury",
      "text": "On Nov 29, 2026, ESPN listed Packers running back Josh Jacobs as Out (finger) but said he is expected to play next Sunday at New Orleans.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "GB",
      "type": "injury",
      "text": "On Nov 29, 2026, ESPN listed Packers receiver Christian Watson as Questionable with a concussion, with some hope he plays next Sunday.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "NO",
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article names Tyler Shough as the New Orleans Saints' quarterback.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "NO",
      "type": "injury",
      "text": "On Nov 29, 2026, ESPN listed Saints right tackle Taliese Fuaga as Out with a knee injury.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": null,
    "missing_results": [],
    "missing_results_note": null
   },
@@ -1732,7 +1752,7 @@
       "home_qb": "00-0039918",
       "away_qb": "00-0036971"
      },
-     "sentence": "Both teams start their usual QB: Caleb Williams for the Bears, Trevor Lawrence for the Jaguars. QB news (see notes): theScore game page (Bears at Lions, Nov 26, 2026); Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
+     "sentence": "Both teams list their usual QB: Caleb Williams for the Bears, Trevor Lawrence for the Jaguars. Listed starter from nflverse schedule; confirm in news. QB news (see notes): theScore game page (Bears at Lions, Nov 26, 2026); Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
      "sources": [
       {
        "team": "CHI",
@@ -1975,8 +1995,8 @@
      "how_it_loses": [
       "Turnovers and big plays can swing any game, and the market's price may already include the Jaguars' edges."
      ],
-     "price": 151.0,
-     "no_vig": 0.383,
+     "price": 149.0,
+     "no_vig": 0.386,
      "market_check": "The market disagrees: it favors the Bears."
     },
     "spread": {
@@ -2016,12 +2036,12 @@
    "market": {
     "source": "nflverse games.csv consensus line (sample data for practice)",
     "moneyline": {
-     "CHI": -180.0,
-     "JAX": 151.0
+     "CHI": -177.0,
+     "JAX": 149.0
     },
     "no_vig_win_chance": {
-     "CHI": 0.617,
-     "JAX": 0.383
+     "CHI": 0.614,
+     "JAX": 0.386
     },
     "spread": {
      "home_line": 3.5,
@@ -2109,31 +2129,36 @@
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article names Trevor Lawrence as the Jacksonville Jaguars' quarterback.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "JAX",
      "type": "injury",
      "text": "A Nov 29, 2026 article says Jaguars running back Bhayshul Tuten and receiver Parker Washington sat out Week 12 and will likely miss Week 13 too.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "CHI",
      "type": "qb",
      "text": "Caleb Williams played quarterback for the Chicago Bears in their 39-35 win at Detroit on Nov 26, 2026, throwing for 345 yards.",
      "source_name": "theScore game page (Bears at Lions, Nov 26, 2026)",
-     "source_url": "https://www.thescore.com/nfl/event/140741"
+     "source_url": "https://www.thescore.com/nfl/event/140741",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "CHI",
      "type": "injury",
      "text": "On Nov 28, 2026, ESPN listed Bears tight end Colston Loveland as Doubtful (unlikely to play) with a knee injury, week to week.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": null,
    "missing_results": [],
    "missing_results_note": null
   },
@@ -2167,7 +2192,7 @@
       "home_qb": "00-0034855",
       "away_qb": "00-0036355"
      },
-     "sentence": "Both teams start their usual QB: Baker Mayfield for the Buccaneers, Justin Herbert for the Chargers. QB news (see notes): FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026); NFL.com.",
+     "sentence": "Both teams list their usual QB: Baker Mayfield for the Buccaneers, Justin Herbert for the Chargers. Listed starter from nflverse schedule; confirm in news. QB news (see notes): FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026); NFL.com.",
      "sources": [
       {
        "team": "TB",
@@ -2545,31 +2570,36 @@
      "type": "qb",
      "text": "NFL.com reported Justin Herbert was in the concussion protocol and would miss the Los Angeles Chargers' Nov 29, 2026 game, with DJ Uiagalelei starting; his status for Week 13 had not been reported.",
      "source_name": "NFL.com",
-     "source_url": "https://www.nfl.com/news/chargers-justin-herbert-concussion-out-dj-uiagalelei-first-career-start-patriots"
+     "source_url": "https://www.nfl.com/news/chargers-justin-herbert-concussion-out-dj-uiagalelei-first-career-start-patriots",
+     "conflicts_with_listed_qb": true
     },
     {
      "team": "LAC",
      "type": "news",
      "text": "With DJ Uiagalelei at quarterback, the Chargers lost 35-10 to the New England Patriots on Nov 29, 2026, as he completed 15 of 34 passes.",
      "source_name": "theScore game page (Patriots at Chargers, Nov 29, 2026)",
-     "source_url": "https://www.thescore.com/nfl/event/140754"
+     "source_url": "https://www.thescore.com/nfl/event/140754",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "TB",
      "type": "qb",
      "text": "Baker Mayfield is listed as the Tampa Bay Buccaneers' quarterback for their Nov 30, 2026 Monday night game against the Carolina Panthers.",
      "source_name": "FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026)",
-     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296"
+     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "TB",
      "type": "injury",
      "text": "Buccaneers star safety Antoine Winfield Jr. is listed Out with an ankle injury for the Nov 30, 2026 game against Carolina.",
      "source_name": "FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026)",
-     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296"
+     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": "Sourced news says Justin Herbert may not start; this read still uses the listed QB (frozen rules), so treat it with extra caution.",
    "missing_results": [
     "2026_12_CAR_TB"
    ],
@@ -2605,12 +2635,17 @@
       "home_qb": "00-0039923",
       "away_qb": "00-0037834"
      },
-     "sentence": "Both teams start their usual QB: J.J. McCarthy for the Giants, Brock Purdy for the 49ers. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
+     "sentence": "Both teams list their usual QB: J.J. McCarthy for the Giants, Brock Purdy for the 49ers. Listed starter from nflverse schedule; confirm in news. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); ClutchPoints.",
      "sources": [
       {
        "team": "NYG",
        "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
        "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      },
+      {
+       "team": "SF",
+       "source_name": "ClutchPoints",
+       "source_url": "https://clutchpoints.com/nfl/san-francisco-49ers/49ers-rumors-adam-schefters-brock-purdy-injury-update-clouds-week-13-return"
       }
      ]
     },
@@ -2956,34 +2991,47 @@
    "notes": [
     {
      "team": "SF",
+     "type": "qb",
+     "text": "On Nov 29, 2026, ClutchPoints, citing ESPN's Adam Schefter, reported Brock Purdy missed Week 12 with an ankle sprain and may not return against the New York Giants, with Mac Jones starting in his place.",
+     "source_name": "ClutchPoints",
+     "source_url": "https://clutchpoints.com/nfl/san-francisco-49ers/49ers-rumors-adam-schefters-brock-purdy-injury-update-clouds-week-13-return",
+     "conflicts_with_listed_qb": true
+    },
+    {
+     "team": "SF",
      "type": "injury",
      "text": "San Francisco 49ers receiver Christian Kirk is on Injured Reserve after knee (meniscus) surgery, per ESPN on Nov 19, 2026.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "NYG",
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article names J.J. McCarthy as the New York Giants' quarterback.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "NYG",
      "type": "news",
      "text": "Giants quarterback Jaxson Dart has been on Injured Reserve since left knee surgery, per ESPN on Sep 30, 2026.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "NYG",
      "type": "injury",
      "text": "Giants running back Tyrone Tracy Jr. is on Injured Reserve with a hamstring injury but could return when first eligible, per ESPN on Nov 18, 2026.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": "Sourced news says Brock Purdy may not start; this read still uses the listed QB (frozen rules), so treat it with extra caution.",
    "missing_results": [],
    "missing_results_note": null
   },
@@ -3017,7 +3065,7 @@
       "home_qb": "00-0040676",
       "away_qb": "00-0039910"
      },
-     "sentence": "Both teams start their usual QB: Cam Ward for the Titans, Jayden Daniels for the Commanders. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Commanders at Cardinals, Nov 29, 2026).",
+     "sentence": "Both teams list their usual QB: Cam Ward for the Titans, Jayden Daniels for the Commanders. Listed starter from nflverse schedule; confirm in news. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Commanders at Cardinals, Nov 29, 2026).",
      "sources": [
       {
        "team": "TEN",
@@ -3365,31 +3413,36 @@
      "type": "qb",
      "text": "Jayden Daniels played quarterback for the Washington Commanders in their 27-17 win at Arizona on Nov 29, 2026.",
      "source_name": "theScore game page (Commanders at Cardinals, Nov 29, 2026)",
-     "source_url": "https://www.thescore.com/nfl/event/140753"
+     "source_url": "https://www.thescore.com/nfl/event/140753",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "WAS",
      "type": "injury",
      "text": "Commanders star receiver Terry McLaurin is on Injured Reserve after knee surgery (Oct 30, 2026), and left tackle Laremy Tunsil is not expected back this regular season (Nov 20, 2026), per ESPN.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "TEN",
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article names Cam Ward as the Tennessee Titans' quarterback.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "TEN",
      "type": "injury",
      "text": "Titans running back Tyjae Spears was placed on Injured Reserve with a knee injury on Nov 21, 2026, per ESPN.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": null,
    "missing_results": [],
    "missing_results_note": null
   },
@@ -3423,7 +3476,7 @@
       "home_qb": "00-0039732",
       "away_qb": "00-0040014"
      },
-     "sentence": "Both teams start their usual QB: Bo Nix for the Broncos, Kyle McCord for the Dolphins. QB news (see notes): WTAE (Pittsburgh); Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
+     "sentence": "Both teams list their usual QB: Bo Nix for the Broncos, Kyle McCord for the Dolphins. Listed starter from nflverse schedule; confirm in news. QB news (see notes): WTAE (Pittsburgh); Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
      "sources": [
       {
        "team": "DEN",
@@ -3789,31 +3842,36 @@
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article shows Kyle McCord as the Miami Dolphins' quarterback.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "MIA",
      "type": "injury",
      "text": "Dolphins star running back De'Von Achane has been on Injured Reserve with a knee injury since Sep 28, 2026, per ESPN.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "DEN",
      "type": "qb",
      "text": "Bo Nix started at quarterback for the Denver Broncos in their 27-5 loss at Pittsburgh on Nov 27, 2026.",
      "source_name": "WTAE (Pittsburgh)",
-     "source_url": "https://www.wtae.com/article/steelers-broncos-black-friday/74551374"
+     "source_url": "https://www.wtae.com/article/steelers-broncos-black-friday/74551374",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "DEN",
      "type": "injury",
      "text": "Broncos running back RJ Harvey has been on Injured Reserve with a knee injury since Oct 31, 2026, per ESPN.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": null,
    "missing_results": [],
    "missing_results_note": null
   },
@@ -4090,8 +4148,8 @@
      "how_it_loses": [
       "If the Eagles' long trip shows late in the game, the Cardinals have fresher legs."
      ],
-     "price": -174.0,
-     "no_vig": 0.61,
+     "price": -175.0,
+     "no_vig": 0.612,
      "market_check": "The market agrees."
     },
     "spread": {
@@ -4131,12 +4189,12 @@
    "market": {
     "source": "nflverse games.csv consensus line (sample data for practice)",
     "moneyline": {
-     "ARI": 146.0,
-     "PHI": -174.0
+     "ARI": 148.0,
+     "PHI": -175.0
     },
     "no_vig_win_chance": {
-     "ARI": 0.39,
-     "PHI": 0.61
+     "ARI": 0.388,
+     "PHI": 0.612
     },
     "spread": {
      "home_line": -3.5,
@@ -4212,45 +4270,52 @@
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article says Joe Milton III has been the Philadelphia Eagles' starting quarterback since their bye week.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "PHI",
      "type": "injury",
      "text": "Eagles quarterback Jalen Hurts is on Injured Reserve with blood clots in his lungs and is expected to miss the rest of the season, per ESPN on Oct 19, 2026.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "PHI",
      "type": "injury",
      "text": "On Nov 26, 2026, ESPN listed Eagles running back Saquon Barkley (stinger) and receiver DeVonta Smith (back) as Questionable.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "ARI",
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article says Josh Johnson made another start for the Arizona Cardinals in Week 12; Week 13's starter is not confirmed.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": true
     },
     {
      "team": "ARI",
      "type": "injury",
      "text": "Cardinals quarterback Carson Beck was listed Out with a back injury for the Nov 29, 2026 game against Washington.",
      "source_name": "FOX Sports game page (Commanders at Cardinals, Nov 29, 2026)",
-     "source_url": "https://www.foxsports.com/nfl/week-12-washington-commanders-vs-arizona-cardinals-nov-29-2026-game-boxscore-11294"
+     "source_url": "https://www.foxsports.com/nfl/week-12-washington-commanders-vs-arizona-cardinals-nov-29-2026-game-boxscore-11294",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "ARI",
      "type": "injury",
      "text": "Cardinals running back Jeremiyah Love (ankle, Injured Reserve) became eligible to come off Injured Reserve after the Nov 29, 2026 game, per ESPN on Nov 27, 2026.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": "Sourced news says Carson Beck may not start; this read still uses the listed QB (frozen rules), so treat it with extra caution.",
    "missing_results": [],
    "missing_results_note": null
   },
@@ -4284,7 +4349,7 @@
       "home_qb": "00-0039851",
       "away_qb": "00-0034857"
      },
-     "sentence": "Both teams start their usual QB: Drake Maye for the Patriots, Josh Allen for the Bills. QB news (see notes): Boston Globe; Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
+     "sentence": "Both teams list their usual QB: Drake Maye for the Patriots, Josh Allen for the Bills. Listed starter from nflverse schedule; confirm in news. QB news (see notes): Boston Globe; Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
      "sources": [
       {
        "team": "NE",
@@ -4637,38 +4702,44 @@
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article names Josh Allen as the Buffalo Bills' quarterback, with no injury mentioned.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "BUF",
      "type": "injury",
      "text": "Bills cornerback Christian Benford was Out with a groin injury and inactive against the Kansas City Chiefs on Nov 26, 2026, per ESPN.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "NE",
      "type": "qb",
      "text": "Drake Maye hurt his ankle on Nov 15, 2026 and is expected to be out indefinitely, so Tommy DeVito is the New England Patriots' starter, per the Boston Globe on Nov 16, 2026.",
      "source_name": "Boston Globe",
-     "source_url": "https://www.bostonglobe.com/2026/11/16/sports/drake-maye-injury"
+     "source_url": "https://www.bostonglobe.com/2026/11/16/sports/drake-maye-injury",
+     "conflicts_with_listed_qb": true
     },
     {
      "team": "NE",
      "type": "news",
      "text": "Tommy DeVito started and won for the Patriots, 35-10 at the Los Angeles Chargers on Nov 29, 2026, completing 17 of 22 passes for 2 touchdowns.",
      "source_name": "theScore game page (Patriots at Chargers, Nov 29, 2026)",
-     "source_url": "https://www.thescore.com/nfl/event/140754"
+     "source_url": "https://www.thescore.com/nfl/event/140754",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "NE",
      "type": "injury",
      "text": "Patriots receiver A.J. Brown was placed on Injured Reserve with a hamstring injury on Nov 28, 2026, per ESPN.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": "Sourced news says Drake Maye may not start; this read still uses the listed QB (frozen rules), so treat it with extra caution.",
    "missing_results": [],
    "missing_results_note": null
   },
@@ -4702,7 +4773,7 @@
       "home_qb": "00-0029604",
       "away_qb": "00-0039150"
      },
-     "sentence": "Both teams start their usual QB: Kirk Cousins for the Vikings, Bryce Young for the Panthers. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026).",
+     "sentence": "Both teams list their usual QB: Kirk Cousins for the Vikings, Bryce Young for the Panthers. Listed starter from nflverse schedule; confirm in news. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026).",
      "sources": [
       {
        "team": "MIN",
@@ -5057,31 +5128,36 @@
      "type": "qb",
      "text": "Bryce Young is listed as the Carolina Panthers' quarterback for their Nov 30, 2026 Monday night game at Tampa Bay.",
      "source_name": "FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026)",
-     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296"
+     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "CAR",
      "type": "injury",
      "text": "Panthers linebacker Bobby Okereke (foot) is listed Out for the Nov 30, 2026 game at Tampa Bay.",
      "source_name": "FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026)",
-     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296"
+     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "MIN",
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article shows Kirk Cousins as the Minnesota Vikings' quarterback.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "MIN",
      "type": "news",
      "text": "A Nov 29, 2026 article says Vikings left tackle Christian Darrisaw and receiver Jordan Addison, both Out in Week 12, are expected to return.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": null,
    "missing_results": [
     "2026_12_CAR_TB"
    ],
@@ -5489,38 +5565,44 @@
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article names C.J. Stroud as the Houston Texans' quarterback.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "HOU",
      "type": "injury",
      "text": "Texans star pass rusher Will Anderson Jr. was ruled out for the rest of the Nov 29, 2026 game against the Baltimore Ravens with an eye injury, per ESPN.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "PIT",
      "type": "qb",
      "text": "The Pittsburgh Steelers benched and then released Aaron Rodgers and named Mason Rudolph their starter before the Nov 27, 2026 game, per Yahoo Sports.",
      "source_name": "Yahoo Sports",
-     "source_url": "https://sports.yahoo.com/nfl/articles/steelers-vs-broncos-qb-mason-203905859.html"
+     "source_url": "https://sports.yahoo.com/nfl/articles/steelers-vs-broncos-qb-mason-203905859.html",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "PIT",
      "type": "news",
      "text": "Mason Rudolph started and the Steelers beat the Denver Broncos 27-5 on Nov 27, 2026.",
      "source_name": "WTAE (Pittsburgh)",
-     "source_url": "https://www.wtae.com/article/steelers-broncos-black-friday/74551374"
+     "source_url": "https://www.wtae.com/article/steelers-broncos-black-friday/74551374",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "PIT",
      "type": "injury",
      "text": "Steelers pass rusher Alex Highsmith was listed Out with an ankle injury on Nov 26, 2026, per ESPN.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": null,
    "missing_results": [],
    "missing_results_note": null
   },
@@ -5554,7 +5636,7 @@
       "home_qb": "00-0034869",
       "away_qb": "00-0033077"
      },
-     "sentence": "Both teams start their usual QB: Sam Darnold for the Seahawks, Dak Prescott for the Cowboys. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Eagles at Cowboys, Nov 26, 2026).",
+     "sentence": "Both teams list their usual QB: Sam Darnold for the Seahawks, Dak Prescott for the Cowboys. Listed starter from nflverse schedule; confirm in news. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Eagles at Cowboys, Nov 26, 2026).",
      "sources": [
       {
        "team": "SEA",
@@ -5916,38 +5998,44 @@
      "type": "qb",
      "text": "theScore's page for the Nov 26, 2026 Thanksgiving game against the Philadelphia Eagles lists Dak Prescott as the Dallas Cowboys' quarterback.",
      "source_name": "theScore game page (Eagles at Cowboys, Nov 26, 2026)",
-     "source_url": "https://www.thescore.com/nfl/event/140742"
+     "source_url": "https://www.thescore.com/nfl/event/140742",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "DAL",
      "type": "injury",
      "text": "Cowboys cornerback DaRon Bland went on Injured Reserve with an ankle injury on Nov 23, 2026 but is expected back this season, per ESPN.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "DAL",
      "type": "injury",
      "text": "On Nov 27, 2026, ESPN listed Cowboys defensive tackle Quinnen Williams as Questionable with a back strain.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "SEA",
      "type": "qb",
      "text": "A Nov 29, 2026 power-rankings article names Sam Darnold as the Seattle Seahawks' quarterback.",
      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
-     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
     },
     {
      "team": "SEA",
      "type": "injury",
      "text": "ESPN's late-November 2026 injury report lists Seahawks guard Quenton Nelson and right tackle Abraham Lucas as Out, with no return date given.",
      "source_name": "ESPN NFL injury report",
-     "source_url": "https://www.espn.com/nfl/injuries"
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
     }
    ],
    "notes_note": "Sourced notes, text only: they never change a pick.",
+   "qb_warning": null,
    "missing_results": [],
    "missing_results_note": null
   }
