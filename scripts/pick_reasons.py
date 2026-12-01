@@ -4,6 +4,7 @@ game-line model v1's own inputs (backtests/game_lines_v1.py). Nothing is invente
 Each bullet is 14 words or fewer. A bullet that points against the pick starts with "Watch out:".
 Used by scripts/build_app_data.py: why(game, ...) -> {likely, spread, total, ml, last5} on each upcoming game."""
 import csv, statistics as st
+from decimal import Decimal, ROUND_HALF_UP
 
 SEASON = 2026
 WATCH = 'Watch out: '
@@ -18,13 +19,19 @@ def nick(name):
     return str(name or '').split()[-1] if name else ''
 
 
+def rnd(x, places=0):
+    """Rounds halves up (31.25 -> 31.3, 12.5 -> 13), like the app's JavaScript and like people read numbers.
+    Python's round() and '%.1f' round halves to even (31.25 -> 31.2, 12.5 -> 12)."""
+    return float(Decimal(x).quantize(Decimal(1).scaleb(-places), rounding=ROUND_HALF_UP))
+
+
 def one(x):
-    return '%.1f' % x
+    return '%.1f' % rnd(x, 1)
 
 
 def signed(x):
     """+7.2 / −1.3 (true minus sign, like the app)."""
-    return ('+' if round(x, 1) >= 0 else '−') + one(abs(x))
+    return ('+' if rnd(x, 1) >= 0 else '−') + one(abs(x))
 
 
 def load(path='data/nflverse/games.csv'):
@@ -201,7 +208,7 @@ def why(r, g, S, TG, rating, qbs, names, gl=None):
     if isinstance(g.get('awayML'), int) and isinstance(g.get('homeML'), int) and g['awayML'] != g['homeML']:
         side = 'HOME' if g['homeML'] < g['awayML'] else 'AWAY'
         mine, theirs = (g['homeML'], g['awayML']) if side == 'HOME' else (g['awayML'], g['homeML'])
-        p = round(no_vig(mine, theirs) * 100)
+        p = int(rnd(no_vig(mine, theirs) * 100))
         first = ["The betting market favors the %s: about %d%% after removing the sportsbook's cut." % (team[side]['n'], p)]
         out['likely'] = dict(side=side, bullets=choose(first, football(team[side], team[other[side]], S, side == 'HOME')))
     L = g.get('leans')
@@ -216,7 +223,7 @@ def why(r, g, S, TG, rating, qbs, names, gl=None):
             if not side: continue
             me, op = team[side], team[other[side]]
             r_me, r_op = (parts['home'], parts['away']) if side == 'HOME' else (parts['away'], parts['home'])
-            if round(r_me, 1) >= round(r_op, 1):
+            if rnd(r_me, 1) >= rnd(r_op, 1):
                 strength = 'Team strength, points better than average: %s %s, %s %s.' % (me['n'], signed(r_me), op['n'], signed(r_op))
             else:
                 strength = WATCH + 'team strength favors the %s: %s %s, %s %s.' % (op['n'], op['n'], signed(r_op), me['n'], signed(r_me))
@@ -233,17 +240,17 @@ def why(r, g, S, TG, rating, qbs, names, gl=None):
             if m == 'spread':
                 sp = g['spread']; fav = 'HOME' if sp > 0 else 'AWAY'
                 line = 'the line says %s by %s.' % (team[fav]['n'], ('%g' % abs(sp))) if sp else 'the line calls it even.'
-                exp = 'Our model expects the %s by about %d; %s' % (team[win]['n'], round(abs(pm)), line) if round(abs(pm)) else 'Our model expects a very close game; ' + line
+                exp = 'Our model expects the %s by about %d; %s' % (team[win]['n'], int(rnd(abs(pm))), line) if rnd(abs(pm)) else 'Our model expects a very close game; ' + line
             else:
                 mh = gl['model_home_win']; fh = gl['market_home_win']
                 mc, fc = (mh, fh) if side == 'HOME' else (1 - mh, 1 - fh)
-                exp = 'Our model: %s win about %d in 100 games like this; market says %d.' % (me['n'], round(mc * 100), round(fc * 100))
+                exp = 'Our model: %s win about %d in 100 games like this; market says %d.' % (me['n'], int(rnd(mc * 100)), int(rnd(fc * 100)))
             out[m] = dict(side=side, bullets=choose_model([exp, strength], factors, football(me, op, S, side == 'HOME')))
         tside = (L.get('total') or {}).get('side')
         if tside and gl.get('proj_total') is not None:
             sa, sh = S[a], S[h]
             na, nh = team['AWAY']['n'], team['HOME']['n']
-            b = ['Our model expects about %d points; the over/under line is %g.' % (round(gl['proj_total']), g['total']),
+            b = ['Our model expects about %d points; the over/under line is %g.' % (int(rnd(gl['proj_total'])), g['total']),
                  '%s games average %s total points; %s games average %s.' % (na, one(sa['pf'] + sa['pa']), nh, one(sh['pf'] + sh['pa']))]
             items = [('%s score %s a game; %s allow %s.' % (na, one(sa['pf']), nh, one(sh['pa'])), True),
                      ('%s score %s a game; %s allow %s.' % (nh, one(sh['pf']), na, one(sa['pa'])), True)]

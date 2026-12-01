@@ -17,8 +17,8 @@ const withWhy = data.upcoming.filter((g) => g.why);
 const nick = (name) => String(name).split(/\s+/).pop();
 
 // This season's completed games from games.csv, per team (a second, independent count).
-function seasonStats() {
-  const lines = fs.readFileSync(path.join(ROOT, 'data', 'nflverse', 'games.csv'), 'utf8').trim().split('\n');
+function seasonStats(file) {
+  const lines = fs.readFileSync(file || path.join(ROOT, 'data', 'nflverse', 'games.csv'), 'utf8').trim().split('\n');
   const head = lines[0].split(',');
   const col = (name) => head.indexOf(name);
   const games = lines.slice(1).map((l) => l.split(',')).filter((r) => r[col('season')] === '2026' && r[col('game_type')] === 'REG' && r[col('result')] !== '')
@@ -38,6 +38,25 @@ function seasonStats() {
   return out;
 }
 const S = seasonStats();
+
+// Spot checks on named week-12 games use frozen Nov 29 inputs (fixtures/reasons-2026-11-29: that day's games.csv,
+// model v1 rows and games), so a weekly data refresh doesn't move them. The bullets are made fresh by today's
+// scripts/pick_reasons.py, so a code change still shows up here.
+const FROZEN = path.join(__dirname, 'fixtures', 'reasons-2026-11-29');
+const FROZEN_S = seasonStats(path.join(FROZEN, 'games.csv'));
+let frozenCache = null;
+function frozenWhy(id) {
+  if (!frozenCache) {
+    const code = ['import json, os, sys; sys.path.insert(0, "scripts")',
+      'from pick_reasons import add_reasons',
+      'd = json.load(open(os.path.join(sys.argv[1], "inputs.json")))',
+      'add_reasons(d["upcoming"], d["names"], path=os.path.join(sys.argv[1], "games.csv"), gl_rows=d["gl"])',
+      'print(json.dumps({g["id"]: g.get("why") for g in d["upcoming"]}))'].join('\n');
+    frozenCache = JSON.parse(execFileSync('python3', ['-c', code, FROZEN], { cwd: ROOT, encoding: 'utf8' }));
+  }
+  return frozenCache[id];
+}
+const noPython = (() => { try { execFileSync('python3', ['--version']); return false; } catch (e) { return 'python3 not available'; } })();
 
 function allLists() {
   const out = [];
@@ -79,9 +98,20 @@ test('numbers match games.csv: records, last 5 and points per game for every tea
     if ((m = /^(\w+) score ([\d.]+) a game; (\w+) allow ([\d.]+)\.$/.exec(b))) { assert.equal(S[byNick[m[1]]].pf, m[2], b); assert.equal(S[byNick[m[3]]].pa, m[4], b); checked++; }
   }));
   assert.ok(checked >= 20, 'checked ' + checked + ' bullets');
+});
+
+test('week-12 spot checks on frozen Nov 29 data: Raiders/Browns records, Giants/Colts and Seahawks/49ers model lines, Texans at home', { skip: noPython }, () => {
   // One team spelled out: the Raiders and Browns from games.csv.
-  const g = data.upcoming.find((x) => x.id === '2026_12_LV_CLE');
-  assert.ok(g.why.likely.bullets.includes('Browns are ' + S.CLE.record + ' this season; Raiders are ' + S.LV.record + '.'));
+  const g = frozenWhy('2026_12_LV_CLE');
+  assert.ok(g.likely.bullets.includes('Browns are ' + FROZEN_S.CLE.record + ' this season; Raiders are ' + FROZEN_S.LV.record + '.'), g.likely.bullets.join(' | '));
+  const ind = frozenWhy('2026_12_NYG_IND').ml.bullets;
+  assert.ok(ind.includes('Watch out: team strength favors the Giants: Giants +0.3, Colts −5.8.'), ind.join(' | '));
+  assert.ok(ind.some((b) => /^Watch out: our model subtracts 3 points: (Anthony )?Richardson (started just \d+ of \d+ Colts games|has no Colts starts in 2026\.|hasn't started a Colts game in 2026\.)/.test(b)), ind.join(' | '));
+  const sf = frozenWhy('2026_12_SEA_SF').spread.bullets;
+  assert.ok(sf.includes('Our model subtracts 3 points: Sam Darnold started just 4 of 10 Seahawks games.'), sf.join(' | '));
+  // Real data: the Texans' 1–4 home record shows on both Texans model picks.
+  const hou = frozenWhy('2026_12_BAL_HOU');
+  ['spread', 'ml'].forEach((m) => assert.ok(hou[m].bullets.includes('Watch out: Texans are only 1–4 at home this season.'), m));
 });
 
 test('Most likely: first bullet is the market favorite with the same no-vig % the app uses; same favorite as the card', () => {
@@ -229,11 +259,7 @@ test('model picks: lines that help the other team say "Watch out:" (team strengt
     });
   }));
   assert.ok(checked >= 10, 'checked ' + checked);
-  const ind = data.upcoming.find((g) => g.id === '2026_12_NYG_IND').why.ml.bullets;
-  assert.ok(ind.includes('Watch out: team strength favors the Giants: Giants +0.3, Colts −5.8.'), ind.join(' | '));
-  assert.ok(ind.some((b) => /^Watch out: our model subtracts 3 points: (Anthony )?Richardson (started just \d+ of \d+ Colts games|has no Colts starts in 2026\.|hasn't started a Colts game in 2026\.)/.test(b)), ind.join(' | '));
-  const sf = data.upcoming.find((g) => g.id === '2026_12_SEA_SF').why.spread.bullets;
-  assert.ok(sf.includes('Our model subtracts 3 points: Sam Darnold started just 4 of 10 Seahawks games.'), sf.join(' | '));
+  // Named-game spot checks (Giants/Colts, Seahawks/49ers): see the frozen week-12 test above.
 });
 
 const PY = (body) => JSON.parse(execFileSync('python3', ['-c', 'import sys, json; sys.path.insert(0, "scripts")\nimport pick_reasons as P\n' + body], { cwd: ROOT, encoding: 'utf8' }));
@@ -252,9 +278,7 @@ test('model picks: a line against the pick is never dropped for fixed model line
   assert.equal(r[0][r[0].length - 1], 'Watch out: A are 1-4 at home.', 'Watch out goes last');
   assert.deepEqual(r[1], ['Our model expects X.', 'Team strength: A +3, B -3.', 'A have the better record.']);
   assert.ok(r[2].includes('Watch out: B better.'));
-  // Real data: the Texans' 1–4 home record shows on both Texans model picks.
-  const hou = data.upcoming.find((g) => g.id === '2026_12_BAL_HOU').why;
-  ['spread', 'ml'].forEach((m) => assert.ok(hou[m].bullets.includes('Watch out: Texans are only 1–4 at home this season.'), m));
+  // Real data (Texans 1–4 at home): see the frozen week-12 test above.
   // Every model list with a Watch out somewhere in the Most likely list for the same team shows at least one Watch out.
   withWhy.forEach((g) => ['spread', 'ml'].forEach((m) => {
     const w = g.why[m], l = g.why.likely;
@@ -272,4 +296,10 @@ test('no "last 5" line when a team has played fewer than 3 games ("won 1 of thei
   assert.ok(r[0].every((t) => !/last \d/.test(t)), r[0].join(' | '));
   assert.ok(r[1].includes('As won 3 of their last 3; Bs won 0 of 4.'), r[1].join(' | '));
   allLists().forEach(({ bullets }) => bullets.forEach((b) => assert.doesNotMatch(b, /of their last [12]\b/, b)));
+});
+
+test('halves round up like the app (31.25 → 31.3, 12.5 → 13), not Python\'s round-half-to-even', { skip: noPy }, () => {
+  const r = PY('print(json.dumps([P.one(31.25), P.one(29.25), P.signed(-0.25), P.rnd(12.5), P.rnd(0.5), P.one(31.24)]))');
+  assert.deepEqual(r, ['31.3', '29.3', '−0.3', 13, 1, '31.2']);
+  assert.deepEqual([(31.25).toFixed(1), Math.round(12.5)], ['31.3', 13], 'same as the JavaScript the app and these tests use');
 });
