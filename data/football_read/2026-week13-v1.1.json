@@ -25,7 +25,7 @@
    "checked": "2026-11-30",
    "dropped_without_source": 0,
    "dropped_banned_words": [],
-   "note": "Sourced notes from the Researcher. Text only: notes never change a pick."
+   "note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB."
   },
   "missing_results": [],
   "missing_results_note": ""
@@ -463,7 +463,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": null,
    "version": "w2-v1.1",
    "qb_source": {
@@ -903,7 +903,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": null,
    "version": "w2-v1.1",
    "qb_source": {
@@ -1372,7 +1372,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": null,
    "version": "w2-v1.1",
    "qb_source": {
@@ -1802,7 +1802,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": null,
    "version": "w2-v1.1",
    "qb_source": {
@@ -2266,7 +2266,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": null,
    "version": "w2-v1.1",
    "qb_source": {
@@ -2737,7 +2737,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": null,
    "version": "w2-v1.1",
    "qb_source": {
@@ -3197,7 +3197,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": "This read uses sourced news for the starting QB: Mac Jones for the 49ers (nflverse lists Brock Purdy). News can be wrong or change before kickoff, so treat it with extra caution.",
    "version": "w2-v1.1",
    "qb_source": {
@@ -3637,7 +3637,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": null,
    "version": "w2-v1.1",
    "qb_source": {
@@ -4095,7 +4095,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": null,
    "version": "w2-v1.1",
    "qb_source": {
@@ -4569,7 +4569,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": "This read uses sourced news for the starting QB: Josh Johnson for the Cardinals (nflverse lists Carson Beck). News can be wrong or change before kickoff, so treat it with extra caution.",
    "version": "w2-v1.1",
    "qb_source": {
@@ -5023,7 +5023,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": "This read uses sourced news for the starting QB: Tommy DeVito for the Patriots (nflverse lists Drake Maye). News can be wrong or change before kickoff, so treat it with extra caution.",
    "version": "w2-v1.1",
    "qb_source": {
@@ -5470,7 +5470,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": null,
    "version": "w2-v1.1",
    "qb_source": {
@@ -5942,7 +5942,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": null,
    "version": "w2-v1.1",
    "qb_source": {
@@ -6404,7 +6404,7 @@
      "conflicts_with_listed_qb": false
     }
    ],
-   "notes_note": "Sourced notes, text only: they never change a pick.",
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
    "qb_warning": null,
    "version": "w2-v1.1",
    "qb_source": {

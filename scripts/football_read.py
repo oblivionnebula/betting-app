@@ -215,9 +215,14 @@ def notes_path(season, week):
     return os.path.join(ROOT, "research", f"{season}-week{week:02d}-notes.json")
 
 
-def load_notes(season, week, path=None):
+NOTES_NOTE_V11 = ("Sourced notes are text only, except a sourced starting-QB change: when a linked note names a "
+                  "different starting QB than the schedule list, the read uses that QB.")
+
+
+def load_notes(season, week, path=None, version=ff.VERSION):
     """Researcher's sourced QB/injury/news notes: (status dict, {game_id: [note, ...]}).
-    Text only: notes never count. A note without a source_url is dropped. The URL is kept only as
+    Text only in w2-v1: notes never count. In w2-v1.1 a qualifying sourced starting-QB note replaces the QB input
+    (scripts/qb_sources.py); the status wording says so. A note without a source_url is dropped. The URL is kept only as
     `source_url` in the JSON (the app must not show raw URLs)."""
     path = path or notes_path(season, week)
     rel = os.path.relpath(path, ROOT)
@@ -250,7 +255,8 @@ def load_notes(season, week, path=None):
               file=sys.stderr)
     return dict(available=True, file=rel, checked=d.get("checked"), dropped_without_source=dropped,
                 dropped_banned_words=banned,
-                note="Sourced notes from the Researcher. Text only: notes never change a pick."), out
+                note=("Sourced notes from the Researcher. Text only: notes never change a pick." if version == ff.VERSION
+                      else NOTES_NOTE_V11)), out
 
 
 # ================================================================ sentences (real numbers only)
@@ -643,7 +649,8 @@ def read_row(row, inputs, inj=None, notes=None, version=ff.VERSION):
         wind_note=(None if wind_known or (isinstance(roof, str) and roof in ("dome", "closed")) else "wind not known yet"),
         factors=factors, factors_even=even, context=context, picks=picks, market=m,
         injuries={H: injury_notes(inj, H, int(row["week"]), season), A: injury_notes(inj, A, int(row["week"]), season)},
-        notes=notes, notes_note=("Sourced notes, text only: they never change a pick." if notes else None),
+        notes=notes, notes_note=(None if not notes else "Sourced notes, text only: they never change a pick."
+                    if version == ff.VERSION else NOTES_NOTE_V11),
         qb_warning=(qb_warning(notes, H, A, hq_name, aq_name) if qb_src is None else qs.warning(qb_src, nick)),
         **({} if qb_src is None else dict(version=version, qb_source=qb_src)),
         _read=dict(side_net=rd["side_net"], total_net=rd["total_net"], side_pick=rd["side_pick"],
@@ -685,7 +692,7 @@ def read_week(season, week, today, inputs=None, notes_file=None, version=ff.VERS
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:00Z")
     rows = games[(games.season == season) & (games.week == week) & games.home_score.isna()]
     inj = load_injuries(season)
-    notes_status, notes = load_notes(season, week, notes_file)
+    notes_status, notes = load_notes(season, week, notes_file, version)
     out_games, miss = [], {}
     for row in rows.to_dict("records"):
         ko = kickoff(row)[0]

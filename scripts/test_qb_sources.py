@@ -141,6 +141,22 @@ class QbSourceRule(unittest.TestCase):
         self.assertEqual(ns[0]["starter_name"], "Backup Guy")
         self.assertNotIn("starter_name", ns[1])
 
+    def test_notes_wording_matches_version(self):
+        """v1: notes never change a pick (true there). v1.1: a sourced QB note can, so it must not say so."""
+        never = "never change a pick"
+        self.assertIn(never, self.read([note()], V1)["notes_note"])
+        g = self.read([note()])
+        self.assertNotIn(never, g["notes_note"])
+        self.assertEqual(g["notes_note"], fr.NOTES_NOTE_V11)
+        self.assertIsNone(self.read(None)["notes_note"])
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "n.json")
+            with open(p, "w") as f:
+                json.dump({"season": 2026, "week": 11, "games": {"g": [note()]}}, f)
+            self.assertIn(never, fr.load_notes(2026, 11, p)[0]["note"])
+            self.assertIn(never, fr.load_notes(2026, 11, p, V1)[0]["note"])
+            self.assertNotIn(never, fr.load_notes(2026, 11, p, V11)[0]["note"])
+
 
 class Week13NotesFile(unittest.TestCase):
     """The real week-13 notes: starter_name only on flagged, sourced QB notes (as transcribed in the
@@ -159,6 +175,14 @@ class Week13NotesFile(unittest.TestCase):
                     self.assertEqual(n["type"], "qb")
                     self.assertIs(n["conflicts_with_listed_qb"], True)
                     self.assertTrue(n["source_url"].startswith("https://"))
+
+    def test_written_reads_notes_wording(self):
+        """The committed week-13 reads: v1.1 never claims notes can't change a pick; v1 keeps its wording."""
+        def text(name):
+            with open(os.path.join(ROOT, "data", "football_read", name)) as f:
+                return f.read()
+        self.assertNotIn("never change a pick", text("2026-week13-v1.1.json"))
+        self.assertIn("never change a pick", text("2026-week13.json"))
 
 
 if __name__ == "__main__":
