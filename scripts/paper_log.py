@@ -5,7 +5,9 @@ Three commands (python3 scripts/paper_log.py ...):
                              market (who_wins, spread, total) to data/paper/football-picks.json: Strong + Lean picks
                              at the listed line and price, plus "No pick" entries. A pick whose kickoff is at or
                              before the logging time is refused. Append-only: existing entries are never edited;
-                             a re-run for the same game + market is a no-op and says so.
+                             a re-run for the same game + market is a no-op and says so. Each run that adds
+                             entries also appends one record to the file's "runs" list saying where the lines came
+                             from (read file + games.csv, with sha256 and the time games.csv was written).
   grade                      For logged picks with a final score in data/nflverse/games.csv, appends a separate grade
                              record (won / lost / push, profit per $100, closing-line value) to
                              data/paper/football-grades.json. The logged entries are never touched.
@@ -15,10 +17,13 @@ Three commands (python3 scripts/paper_log.py ...):
 Paper bets are graded at the LOGGED line and price (what we would have had when we picked), with the frozen
 payout math imported from backtests/w2_football_read.py. Sample data only: zero EndzoneAPI / connector calls.
 
+Times: every time written or compared is UTC. A clock or kickoff without a time zone is refused with a clear
+error instead of being guessed (a naive time would be read as this computer's local time).
+
 Line convention in the log: who_wins line = null (moneyline only); spread line = the picked team's handicap as a
 sportsbook shows it (-1.5 = picked team favored by 1.5, +3.5 = picked team gets 3.5); total line = the total.
 """
-import argparse, csv, datetime, json, os, sys
+import argparse, csv, datetime, hashlib, json, os, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
@@ -41,12 +46,25 @@ def now_utc():
     return datetime.datetime.now(datetime.timezone.utc)
 
 
+def require_tz(t, what="time"):
+    """Refuse a clock without a time zone: Python would silently treat it as local time and shift every stamp."""
+    if t.tzinfo is None or t.utcoffset() is None:
+        raise ValueError(f"{what} {t.isoformat()} has no time zone; pass a UTC time "
+                         f"(e.g. datetime.datetime.now(datetime.timezone.utc)). Nothing written.")
+    return t
+
+
 def iso(t):
-    return t.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    return require_tz(t).astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def parse(s):
-    return datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+    """Parse a UTC stamp like 2026-12-04T01:15:00Z. Anything else (no Z, an offset, a date only) is refused."""
+    try:
+        return datetime.datetime.strptime(s, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+    except (TypeError, ValueError):
+        raise ValueError(f"time {s!r} is not UTC in the form 2026-12-04T01:15:00Z (no time zone = refused, "
+                         f"not guessed). Nothing written.") from None
 
 
 def load(path, key):
@@ -75,6 +93,36 @@ def num(x):
     except (TypeError, ValueError):
         return None
     return None if v != v else v
+
+
+def rel(path):
+    p = os.path.abspath(path)
+    return os.path.relpath(p, ROOT).replace(os.sep, "/") if p.startswith(ROOT + os.sep) else p
+
+
+def file_ids(path):
+    """sha256 and git blob hash (same as `git hash-object`) of a file, or None if it is missing."""
+    if not os.path.exists(path):
+        return None
+    with open(path, "rb") as f:
+        data = f.read()
+    return dict(sha256=hashlib.sha256(data).hexdigest(),
+                git_blob=hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest())
+
+
+def line_source(read_path, games_path, logged_at):
+    """Where one logging run's lines came from. Goes in the picks file's "runs" list, never inside an entry."""
+    gid = file_ids(games_path)
+    written = None
+    if gid:
+        written = iso(datetime.datetime.fromtimestamp(os.path.getmtime(games_path), datetime.timezone.utc))
+    return dict(logged_at=logged_at, line_source="nflverse games.csv (via the football read file)",
+                read_file=rel(read_path), read_sha256=file_ids(read_path)["sha256"],
+                games_csv=rel(games_path), games_csv_sha256=gid and gid["sha256"],
+                games_csv_git_blob=gid and gid["git_blob"], games_csv_fetched_utc=written,
+                note="Lines and prices were copied from read_file, which football_read.py built from games.csv. "
+                     "games_csv_fetched_utc = when games.csv was last written on this computer (normally by "
+                     "fetch_nflverse.py), in UTC.")
 
 
 # ================================================================ log
@@ -119,14 +167,16 @@ def entries_for_game(g, logged_at):
     return out, skipped
 
 
-def log_week(season, week, read_path=None, picks_path=PICKS, now=None):
+def log_week(season, week, read_path=None, picks_path=PICKS, now=None, games_path=GAMES):
     read_path = read_path or os.path.join(READS, f"{season}-week{week:02d}.json")
     with open(read_path) as f:
         read = json.load(f)
     if read.get("version") != VERSION:
         raise SystemExit(f"Read version is {read.get('version')!r}, expected {VERSION!r}. Nothing logged.")
-    t = now or now_utc()
+    t = require_tz(now or now_utc(), "logging time")
     logged_at = iso(t)
+    for g in read["games"]:
+        parse(g["kickoff_utc"])  # refuse the whole run (before writing) if any kickoff has no time zone
     book = load(picks_path, "entries")
     book.setdefault("label", LABEL)
     book.setdefault("about", "Practice paper log of the W2 football read: saved before kickoff, never edited. "
@@ -146,6 +196,9 @@ def log_week(season, week, read_path=None, picks_path=PICKS, now=None):
                 added.append(e)
     book["entries"] += added
     if added:
+        run = line_source(read_path, games_path, logged_at)
+        run.update(season=season, week=week, version=VERSION, entries_added=len(added))
+        book.setdefault("runs", []).append(run)  # after "entries": earlier entries stay byte-for-byte the same
         save(picks_path, book)
     for gid in refused:
         print(f"REFUSED {gid}: kickoff is not after {logged_at}; picks are only saved before kickoff.")
@@ -209,7 +262,8 @@ def clv(e, row):
         out["price_pp"] = round(100 * (implied(out["closing_price"]) - implied(e["price"])), 2)
     if out["points"] is None and out["price_pp"] is None:
         return "n/a"
-    out["method"] = "points vs closing line" if out["points"] not in (None, 0) else "price vs closing price"
+    # unchanged line + closing price -> compared on price; unchanged line, no closing price -> 0 points (still counted)
+    out["method"] = "price vs closing price" if out["price_pp"] is not None else "points vs closing line"
     return out
 
 
@@ -229,7 +283,7 @@ def grade_all(picks_path=PICKS, grades_path=GRADES, games_path=GAMES, now=None):
         if g is None:
             pending += 1
             continue
-        g["graded_at"] = iso(now or now_utc())
+        g["graded_at"] = iso(require_tz(now or now_utc(), "grading time"))
         new.append(g)
     gb["grades"] += new
     if new or not os.path.exists(grades_path):
@@ -250,14 +304,26 @@ def tally(gs):
 
 
 def clv_summary(gs):
+    """Closing-line value summary, in plain words:
+    - avg_points: points better (+) or worse (-) than the closing line, averaged over EVERY graded spread/total bet
+      with a closing line. A bet whose line did not move counts as 0 (we got the same line as the close), so it is
+      in the average, not left out.
+    - line_moved / line_unchanged: how many of those bets had a closing line different from / equal to ours.
+      beat_close_points + worse_than_close_points = line_moved.
+    - avg_price_pp: price better (+) or worse (-) than the closing price, in percentage points of implied chance,
+      for bets compared on price: who-wins bets and spread/total bets whose line did not move (price_measured)."""
     ms = [g["clv"] for g in gs if isinstance(g["clv"], dict)]
     pts = [c["points"] for c in ms if c["points"] is not None]
     pp = [c["price_pp"] for c in ms if c["price_pp"] is not None]
+    moved = [x for x in pts if x != 0]
     return dict(measured=len(ms), not_measurable=len(gs) - len(ms),
+                points_measured=len(pts), line_moved=len(moved), line_unchanged=len(pts) - len(moved),
                 avg_points=(round(sum(pts) / len(pts), 2) if pts else None),
-                beat_close_points=sum(x > 0 for x in pts), worse_than_close_points=sum(x < 0 for x in pts),
-                avg_price_pp=(round(sum(pp) / len(pp), 2) if pp else None),
-                note="Positive = our logged line/price was better than the closing line. n/a until picks are graded.")
+                beat_close_points=sum(x > 0 for x in moved), worse_than_close_points=sum(x < 0 for x in moved),
+                price_measured=len(pp), avg_price_pp=(round(sum(pp) / len(pp), 2) if pp else None),
+                note="Positive = our logged line/price was better than the closing line. avg_points averages every "
+                     "graded spread/total bet with a closing line; a line that did not move counts as 0. "
+                     "line_moved = how many of those lines moved. n/a until picks are graded.")
 
 
 def build_record(picks_path=PICKS, grades_path=GRADES, record_path=RECORD, now=None):
@@ -270,7 +336,8 @@ def build_record(picks_path=PICKS, grades_path=GRADES, record_path=RECORD, now=N
         by_mk[mk] = dict(tally(mg), strong=tally([g for g in mg if g["strength"] == "Strong"]), clv=clv_summary(mg),
                          logged=sum(e["market"] == mk for e in bets),
                          no_pick=sum(e["market"] == mk and e["strength"] not in GRADED for e in entries))
-    rec = dict(label=LABEL, top_line="Practice picks. Not proven yet.", version=VERSION, updated=iso(now or now_utc()),
+    rec = dict(label=LABEL, top_line="Practice picks. Not proven yet.", version=VERSION,
+               updated=iso(require_tz(now or now_utc(), "record time")),
                about="Running paper record of the football read: saved before kickoff, graded after the final at the "
                      "saved line and price, $100 per pick. Practice only, no real bets.",
                since=(min(e["logged_at"] for e in entries) if entries else None),

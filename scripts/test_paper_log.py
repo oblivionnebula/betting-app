@@ -57,7 +57,7 @@ class Base(unittest.TestCase):
         shutil.rmtree(self.d)
 
     def log(self, now=NOW):
-        return pl.log_week(2026, 13, read_path=self.read, picks_path=self.picks, now=now)
+        return pl.log_week(2026, 13, read_path=self.read, picks_path=self.picks, now=now, games_path=self.games)
 
     def text(self, path):
         with open(path) as f:
@@ -211,6 +211,133 @@ class TestGradeAndRecord(Base):
     def test_payout_is_the_backtests(self):
         import w2_football_read as bt
         self.assertIs(pl.payout, bt.payout)
+
+
+class TestNoTimeZone(Base):
+    """W2g: a clock or kickoff without a time zone is refused with a clear error, and nothing is written."""
+
+    def test_naive_logging_time_refused(self):
+        with self.assertRaisesRegex(ValueError, "no time zone"):
+            self.log(now=datetime.datetime(2026, 11, 30, 12, 0))
+        self.assertFalse(os.path.exists(self.picks))
+
+    def test_naive_kickoff_refused_before_any_write(self):
+        bad = json.loads(json.dumps(READ))
+        bad["games"][1]["kickoff_utc"] = "2026-12-06T21:05:00"  # no Z
+        with open(self.read, "w") as f:
+            json.dump(bad, f)
+        with self.assertRaisesRegex(ValueError, "not UTC"):
+            self.log()
+        self.assertFalse(os.path.exists(self.picks))
+
+    def test_offset_or_date_only_kickoff_refused(self):
+        for s in ("2026-12-06T21:05:00+00:00", "2026-12-06", "", None):
+            with self.assertRaises(ValueError, msg=repr(s)):
+                pl.parse(s)
+
+    def test_naive_grade_and_record_time_refused(self):
+        self.log()
+        self.write_games([])
+        before = self.text(self.picks)
+        with self.assertRaisesRegex(ValueError, "no time zone"):
+            pl.build_record(self.picks, self.grades, self.record, now=datetime.datetime(2026, 12, 8))
+        self.assertFalse(os.path.exists(self.record))
+        self.write_games([dict(game_id="2026_13_KC_LA", home_team="LA", away_team="KC", home_score=20, away_score=17)])
+        with self.assertRaisesRegex(ValueError, "no time zone"):
+            pl.grade_all(self.picks, self.grades, self.games, now=datetime.datetime(2026, 12, 8))
+        self.assertFalse(os.path.exists(self.grades))
+        self.assertEqual(self.text(self.picks), before)
+
+    def test_other_time_zone_is_converted_to_utc(self):
+        pt = datetime.timezone(datetime.timedelta(hours=-8))
+        self.log(now=datetime.datetime(2026, 11, 30, 4, 0, tzinfo=pt))  # = 12:00 UTC
+        self.assertEqual(self.entries()[0]["logged_at"], "2026-11-30T12:00:00Z")
+
+
+class TestRuns(Base):
+    """W2g: each logging run records where its lines came from, outside the entries."""
+
+    def runs(self):
+        with open(self.picks) as f:
+            return json.load(f).get("runs")
+
+    def test_run_records_line_source(self):
+        self.write_games([dict(game_id="x")])
+        self.log()
+        runs = self.runs()
+        self.assertEqual(len(runs), 1)
+        r = runs[0]
+        self.assertEqual((r["logged_at"], r["entries_added"], r["season"], r["week"], r["version"]),
+                         ("2026-11-30T12:00:00Z", 6, 2026, 13, "w2-v1"))
+        self.assertIn("games.csv", r["line_source"])
+        import hashlib
+        data = open(self.games, "rb").read()
+        self.assertEqual(r["games_csv_sha256"], hashlib.sha256(data).hexdigest())
+        self.assertEqual(r["games_csv_git_blob"], hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest())
+        self.assertEqual(r["read_sha256"], hashlib.sha256(open(self.read, "rb").read()).hexdigest())
+        self.assertRegex(r["games_csv_fetched_utc"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+        self.assertTrue(all("line_source" not in e and "games_csv_sha256" not in e for e in self.entries()))
+
+    def test_missing_games_csv_is_recorded_as_none(self):
+        self.log()
+        r = self.runs()[0]
+        self.assertIsNone(r["games_csv_sha256"])
+        self.assertIsNone(r["games_csv_fetched_utc"])
+
+    def test_noop_run_adds_no_run_record(self):
+        self.log()
+        before = self.text(self.picks)
+        self.log(now=NOW + datetime.timedelta(hours=1))
+        self.assertEqual(self.text(self.picks), before)
+        self.assertEqual(len(self.runs()), 1)
+
+    def test_runs_added_to_old_file_leave_entries_byte_identical(self):
+        # a log written before W2g (no "runs") keeps every existing entry's exact text when a new run is appended
+        self.log()
+        with open(self.picks) as f:
+            book = json.load(f)
+        del book["runs"]
+        book["entries"] = [e for e in book["entries"] if e["game_id"] == "2026_13_KC_LA"]
+        pl.save(self.picks, book)
+        old_text = self.text(self.picks)
+        old_entries_text = old_text[:old_text.index(' ],\n "label"')]
+        self.log(now=NOW + datetime.timedelta(hours=1))
+        new_text = self.text(self.picks)
+        self.assertTrue(new_text.startswith(old_entries_text[:-1]))  # same bytes up to the last old entry
+        es = self.entries()
+        self.assertEqual(es[:3], book["entries"])
+        self.assertEqual(len(es), 6)
+        self.assertEqual([r["entries_added"] for r in self.runs()], [3])
+
+
+class TestClvSummary(unittest.TestCase):
+    """W2g: average CLV counts unchanged lines as 0 (never drops them) and says how many lines moved."""
+
+    @staticmethod
+    def g(points=None, price_pp=None, na=False):
+        return dict(clv="n/a" if na else dict(points=points, price_pp=price_pp))
+
+    def test_unchanged_lines_count_as_zero_in_average(self):
+        gs = [self.g(1.5), self.g(-0.5), self.g(0.0, 2.0), self.g(0.0), self.g(None, -1.0), self.g(na=True)]
+        s = pl.clv_summary(gs)
+        self.assertEqual(s["avg_points"], round((1.5 - 0.5 + 0 + 0) / 4, 2))  # 4 bets, not 2
+        self.assertEqual((s["points_measured"], s["line_moved"], s["line_unchanged"]), (4, 2, 2))
+        self.assertEqual((s["beat_close_points"], s["worse_than_close_points"]), (1, 1))
+        self.assertEqual((s["measured"], s["not_measurable"]), (5, 1))
+        self.assertEqual((s["price_measured"], s["avg_price_pp"]), (2, 0.5))
+
+    def test_no_moves(self):
+        s = pl.clv_summary([self.g(0.0), self.g(0.0)])
+        self.assertEqual((s["avg_points"], s["line_moved"], s["line_unchanged"]), (0.0, 0, 2))
+
+    def test_empty(self):
+        s = pl.clv_summary([])
+        self.assertEqual((s["avg_points"], s["line_moved"], s["avg_price_pp"]), (None, 0, None))
+
+    def test_unchanged_line_without_closing_price_is_points(self):
+        e = dict(side="Under", market="total", home="LA", line=43.5, price=-110.0)
+        c = pl.clv(e, dict(total_line="43.5", over_odds="", under_odds=""))
+        self.assertEqual((c["points"], c["price_pp"], c["method"]), (0.0, None, "points vs closing line"))
 
 
 if __name__ == "__main__":

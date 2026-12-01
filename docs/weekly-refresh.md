@@ -41,3 +41,19 @@ python3 scripts/paper_log.py record             # rewrites data/paper/football-r
 that file must not appear. Before any game is final, `grade` says "graded 0 new picks" and changes nothing.
 
 If you refreshed games.csv in step 3, repeat steps 1 and 2 so the app data matches it before committing.
+
+## 4. What the paper log keeps (plain words)
+
+- **Entries never change.** A test compares `data/paper/football-picks.json` and `football-grades.json` with the
+  version where this branch left `main` and with every commit since, so even an edit that was already committed
+  fails the tests. (No git history = that one test skips and says so.)
+- **Where the lines came from.** Each `log` run that adds picks also adds one record to the file's `runs` list:
+  the read file and `games.csv` it used, their fingerprints (sha256, and the git blob hash for `games.csv`), and
+  when `games.csv` was last written on this computer, in UTC (normally the `fetch_nflverse.py` time). The Nov 30
+  run (week 13) is marked "not recorded": it came before run records, from an uncommitted newer `games.csv`.
+- **Times are UTC only.** A logging, grading or kickoff time without a time zone is refused with an error and
+  nothing is written, instead of being guessed.
+- **Closing-line value in the record.** `avg_points` = how many points better (+) or worse (−) our line was than
+  the closing line, averaged over every graded spread/total bet; a line that didn't move counts as 0, it is not
+  left out. `line_moved` = how many of those lines moved (`beat_close_points` + `worse_than_close_points`).
+  `avg_price_pp` covers the bets compared on price (who-wins, plus lines that didn't move): `price_measured`.

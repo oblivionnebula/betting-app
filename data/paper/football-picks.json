@@ -758,5 +758,22 @@
   }
  ],
  "label": "Practice",
- "about": "Practice paper log of the W2 football read: saved before kickoff, never edited. Not real bets."
+ "about": "Practice paper log of the W2 football read: saved before kickoff, never edited. Not real bets.",
+ "runs": [
+  {
+   "logged_at": "2026-11-30T11:29:47Z",
+   "line_source": "not recorded",
+   "read_file": "data/football_read/2026-week13.json",
+   "read_sha256": null,
+   "games_csv": "data/nflverse/games.csv",
+   "games_csv_sha256": null,
+   "games_csv_git_blob": null,
+   "games_csv_fetched_utc": null,
+   "note": "Not recorded: this run came before run records existed (added 2026-12-01, W2g). The Dec 1 data refresh found the lines were from an uncommitted newer games.csv, so its exact source and fetch time are unknown. Left blank rather than guessed.",
+   "season": 2026,
+   "week": 13,
+   "version": "w2-v1",
+   "entries_added": 42
+  }
+ ]
 }
