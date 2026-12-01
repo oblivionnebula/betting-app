@@ -248,6 +248,13 @@ class TestNoTimeZone(Base):
         self.assertFalse(os.path.exists(self.grades))
         self.assertEqual(self.text(self.picks), before)
 
+    def test_naive_grade_time_refused_even_with_nothing_to_grade(self):
+        self.log()
+        self.write_games([])  # no finals yet
+        with self.assertRaisesRegex(ValueError, "no time zone"):
+            pl.grade_all(self.picks, self.grades, self.games, now=datetime.datetime(2026, 12, 8))
+        self.assertFalse(os.path.exists(self.grades))
+
     def test_other_time_zone_is_converted_to_utc(self):
         pt = datetime.timezone(datetime.timedelta(hours=-8))
         self.log(now=datetime.datetime(2026, 11, 30, 4, 0, tzinfo=pt))  # = 12:00 UTC
@@ -275,8 +282,57 @@ class TestRuns(Base):
         self.assertEqual(r["games_csv_sha256"], hashlib.sha256(data).hexdigest())
         self.assertEqual(r["games_csv_git_blob"], hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest())
         self.assertEqual(r["read_sha256"], hashlib.sha256(open(self.read, "rb").read()).hexdigest())
-        self.assertRegex(r["games_csv_fetched_utc"], r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+        self.assertIsNone(r["games_csv_fetched_utc"])  # no fetch_log.json -> not recorded (never the file's mtime)
+        self.assertIn("not recorded", r["note"])
         self.assertTrue(all("line_source" not in e and "games_csv_sha256" not in e for e in self.entries()))
+
+    def write_fetch_log(self, sha, when="2026-12-01T10:46:30Z", name="games.csv"):
+        with open(os.path.join(self.d, "fetch_log.json"), "w") as f:
+            json.dump(dict(files=[dict(file=name, fetched_utc=when, sha256=sha)]), f)
+
+    def games_sha(self):
+        import hashlib
+        return hashlib.sha256(open(self.games, "rb").read()).hexdigest()
+
+    def test_fetch_time_copied_when_logged_sha_matches(self):
+        self.write_games([dict(game_id="x")])
+        self.write_fetch_log(self.games_sha())
+        self.log()
+        r = self.runs()[0]
+        self.assertEqual(r["games_csv_fetched_utc"], "2026-12-01T10:46:30Z")
+        self.assertNotIn("not recorded", r["note"])
+
+    def test_fetch_time_not_recorded_when_sha_differs_or_log_missing_or_bad(self):
+        self.write_games([dict(game_id="x")])
+        cases = [("different file", lambda: self.write_fetch_log("0" * 64)),
+                 ("other file name", lambda: self.write_fetch_log(self.games_sha(), name="injuries_2026.csv")),
+                 ("time without Z", lambda: self.write_fetch_log(self.games_sha(), when="2026-12-01T10:46:30")),
+                 ("broken json", lambda: open(os.path.join(self.d, "fetch_log.json"), "w").write("{")),
+                 ("no log", lambda: os.remove(os.path.join(self.d, "fetch_log.json")))]
+        for what, setup in cases:
+            with self.subTest(what):
+                setup()
+                r = pl.line_source(self.read, self.games, "2026-11-30T12:00:00Z")
+                self.assertIsNone(r["games_csv_fetched_utc"])
+                self.assertIn("not recorded", r["note"])
+
+    def test_existing_runs_unchanged_when_new_run_appended(self):
+        self.write_games([dict(game_id="x")])
+        self.log()
+        first = self.text(self.picks)
+        first_run = first[first.index(' "runs": [\n'):].rsplit("\n ]", 1)[0]
+        self.write_fetch_log(self.games_sha())
+        with open(self.read) as f:
+            read = json.load(f)
+        read["games"][0]["id"] = "2026_13_KC_LA2"  # one new game -> a second run
+        with open(self.read, "w") as f:
+            json.dump(read, f)
+        self.log(now=NOW + datetime.timedelta(hours=1))
+        self.assertIn(first_run, self.text(self.picks))
+        runs = self.runs()
+        self.assertEqual(len(runs), 2)
+        self.assertIsNone(runs[0]["games_csv_fetched_utc"])
+        self.assertEqual(runs[1]["games_csv_fetched_utc"], "2026-12-01T10:46:30Z")
 
     def test_missing_games_csv_is_recorded_as_none(self):
         self.log()

@@ -1,0 +1,11 @@
+{
+ "about": "When each nflverse file was downloaded by scripts/fetch_nflverse.py (fetched_utc, UTC) and its sha256 right after download. paper_log.py trusts fetched_utc only while the file's sha256 still matches.",
+ "files": [
+  {
+   "file": "games.csv",
+   "fetched_utc": "2026-12-01T10:46:30Z",
+   "sha256": "a4d075d9f66f4a460b6672a9cb9122afa4fb485516875fc03301bbfbf5464c90",
+   "note": "Seeded by hand (W2g): the author time of commit 130d69e (W2e refresh), which fetched and committed this exact file, so the real download was at or shortly before this time. The next fetch replaces this entry."
+  }
+ ]
+}

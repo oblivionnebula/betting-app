@@ -6,7 +6,7 @@ Free nflverse data only: no API key, no EndzoneAPI, zero credits. Run everything
 ## 1. Refresh the data and the app (any night, ideally after Monday Night Football)
 
 ```
-python3 scripts/fetch_nflverse.py 2026          # games.csv, weekly player stats, injuries
+python3 scripts/fetch_nflverse.py 2026          # games.csv, weekly player stats, injuries (+ fetch_log.json)
 cd backtests && python3 game_lines_v1.py && cd ..   # model v1 rows for the new games (frozen rules, just more data)
 python3 scripts/build_app_data.py               # app/samples/app-data.json (picks, "Why this pick", results)
 node app/build.js                               # app/index.html (the file Nebula downloads)
@@ -49,8 +49,13 @@ If you refreshed games.csv in step 3, repeat steps 1 and 2 so the app data match
   fails the tests. (No git history = that one test skips and says so.)
 - **Where the lines came from.** Each `log` run that adds picks also adds one record to the file's `runs` list:
   the read file and `games.csv` it used, their fingerprints (sha256, and the git blob hash for `games.csv`), and
-  when `games.csv` was last written on this computer, in UTC (normally the `fetch_nflverse.py` time). The Nov 30
-  run (week 13) is marked "not recorded": it came before run records, from an uncommitted newer `games.csv`.
+  when that `games.csv` was downloaded, in UTC. The download time comes from `data/nflverse/fetch_log.json`,
+  which `fetch_nflverse.py` writes on every fetch (file, time, sha256); it is copied only if the logged sha256
+  is this exact `games.csv`, otherwise it is left blank and the note says "not recorded" (never the file's
+  date on this computer, which a fresh download of the repo resets). Commit `fetch_log.json` with the data.
+  The Nov 30 run (week 13) is marked "not recorded": it came before run records, from an uncommitted newer
+  `games.csv`. The current `games.csv` (Dec 1 refresh) was entered in the fetch log by hand from that
+  refresh's commit time.
 - **Times are UTC only.** A logging, grading or kickoff time without a time zone is refused with an error and
   nothing is written, instead of being guessed.
 - **Closing-line value in the record.** `avg_points` = how many points better (+) or worse (−) our line was than

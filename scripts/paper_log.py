@@ -7,7 +7,8 @@ Three commands (python3 scripts/paper_log.py ...):
                              before the logging time is refused. Append-only: existing entries are never edited;
                              a re-run for the same game + market is a no-op and says so. Each run that adds
                              entries also appends one record to the file's "runs" list saying where the lines came
-                             from (read file + games.csv, with sha256 and the time games.csv was written).
+                             from (read file + games.csv with sha256, and when games.csv was fetched if
+                             data/nflverse/fetch_log.json lists this exact file; otherwise null, "not recorded").
   grade                      For logged picks with a final score in data/nflverse/games.csv, appends a separate grade
                              record (won / lost / push, profit per $100, closing-line value) to
                              data/paper/football-grades.json. The logged entries are never touched.
@@ -110,19 +111,30 @@ def file_ids(path):
                 git_blob=hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest())
 
 
+def logged_fetch_time(games_path, sha):
+    """fetched_utc from fetch_log.json (next to games.csv), but only if the log's sha256 for games.csv is this
+    exact file's. Missing log, no entry, a different file or an unreadable time -> None (not recorded)."""
+    try:
+        with open(os.path.join(os.path.dirname(games_path), "fetch_log.json")) as f:
+            files = json.load(f).get("files", [])
+        hit = [e for e in files if e.get("file") == os.path.basename(games_path) and e.get("sha256") == sha]
+        return iso(parse(hit[-1]["fetched_utc"])) if sha and hit else None
+    except (OSError, ValueError, AttributeError, TypeError, KeyError):
+        return None
+
+
 def line_source(read_path, games_path, logged_at):
     """Where one logging run's lines came from. Goes in the picks file's "runs" list, never inside an entry."""
     gid = file_ids(games_path)
-    written = None
-    if gid:
-        written = iso(datetime.datetime.fromtimestamp(os.path.getmtime(games_path), datetime.timezone.utc))
+    fetched = logged_fetch_time(games_path, gid and gid["sha256"])
+    when = ("games_csv_fetched_utc = when fetch_nflverse.py downloaded this exact games.csv (from "
+            "data/nflverse/fetch_log.json, matched by sha256), in UTC." if fetched else
+            "games_csv_fetched_utc: not recorded (fetch_log.json has no download time for this exact games.csv).")
     return dict(logged_at=logged_at, line_source="nflverse games.csv (via the football read file)",
                 read_file=rel(read_path), read_sha256=file_ids(read_path)["sha256"],
                 games_csv=rel(games_path), games_csv_sha256=gid and gid["sha256"],
-                games_csv_git_blob=gid and gid["git_blob"], games_csv_fetched_utc=written,
-                note="Lines and prices were copied from read_file, which football_read.py built from games.csv. "
-                     "games_csv_fetched_utc = when games.csv was last written on this computer (normally by "
-                     "fetch_nflverse.py), in UTC.")
+                games_csv_git_blob=gid and gid["git_blob"], games_csv_fetched_utc=fetched,
+                note="Lines and prices were copied from read_file, which football_read.py built from games.csv. " + when)
 
 
 # ================================================================ log
@@ -273,6 +285,7 @@ def grade_all(picks_path=PICKS, grades_path=GRADES, games_path=GAMES, now=None):
     gb.setdefault("label", LABEL)
     gb.setdefault("about", "Grades for data/paper/football-picks.json, added after each final. Practice only.")
     done = {(g["game_id"], g["market"]) for g in gb["grades"]}
+    graded_at = iso(require_tz(now or now_utc(), "grading time"))  # checked even when nothing is ready to grade
     games = load_games(games_path)
     new, pending = [], 0
     for e in book["entries"]:
@@ -283,7 +296,7 @@ def grade_all(picks_path=PICKS, grades_path=GRADES, games_path=GAMES, now=None):
         if g is None:
             pending += 1
             continue
-        g["graded_at"] = iso(require_tz(now or now_utc(), "grading time"))
+        g["graded_at"] = graded_at
         new.append(g)
     gb["grades"] += new
     if new or not os.path.exists(grades_path):
