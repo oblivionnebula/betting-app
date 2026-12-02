@@ -302,6 +302,29 @@ class TestRuns(Base):
         self.assertEqual(r["games_csv_fetched_utc"], "2026-12-01T10:46:30Z")
         self.assertNotIn("not recorded", r["note"])
 
+    def test_by_hand_caveat_in_fetch_log_is_copied_to_run_note(self):
+        """W2k: a fetch-log entry entered by hand says so in its note; the run note must carry that caveat."""
+        self.write_games([dict(game_id="x")])
+        caveat = "Seeded by hand (W2g): the author time of commit 130d69e, not a real download time."
+        with open(os.path.join(self.d, "fetch_log.json"), "w") as f:
+            json.dump(dict(files=[dict(file="games.csv", fetched_utc="2026-12-01T10:46:30Z",
+                                       sha256=self.games_sha(), note=caveat)]), f)
+        self.log()
+        r = self.runs()[0]
+        self.assertEqual(r["games_csv_fetched_utc"], "2026-12-01T10:46:30Z")
+        self.assertIn(caveat, r["note"])
+        self.assertIn("by hand", r["note"])
+        # a normal fetch_nflverse.py entry has no note -> no caveat text
+        self.write_fetch_log(self.games_sha())
+        self.assertNotIn("Caveat", pl.line_source(self.read, self.games, "2026-11-30T12:00:00Z")["note"])
+        # a note on a non-matching entry is never copied (and the time stays "not recorded")
+        with open(os.path.join(self.d, "fetch_log.json"), "w") as f:
+            json.dump(dict(files=[dict(file="games.csv", fetched_utc="2026-12-01T10:46:30Z",
+                                       sha256="0" * 64, note=caveat)]), f)
+        r = pl.line_source(self.read, self.games, "2026-11-30T12:00:00Z")
+        self.assertNotIn(caveat, r["note"])
+        self.assertIn("not recorded", r["note"])
+
     def test_fetch_time_not_recorded_when_sha_differs_or_log_missing_or_bad(self):
         self.write_games([dict(game_id="x")])
         cases = [("different file", lambda: self.write_fetch_log("0" * 64)),

@@ -101,6 +101,10 @@ def season_rows(kind):
         pnl = sum(x[kind + '_pnl'] for x in b)
         outrows.append(dict(season=season, won=w, lost=l, pushes=len(b) - w - l, pnl=round(pnl), roi=round(pnl / (100 * len(b)) * 100, 1) if b else 0))
     return outrows
+# Results tab "Game lines" card (W2k): computed, never hand-typed. The most recent 2026 week whose games are all
+# final and that has graded model picks, counted like the Lab (model v1 rows, grade 60+). Carries its week so the
+# app never calls a stale week "last week" (scripts/gamelines_week.py).
+from gamelines_week import gamelines_week
 lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has never seen'),
            best=dict(name='Median Gap v3 (receiving yards)', pct=52.5, bets=40, won=21, lost=19),
            gamelines=dict(spread=season_rows('spread'), total=season_rows('total'), ml=season_rows('ml')),
@@ -110,7 +114,7 @@ lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has ne
                  'Forward test: 8 Broncos–Steelers receiving picks locked before kickoff today. Graded after the game.',
                  'Keep logging v3 picks every week until it reaches 200 bets.'])
 out = dict(asof=asof, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek,
-           results=dict(forward=forward, lookback=lookback, gamelines_lastweek=dict(spread='3–5', total='3–4', moneyline='4–5', pnl=-498)),
+           results=dict(forward=forward, lookback=lookback, gamelines_lastweek=gamelines_week(rows, list(GL.values()))),
            backtests=backtests, lab=lab, realProps=real_props)
 # "Most likely" picks (Nebula, 2026-11-29): how often the moneyline favorite won, by its price (scripts/most_likely.py).
 from most_likely import buckets as most_likely_buckets

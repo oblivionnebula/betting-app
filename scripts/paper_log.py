@@ -111,25 +111,36 @@ def file_ids(path):
                 git_blob=hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest())
 
 
-def logged_fetch_time(games_path, sha):
-    """fetched_utc from fetch_log.json (next to games.csv), but only if the log's sha256 for games.csv is this
-    exact file's. Missing log, no entry, a different file or an unreadable time -> None (not recorded)."""
+def logged_fetch_entry(games_path, sha):
+    """(fetched_utc, note) from fetch_log.json (next to games.csv), but only if the log's sha256 for games.csv is
+    this exact file's. Missing log, no entry, a different file or an unreadable time -> (None, None) (not
+    recorded). note is the entry's own caveat (e.g. "Seeded by hand"); fetch_nflverse.py never writes one."""
     try:
         with open(os.path.join(os.path.dirname(games_path), "fetch_log.json")) as f:
             files = json.load(f).get("files", [])
         hit = [e for e in files if e.get("file") == os.path.basename(games_path) and e.get("sha256") == sha]
-        return iso(parse(hit[-1]["fetched_utc"])) if sha and hit else None
+        if not (sha and hit):
+            return None, None
+        note = hit[-1].get("note")
+        return iso(parse(hit[-1]["fetched_utc"])), (note.strip() or None) if isinstance(note, str) else None
     except (OSError, ValueError, AttributeError, TypeError, KeyError):
-        return None
+        return None, None
+
+
+def logged_fetch_time(games_path, sha):
+    """Just the fetched_utc of logged_fetch_entry (None = not recorded)."""
+    return logged_fetch_entry(games_path, sha)[0]
 
 
 def line_source(read_path, games_path, logged_at):
     """Where one logging run's lines came from. Goes in the picks file's "runs" list, never inside an entry."""
     gid = file_ids(games_path)
-    fetched = logged_fetch_time(games_path, gid and gid["sha256"])
+    fetched, fetch_note = logged_fetch_entry(games_path, gid and gid["sha256"])
     when = ("games_csv_fetched_utc = when fetch_nflverse.py downloaded this exact games.csv (from "
             "data/nflverse/fetch_log.json, matched by sha256), in UTC." if fetched else
             "games_csv_fetched_utc: not recorded (fetch_log.json has no download time for this exact games.csv).")
+    if fetched and fetch_note:  # e.g. a time entered by hand: the run must say so, not look like a real download
+        when += " Caveat copied from fetch_log.json for this entry: " + fetch_note
     return dict(logged_at=logged_at, line_source="nflverse games.csv (via the football read file)",
                 read_file=rel(read_path), read_sha256=file_ids(read_path)["sha256"],
                 games_csv=rel(games_path), games_csv_sha256=gid and gid["sha256"],

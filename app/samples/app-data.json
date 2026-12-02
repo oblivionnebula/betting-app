@@ -2417,10 +2417,13 @@
    }
   ],
   "gamelines_lastweek": {
-   "spread": "3\u20135",
-   "total": "3\u20134",
-   "moneyline": "4\u20135",
-   "pnl": -498
+   "season": 2026,
+   "week": 12,
+   "bets": 25,
+   "pnl": 74,
+   "spread": "4\u20132",
+   "total": "4\u20135",
+   "moneyline": "6\u20134"
   }
  },
  "backtests": [

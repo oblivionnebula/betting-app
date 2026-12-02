@@ -263,9 +263,8 @@ test('model picks: lines that help the other team say "Watch out:" (team strengt
 });
 
 const PY = (body) => JSON.parse(execFileSync('python3', ['-c', 'import sys, json; sys.path.insert(0, "scripts")\nimport pick_reasons as P\n' + body], { cwd: ROOT, encoding: 'utf8' }));
-const noPy = (() => { try { execFileSync('python3', ['--version']); return false; } catch (e) { return 'python3 not available'; } })();
 
-test('model picks: a line against the pick is never dropped for fixed model lines; football lines come first; 3–5 bullets', { skip: noPy }, () => {
+test('model picks: a line against the pick is never dropped for fixed model lines; football lines come first; 3–5 bullets', { skip: noPython }, () => {
   const r = PY([
     'first = ["Our model expects X.", "Team strength: A +3, B -3."]',
     'factors = [("B quarterback change.", True), ("A had more rest.", True)]',
@@ -286,7 +285,7 @@ test('model picks: a line against the pick is never dropped for fixed model line
   }));
 });
 
-test('no "last 5" line when a team has played fewer than 3 games ("won 1 of their last 1")', { skip: noPy }, () => {
+test('no "last 5" line when a team has played fewer than 3 games ("won 1 of their last 1")', { skip: noPython }, () => {
   const r = PY([
     'g = lambda pf, pa, home=True: dict(opp="X", home=home, pf=pf, pa=pa, date="2026-09-10")',
     'S = {"AAA": P.stats([g(20, 10)]), "BBB": P.stats([g(10, 20), g(10, 20), g(10, 20), g(10, 20)])}',
@@ -298,7 +297,7 @@ test('no "last 5" line when a team has played fewer than 3 games ("won 1 of thei
   allLists().forEach(({ bullets }) => bullets.forEach((b) => assert.doesNotMatch(b, /of their last [12]\b/, b)));
 });
 
-test('halves round up like the app (31.25 → 31.3, 12.5 → 13), not Python\'s round-half-to-even', { skip: noPy }, () => {
+test('halves round up like the app (31.25 → 31.3, 12.5 → 13), not Python\'s round-half-to-even', { skip: noPython }, () => {
   const r = PY('print(json.dumps([P.one(31.25), P.one(29.25), P.signed(-0.25), P.rnd(12.5), P.rnd(0.5), P.one(31.24)]))');
   assert.deepEqual(r, ['31.3', '29.3', '−0.3', 13, 1, '31.2']);
   assert.deepEqual([(31.25).toFixed(1), Math.round(12.5)], ['31.3', 13], 'same as the JavaScript the app and these tests use');
