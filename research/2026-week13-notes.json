@@ -58,9 +58,24 @@
       {
         "team": "CLE",
         "type": "qb",
-        "text": "Deshaun Watson played quarterback for the Cleveland Browns in their 16-13 loss to the Las Vegas Raiders on Nov 29, 2026, throwing for 270 yards.",
+        "text": "Deshaun Watson played quarterback for the Cleveland Browns in their 16-13 loss to the Las Vegas Raiders on Nov 29, 2026, throwing for 270 yards. He was hurt late in that game; Shedeur Sanders came in for one play.",
         "source_name": "theScore game page (Raiders at Browns, Nov 29, 2026)",
         "source_url": "https://www.thescore.com/nfl/event/140745"
+      },
+      {
+        "team": "CLE",
+        "type": "qb",
+        "text": "On Nov 30, 2026, the Cleveland Browns said Deshaun Watson suffered a season-ending leg injury (a broken bone at the top of the left shin plus ligament damage) in Week 12, and head coach Todd Monken confirmed Shedeur Sanders will start at quarterback against the Cincinnati Bengals in Week 13. This matches the quarterback nflverse lists for this game.",
+        "conflicts_with_listed_qb": false,
+        "source_name": "Cleveland Browns official site (Nov 30, 2026)",
+        "source_url": "https://www.clevelandbrowns.com/news/shedeur-sanders-becomes-starting-quarterback-for-the-browns-ahead-of-week-13"
+      },
+      {
+        "team": "CLE",
+        "type": "injury",
+        "text": "On Nov 30, 2026, Athlon Sports reported Deshaun Watson had surgery and is out for the season, with Dillon Gabriel now the backup quarterback and Taylen Green third.",
+        "source_name": "Athlon Sports (Nov 30, 2026)",
+        "source_url": "https://athlonsports.com/nfl/trending/browns-todd-monken-announce-qb-move-after-deshaun-watson-news"
       },
       {
         "team": "CLE",
