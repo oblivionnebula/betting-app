@@ -20,12 +20,16 @@ Wind: games.csv wind only. If it isn't known yet the wind factor gives no lean a
                                                    Text only, never counted; notes without source_url are dropped.
 
 Usage: python3 scripts/football_read.py [--season 2026] [--week 13] [--today YYYY-MM-DD] [--no-refresh]
-                                        [--version w2-v1|w2-v1.1]
+                                        [--version w2-v1|w2-v1.1|w2-v1.2]
        (default week = the earliest week that still has an unplayed game on or after today)
 Writes: data/football_read/<season>-week<NN>.json            (w2-v1, the default)
         data/football_read/<season>-week<NN>-v1.1.json       (w2-v1.1: starting QB from qualifying sourced notes
                                                               when they disagree with nflverse; rule frozen in
                                                               backtests/w2_v1_1_preregistration.md, scripts/qb_sources.py)
+        data/football_read/<season>-week<NN>-v1.2.json       (w2-v1.2: v1.1, plus history uses the QB who actually
+                                                              played each completed game (most dropbacks in play-by-
+                                                              play); rule frozen in backtests/w2_v1_2_preregistration.md,
+                                                              scripts/actual_qb.py)
 """
 import argparse, datetime, decimal, json, math, os, re, sys, time, urllib.request
 from zoneinfo import ZoneInfo
@@ -36,6 +40,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import football_factors as ff  # noqa: E402
 import qb_sources as qs  # noqa: E402  w2-v1.1 starting-QB source rule
+import actual_qb as aq  # noqa: E402  w2-v1.2 actual-QB history rule
 
 NV = os.path.join(ROOT, "data", "nflverse")
 CACHE = os.path.join(NV, "cache")
@@ -45,7 +50,8 @@ REFRESH_HOURS = 12  # current-season play-by-play older than this is downloaded 
 NOTES_TYPES = ("qb", "injury", "news")
 QB_CAVEAT = "Listed starter from nflverse schedule; confirm in news."
 QB_CAVEAT_V11 = "QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff."
-VERSIONS = (ff.VERSION, qs.VERSION)
+VERSIONS = (ff.VERSION, qs.VERSION, aq.VERSION)
+NOTE_VERSIONS = (qs.VERSION, aq.VERSION)  # versions that apply the v1.1 sourced-QB-note rule to the game being read
 ET = ZoneInfo("America/New_York")
 LABEL = "Practice"
 TOP_LINE = "Practice picks. Not proven yet."
@@ -163,14 +169,19 @@ def pbp_sources(season, refresh_hours=REFRESH_HOURS):
              refresh_hours if y == season else None) for y in range(PBP_FIRST, season + 1)]
 
 
-def load_inputs(season, refresh_hours=REFRESH_HOURS):
+def load_inputs(season, refresh_hours=REFRESH_HOURS, with_v12=False):
     """Everything the shared factor code needs, built the way football_factors.py documents for live use.
     The current season's play-by-play is re-downloaded when the cached copy is older than refresh_hours
-    (None = never); past seasons stay cached."""
+    (None = never); past seasons stay cached. with_v12=True also builds the w2-v1.2 history (actual QB of each
+    completed game from play-by-play, scripts/actual_qb.py) as inputs['hist_v12'] and its table as
+    inputs['actual_qb']."""
     games = ff.prepare_games(pd.read_csv(os.path.join(NV, "games.csv"), low_memory=False))
     pbp = pd.concat([ff.load_pbp_csv(cached(*src)) for src in pbp_sources(season, refresh_hours)],
                     ignore_index=True)
     hist = ff.build_history(ff.build_team_games(games, pbp), ff.build_qb_starts(games, pbp))
+    extra = {}
+    if with_v12:
+        extra["hist_v12"], extra["actual_qb"] = aq.build_history(games, pbp)
     seasons = sorted(set(int(s) for s in games.season.unique() if PBP_FIRST < s <= season))
     baselines = {S: ff.league_baselines(games, pbp, S) for S in seasons}
     del pbp
@@ -180,7 +191,8 @@ def load_inputs(season, refresh_hours=REFRESH_HOURS):
         for qid, name in zip(games[f"{side}_qb_id"], games[f"{side}_qb_name"]):
             if isinstance(qid, str) and isinstance(name, str):
                 qb_names[qid] = name  # games are sorted oldest first, so the latest spelling wins
-    return dict(games=games, hist=hist, baselines=baselines, stadiums=stadiums, qb_names=qb_names, ranks={})
+    return dict(games=games, hist=hist, baselines=baselines, stadiums=stadiums, qb_names=qb_names, ranks={},
+                **extra)
 
 
 def load_injuries(season):
@@ -260,15 +272,18 @@ def load_notes(season, week, path=None, version=ff.VERSION):
 
 
 # ================================================================ sentences (real numbers only)
-def usual_words(prev_qbs, usual):
-    """How often the usual starter started recently, worded truthfully (ties included)."""
+def usual_words(prev_qbs, usual, played=False):
+    """How often the usual starter started recently, worded truthfully (ties included). played=True (w2-v1.2):
+    history counts the QB who played most (most dropbacks), so the wording says "played QB", not "started"."""
     ids = [q for q in prev_qbs or [] if ok(q)]
     n, m = sum(q == usual for q in ids), len(ids)
     if not m:
         return "their usual starter"
+    verb = "played most at QB in" if played else "started"
     if n * 2 > m:
-        return f"who started {n} of their last {m} games"
-    return f"who started {n} of their last {m} games (a split; he started more recently, so he counts as usual)"
+        return f"who {verb} {n} of their last {m} games"
+    return (f"who {verb} {n} of their last {m} games (a split; he {'played' if played else 'started'} more "
+            f"recently, so he counts as usual)")
 
 
 def with_sources(text, notes):
@@ -278,8 +293,9 @@ def with_sources(text, notes):
     return text + (f" QB news (see notes): {'; '.join(names)}." if names else "")
 
 
-def factor_sentence(f, H, A, hq_name, aq_name, rd, qb_names, qb_notes=None, qb_src=None):
-    """qb_src (w2-v1.1 only): {team: qb_sources record}; changes only the QB sentence's wording."""
+def factor_sentence(f, H, A, hq_name, aq_name, rd, qb_names, qb_notes=None, qb_src=None, played=False):
+    """qb_src (w2-v1.1 and v1.2): {team: qb_sources record}; changes only the QB sentence's wording.
+    played (w2-v1.2): the usual starter comes from who actually played, so say so."""
     k, x, lean = f["key"], f["inputs"], f["lean"]
     h, a = nick(H), nick(A)
     side_team = h if lean > 0 else a
@@ -297,7 +313,7 @@ def factor_sentence(f, H, A, hq_name, aq_name, rd, qb_names, qb_notes=None, qb_s
                    f"{nick(t)} list {qb or 'a different QB'} as their starter")
             return with_sources(
                 f"{who}, not {qb_names.get(usual, 'their usual starter')}, "
-                f"{usual_words(prev, usual)}. {cav}", qn.get(t))
+                f"{usual_words(prev, usual, played)}. {cav}", qn.get(t))
         both = (qn.get(H) or []) + (qn.get(A) or [])
         if not ok(x["home_qb"]) or not ok(x["away_qb"]) or not ok(hu) or not ok(au):
             return with_sources("Starting QB not listed yet for one or both teams.", both)
@@ -548,15 +564,20 @@ def read_row(row, inputs, inj=None, notes=None, version=ff.VERSION):
     row["gameday"] = day = iso_day(row["gameday"])
     row["home_team"], row["away_team"] = ff.fix_team(row["home_team"]), ff.fix_team(row["away_team"])
     qb_src = None
-    if version == qs.VERSION:
+    if version in NOTE_VERSIONS:
         if "qb_name_index" not in inputs:
             inputs["qb_name_index"] = qs.name_index(inputs["games"])
         row, qb_src = qs.apply(row, notes, inputs["qb_name_index"])
     season = int(row["season"])
-    ranks = inputs["ranks"].get(day)
+    v12 = version == aq.VERSION
+    if v12:
+        assert "hist_v12" in inputs, "w2-v1.2 needs load_inputs(..., with_v12=True)"
+    hist = inputs["hist_v12"] if v12 else inputs["hist"]
+    rk = inputs.setdefault("ranks_v12", {}) if v12 else inputs["ranks"]
+    ranks = rk.get(day)
     if ranks is None:
-        ranks = inputs["ranks"][day] = ff.defense_ranks(inputs["hist"], day)
-    rd = ff.read_game(row, inputs["hist"], inputs["baselines"].get(season), inputs["stadiums"], ranks=ranks)
+        ranks = rk[day] = ff.defense_ranks(hist, day)
+    rd = ff.read_game(row, hist, inputs["baselines"].get(season), inputs["stadiums"], ranks=ranks)
     H, A = ff.fix_team(row["home_team"]), ff.fix_team(row["away_team"])
     qbn = inputs["qb_names"]
     hq_name = val(row, "home_qb_name") or qbn.get(val(row, "home_qb_id"))
@@ -577,7 +598,7 @@ def read_row(row, inputs, inj=None, notes=None, version=ff.VERSION):
         fd = dict(id=f["id"], key=f["key"], name=f["name"], market=f["market"], counts=True, lean=lean,
                   value=r4(f["value"]), numbers={k: (r4(v) if isinstance(v, (int, float)) else v)
                                                  for k, v in f["inputs"].items()},
-                  sentence=factor_sentence(f, H, A, hq_name, aq_name, rd, qbn, qb_notes, qb_src))
+                  sentence=factor_sentence(f, H, A, hq_name, aq_name, rd, qbn, qb_notes, qb_src, played=v12))
         if f["key"] == "qb_change" and qb_notes:
             fd["sources"] = [dict(team=n["team"], source_name=n["source_name"], source_url=n["source_url"])
                              for t in (H, A) for n in qb_notes.get(t, [])]
@@ -653,8 +674,27 @@ def read_row(row, inputs, inj=None, notes=None, version=ff.VERSION):
                     if version == ff.VERSION else NOTES_NOTE_V11),
         qb_warning=(qb_warning(notes, H, A, hq_name, aq_name) if qb_src is None else qs.warning(qb_src, nick)),
         **({} if qb_src is None else dict(version=version, qb_source=qb_src)),
+        **({} if not v12 else dict(qb_history=qb_history(rd, hist, H, A, day, qbn))),
         _read=dict(side_net=rd["side_net"], total_net=rd["total_net"], side_pick=rd["side_pick"],
                    total_pick=rd["total_pick"], leans={f["key"]: f["lean"] for f in rd["factors"]}))
+
+
+def qb_history(rd, hist, H, A, day, qbn):
+    """w2-v1.2: per team, the usual starter used and, for each of the previous 4 games, listed QB vs actual QB
+    and which one history used (reason: play-by-play, tie, or missing -> listed)."""
+    out = {}
+    for t, side in ((H, "home"), (A, "away")):
+        prev = aq.prev_games(hist, t, day)
+        for p in prev:
+            for k in ("listed", "actual", "used"):
+                p[f"{k}_qb_name"] = qbn.get(p[f"{k}_qb_id"]) if p[f"{k}_qb_id"] else None
+        u = ff.usual_starter(rd[side]["prev_qbs"])
+        q = rd[f"{side}_qb"]
+        out[t] = dict(usual_starter_id=u, usual_starter_name=qbn.get(u) if u else None,
+                      this_game_qb_id=q["qb"], qb_form_starts=q["starts"], qb_form_dropbacks=q["dropbacks"],
+                      qb_form_db_epa=r4(q["db_epa"]), previous_games=prev,
+                      games_where_actual_differs_from_listed=sum(p["differs"] for p in prev))
+    return out
 
 
 # ================================================================ week
@@ -710,7 +750,10 @@ def read_week(season, week, today, inputs=None, notes_file=None, version=ff.VERS
         version=version, label=LABEL, top_line=TOP_LINE, season=season, week=week, generated=today,
         rules=("backtests/w2_preregistration.md (frozen); factor code scripts/football_factors.py (same as the backtest)"
                + ("" if version == ff.VERSION else
-                  f"; QB source rule {qs.PREREG} (frozen): only the starting-QB input differs from w2-v1")),
+                  f"; QB source rule {qs.PREREG} (frozen): only the starting-QB input differs from w2-v1")
+               + ("" if version != aq.VERSION else
+                  f"; actual-QB history rule {aq.PREREG} (frozen): past games use the QB who played most "
+                  f"(play-by-play dropbacks) for the usual starter and QB form")),
         how_to_read=("Each factor gives one vote. Pick = side with more votes. Strong = 4+ more votes, Lean = 2-3, "
                      "No pick = 0-1. Who-wins and spread use the same read, so they always pick the same team."),
         honesty=("Every football-style model we tested so far lost to the market. These are practice picks, "
@@ -729,6 +772,14 @@ def read_week(season, week, today, inputs=None, notes_file=None, version=ff.VERS
         games=out_games)
 
 
+def banned_in(text, player_names=()):
+    """BANNED search that ignores exact nflverse QB names (e.g. "Drew Lock" is a player, not a promise).
+    Only whole known names are removed before the search; the word on its own is still caught."""
+    for n in sorted({n for n in player_names if isinstance(n, str) and BANNED.search(n)}, key=len, reverse=True):
+        text = text.replace(n, " ")
+    return BANNED.search(text)
+
+
 def read_name(season, week, version=ff.VERSION):
     """File name of a read: v1 keeps its original name; any other version gets its own suffix."""
     return f"{season}-week{week:02d}" + ("" if version == ff.VERSION else f"-{version.split('-', 1)[1]}") + ".json"
@@ -743,16 +794,17 @@ def main():
                     help="re-download this season's play-by-play if the cache is older than this (default 12)")
     ap.add_argument("--no-refresh", action="store_true", help="never re-download; use the cached play-by-play")
     ap.add_argument("--version", choices=VERSIONS, default=ff.VERSION,
-                    help="w2-v1 (default) or w2-v1.1 (starting QB from qualifying sourced notes); v1.1 writes a "
-                         "separate -v1.1 file and never touches the v1 read")
+                    help="w2-v1 (default), w2-v1.1 (starting QB from qualifying sourced notes) or w2-v1.2 (v1.1 plus "
+                         "history from the QB who actually played); v1.1/v1.2 write separate -v1.1/-v1.2 files and "
+                         "never touch the v1 read")
     a = ap.parse_args()
-    inputs = load_inputs(a.season, None if a.no_refresh else a.refresh_hours)
+    inputs = load_inputs(a.season, None if a.no_refresh else a.refresh_hours, with_v12=a.version == aq.VERSION)
     week = a.week or next_week(inputs["games"], a.season, a.today)
     if week is None:
         sys.exit("No upcoming week found.")
     out = read_week(a.season, week, a.today, inputs, version=a.version)
     text = json.dumps(out, indent=1, ensure_ascii=False, default=lambda o: o.item() if hasattr(o, "item") else str(o))
-    if BANNED.search(text):
+    if banned_in(text, inputs["qb_names"].values()):
         sys.exit("Banned word in output; not written.")
     os.makedirs(os.path.join(ROOT, "data", "football_read"), exist_ok=True)
     path = os.path.join(ROOT, "data", "football_read", read_name(a.season, week, a.version))

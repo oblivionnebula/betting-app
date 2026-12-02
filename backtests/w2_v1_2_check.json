@@ -1,0 +1,3953 @@
+{
+ "preregistration": "backtests/w2_v1_2_preregistration.md (commit f03d0c6)",
+ "run": "2026-12-02",
+ "check1_input_change": {
+  "by_season": {
+   "2009": {
+    "team_games": 534,
+    "actual_differs": 14,
+    "tie_listed_kept": 2,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2010": {
+    "team_games": 534,
+    "actual_differs": 25,
+    "tie_listed_kept": 0,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2011": {
+    "team_games": 534,
+    "actual_differs": 10,
+    "tie_listed_kept": 0,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2012": {
+    "team_games": 534,
+    "actual_differs": 11,
+    "tie_listed_kept": 0,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2013": {
+    "team_games": 534,
+    "actual_differs": 12,
+    "tie_listed_kept": 1,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 1
+   },
+   "2014": {
+    "team_games": 534,
+    "actual_differs": 15,
+    "tie_listed_kept": 0,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2015": {
+    "team_games": 534,
+    "actual_differs": 13,
+    "tie_listed_kept": 1,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2016": {
+    "team_games": 534,
+    "actual_differs": 11,
+    "tie_listed_kept": 2,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2017": {
+    "team_games": 534,
+    "actual_differs": 14,
+    "tie_listed_kept": 0,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2018": {
+    "team_games": 534,
+    "actual_differs": 8,
+    "tie_listed_kept": 0,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2019": {
+    "team_games": 534,
+    "actual_differs": 13,
+    "tie_listed_kept": 0,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2020": {
+    "team_games": 538,
+    "actual_differs": 9,
+    "tie_listed_kept": 2,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2021": {
+    "team_games": 570,
+    "actual_differs": 14,
+    "tie_listed_kept": 2,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2022": {
+    "team_games": 568,
+    "actual_differs": 17,
+    "tie_listed_kept": 1,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2023": {
+    "team_games": 570,
+    "actual_differs": 17,
+    "tie_listed_kept": 0,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2024": {
+    "team_games": 570,
+    "actual_differs": 49,
+    "tie_listed_kept": 1,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2025": {
+    "team_games": 570,
+    "actual_differs": 23,
+    "tie_listed_kept": 1,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 0
+   },
+   "2026": {
+    "team_games": 358,
+    "actual_differs": 19,
+    "tie_listed_kept": 0,
+    "tie_without_listed": 0,
+    "missing_pbp_fallback": 0,
+    "zero_dropbacks_fallback": 0,
+    "listed_missing": 0,
+    "no_id": 0,
+    "actual_never_listed": 2
+   }
+  },
+  "total_2009_2026": {
+   "team_games": 9618,
+   "actual_differs": 294,
+   "tie_listed_kept": 13,
+   "tie_without_listed": 0,
+   "missing_pbp_fallback": 0,
+   "zero_dropbacks_fallback": 0,
+   "listed_missing": 0,
+   "no_id": 0,
+   "actual_never_listed": 3
+  },
+  "test_2016_2025": {
+   "team_games": 5522,
+   "actual_differs": 175,
+   "tie_listed_kept": 9,
+   "tie_without_listed": 0,
+   "missing_pbp_fallback": 0,
+   "zero_dropbacks_fallback": 0,
+   "listed_missing": 0,
+   "no_id": 0,
+   "actual_never_listed": 0
+  },
+  "differs_2026": [
+   {
+    "game_id": "2026_01_NE_SEA",
+    "team": "SEA",
+    "listed": "00-0034869",
+    "actual": "00-0035704",
+    "reason": "pbp",
+    "db_listed": 3,
+    "db_actual": 24
+   },
+   {
+    "game_id": "2026_01_GB_MIN",
+    "team": "MIN",
+    "listed": "00-0035228",
+    "actual": "00-0032950",
+    "reason": "pbp",
+    "db_listed": 7,
+    "db_actual": 24
+   },
+   {
+    "game_id": "2026_02_CAR_ATL",
+    "team": "ATL",
+    "listed": "00-0036212",
+    "actual": "00-0033662",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 20
+   },
+   {
+    "game_id": "2026_02_NYG_LA",
+    "team": "NYG",
+    "listed": "00-0040691",
+    "actual": "00-0031503",
+    "reason": "pbp",
+    "db_listed": 5,
+    "db_actual": 29
+   },
+   {
+    "game_id": "2026_03_SEA_WAS",
+    "team": "SEA",
+    "listed": "00-0035704",
+    "actual": "00-0034869",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 46
+   },
+   {
+    "game_id": "2026_03_SEA_WAS",
+    "team": "WAS",
+    "listed": "00-0039910",
+    "actual": "00-0032268",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 35
+   },
+   {
+    "game_id": "2026_04_IND_WAS",
+    "team": "WAS",
+    "listed": "00-0032268",
+    "actual": "00-0041117",
+    "reason": "pbp",
+    "db_listed": 5,
+    "db_actual": 36
+   },
+   {
+    "game_id": "2026_04_NYJ_CHI",
+    "team": "CHI",
+    "listed": "00-0028986",
+    "actual": "00-0038416",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 36
+   },
+   {
+    "game_id": "2026_04_LAC_SEA",
+    "team": "SEA",
+    "listed": "00-0035704",
+    "actual": "00-0034869",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 26
+   },
+   {
+    "game_id": "2026_05_SF_SEA",
+    "team": "SEA",
+    "listed": "00-0035704",
+    "actual": "00-0034869",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 35
+   },
+   {
+    "game_id": "2026_06_SEA_DEN",
+    "team": "SEA",
+    "listed": "00-0035704",
+    "actual": "00-0034869",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 57
+   },
+   {
+    "game_id": "2026_07_DAL_PHI",
+    "team": "PHI",
+    "listed": "00-0036389",
+    "actual": "00-0038400",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 38
+   },
+   {
+    "game_id": "2026_08_BAL_BUF",
+    "team": "BAL",
+    "listed": "00-0034796",
+    "actual": "00-0040981",
+    "reason": "pbp",
+    "db_listed": 1,
+    "db_actual": 25
+   },
+   {
+    "game_id": "2026_10_NE_DET",
+    "team": "NE",
+    "listed": "00-0039851",
+    "actual": "00-0038476",
+    "reason": "pbp",
+    "db_listed": 5,
+    "db_actual": 31
+   },
+   {
+    "game_id": "2026_10_BUF_NYJ",
+    "team": "NYJ",
+    "listed": "00-0030565",
+    "actual": "00-0041056",
+    "reason": "pbp",
+    "db_listed": 22,
+    "db_actual": 26
+   },
+   {
+    "game_id": "2026_10_LA_ARI",
+    "team": "ARI",
+    "listed": "00-0035289",
+    "actual": "00-0041561",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 24
+   },
+   {
+    "game_id": "2026_10_SEA_LV",
+    "team": "SEA",
+    "listed": "00-0034869",
+    "actual": "00-0035704",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 22
+   },
+   {
+    "game_id": "2026_10_LAC_BAL",
+    "team": "BAL",
+    "listed": "00-0035993",
+    "actual": "00-0033119",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 50
+   },
+   {
+    "game_id": "2026_12_NE_LAC",
+    "team": "NE",
+    "listed": "00-0039851",
+    "actual": "00-0038476",
+    "reason": "pbp",
+    "db_listed": 0,
+    "db_actual": 25
+   }
+  ],
+  "never_listed_rows": [
+   {
+    "game_id": "2013_13_MIA_NYJ",
+    "team": "NYJ",
+    "listed": "00-0030565",
+    "actual": "00-0029151",
+    "db_actual": 22
+   },
+   {
+    "game_id": "2026_04_IND_WAS",
+    "team": "WAS",
+    "listed": "00-0032268",
+    "actual": "00-0041117",
+    "db_actual": 36
+   },
+   {
+    "game_id": "2026_10_BUF_NYJ",
+    "team": "NYJ",
+    "listed": "00-0030565",
+    "actual": "00-0041056",
+    "db_actual": 26
+   }
+  ],
+  "tie_without_listed_rows": []
+ },
+ "check1_reads_changed": {
+  "meaning": {
+   "f1_usual_changed": "the usual starter of either team differs (input to factor 1)",
+   "f7_input_changed": "either QB's last-4-start form (starts, dropbacks, EPA) differs (input to factor 7)",
+   "f1": "factor 1 lean differs",
+   "f7s": "factor 7 side lean differs",
+   "f7t": "factor 7 total lean differs",
+   "other_lean": "any other factor lean differs (must be 0)",
+   "other_input": "any other factor input differs (must be 0)",
+   "side_diff": "side pick or strength differs (who-wins and spread use the same read)",
+   "side_pick_diff": "side pick team differs (incl. pick <-> no pick)",
+   "total_diff": "total pick or strength differs",
+   "total_pick_diff": "total pick differs (incl. pick <-> no pick)"
+  },
+  "windows": {
+   "look_2010_2015": {
+    "games_read": 1522,
+    "f1_usual_changed": 79,
+    "f7_input_changed": 393,
+    "f1": 70,
+    "f7s": 92,
+    "f7t": 28,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 147,
+    "side_diff": 49,
+    "side_pick_diff": 29,
+    "total_diff": 12,
+    "total_pick_diff": 10
+   },
+   "test_2016_2025": {
+    "games_read": 2593,
+    "f1_usual_changed": 167,
+    "f7_input_changed": 678,
+    "f1": 133,
+    "f7s": 153,
+    "f7t": 44,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 236,
+    "side_diff": 78,
+    "side_pick_diff": 35,
+    "total_diff": 15,
+    "total_pick_diff": 14
+   },
+   "wf_2026": {
+    "games_read": 170,
+    "f1_usual_changed": 23,
+    "f7_input_changed": 65,
+    "f1": 15,
+    "f7s": 22,
+    "f7t": 7,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 31,
+    "side_diff": 11,
+    "side_pick_diff": 5,
+    "total_diff": 3,
+    "total_pick_diff": 3
+   },
+   "all_2010_2026": {
+    "games_read": 4285,
+    "f1_usual_changed": 269,
+    "f7_input_changed": 1136,
+    "f1": 218,
+    "f7s": 267,
+    "f7t": 79,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 414,
+    "side_diff": 138,
+    "side_pick_diff": 69,
+    "total_diff": 30,
+    "total_pick_diff": 27
+   }
+  },
+  "by_season": {
+   "2010": {
+    "games_read": 254,
+    "f1_usual_changed": 24,
+    "f7_input_changed": 85,
+    "f1": 19,
+    "f7s": 21,
+    "f7t": 4,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 31,
+    "side_diff": 15,
+    "side_pick_diff": 8,
+    "total_diff": 1,
+    "total_pick_diff": 1
+   },
+   "2011": {
+    "games_read": 255,
+    "f1_usual_changed": 5,
+    "f7_input_changed": 63,
+    "f1": 5,
+    "f7s": 12,
+    "f7t": 4,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 21,
+    "side_diff": 8,
+    "side_pick_diff": 5,
+    "total_diff": 3,
+    "total_pick_diff": 3
+   },
+   "2012": {
+    "games_read": 255,
+    "f1_usual_changed": 10,
+    "f7_input_changed": 61,
+    "f1": 10,
+    "f7s": 15,
+    "f7t": 4,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 20,
+    "side_diff": 5,
+    "side_pick_diff": 3,
+    "total_diff": 1,
+    "total_pick_diff": 1
+   },
+   "2013": {
+    "games_read": 253,
+    "f1_usual_changed": 12,
+    "f7_input_changed": 56,
+    "f1": 12,
+    "f7s": 14,
+    "f7t": 5,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 25,
+    "side_diff": 7,
+    "side_pick_diff": 6,
+    "total_diff": 3,
+    "total_pick_diff": 1
+   },
+   "2014": {
+    "games_read": 252,
+    "f1_usual_changed": 15,
+    "f7_input_changed": 62,
+    "f1": 13,
+    "f7s": 16,
+    "f7t": 3,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 27,
+    "side_diff": 9,
+    "side_pick_diff": 4,
+    "total_diff": 1,
+    "total_pick_diff": 1
+   },
+   "2015": {
+    "games_read": 253,
+    "f1_usual_changed": 13,
+    "f7_input_changed": 66,
+    "f1": 11,
+    "f7s": 14,
+    "f7t": 8,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 23,
+    "side_diff": 5,
+    "side_pick_diff": 3,
+    "total_diff": 3,
+    "total_pick_diff": 3
+   },
+   "2016": {
+    "games_read": 252,
+    "f1_usual_changed": 10,
+    "f7_input_changed": 48,
+    "f1": 8,
+    "f7s": 13,
+    "f7t": 5,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 18,
+    "side_diff": 3,
+    "side_pick_diff": 2,
+    "total_diff": 0,
+    "total_pick_diff": 0
+   },
+   "2017": {
+    "games_read": 251,
+    "f1_usual_changed": 16,
+    "f7_input_changed": 76,
+    "f1": 13,
+    "f7s": 20,
+    "f7t": 5,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 28,
+    "side_diff": 9,
+    "side_pick_diff": 5,
+    "total_diff": 1,
+    "total_pick_diff": 1
+   },
+   "2018": {
+    "games_read": 253,
+    "f1_usual_changed": 10,
+    "f7_input_changed": 44,
+    "f1": 8,
+    "f7s": 11,
+    "f7t": 3,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 17,
+    "side_diff": 5,
+    "side_pick_diff": 4,
+    "total_diff": 2,
+    "total_pick_diff": 2
+   },
+   "2019": {
+    "games_read": 251,
+    "f1_usual_changed": 8,
+    "f7_input_changed": 53,
+    "f1": 8,
+    "f7s": 15,
+    "f7t": 2,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 19,
+    "side_diff": 6,
+    "side_pick_diff": 3,
+    "total_diff": 0,
+    "total_pick_diff": 0
+   },
+   "2020": {
+    "games_read": 253,
+    "f1_usual_changed": 12,
+    "f7_input_changed": 47,
+    "f1": 9,
+    "f7s": 6,
+    "f7t": 3,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 15,
+    "side_diff": 6,
+    "side_pick_diff": 2,
+    "total_diff": 2,
+    "total_pick_diff": 1
+   },
+   "2021": {
+    "games_read": 269,
+    "f1_usual_changed": 16,
+    "f7_input_changed": 81,
+    "f1": 12,
+    "f7s": 14,
+    "f7t": 1,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 18,
+    "side_diff": 8,
+    "side_pick_diff": 2,
+    "total_diff": 0,
+    "total_pick_diff": 0
+   },
+   "2022": {
+    "games_read": 265,
+    "f1_usual_changed": 16,
+    "f7_input_changed": 68,
+    "f1": 11,
+    "f7s": 13,
+    "f7t": 3,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 21,
+    "side_diff": 10,
+    "side_pick_diff": 7,
+    "total_diff": 1,
+    "total_pick_diff": 1
+   },
+   "2023": {
+    "games_read": 267,
+    "f1_usual_changed": 17,
+    "f7_input_changed": 80,
+    "f1": 16,
+    "f7s": 16,
+    "f7t": 7,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 23,
+    "side_diff": 6,
+    "side_pick_diff": 2,
+    "total_diff": 2,
+    "total_pick_diff": 2
+   },
+   "2024": {
+    "games_read": 267,
+    "f1_usual_changed": 38,
+    "f7_input_changed": 97,
+    "f1": 33,
+    "f7s": 25,
+    "f7t": 8,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 51,
+    "side_diff": 20,
+    "side_pick_diff": 7,
+    "total_diff": 3,
+    "total_pick_diff": 3
+   },
+   "2025": {
+    "games_read": 265,
+    "f1_usual_changed": 24,
+    "f7_input_changed": 84,
+    "f1": 15,
+    "f7s": 20,
+    "f7t": 7,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 26,
+    "side_diff": 5,
+    "side_pick_diff": 1,
+    "total_diff": 4,
+    "total_pick_diff": 4
+   },
+   "2026": {
+    "games_read": 170,
+    "f1_usual_changed": 23,
+    "f7_input_changed": 65,
+    "f1": 15,
+    "f7s": 22,
+    "f7t": 7,
+    "other_lean": 0,
+    "other_input": 0,
+    "net_diff": 31,
+    "side_diff": 11,
+    "side_pick_diff": 5,
+    "total_diff": 3,
+    "total_pick_diff": 3
+   }
+  },
+  "wf_2026_side_changes": [
+   {
+    "game_id": "2026_01_MIA_LV",
+    "side": [
+     [
+      null,
+      "No pick"
+     ],
+     [
+      "away",
+      "Lean"
+     ]
+    ],
+    "nets": [
+     [
+      -1,
+      -1
+     ],
+     [
+      -2,
+      -1
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_02_SEA_ARI",
+    "side": [
+     [
+      "away",
+      "Lean"
+     ],
+     [
+      "away",
+      "Strong"
+     ]
+    ],
+    "nets": [
+     [
+      -3,
+      0
+     ],
+     [
+      -4,
+      0
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_02_IND_KC",
+    "side": [
+     [
+      "home",
+      "Lean"
+     ],
+     [
+      null,
+      "No pick"
+     ]
+    ],
+    "nets": [
+     [
+      2,
+      -2
+     ],
+     [
+      1,
+      -2
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_03_SEA_WAS",
+    "side": [
+     [
+      "away",
+      "Lean"
+     ],
+     [
+      "away",
+      "Strong"
+     ]
+    ],
+    "nets": [
+     [
+      -2,
+      1
+     ],
+     [
+      -5,
+      1
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_04_NYJ_CHI",
+    "side": [
+     [
+      "home",
+      "Lean"
+     ],
+     [
+      "home",
+      "Strong"
+     ]
+    ],
+    "nets": [
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_04_MIA_MIN",
+    "side": [
+     [
+      "home",
+      "Strong"
+     ],
+     [
+      "home",
+      "Lean"
+     ]
+    ],
+    "nets": [
+     [
+      4,
+      -2
+     ],
+     [
+      3,
+      -2
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_05_BAL_ATL",
+    "side": [
+     [
+      "away",
+      "Lean"
+     ],
+     [
+      null,
+      "No pick"
+     ]
+    ],
+    "nets": [
+     [
+      -2,
+      2
+     ],
+     [
+      -1,
+      1
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_06_NO_NYG",
+    "side": [
+     [
+      "home",
+      "Lean"
+     ],
+     [
+      null,
+      "No pick"
+     ]
+    ],
+    "nets": [
+     [
+      2,
+      0
+     ],
+     [
+      1,
+      0
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_07_CIN_BAL",
+    "side": [
+     [
+      "home",
+      "Lean"
+     ],
+     [
+      null,
+      "No pick"
+     ]
+    ],
+    "nets": [
+     [
+      2,
+      1
+     ],
+     [
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_08_PHI_WAS",
+    "side": [
+     [
+      "home",
+      "Strong"
+     ],
+     [
+      "home",
+      "Lean"
+     ]
+    ],
+    "nets": [
+     [
+      4,
+      3
+     ],
+     [
+      3,
+      3
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_09_ARI_SEA",
+    "side": [
+     [
+      "home",
+      "Lean"
+     ],
+     [
+      "home",
+      "Strong"
+     ]
+    ],
+    "nets": [
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      1
+     ]
+    ]
+   }
+  ],
+  "wf_2026_total_changes": [
+   {
+    "game_id": "2026_05_BAL_ATL",
+    "total": [
+     [
+      "over",
+      "Lean"
+     ],
+     [
+      null,
+      "No pick"
+     ]
+    ],
+    "nets": [
+     [
+      -2,
+      2
+     ],
+     [
+      -1,
+      1
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_08_CHI_SEA",
+    "total": [
+     [
+      "over",
+      "Lean"
+     ],
+     [
+      null,
+      "No pick"
+     ]
+    ],
+    "nets": [
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      1
+     ]
+    ]
+   },
+   {
+    "game_id": "2026_11_ARI_KC",
+    "total": [
+     [
+      null,
+      "No pick"
+     ],
+     [
+      "over",
+      "Lean"
+     ]
+    ],
+    "nets": [
+     [
+      7,
+      1
+     ],
+     [
+      6,
+      2
+     ]
+    ]
+   }
+  ]
+ },
+ "defense_rank_days_differing_v1_vs_v1_2": 0,
+ "check2_side_by_side_test_2016_2025": {
+  "Who wins: Strong+Lean": {
+   "v1_rerun": {
+    "n": 1907,
+    "wins": 1256,
+    "losses": 645,
+    "pushes": 6,
+    "win_pct": 0.6607,
+    "breakeven": 0.6764,
+    "profit": -4410.6,
+    "roi": -0.0231,
+    "p_one_sided": 0.9379757483508473,
+    "ci95": [
+     0.6391,
+     0.6816
+    ],
+    "seasons_positive": 4,
+    "verdict": "FAIL"
+   },
+   "v1_2": {
+    "n": 1902,
+    "wins": 1252,
+    "losses": 644,
+    "pushes": 6,
+    "win_pct": 0.6603,
+    "breakeven": 0.6764,
+    "profit": -4306.86,
+    "roi": -0.0226,
+    "p_one_sided": 0.9414503264372922,
+    "ci95": [
+     0.6387,
+     0.6813
+    ],
+    "seasons_positive": 4,
+    "verdict": "FAIL"
+   }
+  },
+  "Who wins: Strong only": {
+   "v1_rerun": {
+    "n": 1025,
+    "wins": 714,
+    "losses": 308,
+    "pushes": 3,
+    "win_pct": 0.6986,
+    "breakeven": 0.7254,
+    "profit": -4600.23,
+    "roi": -0.0449,
+    "p_one_sided": 0.9772050626893326,
+    "ci95": [
+     0.6698,
+     0.726
+    ],
+    "seasons_positive": 3,
+    "verdict": "FAIL"
+   },
+   "v1_2": {
+    "n": 1029,
+    "wins": 713,
+    "losses": 313,
+    "pushes": 3,
+    "win_pct": 0.6949,
+    "breakeven": 0.7258,
+    "profit": -5283.03,
+    "roi": -0.0513,
+    "p_one_sided": 0.989509662246122,
+    "ci95": [
+     0.6661,
+     0.7223
+    ],
+    "seasons_positive": 3,
+    "verdict": "FAIL"
+   }
+  },
+  "Spread: Strong+Lean": {
+   "v1_rerun": {
+    "n": 1908,
+    "wins": 926,
+    "losses": 937,
+    "pushes": 45,
+    "win_pct": 0.497,
+    "breakeven": 0.5134,
+    "profit": -6024.9,
+    "roi": -0.0316,
+    "p_one_sided": 0.9244954369313513,
+    "ci95": [
+     0.4744,
+     0.5197
+    ],
+    "seasons_positive": 2,
+    "verdict": "FAIL"
+   },
+   "v1_2": {
+    "n": 1903,
+    "wins": 920,
+    "losses": 937,
+    "pushes": 46,
+    "win_pct": 0.4954,
+    "breakeven": 0.5135,
+    "profit": -6637.51,
+    "roi": -0.0349,
+    "p_one_sided": 0.9429157758332569,
+    "ci95": [
+     0.4727,
+     0.5181
+    ],
+    "seasons_positive": 3,
+    "verdict": "FAIL"
+   }
+  },
+  "Spread: Strong only": {
+   "v1_rerun": {
+    "n": 1026,
+    "wins": 493,
+    "losses": 507,
+    "pushes": 26,
+    "win_pct": 0.493,
+    "breakeven": 0.5119,
+    "profit": -3678.71,
+    "roi": -0.0359,
+    "p_one_sided": 0.8902147184154522,
+    "ci95": [
+     0.4621,
+     0.524
+    ],
+    "seasons_positive": 1,
+    "verdict": "FAIL"
+   },
+   "v1_2": {
+    "n": 1030,
+    "wins": 492,
+    "losses": 512,
+    "pushes": 26,
+    "win_pct": 0.49,
+    "breakeven": 0.5119,
+    "profit": -4280.18,
+    "roi": -0.0416,
+    "p_one_sided": 0.922048440604633,
+    "ci95": [
+     0.4592,
+     0.5209
+    ],
+    "seasons_positive": 1,
+    "verdict": "FAIL"
+   }
+  },
+  "Total: Strong+Lean": {
+   "v1_rerun": {
+    "n": 750,
+    "wins": 354,
+    "losses": 388,
+    "pushes": 8,
+    "win_pct": 0.4771,
+    "breakeven": 0.5159,
+    "profit": -5521.32,
+    "roi": -0.0736,
+    "p_one_sided": 0.984303648693193,
+    "ci95": [
+     0.4414,
+     0.5131
+    ],
+    "seasons_positive": 1,
+    "verdict": "FAIL"
+   },
+   "v1_2": {
+    "n": 748,
+    "wins": 349,
+    "losses": 391,
+    "pushes": 8,
+    "win_pct": 0.4716,
+    "breakeven": 0.5159,
+    "profit": -6289.93,
+    "roi": -0.0841,
+    "p_one_sided": 0.992815881540707,
+    "ci95": [
+     0.4359,
+     0.5076
+    ],
+    "seasons_positive": 0,
+    "verdict": "FAIL"
+   }
+  },
+  "Total: Strong only": {
+   "v1_rerun": {
+    "n": 43,
+    "wins": 18,
+    "losses": 24,
+    "pushes": 1,
+    "win_pct": 0.4286,
+    "breakeven": 0.515,
+    "profit": -688.94,
+    "roi": -0.1602,
+    "p_one_sided": 0.8988710343068121,
+    "ci95": [
+     0.2912,
+     0.5779
+    ],
+    "seasons_positive": 2,
+    "verdict": "FAIL"
+   },
+   "v1_2": {
+    "n": 44,
+    "wins": 19,
+    "losses": 24,
+    "pushes": 1,
+    "win_pct": 0.4419,
+    "breakeven": 0.5146,
+    "profit": -587.94,
+    "roi": -0.1336,
+    "p_one_sided": 0.8657281564494499,
+    "ci95": [
+     0.3043,
+     0.5889
+    ],
+    "seasons_positive": 3,
+    "verdict": "FAIL"
+   }
+  }
+ },
+ "check2_v1_rerun_vs_stored_w2_results": {
+  "Who wins: Strong+Lean": {
+   "stored": {
+    "n": 1907,
+    "wins": 1256,
+    "losses": 645,
+    "pushes": 6,
+    "win_pct": 0.6607,
+    "breakeven": 0.6764,
+    "profit": -4410.6,
+    "roi": -0.0231,
+    "p_one_sided": 0.9379757483508473,
+    "ci95": [
+     0.6391,
+     0.6816
+    ]
+   },
+   "rerun": {
+    "n": 1907,
+    "wins": 1256,
+    "losses": 645,
+    "pushes": 6,
+    "win_pct": 0.6607,
+    "breakeven": 0.6764,
+    "profit": -4410.6,
+    "roi": -0.0231,
+    "p_one_sided": 0.9379757483508473,
+    "ci95": [
+     0.6391,
+     0.6816
+    ]
+   },
+   "identical": true,
+   "bets_only_in_stored": 0,
+   "bets_only_in_rerun": 0
+  },
+  "Who wins: Strong only": {
+   "stored": {
+    "n": 1025,
+    "wins": 714,
+    "losses": 308,
+    "pushes": 3,
+    "win_pct": 0.6986,
+    "breakeven": 0.7254,
+    "profit": -4600.23,
+    "roi": -0.0449,
+    "p_one_sided": 0.9772050626893326,
+    "ci95": [
+     0.6698,
+     0.726
+    ]
+   },
+   "rerun": {
+    "n": 1025,
+    "wins": 714,
+    "losses": 308,
+    "pushes": 3,
+    "win_pct": 0.6986,
+    "breakeven": 0.7254,
+    "profit": -4600.23,
+    "roi": -0.0449,
+    "p_one_sided": 0.9772050626893326,
+    "ci95": [
+     0.6698,
+     0.726
+    ]
+   },
+   "identical": true,
+   "bets_only_in_stored": 0,
+   "bets_only_in_rerun": 0
+  },
+  "Spread: Strong+Lean": {
+   "stored": {
+    "n": 1908,
+    "wins": 926,
+    "losses": 937,
+    "pushes": 45,
+    "win_pct": 0.497,
+    "breakeven": 0.5134,
+    "profit": -6024.9,
+    "roi": -0.0316,
+    "p_one_sided": 0.9244954369313513,
+    "ci95": [
+     0.4744,
+     0.5197
+    ]
+   },
+   "rerun": {
+    "n": 1908,
+    "wins": 926,
+    "losses": 937,
+    "pushes": 45,
+    "win_pct": 0.497,
+    "breakeven": 0.5134,
+    "profit": -6024.9,
+    "roi": -0.0316,
+    "p_one_sided": 0.9244954369313513,
+    "ci95": [
+     0.4744,
+     0.5197
+    ]
+   },
+   "identical": true,
+   "bets_only_in_stored": 0,
+   "bets_only_in_rerun": 0
+  },
+  "Spread: Strong only": {
+   "stored": {
+    "n": 1026,
+    "wins": 493,
+    "losses": 507,
+    "pushes": 26,
+    "win_pct": 0.493,
+    "breakeven": 0.5119,
+    "profit": -3678.71,
+    "roi": -0.0359,
+    "p_one_sided": 0.8902147184154522,
+    "ci95": [
+     0.4621,
+     0.524
+    ]
+   },
+   "rerun": {
+    "n": 1026,
+    "wins": 493,
+    "losses": 507,
+    "pushes": 26,
+    "win_pct": 0.493,
+    "breakeven": 0.5119,
+    "profit": -3678.71,
+    "roi": -0.0359,
+    "p_one_sided": 0.8902147184154522,
+    "ci95": [
+     0.4621,
+     0.524
+    ]
+   },
+   "identical": true,
+   "bets_only_in_stored": 0,
+   "bets_only_in_rerun": 0
+  },
+  "Total: Strong+Lean": {
+   "stored": {
+    "n": 750,
+    "wins": 354,
+    "losses": 388,
+    "pushes": 8,
+    "win_pct": 0.4771,
+    "breakeven": 0.5159,
+    "profit": -5521.32,
+    "roi": -0.0736,
+    "p_one_sided": 0.984303648693193,
+    "ci95": [
+     0.4414,
+     0.5131
+    ]
+   },
+   "rerun": {
+    "n": 750,
+    "wins": 354,
+    "losses": 388,
+    "pushes": 8,
+    "win_pct": 0.4771,
+    "breakeven": 0.5159,
+    "profit": -5521.32,
+    "roi": -0.0736,
+    "p_one_sided": 0.984303648693193,
+    "ci95": [
+     0.4414,
+     0.5131
+    ]
+   },
+   "identical": true,
+   "bets_only_in_stored": 0,
+   "bets_only_in_rerun": 0
+  },
+  "Total: Strong only": {
+   "stored": {
+    "n": 43,
+    "wins": 18,
+    "losses": 24,
+    "pushes": 1,
+    "win_pct": 0.4286,
+    "breakeven": 0.515,
+    "profit": -688.94,
+    "roi": -0.1602,
+    "p_one_sided": 0.8988710343068121,
+    "ci95": [
+     0.2912,
+     0.5779
+    ]
+   },
+   "rerun": {
+    "n": 43,
+    "wins": 18,
+    "losses": 24,
+    "pushes": 1,
+    "win_pct": 0.4286,
+    "breakeven": 0.515,
+    "profit": -688.94,
+    "roi": -0.1602,
+    "p_one_sided": 0.8988710343068121,
+    "ci95": [
+     0.2912,
+     0.5779
+    ]
+   },
+   "identical": true,
+   "bets_only_in_stored": 0,
+   "bets_only_in_rerun": 0
+  }
+ },
+ "live_equals_backtest_2026": {
+  "games": 170,
+  "mismatches": 0,
+  "ids": []
+ },
+ "check4_week13": {
+  "games": [
+   {
+    "id": "2026_13_KC_LA",
+    "qb_read": {
+     "LA": [
+      "nflverse",
+      "Matthew Stafford"
+     ],
+     "KC": [
+      "nflverse",
+      "Patrick Mahomes"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "LA": "Matthew Stafford",
+     "KC": "Patrick Mahomes"
+    },
+    "usual_starter_v1_2": {
+     "LA": "Matthew Stafford",
+     "KC": "Patrick Mahomes"
+    },
+    "qb_history": {
+     "LA": {
+      "usual_v1_2": "Matthew Stafford",
+      "prev4": [
+       [
+        "2026_08_LAC_LA",
+        "Matthew Stafford",
+        "Matthew Stafford",
+        "pbp"
+       ],
+       [
+        "2026_09_LA_WAS",
+        "Matthew Stafford",
+        "Matthew Stafford",
+        "pbp"
+       ],
+       [
+        "2026_10_LA_ARI",
+        "Matthew Stafford",
+        "Matthew Stafford",
+        "pbp"
+       ],
+       [
+        "2026_12_GB_LA",
+        "Matthew Stafford",
+        "Matthew Stafford",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     },
+     "KC": {
+      "usual_v1_2": "Patrick Mahomes",
+      "prev4": [
+       [
+        "2026_09_NYJ_KC",
+        "Patrick Mahomes",
+        "Patrick Mahomes",
+        "pbp"
+       ],
+       [
+        "2026_10_KC_ATL",
+        "Patrick Mahomes",
+        "Patrick Mahomes",
+        "pbp"
+       ],
+       [
+        "2026_11_ARI_KC",
+        "Patrick Mahomes",
+        "Patrick Mahomes",
+        "pbp"
+       ],
+       [
+        "2026_12_KC_BUF",
+        "Patrick Mahomes",
+        "Patrick Mahomes",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "total": [
+      "Under",
+      "Lean",
+      -2
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "total": [
+      "Under",
+      "Lean",
+      -2
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "total": [
+      "Under",
+      "Lean",
+      -2
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {},
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_CIN_CLE",
+    "qb_read": {
+     "CLE": [
+      "nflverse",
+      "Shedeur Sanders"
+     ],
+     "CIN": [
+      "nflverse",
+      "Joe Burrow"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "CLE": "Deshaun Watson",
+     "CIN": "Joe Burrow"
+    },
+    "usual_starter_v1_2": {
+     "CLE": "Deshaun Watson",
+     "CIN": "Joe Burrow"
+    },
+    "qb_history": {
+     "CLE": {
+      "usual_v1_2": "Deshaun Watson",
+      "prev4": [
+       [
+        "2026_08_CLE_PIT",
+        "Deshaun Watson",
+        "Deshaun Watson",
+        "pbp"
+       ],
+       [
+        "2026_09_CLE_NO",
+        "Shedeur Sanders",
+        "Shedeur Sanders",
+        "pbp"
+       ],
+       [
+        "2026_10_HOU_CLE",
+        "Deshaun Watson",
+        "Deshaun Watson",
+        "pbp"
+       ],
+       [
+        "2026_12_LV_CLE",
+        "Deshaun Watson",
+        "Deshaun Watson",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     },
+     "CIN": {
+      "usual_v1_2": "Joe Burrow",
+      "prev4": [
+       [
+        "2026_09_CIN_ATL",
+        "Joe Burrow",
+        "Joe Burrow",
+        "pbp"
+       ],
+       [
+        "2026_10_PIT_CIN",
+        "Joe Burrow",
+        "Joe Burrow",
+        "pbp"
+       ],
+       [
+        "2026_11_CIN_WAS",
+        "Joe Burrow",
+        "Joe Burrow",
+        "pbp"
+       ],
+       [
+        "2026_12_NO_CIN",
+        "Joe Burrow",
+        "Joe Burrow",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "CIN",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "CIN",
+      "Strong",
+      -6
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "CIN",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "CIN",
+      "Strong",
+      -6
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "CIN",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "CIN",
+      "Strong",
+      -6
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {},
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_DET_ATL",
+    "qb_read": {
+     "ATL": [
+      "nflverse",
+      "Michael Penix Jr."
+     ],
+     "DET": [
+      "nflverse",
+      "Jared Goff"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "ATL": "Michael Penix Jr.",
+     "DET": "Jared Goff"
+    },
+    "usual_starter_v1_2": {
+     "ATL": "Michael Penix Jr.",
+     "DET": "Jared Goff"
+    },
+    "qb_history": {
+     "ATL": {
+      "usual_v1_2": "Michael Penix Jr.",
+      "prev4": [
+       [
+        "2026_08_ATL_TB",
+        "Michael Penix Jr.",
+        "Michael Penix Jr.",
+        "pbp"
+       ],
+       [
+        "2026_09_CIN_ATL",
+        "Michael Penix Jr.",
+        "Michael Penix Jr.",
+        "pbp"
+       ],
+       [
+        "2026_10_KC_ATL",
+        "Michael Penix Jr.",
+        "Michael Penix Jr.",
+        "pbp"
+       ],
+       [
+        "2026_12_ATL_MIN",
+        "Michael Penix Jr.",
+        "Michael Penix Jr.",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     },
+     "DET": {
+      "usual_v1_2": "Jared Goff",
+      "prev4": [
+       [
+        "2026_09_DET_MIA",
+        "Jared Goff",
+        "Jared Goff",
+        "pbp"
+       ],
+       [
+        "2026_10_NE_DET",
+        "Jared Goff",
+        "Jared Goff",
+        "pbp"
+       ],
+       [
+        "2026_11_TB_DET",
+        "Jared Goff",
+        "Jared Goff",
+        "pbp"
+       ],
+       [
+        "2026_12_CHI_DET",
+        "Jared Goff",
+        "Jared Goff",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {},
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_GB_NO",
+    "qb_read": {
+     "NO": [
+      "nflverse",
+      "Tyler Shough"
+     ],
+     "GB": [
+      "nflverse",
+      "Jordan Love"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "NO": "Tyler Shough",
+     "GB": "Jordan Love"
+    },
+    "usual_starter_v1_2": {
+     "NO": "Tyler Shough",
+     "GB": "Jordan Love"
+    },
+    "qb_history": {
+     "NO": {
+      "usual_v1_2": "Tyler Shough",
+      "prev4": [
+       [
+        "2026_09_CLE_NO",
+        "Tyler Shough",
+        "Tyler Shough",
+        "pbp"
+       ],
+       [
+        "2026_10_CAR_NO",
+        "Tyler Shough",
+        "Tyler Shough",
+        "pbp"
+       ],
+       [
+        "2026_11_NO_CHI",
+        "Tyler Shough",
+        "Tyler Shough",
+        "pbp"
+       ],
+       [
+        "2026_12_NO_CIN",
+        "Tyler Shough",
+        "Tyler Shough",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     },
+     "GB": {
+      "usual_v1_2": "Jordan Love",
+      "prev4": [
+       [
+        "2026_08_CAR_GB",
+        "Jordan Love",
+        "Jordan Love",
+        "pbp"
+       ],
+       [
+        "2026_09_GB_NE",
+        "Jordan Love",
+        "Jordan Love",
+        "pbp"
+       ],
+       [
+        "2026_10_MIN_GB",
+        "Jordan Love",
+        "Jordan Love",
+        "pbp"
+       ],
+       [
+        "2026_12_GB_LA",
+        "Jordan Love",
+        "Jordan Love",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {},
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_JAX_CHI",
+    "qb_read": {
+     "CHI": [
+      "nflverse",
+      "Caleb Williams"
+     ],
+     "JAX": [
+      "nflverse",
+      "Trevor Lawrence"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "CHI": "Caleb Williams",
+     "JAX": "Trevor Lawrence"
+    },
+    "usual_starter_v1_2": {
+     "CHI": "Caleb Williams",
+     "JAX": "Trevor Lawrence"
+    },
+    "qb_history": {
+     "CHI": {
+      "usual_v1_2": "Caleb Williams",
+      "prev4": [
+       [
+        "2026_08_CHI_SEA",
+        "Caleb Williams",
+        "Caleb Williams",
+        "pbp"
+       ],
+       [
+        "2026_09_TB_CHI",
+        "Caleb Williams",
+        "Caleb Williams",
+        "pbp"
+       ],
+       [
+        "2026_11_NO_CHI",
+        "Caleb Williams",
+        "Caleb Williams",
+        "pbp"
+       ],
+       [
+        "2026_12_CHI_DET",
+        "Caleb Williams",
+        "Caleb Williams",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     },
+     "JAX": {
+      "usual_v1_2": "Trevor Lawrence",
+      "prev4": [
+       [
+        "2026_09_JAX_BAL",
+        "Trevor Lawrence",
+        "Trevor Lawrence",
+        "pbp"
+       ],
+       [
+        "2026_10_JAX_TEN",
+        "Trevor Lawrence",
+        "Trevor Lawrence",
+        "pbp"
+       ],
+       [
+        "2026_11_JAX_NYG",
+        "Trevor Lawrence",
+        "Trevor Lawrence",
+        "pbp"
+       ],
+       [
+        "2026_12_TEN_JAX",
+        "Trevor Lawrence",
+        "Trevor Lawrence",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {},
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_LAC_TB",
+    "qb_read": {
+     "TB": [
+      "nflverse",
+      "Baker Mayfield"
+     ],
+     "LAC": [
+      "nflverse",
+      "DJ Uiagalelei"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "TB": "Baker Mayfield",
+     "LAC": "Justin Herbert"
+    },
+    "usual_starter_v1_2": {
+     "TB": "Baker Mayfield",
+     "LAC": "Justin Herbert"
+    },
+    "qb_history": {
+     "TB": {
+      "usual_v1_2": "Baker Mayfield",
+      "prev4": [
+       [
+        "2026_08_ATL_TB",
+        "Baker Mayfield",
+        "Baker Mayfield",
+        "pbp"
+       ],
+       [
+        "2026_09_TB_CHI",
+        "Baker Mayfield",
+        "Baker Mayfield",
+        "pbp"
+       ],
+       [
+        "2026_11_TB_DET",
+        "Baker Mayfield",
+        "Baker Mayfield",
+        "pbp"
+       ],
+       [
+        "2026_12_CAR_TB",
+        "Baker Mayfield",
+        "Baker Mayfield",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     },
+     "LAC": {
+      "usual_v1_2": "Justin Herbert",
+      "prev4": [
+       [
+        "2026_09_HOU_LAC",
+        "Justin Herbert",
+        "Justin Herbert",
+        "pbp"
+       ],
+       [
+        "2026_10_LAC_BAL",
+        "Justin Herbert",
+        "Justin Herbert",
+        "pbp"
+       ],
+       [
+        "2026_11_NYJ_LAC",
+        "Justin Herbert",
+        "Justin Herbert",
+        "pbp"
+       ],
+       [
+        "2026_12_NE_LAC",
+        "DJ Uiagalelei",
+        "DJ Uiagalelei",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "TB",
+      "Strong",
+      6
+     ],
+     "spread": [
+      "TB",
+      "Strong",
+      6
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "TB",
+      "Strong",
+      6
+     ],
+     "spread": [
+      "TB",
+      "Strong",
+      6
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "TB",
+      "Strong",
+      6
+     ],
+     "spread": [
+      "TB",
+      "Strong",
+      6
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {},
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_SF_NYG",
+    "qb_read": {
+     "NYG": [
+      "nflverse",
+      "J.J. McCarthy"
+     ],
+     "SF": [
+      "research_note",
+      "Mac Jones"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "NYG": "J.J. McCarthy",
+     "SF": "Brock Purdy"
+    },
+    "usual_starter_v1_2": {
+     "NYG": "J.J. McCarthy",
+     "SF": "Brock Purdy"
+    },
+    "qb_history": {
+     "NYG": {
+      "usual_v1_2": "J.J. McCarthy",
+      "prev4": [
+       [
+        "2026_09_NYG_PHI",
+        "J.J. McCarthy",
+        "J.J. McCarthy",
+        "pbp"
+       ],
+       [
+        "2026_10_WAS_NYG",
+        "J.J. McCarthy",
+        "J.J. McCarthy",
+        "pbp"
+       ],
+       [
+        "2026_11_JAX_NYG",
+        "J.J. McCarthy",
+        "J.J. McCarthy",
+        "pbp"
+       ],
+       [
+        "2026_12_NYG_IND",
+        "J.J. McCarthy",
+        "J.J. McCarthy",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     },
+     "SF": {
+      "usual_v1_2": "Brock Purdy",
+      "prev4": [
+       [
+        "2026_09_LV_SF",
+        "Brock Purdy",
+        "Brock Purdy",
+        "pbp"
+       ],
+       [
+        "2026_10_SF_DAL",
+        "Brock Purdy",
+        "Brock Purdy",
+        "pbp"
+       ],
+       [
+        "2026_11_MIN_SF",
+        "Brock Purdy",
+        "Brock Purdy",
+        "pbp"
+       ],
+       [
+        "2026_12_SEA_SF",
+        "Mac Jones",
+        "Mac Jones",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "SF",
+      "Strong",
+      -5
+     ],
+     "spread": [
+      "SF",
+      "Strong",
+      -5
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "SF",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "SF",
+      "Strong",
+      -4
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "SF",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "SF",
+      "Strong",
+      -4
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {},
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_WAS_TEN",
+    "qb_read": {
+     "TEN": [
+      "nflverse",
+      "Cam Ward"
+     ],
+     "WAS": [
+      "nflverse",
+      "Jayden Daniels"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "TEN": "Cam Ward",
+     "WAS": "Jayden Daniels"
+    },
+    "usual_starter_v1_2": {
+     "TEN": "Cam Ward",
+     "WAS": "Jayden Daniels"
+    },
+    "qb_history": {
+     "TEN": {
+      "usual_v1_2": "Cam Ward",
+      "prev4": [
+       [
+        "2026_08_TEN_CIN",
+        "Cam Ward",
+        "Cam Ward",
+        "pbp"
+       ],
+       [
+        "2026_10_JAX_TEN",
+        "Cam Ward",
+        "Cam Ward",
+        "pbp"
+       ],
+       [
+        "2026_11_TEN_DAL",
+        "Cam Ward",
+        "Cam Ward",
+        "pbp"
+       ],
+       [
+        "2026_12_TEN_JAX",
+        "Cam Ward",
+        "Cam Ward",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     },
+     "WAS": {
+      "usual_v1_2": "Jayden Daniels",
+      "prev4": [
+       [
+        "2026_09_LA_WAS",
+        "Jayden Daniels",
+        "Jayden Daniels",
+        "pbp"
+       ],
+       [
+        "2026_10_WAS_NYG",
+        "Jayden Daniels",
+        "Jayden Daniels",
+        "pbp"
+       ],
+       [
+        "2026_11_CIN_WAS",
+        "Jayden Daniels",
+        "Jayden Daniels",
+        "pbp"
+       ],
+       [
+        "2026_12_WAS_ARI",
+        "Jayden Daniels",
+        "Jayden Daniels",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {},
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_MIA_DEN",
+    "qb_read": {
+     "DEN": [
+      "nflverse",
+      "Bo Nix"
+     ],
+     "MIA": [
+      "nflverse",
+      "Kyle McCord"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "DEN": "Bo Nix",
+     "MIA": "Kyle McCord"
+    },
+    "usual_starter_v1_2": {
+     "DEN": "Bo Nix",
+     "MIA": "Kyle McCord"
+    },
+    "qb_history": {
+     "DEN": {
+      "usual_v1_2": "Bo Nix",
+      "prev4": [
+       [
+        "2026_08_KC_DEN",
+        "Bo Nix",
+        "Bo Nix",
+        "pbp"
+       ],
+       [
+        "2026_09_DEN_CAR",
+        "Bo Nix",
+        "Bo Nix",
+        "pbp"
+       ],
+       [
+        "2026_11_LV_DEN",
+        "Bo Nix",
+        "Bo Nix",
+        "pbp"
+       ],
+       [
+        "2026_12_DEN_PIT",
+        "Bo Nix",
+        "Bo Nix",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     },
+     "MIA": {
+      "usual_v1_2": "Kyle McCord",
+      "prev4": [
+       [
+        "2026_09_DET_MIA",
+        "Malik Willis",
+        "Malik Willis",
+        "pbp"
+       ],
+       [
+        "2026_10_MIA_IND",
+        "Kyle McCord",
+        "Kyle McCord",
+        "pbp"
+       ],
+       [
+        "2026_11_MIA_BUF",
+        "Kyle McCord",
+        "Kyle McCord",
+        "pbp"
+       ],
+       [
+        "2026_12_NYJ_MIA",
+        "Kyle McCord",
+        "Kyle McCord",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "spread": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "spread": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "spread": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {},
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_PHI_ARI",
+    "qb_read": {
+     "ARI": [
+      "research_note",
+      "Josh Johnson"
+     ],
+     "PHI": [
+      "nflverse",
+      "Joe Milton III"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "ARI": "Josh Johnson",
+     "PHI": "Joe Milton III"
+    },
+    "usual_starter_v1_2": {
+     "ARI": "Josh Johnson",
+     "PHI": "Joe Milton III"
+    },
+    "qb_history": {
+     "ARI": {
+      "usual_v1_2": "Josh Johnson",
+      "prev4": [
+       [
+        "2026_09_ARI_SEA",
+        "Gardner Minshew",
+        "Gardner Minshew",
+        "pbp"
+       ],
+       [
+        "2026_10_LA_ARI",
+        "Gardner Minshew",
+        "Carson Beck",
+        "pbp"
+       ],
+       [
+        "2026_11_ARI_KC",
+        "Josh Johnson",
+        "Josh Johnson",
+        "pbp"
+       ],
+       [
+        "2026_12_WAS_ARI",
+        "Josh Johnson",
+        "Josh Johnson",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 1
+     },
+     "PHI": {
+      "usual_v1_2": "Joe Milton III",
+      "prev4": [
+       [
+        "2026_08_PHI_WAS",
+        "Tanner McKee",
+        "Tanner McKee",
+        "pbp"
+       ],
+       [
+        "2026_09_NYG_PHI",
+        "Joe Milton III",
+        "Joe Milton III",
+        "pbp"
+       ],
+       [
+        "2026_11_PIT_PHI",
+        "Joe Milton III",
+        "Joe Milton III",
+        "pbp"
+       ],
+       [
+        "2026_12_PHI_DAL",
+        "Joe Milton III",
+        "Joe Milton III",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "PHI",
+      "Lean",
+      -3
+     ],
+     "spread": [
+      "PHI",
+      "Lean",
+      -3
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "PHI",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "PHI",
+      "Lean",
+      -2
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "PHI",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "PHI",
+      "Lean",
+      -2
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {
+     "qb_form_side": {
+      "v1_1": {
+       "lean": null,
+       "numbers": {
+        "home_db": -0.0587,
+        "away_db": 0.0247
+       }
+      },
+      "v1_2": {
+       "lean": null,
+       "numbers": {
+        "home_db": -0.0587,
+        "away_db": -0.0855
+       }
+      },
+      "v1_2_sentence": "EPA per dropback, own last 4 starts: Josh Johnson \u22120.06, Joe Milton III \u22120.09. Too close to call (needs 0.10)."
+     },
+     "qb_form_total": {
+      "v1_1": {
+       "lean": null,
+       "numbers": {
+        "home_db": -0.0587,
+        "away_db": 0.0247,
+        "league": 0.0383
+       }
+      },
+      "v1_2": {
+       "lean": null,
+       "numbers": {
+        "home_db": -0.0587,
+        "away_db": -0.0855,
+        "league": 0.0383
+       }
+      },
+      "v1_2_sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+     }
+    },
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_BUF_NE",
+    "qb_read": {
+     "NE": [
+      "research_note",
+      "Tommy DeVito"
+     ],
+     "BUF": [
+      "nflverse",
+      "Josh Allen"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "NE": "Drake Maye",
+     "BUF": "Josh Allen"
+    },
+    "usual_starter_v1_2": {
+     "NE": "Tommy DeVito",
+     "BUF": "Josh Allen"
+    },
+    "qb_history": {
+     "NE": {
+      "usual_v1_2": "Tommy DeVito",
+      "prev4": [
+       [
+        "2026_08_NE_MIA",
+        "Drake Maye",
+        "Drake Maye",
+        "pbp"
+       ],
+       [
+        "2026_09_GB_NE",
+        "Drake Maye",
+        "Drake Maye",
+        "pbp"
+       ],
+       [
+        "2026_10_NE_DET",
+        "Drake Maye",
+        "Tommy DeVito",
+        "pbp"
+       ],
+       [
+        "2026_12_NE_LAC",
+        "Drake Maye",
+        "Tommy DeVito",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 2
+     },
+     "BUF": {
+      "usual_v1_2": "Josh Allen",
+      "prev4": [
+       [
+        "2026_09_BUF_MIN",
+        "Josh Allen",
+        "Josh Allen",
+        "pbp"
+       ],
+       [
+        "2026_10_BUF_NYJ",
+        "Josh Allen",
+        "Josh Allen",
+        "pbp"
+       ],
+       [
+        "2026_11_MIA_BUF",
+        "Josh Allen",
+        "Josh Allen",
+        "pbp"
+       ],
+       [
+        "2026_12_KC_BUF",
+        "Josh Allen",
+        "Josh Allen",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "BUF",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "BUF",
+      "Lean",
+      -2
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "BUF",
+      "Lean",
+      -3
+     ],
+     "spread": [
+      "BUF",
+      "Lean",
+      -3
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "BUF",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "BUF",
+      "Lean",
+      -2
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "picks_changed_vs_v1_1": [
+     "who_wins",
+     "spread"
+    ],
+    "qb_inputs_changed_vs_v1_1": {
+     "qb_change": {
+      "v1_1": {
+       "lean": "BUF",
+       "numbers": {
+        "home_usual": "00-0039851",
+        "away_usual": "00-0034857",
+        "home_qb": "00-0038476",
+        "away_qb": "00-0034857"
+       }
+      },
+      "v1_2": {
+       "lean": null,
+       "numbers": {
+        "home_usual": "00-0038476",
+        "away_usual": "00-0034857",
+        "home_qb": "00-0038476",
+        "away_qb": "00-0034857"
+       }
+      },
+      "v1_2_sentence": "Both teams have their usual QB: Tommy DeVito for the Patriots, Josh Allen for the Bills. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): Boston Globe; Sportsnaut (Week 13 power rankings, Nov 29, 2026)."
+     },
+     "qb_form_side": {
+      "v1_1": {
+       "lean": null,
+       "numbers": {
+        "home_db": -0.1037,
+        "away_db": -0.0575
+       }
+      },
+      "v1_2": {
+       "lean": null,
+       "numbers": {
+        "home_db": -0.1264,
+        "away_db": -0.0575
+       }
+      },
+      "v1_2_sentence": "EPA per dropback, own last 4 starts: Tommy DeVito \u22120.13, Josh Allen \u22120.06. Too close to call (needs 0.10)."
+     },
+     "qb_form_total": {
+      "v1_1": {
+       "lean": null,
+       "numbers": {
+        "home_db": -0.1037,
+        "away_db": -0.0575,
+        "league": 0.0383
+       }
+      },
+      "v1_2": {
+       "lean": null,
+       "numbers": {
+        "home_db": -0.1264,
+        "away_db": -0.0575,
+        "league": 0.0383
+       }
+      },
+      "v1_2_sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+     }
+    },
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_CAR_MIN",
+    "qb_read": {
+     "MIN": [
+      "nflverse",
+      "Kirk Cousins"
+     ],
+     "CAR": [
+      "nflverse",
+      "Bryce Young"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "MIN": "Kirk Cousins",
+     "CAR": "Bryce Young"
+    },
+    "usual_starter_v1_2": {
+     "MIN": "Kirk Cousins",
+     "CAR": "Bryce Young"
+    },
+    "qb_history": {
+     "MIN": {
+      "usual_v1_2": "Kirk Cousins",
+      "prev4": [
+       [
+        "2026_09_BUF_MIN",
+        "Carson Wentz",
+        "Carson Wentz",
+        "pbp"
+       ],
+       [
+        "2026_10_MIN_GB",
+        "Kirk Cousins",
+        "Kirk Cousins",
+        "pbp"
+       ],
+       [
+        "2026_11_MIN_SF",
+        "Kirk Cousins",
+        "Kirk Cousins",
+        "pbp"
+       ],
+       [
+        "2026_12_ATL_MIN",
+        "Kirk Cousins",
+        "Kirk Cousins",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     },
+     "CAR": {
+      "usual_v1_2": "Bryce Young",
+      "prev4": [
+       [
+        "2026_09_DEN_CAR",
+        "Bryce Young",
+        "Bryce Young",
+        "pbp"
+       ],
+       [
+        "2026_10_CAR_NO",
+        "Bryce Young",
+        "Bryce Young",
+        "pbp"
+       ],
+       [
+        "2026_11_BAL_CAR",
+        "Bryce Young",
+        "Bryce Young",
+        "pbp"
+       ],
+       [
+        "2026_12_CAR_TB",
+        "Bryce Young",
+        "Bryce Young",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "CAR",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "CAR",
+      "Lean",
+      -2
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "CAR",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "CAR",
+      "Lean",
+      -2
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "CAR",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "CAR",
+      "Lean",
+      -2
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {},
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_HOU_PIT",
+    "qb_read": {
+     "PIT": [
+      "nflverse",
+      "Mason Rudolph"
+     ],
+     "HOU": [
+      "nflverse",
+      "C.J. Stroud"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "PIT": "Aaron Rodgers",
+     "HOU": "C.J. Stroud"
+    },
+    "usual_starter_v1_2": {
+     "PIT": "Aaron Rodgers",
+     "HOU": "C.J. Stroud"
+    },
+    "qb_history": {
+     "PIT": {
+      "usual_v1_2": "Aaron Rodgers",
+      "prev4": [
+       [
+        "2026_08_CLE_PIT",
+        "Aaron Rodgers",
+        "Aaron Rodgers",
+        "pbp"
+       ],
+       [
+        "2026_10_PIT_CIN",
+        "Aaron Rodgers",
+        "Aaron Rodgers",
+        "pbp"
+       ],
+       [
+        "2026_11_PIT_PHI",
+        "Aaron Rodgers",
+        "Aaron Rodgers",
+        "pbp"
+       ],
+       [
+        "2026_12_DEN_PIT",
+        "Mason Rudolph",
+        "Mason Rudolph",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     },
+     "HOU": {
+      "usual_v1_2": "C.J. Stroud",
+      "prev4": [
+       [
+        "2026_09_HOU_LAC",
+        "C.J. Stroud",
+        "C.J. Stroud",
+        "pbp"
+       ],
+       [
+        "2026_10_HOU_CLE",
+        "C.J. Stroud",
+        "C.J. Stroud",
+        "pbp"
+       ],
+       [
+        "2026_11_IND_HOU",
+        "C.J. Stroud",
+        "C.J. Stroud",
+        "pbp"
+       ],
+       [
+        "2026_12_BAL_HOU",
+        "C.J. Stroud",
+        "C.J. Stroud",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "spread": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "spread": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "spread": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {
+     "qb_form_side": {
+      "v1_1": {
+       "lean": "HOU",
+       "numbers": {
+        "home_db": 0.0095,
+        "away_db": 0.1965
+       }
+      },
+      "v1_2": {
+       "lean": "HOU",
+       "numbers": {
+        "home_db": 0.0247,
+        "away_db": 0.1965
+       }
+      },
+      "v1_2_sentence": "EPA per dropback, own last 4 starts: Mason Rudolph +0.02, C.J. Stroud +0.20. Edge C.J. Stroud."
+     },
+     "qb_form_total": {
+      "v1_1": {
+       "lean": null,
+       "numbers": {
+        "home_db": 0.0095,
+        "away_db": 0.1965,
+        "league": 0.0383
+       }
+      },
+      "v1_2": {
+       "lean": null,
+       "numbers": {
+        "home_db": 0.0247,
+        "away_db": 0.1965,
+        "league": 0.0383
+       }
+      },
+      "v1_2_sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+     }
+    },
+    "other_leans_changed": []
+   },
+   {
+    "id": "2026_13_DAL_SEA",
+    "qb_read": {
+     "SEA": [
+      "nflverse",
+      "Sam Darnold"
+     ],
+     "DAL": [
+      "nflverse",
+      "Dak Prescott"
+     ]
+    },
+    "usual_starter_v1_1": {
+     "SEA": "Sam Darnold",
+     "DAL": "Dak Prescott"
+    },
+    "usual_starter_v1_2": {
+     "SEA": "Sam Darnold",
+     "DAL": "Dak Prescott"
+    },
+    "qb_history": {
+     "SEA": {
+      "usual_v1_2": "Sam Darnold",
+      "prev4": [
+       [
+        "2026_08_CHI_SEA",
+        "Sam Darnold",
+        "Sam Darnold",
+        "pbp"
+       ],
+       [
+        "2026_09_ARI_SEA",
+        "Drew Lock",
+        "Drew Lock",
+        "pbp"
+       ],
+       [
+        "2026_10_SEA_LV",
+        "Sam Darnold",
+        "Drew Lock",
+        "pbp"
+       ],
+       [
+        "2026_12_SEA_SF",
+        "Sam Darnold",
+        "Sam Darnold",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 1
+     },
+     "DAL": {
+      "usual_v1_2": "Dak Prescott",
+      "prev4": [
+       [
+        "2026_09_DAL_IND",
+        "Dak Prescott",
+        "Dak Prescott",
+        "pbp"
+       ],
+       [
+        "2026_10_SF_DAL",
+        "Dak Prescott",
+        "Dak Prescott",
+        "pbp"
+       ],
+       [
+        "2026_11_TEN_DAL",
+        "Dak Prescott",
+        "Dak Prescott",
+        "pbp"
+       ],
+       [
+        "2026_12_PHI_DAL",
+        "Dak Prescott",
+        "Dak Prescott",
+        "pbp"
+       ]
+      ],
+      "differs_in_prev4": 0
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      null,
+      "No pick",
+      1
+     ],
+     "spread": [
+      null,
+      "No pick",
+      1
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      null,
+      "No pick",
+      1
+     ],
+     "spread": [
+      null,
+      "No pick",
+      1
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "v1_2": {
+     "who_wins": [
+      null,
+      "No pick",
+      1
+     ],
+     "spread": [
+      null,
+      "No pick",
+      1
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "picks_changed_vs_v1_1": [],
+    "qb_inputs_changed_vs_v1_1": {
+     "qb_form_side": {
+      "v1_1": {
+       "lean": "DAL",
+       "numbers": {
+        "home_db": 0.0221,
+        "away_db": 0.3257
+       }
+      },
+      "v1_2": {
+       "lean": "DAL",
+       "numbers": {
+        "home_db": -0.0089,
+        "away_db": 0.3257
+       }
+      },
+      "v1_2_sentence": "EPA per dropback, own last 4 starts: Sam Darnold \u22120.01, Dak Prescott +0.33. Edge Dak Prescott."
+     },
+     "qb_form_total": {
+      "v1_1": {
+       "lean": null,
+       "numbers": {
+        "home_db": 0.0221,
+        "away_db": 0.3257,
+        "league": 0.0383
+       }
+      },
+      "v1_2": {
+       "lean": null,
+       "numbers": {
+        "home_db": -0.0089,
+        "away_db": 0.3257,
+        "league": 0.0383
+       }
+      },
+      "v1_2_sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+     }
+    },
+    "other_leans_changed": []
+   }
+  ],
+  "would_log_v1_2": [
+   {
+    "game_id": "2026_13_KC_LA",
+    "market": "who_wins",
+    "side": "KC",
+    "line": null,
+    "price": -130.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-04T01:15:00Z"
+   },
+   {
+    "game_id": "2026_13_KC_LA",
+    "market": "spread",
+    "side": "KC",
+    "line": -2.5,
+    "price": -106.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-04T01:15:00Z"
+   },
+   {
+    "game_id": "2026_13_KC_LA",
+    "market": "total",
+    "side": "Under",
+    "line": 43.5,
+    "price": -108.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-04T01:15:00Z"
+   },
+   {
+    "game_id": "2026_13_CIN_CLE",
+    "market": "who_wins",
+    "side": "CIN",
+    "line": null,
+    "price": -362.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_CIN_CLE",
+    "market": "spread",
+    "side": "CIN",
+    "line": -7.0,
+    "price": -114.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_DET_ATL",
+    "market": "who_wins",
+    "side": "DET",
+    "line": null,
+    "price": -258.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_DET_ATL",
+    "market": "spread",
+    "side": "DET",
+    "line": -5.5,
+    "price": -107.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_DET_ATL",
+    "market": "total",
+    "side": "Over",
+    "line": 52.5,
+    "price": -111.0,
+    "strength": "Lean",
+    "net": 2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_GB_NO",
+    "market": "who_wins",
+    "side": "GB",
+    "line": null,
+    "price": -331.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_GB_NO",
+    "market": "spread",
+    "side": "GB",
+    "line": -7.0,
+    "price": -108.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_JAX_CHI",
+    "market": "who_wins",
+    "side": "JAX",
+    "line": null,
+    "price": 160.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_JAX_CHI",
+    "market": "spread",
+    "side": "JAX",
+    "line": 3.5,
+    "price": -112.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_LAC_TB",
+    "market": "who_wins",
+    "side": "TB",
+    "line": null,
+    "price": -376.0,
+    "strength": "Strong",
+    "net": 6,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_LAC_TB",
+    "market": "spread",
+    "side": "TB",
+    "line": -7.0,
+    "price": -112.0,
+    "strength": "Strong",
+    "net": 6,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_SF_NYG",
+    "market": "who_wins",
+    "side": "SF",
+    "line": null,
+    "price": -283.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_SF_NYG",
+    "market": "spread",
+    "side": "SF",
+    "line": -6.0,
+    "price": -107.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_SF_NYG",
+    "market": "total",
+    "side": "Over",
+    "line": 45.5,
+    "price": -114.0,
+    "strength": "Lean",
+    "net": 2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_WAS_TEN",
+    "market": "who_wins",
+    "side": "WAS",
+    "line": null,
+    "price": -268.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_WAS_TEN",
+    "market": "spread",
+    "side": "WAS",
+    "line": -5.5,
+    "price": -109.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T18:00:00Z"
+   },
+   {
+    "game_id": "2026_13_MIA_DEN",
+    "market": "who_wins",
+    "side": "DEN",
+    "line": null,
+    "price": -1340.0,
+    "strength": "Strong",
+    "net": 7,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T21:05:00Z"
+   },
+   {
+    "game_id": "2026_13_MIA_DEN",
+    "market": "spread",
+    "side": "DEN",
+    "line": -14.5,
+    "price": -113.0,
+    "strength": "Strong",
+    "net": 7,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T21:05:00Z"
+   },
+   {
+    "game_id": "2026_13_PHI_ARI",
+    "market": "who_wins",
+    "side": "PHI",
+    "line": null,
+    "price": -222.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T21:05:00Z"
+   },
+   {
+    "game_id": "2026_13_PHI_ARI",
+    "market": "spread",
+    "side": "PHI",
+    "line": -4.5,
+    "price": -114.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T21:05:00Z"
+   },
+   {
+    "game_id": "2026_13_PHI_ARI",
+    "market": "total",
+    "side": "Over",
+    "line": 38.5,
+    "price": -104.0,
+    "strength": "Lean",
+    "net": 2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T21:05:00Z"
+   },
+   {
+    "game_id": "2026_13_BUF_NE",
+    "market": "who_wins",
+    "side": "BUF",
+    "line": null,
+    "price": -480.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T21:25:00Z"
+   },
+   {
+    "game_id": "2026_13_BUF_NE",
+    "market": "spread",
+    "side": "BUF",
+    "line": -9.5,
+    "price": -113.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T21:25:00Z"
+   },
+   {
+    "game_id": "2026_13_CAR_MIN",
+    "market": "who_wins",
+    "side": "CAR",
+    "line": null,
+    "price": 252.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T21:25:00Z"
+   },
+   {
+    "game_id": "2026_13_CAR_MIN",
+    "market": "spread",
+    "side": "CAR",
+    "line": 6.5,
+    "price": -110.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-06T21:25:00Z"
+   },
+   {
+    "game_id": "2026_13_HOU_PIT",
+    "market": "who_wins",
+    "side": "HOU",
+    "line": null,
+    "price": -147.0,
+    "strength": "Lean",
+    "net": -3,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-07T01:20:00Z"
+   },
+   {
+    "game_id": "2026_13_HOU_PIT",
+    "market": "spread",
+    "side": "HOU",
+    "line": -2.5,
+    "price": -118.0,
+    "strength": "Lean",
+    "net": -3,
+    "version": "w2-v1.2",
+    "kickoff": "2026-12-07T01:20:00Z"
+   }
+  ],
+  "n_would_log": 30,
+  "n_by_market": {
+   "who_wins": 13,
+   "spread": 13,
+   "total": 4
+  }
+ }
+}
