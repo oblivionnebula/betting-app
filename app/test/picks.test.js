@@ -4,6 +4,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
 const picks = require('../src/picks.js');
+const P = require('../src/plain.js');
+const { QB_NAMES } = require('./qb-names.js');
 const news = require('../src/news.js');
 const data = require('../samples/app-data.json');
 
@@ -193,7 +195,7 @@ test('browser 390px: Our Picks cards look like Games cards (one question row, OU
     }
 
     const first = page.locator('.pick-card').first();
-    assert.doesNotMatch(await first.innerText(), /lock|bet this|guarantee/i);
+    assert.doesNotMatch(P.withoutNames(await first.innerText(), QB_NAMES, /lock/i), /lock|bet this|guarantee/i); // W2l: real QB names ok
     // Picked side matches the model's lean in the data.
     const pickSide = await first.locator('.side-add.is-pick').getAttribute('data-slip-side');
     assert.match(await first.locator('.side-add.is-pick').getAttribute('aria-label'), /^Our practice pick\. Add .+ to slip$/);

@@ -406,6 +406,39 @@ class QbListedAndConflicts(unittest.TestCase):  # Reviewer round 1: items 1 and 
         self.assertEqual([x["conflicts_with_listed_qb"] for x in n], [True, False])  # only a real true counts
 
 
+class BannedWordsExceptRealQbNames(unittest.TestCase):  # W2l
+    """One rule: promise words are banned, except inside an exact QB full name from nflverse games.csv."""
+    @classmethod
+    def setUpClass(cls):
+        g = pd.read_csv(os.path.join(ROOT, "data", "nflverse", "games.csv"), usecols=["home_qb_name", "away_qb_name"])
+        cls.names = set(g.home_qb_name.dropna()) | set(g.away_qb_name.dropna())
+
+    def test_real_name_passes_promise_words_fail(self):
+        self.assertIn("Drew Lock", self.names)
+        self.assertNotIn("Bob Lock", self.names)
+        self.assertIsNone(fr.banned_in("Drew Lock starts", self.names))
+        self.assertIsNone(fr.banned_in("Drew Lock's first start", self.names))
+        for bad in ("Lock it in", "a lock", "LOCKS of the week", "Drew Lock is a lock", "Bob Lock starts",
+                    "Drew Locks of the week", "drew lock starts", "Lock of the week"):
+            self.assertIsNotNone(fr.banned_in(bad, self.names), bad)
+
+    def test_notes_guard_keeps_a_real_name_drops_a_promise(self):
+        import contextlib, io, tempfile
+        note = lambda text: {"team": "SEA", "type": "qb", "text": text, "source_name": "Team site",
+                             "source_url": "https://example.com/sea"}
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "n.json")
+            with open(p, "w") as f:
+                json.dump({"season": 2026, "week": 13, "games": {"g": [
+                    note("Drew Lock starts."), note("Drew Lock is a lock."), note("Bob Lock starts.")]}}, f)
+            with contextlib.redirect_stderr(io.StringIO()):
+                status, notes = fr.load_notes(2026, 13, p, qb_names=self.names)
+                no_names = fr.load_notes(2026, 13, p)[0]
+        self.assertEqual([n["text"] for n in notes["g"]], ["Drew Lock starts."])
+        self.assertEqual(len(status["dropped_banned_words"]), 2)
+        self.assertEqual(len(no_names["dropped_banned_words"]), 3)  # without the names list, nothing is exempt
+
+
 class DatesAndWording(unittest.TestCase):  # fixes E and F
     @classmethod
     def setUpClass(cls):

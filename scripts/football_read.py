@@ -231,11 +231,12 @@ NOTES_NOTE_V11 = ("Sourced notes are text only, except a sourced starting-QB cha
                   "different starting QB than the schedule list, the read uses that QB.")
 
 
-def load_notes(season, week, path=None, version=ff.VERSION):
+def load_notes(season, week, path=None, version=ff.VERSION, qb_names=()):
     """Researcher's sourced QB/injury/news notes: (status dict, {game_id: [note, ...]}).
     Text only in w2-v1: notes never count. In w2-v1.1 a qualifying sourced starting-QB note replaces the QB input
     (scripts/qb_sources.py); the status wording says so. A note without a source_url is dropped. The URL is kept only as
-    `source_url` in the JSON (the app must not show raw URLs)."""
+    `source_url` in the JSON (the app must not show raw URLs). qb_names: exact nflverse QB names that may contain a
+    banned word (e.g. "Drew Lock"); see banned_in."""
     path = path or notes_path(season, week)
     rel = os.path.relpath(path, ROOT)
     if not os.path.exists(path):
@@ -252,7 +253,7 @@ def load_notes(season, week, path=None, version=ff.VERSION):
             if not (isinstance(url, str) and url.startswith(("http://", "https://")) and n.get("text")):
                 dropped += 1
                 continue
-            if BANNED.search(f"{n.get('text')} {n.get('source_name') or ''} {url}"):
+            if banned_in(f"{n.get('text')} {n.get('source_name') or ''} {url}", qb_names):
                 banned.append(f"{gid} {n.get('team')} {n.get('type')}")  # reword in the notes file to keep it
                 continue
             out.setdefault(gid, []).append(dict(
@@ -732,7 +733,7 @@ def read_week(season, week, today, inputs=None, notes_file=None, version=ff.VERS
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:00Z")
     rows = games[(games.season == season) & (games.week == week) & games.home_score.isna()]
     inj = load_injuries(season)
-    notes_status, notes = load_notes(season, week, notes_file, version)
+    notes_status, notes = load_notes(season, week, notes_file, version, inputs["qb_names"].values())
     out_games, miss = [], {}
     for row in rows.to_dict("records"):
         ko = kickoff(row)[0]
@@ -773,10 +774,12 @@ def read_week(season, week, today, inputs=None, notes_file=None, version=ff.VERS
 
 
 def banned_in(text, player_names=()):
-    """BANNED search that ignores exact nflverse QB names (e.g. "Drew Lock" is a player, not a promise).
-    Only whole known names are removed before the search; the word on its own is still caught."""
+    """The one banned-word rule (W2l): BANNED search that ignores exact nflverse QB names (e.g. "Drew Lock" is a
+    player, not a promise). Only whole known names, matched exactly (same case, not inside a longer word such as
+    "Drew Locks"), are removed before the search; the word on its own is still caught. Mirrored in app/src/plain.js
+    (bannedIn)."""
     for n in sorted({n for n in player_names if isinstance(n, str) and BANNED.search(n)}, key=len, reverse=True):
-        text = text.replace(n, " ")
+        text = re.sub(r"(?<!\w)" + re.escape(n) + r"(?!\w)", " ", text)
     return BANNED.search(text)
 
 

@@ -80,7 +80,8 @@ test('the sample data has Why bullets for this week, and every list is 3–5 sho
 
 test('no banned words: no locks, no "bet this", no guarantees, no made-up news', () => {
   const banned = /\blocks?\b|bet this|guarantee|sure thing|can't lose|cannot lose|free money|injur|ruled out|questionable|news/i;
-  allLists().forEach(({ bullets }) => bullets.forEach((b) => assert.doesNotMatch(b, banned, b)));
+  const { QB_NAMES } = require('./qb-names.js'); // W2l: an exact real QB name (e.g. Drew Lock) is not a promise
+  allLists().forEach(({ bullets }) => bullets.forEach((b) => assert.doesNotMatch(plain.withoutNames(b, QB_NAMES, /\blocks?\b/i), banned, b)));
 });
 
 test('numbers match games.csv: records, last 5 and points per game for every team named', () => {
