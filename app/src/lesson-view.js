@@ -2,7 +2,7 @@
 // Lesson content is plain data in lessons.js; this file checks, saves and draws it.
 // Progress is per device in localStorage under 'bl.learn.v1', always inside try/catch:
 // if the browser blocks storage, progress is kept in memory for this visit and nothing breaks.
-// Education only: progress is just Done / Not started per lesson, never bets, stakes or wins.
+// Education only: progress is just Done / Not started per lesson (plus the optional quiz's best score), never bets, stakes or wins.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'), require('./ev.js'));
   else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons, root.BL.ev); }
@@ -38,7 +38,8 @@
   }
 
   // Problems with a lesson's data, as plain sentences. [] = ready to show.
-  // Shape (Nebula 2026-11-28: nine short lessons, no quizzes): id, title, minutes, explain[], example{title, lines[]}, rule, video.
+  // Shape (Nebula 2026-11-28): id, title, minutes, explain[], example{title, lines[]}, rule, video,
+  // and an optional short quiz: quiz[ { q, choices[3], answer (index), why } ], 2–3 questions. "Done" never needs the quiz.
   function checkLesson(l) {
     var e = [];
     if (!l || typeof l.id !== 'string' || !l.id) return ['missing id'];
@@ -49,7 +50,22 @@
     if (typeof l.rule !== 'string' || !l.rule) e.push(l.id + ': needs a one-line rule');
     if (l.video != null && !videoOf(l)) e.push(l.id + ': video needs a src (or null)');
     if (l.tool != null && l.tool !== 'ev') e.push(l.id + ': unknown tool ' + l.tool);
+    if (l.quiz != null) {
+      if (!Array.isArray(l.quiz) || l.quiz.length < 2 || l.quiz.length > 3) e.push(l.id + ': quiz needs 2 or 3 questions');
+      else l.quiz.forEach(function (q, i) {
+        var n = l.id + ': quiz question ' + (i + 1);
+        if (!q || typeof q.q !== 'string' || !q.q) return e.push(n + ' needs a question');
+        if (!Array.isArray(q.choices) || q.choices.length !== 3 || q.choices.some(function (c) { return typeof c !== 'string' || !c; })) e.push(n + ' needs 3 choices');
+        if (!(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 3)) e.push(n + ': answer must be 0, 1 or 2');
+        if (typeof q.why !== 'string' || !q.why) e.push(n + ' needs a why');
+      });
+    }
     return e;
+  }
+
+  // How many answers are right. answers[i] = the chosen index for question i.
+  function quizScore(quiz, answers) {
+    return (quiz || []).filter(function (q, i) { return answers && answers[i] === q.answer; }).length;
   }
 
   // A lesson's video as { src, poster }, or null when there isn't one. `video` may be a src string or { src, poster }.
@@ -60,23 +76,48 @@
     return null;
   }
 
-  // Marks a lesson Done. Returns a new progress object (other keys kept for later features).
+  function copy(progress) { return normalize(JSON.parse(JSON.stringify(progress && typeof progress === 'object' ? progress : {}))); }
+
+  // Marks a lesson Done. Returns a new progress object (other keys, e.g. Mythbusters answers, kept). A quiz best stays.
   function recordDone(progress, id) {
-    var p = normalize(JSON.parse(JSON.stringify(progress && typeof progress === 'object' ? progress : {})));
-    p.lessons[id] = { done: true };
+    var p = copy(progress);
+    p.lessons[id] = Object.assign({}, p.lessons[id], { done: true });
     return p;
   }
 
-  // Older saves (when lessons had quizzes) stored { done, best, total }. Keep only Done; drop the scores.
+  // Saves a finished quiz; keeps the best score. Returns a new progress object. Done is not changed.
+  function recordQuiz(progress, id, score, total) {
+    var p = copy(progress), e = Object.assign({}, p.lessons[id]), old = e.quiz;
+    if (!old || score > old.best || old.total !== total) e.quiz = { best: score, total: total };
+    p.lessons[id] = e;
+    return p;
+  }
+
+  function validQuiz(q) {
+    return q && typeof q === 'object' && Number.isInteger(q.total) && q.total > 0 && Number.isInteger(q.best) && q.best >= 0 && q.best <= q.total;
+  }
+
+  // Each lesson entry is { done: true } and/or { quiz: { best, total } }. Older saves (from the first quiz design)
+  // stored { done, best, total } for 4-question quizzes that no longer exist: keep their Done, drop those scores.
+  // Keys outside `lessons` are left alone.
   function normalize(p) {
     var out = p && typeof p === 'object' && !Array.isArray(p) ? p : {}, old = out.lessons, lessons = {};
-    if (old && typeof old === 'object') Object.keys(old).forEach(function (id) { if (old[id] && old[id].done) lessons[id] = { done: true }; });
+    if (old && typeof old === 'object') Object.keys(old).forEach(function (id) {
+      var o = old[id], e = {};
+      if (!o || typeof o !== 'object') return;
+      if (o.done) e.done = true;
+      if (validQuiz(o.quiz)) e.quiz = { best: o.quiz.best, total: o.quiz.total };
+      if (e.done || e.quiz) lessons[id] = e;
+    });
     out.lessons = lessons;
     return out;
   }
 
+  // List row status: "Done", "Not started", plus "quiz 2/3" when the quiz has a best score.
   function statusText(entry) {
-    return entry && entry.done ? 'Done' : 'Not started';
+    var done = !!(entry && entry.done), q = entry && entry.quiz;
+    if (!q) return done ? 'Done' : 'Not started';
+    return (done ? 'Done · quiz ' : 'Quiz ') + q.best + '/' + q.total;
   }
 
   // Progress for this device. getStorage returns localStorage (or throws when the browser blocks it).
@@ -90,11 +131,22 @@
     return {
       get: function (id) { return mem.lessons[id] || null; },
       // Returns true when it was saved on the device, false when it only lasts for this visit.
-      markDone: function (id) {
-        mem = recordDone(mem, id);
-        try { getStorage().setItem(KEY, JSON.stringify(mem)); return true; } catch (e) { return false; }
-      }
+      markDone: function (id) { mem = recordDone(mem, id); return save(); },
+      // Same return value as markDone.
+      saveQuiz: function (id, score, total) { mem = recordQuiz(mem, id, score, total); return save(); }
     };
+    // Re-reads the saved object first so keys written by other screens (e.g. Mythbusters) aren't lost.
+    function save() {
+      try {
+        var st = getStorage(), cur = null;
+        try { cur = JSON.parse(st.getItem(KEY)); } catch (e) { cur = null; } // broken text: replace it
+        var out = cur && typeof cur === 'object' && !Array.isArray(cur) ? cur : {};
+        Object.keys(mem).forEach(function (k) { if (k !== 'lessons') out[k] = out[k] === undefined ? mem[k] : out[k]; });
+        out.lessons = mem.lessons;
+        st.setItem(KEY, JSON.stringify(out));
+        return true;
+      } catch (e) { return false; }
+    }
   }
 
   // ---- HTML ----
@@ -164,8 +216,46 @@
     if (l.tool === 'ev') h += evToolHtml();
     h += '<div class="lesson-rule"><p class="eyebrow">Rule to remember</p><p class="lesson-rule-text">' + inline(l.rule) + '</p></div>';
     h += videoHtml(l);
+    if (l.quiz && l.quiz.length) h += '<section class="lesson-quiz" id="lesson-quiz" aria-labelledby="quiz-h">' + quizHtml(l, newQuiz(), s && s.quizBest) + '</section>';
     h += '<div class="lesson-end" id="lesson-end">' + endHtml(l, s) + '</div>';
     return h;
+  }
+
+  // ---- Quick quiz (optional, Nebula 2026-11-28). One question at a time; tap a choice to see right/wrong and the why. ----
+  // q = { i: question index, answers: [chosen index per question], done: true after "See my score" }.
+  // best = the saved { best, total } or null; saved = false when the browser isn't saving.
+  function newQuiz() { return { i: 0, answers: [] }; }
+  function quizHtml(l, q, best, saved) {
+    var quiz = l.quiz, n = quiz.length;
+    var h = '<h4 class="quiz-h" id="quiz-h">Quick quiz <span class="quiz-opt">(optional)</span></h4>' +
+      '<p class="small muted quiz-note">' + n + ' questions. Skip it if you like: Mark as done works either way.' +
+      (best ? ' Your best: <span class="num">' + best.best + '</span> of <span class="num">' + best.total + '</span>.' : '') + '</p>';
+    if (q.done) {
+      var score = quizScore(quiz, q.answers);
+      h += '<div class="quiz-end"><p class="quiz-score" id="quiz-score" tabindex="-1">You got <span class="num">' + score + '</span> of <span class="num">' + n + '</span>.</p>' +
+        '<p class="small muted">' + (saved === false ? 'Your browser isn\'t saving, so your best score lasts until you close the page.' : 'Best score saved on this device.') + '</p>' +
+        '<button type="button" class="btn btn-secondary" data-quiz-again>Try again</button></div>';
+      return h;
+    }
+    var item = quiz[q.i], picked = q.answers.length > q.i ? q.answers[q.i] : null, answered = picked !== null;
+    h += '<p class="small quiz-count">Question <span class="num">' + (q.i + 1) + '</span> of <span class="num">' + n + '</span></p>' +
+      '<p class="quiz-q" id="quiz-q">' + inline(item.q) + '</p><div class="quiz-choices" role="group" aria-labelledby="quiz-q">';
+    item.choices.forEach(function (c, k) {
+      var cls = '', tag = '';
+      if (answered && k === item.answer) { cls = ' is-right'; tag = k === picked ? 'Your answer, right' : 'Right answer'; }
+      else if (answered && k === picked) { cls = ' is-wrong'; tag = 'Your answer'; }
+      h += '<button type="button" class="quiz-choice' + cls + '" data-quiz-pick="' + k + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span class="quiz-choice-text">' + inline(c) + '</span>' + (tag ? '<span class="quiz-tag">' + tag + '</span>' : '') + '</button>';
+    });
+    h += '</div><div class="quiz-feedback" id="quiz-feedback" aria-live="polite">';
+    if (answered) {
+      var right = picked === item.answer;
+      h += '<p class="quiz-verdict ' + (right ? 'is-right' : 'is-wrong') + '"><b>' + (right ? 'Right.' : 'Not quite.') + '</b>' +
+        (right ? '' : ' The answer is: ' + inline(item.choices[item.answer]) + '.') + '</p>' +
+        render.learnBox('<ul class="quiz-why"><li>' + inline(item.why) + '</li></ul>', 'Why') +
+        '<button type="button" class="btn btn-primary" data-quiz-next>' + (q.i + 1 < n ? 'Next question' : 'See my score') + '</button>';
+    }
+    return h + '</div>';
   }
 
   // Bottom of the lesson: Mark as done (or the Done note), then Next lesson / Back to Betting 101.
@@ -241,7 +331,7 @@
       var l = lessonById(id);
       if (!l) return;
       var st = progress.get(id);
-      s = { id: id, done: !!(st && st.done), saved: true };
+      s = { id: id, done: !!(st && st.done), saved: true, quizBest: (st && st.quiz) || null, quiz: newQuiz(), quizSaved: true };
       body.innerHTML = lessonHtml(l, s);
       var t = doc.getElementById('lesson-title');
       if (t) { t.focus(); t.scrollIntoView({ block: 'start' }); }
@@ -256,6 +346,30 @@
       video.addEventListener('error', hide);
       var poster = video.getAttribute('poster');
       if (poster && typeof Image === 'function') { var img = new Image(); img.onerror = hide; img.src = poster; }
+    }
+    // Redraws only the quiz box, then moves focus: to Next after an answer (the feedback is read out by aria-live),
+    // to the score at the end, to the first choice on a new question.
+    function drawQuiz(focus) {
+      var box = doc.getElementById('lesson-quiz'), l = s && lessonById(s.id);
+      if (!box || !l) return;
+      box.innerHTML = quizHtml(l, s.quiz, s.quizBest, s.quizSaved);
+      var el = box.querySelector(focus);
+      if (el) el.focus();
+    }
+    function quizPick(k) {
+      var q = s.quiz;
+      if (q.answers.length !== q.i) return; // already answered
+      q.answers.push(k);
+      drawQuiz('[data-quiz-next]');
+    }
+    function quizNext() {
+      var l = lessonById(s.id), q = s.quiz;
+      if (q.answers.length <= q.i) return;
+      if (q.i + 1 < l.quiz.length) { q.i++; return drawQuiz('[data-quiz-pick]'); }
+      q.done = true;
+      s.quizSaved = progress.saveQuiz(s.id, quizScore(l.quiz, q.answers), l.quiz.length);
+      s.quizBest = progress.get(s.id).quiz;
+      drawQuiz('#quiz-score');
     }
     function markDone() {
       if (!s || s.done) return;
@@ -294,12 +408,15 @@
       lastSim = null;
     });
     doc.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again]');
+      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again], [data-quiz-pick], [data-quiz-next], [data-quiz-again]');
       if (!t || !body.contains(t)) return;
       if (t.hasAttribute('data-lesson-open')) return open(t.getAttribute('data-lesson-open'));
       if (t.hasAttribute('data-lesson-link')) return open(t.getAttribute('data-lesson-link')); // the "Understand the odds" cards
       if (t.hasAttribute('data-lesson-back')) return showList(s && s.id);
       if (t.hasAttribute('data-lesson-next')) { markDone(); return open(t.getAttribute('data-lesson-next')); } // reaching Next = finished this one
+      if (t.hasAttribute('data-quiz-pick') && s) return quizPick(Number(t.getAttribute('data-quiz-pick')));
+      if (t.hasAttribute('data-quiz-next') && s) return quizNext();
+      if (t.hasAttribute('data-quiz-again') && s) { s.quiz = newQuiz(); return drawQuiz('[data-quiz-pick]'); }
       if (t.hasAttribute('data-ev-sim') || t.hasAttribute('data-ev-again')) return runSim(Number(t.getAttribute('data-ev-sim') || t.getAttribute('data-ev-again')), t.hasAttribute('data-ev-again'));
       if (t.hasAttribute('data-lesson-done') && s) {
         markDone();
@@ -313,6 +430,6 @@
     return { open: open, showList: showList };
   }
 
-  return { KEY: KEY, inline: inline, termsIn: termsIn, checkLesson: checkLesson, videoOf: videoOf, recordDone: recordDone, statusText: statusText,
-    createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, start: start };
+  return { KEY: KEY, inline: inline, termsIn: termsIn, checkLesson: checkLesson, videoOf: videoOf, recordDone: recordDone, recordQuiz: recordQuiz,
+    quizScore: quizScore, statusText: statusText, createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, quizHtml: quizHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, start: start };
 });

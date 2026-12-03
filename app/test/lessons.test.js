@@ -1,5 +1,6 @@
-// Learn > Start here: Betting 101 (nine short lessons, no quizzes; Nebula 2026-11-28), then Expected value (E3, tests in ev.test.js).
-// Lesson data shape, glossary words, lesson 1 numbers vs odds.js, Done saved per device, storage blocked, video slot.
+// Learn > Start here: Betting 101 (nine short lessons; Nebula 2026-11-28), then Expected value (E3, tests in ev.test.js).
+// Lesson data shape, glossary words, lesson 1 numbers vs odds.js, Done saved per device, storage blocked, video slot,
+// and the optional Quick quiz at the end of each lesson (E24, Nebula 2026-11-28: skippable, Done never needs it).
 // Run: node --test
 'use strict';
 const test = require('node:test');
@@ -24,12 +25,21 @@ function fakeStorage(start) {
 const blocked = () => { throw new Error('blocked'); };
 
 // ---- Lesson data ----
-test('all ten lessons are valid data with no quizzes, and every glossary word exists', () => {
+test('all ten lessons are valid data with an optional 2–3 question quiz, and every glossary word exists', () => {
   assert.equal(LESSONS.length, 10);
   assert.equal(LESSONS[9].id, 'expected-value', 'Expected value comes after the nine');
   LESSONS.forEach((l) => {
     assert.deepEqual(V.checkLesson(l), [], l.id);
-    assert.equal(l.quiz, undefined, l.id + ': no quiz');
+    assert.ok(Array.isArray(l.quiz) && l.quiz.length >= 2 && l.quiz.length <= 3, l.id + ': 2–3 quiz questions');
+    l.quiz.forEach((q, i) => {
+      const n = l.id + ' quiz ' + (i + 1);
+      assert.ok(typeof q.q === 'string' && q.q.trim(), n + ': question');
+      assert.equal(q.choices.length, 3, n + ': 3 choices');
+      q.choices.forEach((c) => assert.ok(typeof c === 'string' && c.trim(), n + ': choice text'));
+      assert.equal(new Set(q.choices).size, 3, n + ': choices differ');
+      assert.ok(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 3, n + ': answer in range');
+      assert.ok(typeof q.why === 'string' && q.why.trim() && !/\n/.test(q.why), n + ': one-line why');
+    });
     assert.equal(l.exercise, undefined, l.id + ': no exercise');
     if (l.id !== 'expected-value') assert.ok(V.videoOf(l), l.id + ': has a video');
     V.termsIn(l).forEach((k) => assert.ok(glossary.TERMS[k], l.id + ': unknown glossary word ' + k));
@@ -50,6 +60,20 @@ test('every Betting 101 lesson video and poster is a real file in app/videos (re
       assert.ok(fs.existsSync(file) && fs.statSync(file).size > 1000, 'missing ' + p);
     });
   });
+});
+
+test('checkLesson catches broken quiz data', () => {
+  const q = (o) => Object.assign({ q: 'Q?', choices: ['a', 'b', 'c'], answer: 0, why: 'Because.' }, o);
+  const e = (quiz) => V.checkLesson(Object.assign({}, L1, { quiz })).join(' ');
+  assert.equal(e([q(), q()]), '');
+  assert.equal(e(undefined), '', 'a lesson without a quiz is fine');
+  assert.match(e([q()]), /2 or 3 questions/);
+  assert.match(e([q(), q(), q(), q()]), /2 or 3 questions/);
+  assert.match(e([q(), q({ choices: ['a', 'b'] })]), /question 2 needs 3 choices/);
+  assert.match(e([q({ answer: 3 }), q()]), /question 1: answer must be 0, 1 or 2/);
+  assert.match(e([q({ answer: '1' }), q()]), /answer must be/);
+  assert.match(e([q({ why: '' }), q()]), /needs a why/);
+  assert.match(e([q({ q: '' }), q()]), /needs a question/);
 });
 
 test('checkLesson catches broken lesson data', () => {
@@ -125,6 +149,97 @@ test('progress: old saves with quiz scores become plain Done; other keys kept; b
   assert.equal(b.markDone('american-odds'), true);
 });
 
+// ---- Quick quiz logic ----
+test('quiz score counts right answers', () => {
+  const quiz = L1.quiz;
+  assert.equal(V.quizScore(quiz, quiz.map((q) => q.answer)), 3);
+  assert.equal(V.quizScore(quiz, quiz.map((q) => (q.answer + 1) % 3)), 0);
+  assert.equal(V.quizScore(quiz, [quiz[0].answer, (quiz[1].answer + 1) % 3, quiz[2].answer]), 2);
+  assert.equal(V.quizScore(quiz, []), 0);
+  assert.equal(V.quizScore(null, [0]), 0);
+});
+
+test('quiz best score: saved per lesson as lessons[id].quiz, best kept, Done untouched and separate', () => {
+  const st = fakeStorage();
+  const p = V.createProgress(() => st);
+  assert.equal(p.saveQuiz('american-odds', 2, 3), true);
+  assert.deepEqual(p.get('american-odds'), { quiz: { best: 2, total: 3 } });
+  assert.equal(V.statusText(p.get('american-odds')), 'Quiz 2/3', 'quiz alone does not mark Done');
+  p.saveQuiz('american-odds', 1, 3);
+  assert.deepEqual(p.get('american-odds').quiz, { best: 2, total: 3 }, 'a lower score keeps the best');
+  p.markDone('american-odds');
+  assert.equal(V.statusText(p.get('american-odds')), 'Done · quiz 2/3');
+  p.saveQuiz('american-odds', 3, 3);
+  assert.deepEqual(JSON.parse(st._m['bl.learn.v1']), { lessons: { 'american-odds': { done: true, quiz: { best: 3, total: 3 } } } });
+  const again = V.createProgress(() => st); // "reload"
+  assert.equal(V.statusText(again.get('american-odds')), 'Done · quiz 3/3');
+  assert.equal(V.statusText({ done: true }), 'Done');
+  assert.equal(V.statusText(null), 'Not started');
+  // Pure helpers don't change what they're given.
+  const before = { lessons: { x: { done: true } } };
+  const after = V.recordQuiz(before, 'x', 1, 3);
+  assert.deepEqual(before, { lessons: { x: { done: true } } });
+  assert.deepEqual(after.lessons.x, { done: true, quiz: { best: 1, total: 3 } });
+});
+
+test('quiz save keeps other top-level keys, even ones written by another screen after this one loaded (Mythbusters)', () => {
+  const st = fakeStorage({ 'bl.learn.v1': JSON.stringify({ lessons: { moneyline: { done: true } }, myths: { favorites: 'false' } }) });
+  const p = V.createProgress(() => st);
+  st.setItem('bl.learn.v1', JSON.stringify(Object.assign(JSON.parse(st._m['bl.learn.v1']), { myths: { favorites: 'false', streaks: 'false' } })));
+  p.saveQuiz('moneyline', 1, 3);
+  p.markDone('props');
+  const saved = JSON.parse(st._m['bl.learn.v1']);
+  assert.deepEqual(saved.myths, { favorites: 'false', streaks: 'false' });
+  assert.deepEqual(saved.lessons, { moneyline: { done: true, quiz: { best: 1, total: 3 } }, props: { done: true } });
+});
+
+test('old saves: broken quiz entries are dropped, Done kept', () => {
+  const st = fakeStorage({ 'bl.learn.v1': JSON.stringify({ lessons: {
+    a: { done: true, quiz: { best: 5, total: 3 } }, b: { quiz: { best: 1 } }, c: { quiz: 'x', done: false }, d: { quiz: { best: 2, total: 3 } } } }) });
+  const p = V.createProgress(() => st);
+  assert.deepEqual(p.get('a'), { done: true });
+  assert.equal(p.get('b'), null);
+  assert.equal(p.get('c'), null);
+  assert.deepEqual(p.get('d'), { quiz: { best: 2, total: 3 } });
+});
+
+test('storage blocked: quiz best lasts for the visit only, nothing throws', () => {
+  const p = V.createProgress(blocked);
+  assert.equal(p.saveQuiz('american-odds', 2, 3), false, 'reports it could not save');
+  assert.equal(V.statusText(p.get('american-odds')), 'Quiz 2/3');
+  assert.equal(V.createProgress(blocked).get('american-odds'), null, 'gone after reload');
+});
+
+test('quiz screen html: one question, choices as buttons, then right/wrong + why, then the score', () => {
+  const l = L1, q0 = l.quiz[0], wrong = (q0.answer + 1) % 3;
+  let h = V.quizHtml(l, { i: 0, answers: [] }, null);
+  assert.match(h, /Quick quiz <span class="quiz-opt">\(optional\)<\/span>/);
+  assert.match(h, /Mark as done works either way/);
+  assert.match(h, /Question <span class="num">1<\/span> of <span class="num">3<\/span>/);
+  assert.equal((h.match(/<button type="button" class="quiz-choice" data-quiz-pick="\d">/g) || []).length, 3);
+  assert.match(h, /id="quiz-feedback" aria-live="polite"><\/div>/, 'no feedback before an answer');
+  assert.doesNotMatch(h, /Your best/);
+  h = V.quizHtml(l, { i: 0, answers: [wrong] }, { best: 2, total: 3 });
+  assert.match(h, /Your best: <span class="num">2<\/span> of <span class="num">3<\/span>/);
+  assert.match(h, new RegExp('class="quiz-choice is-wrong" data-quiz-pick="' + wrong + '" disabled>[\\s\\S]*?Your answer<'));
+  assert.match(h, new RegExp('class="quiz-choice is-right" data-quiz-pick="' + q0.answer + '" disabled>[\\s\\S]*?Right answer<'));
+  assert.match(h, /<b>Not quite\.<\/b> The answer is:/);
+  assert.match(h, /class="learn" role="note"><p class="learn-label">🧠 Why<\/p><ul class="quiz-why"><li>/);
+  assert.ok(h.includes(V.inline(q0.why)), 'the lesson\'s why');
+  assert.match(h, /data-quiz-next>Next question</);
+  h = V.quizHtml(l, { i: 1, answers: [l.quiz[0].answer, l.quiz[1].answer] }, null);
+  assert.match(h, /<b>Right\.<\/b>/);
+  assert.doesNotMatch(h, /The answer is/);
+  assert.match(h, /data-quiz-next>Next question</);
+  h = V.quizHtml(l, { i: 2, answers: l.quiz.map((q) => q.answer) }, null);
+  assert.match(h, /<b>Right\.<\/b>[\s\S]*data-quiz-next>See my score</, 'last answer still shows its why before the score');
+  h = V.quizHtml(l, { i: 2, answers: l.quiz.map((q) => q.answer), done: true }, null);
+  assert.doesNotMatch(h, /Question <span/, 'finished');
+  assert.match(h, /You got <span class="num">3<\/span> of <span class="num">3<\/span>\./);
+  assert.match(h, /data-quiz-again>Try again/);
+  assert.match(V.quizHtml(l, { i: 2, answers: [0, 0, 0], done: true }, null, false), /isn't saving/);
+});
+
 test('storage blocked: nothing throws, Done lasts for the visit only', () => {
   const p = V.createProgress(blocked);
   assert.equal(p.get('american-odds'), null);
@@ -134,13 +249,16 @@ test('storage blocked: nothing throws, Done lasts for the visit only', () => {
 });
 
 // ---- Screens ----
-test('list: all ten clickable, Not started / Done, no scores and no Coming soon', () => {
+test('list: all ten clickable, Not started / Done, old scores not shown, no Coming soon', () => {
   const p = V.createProgress(() => fakeStorage({ 'bl.learn.v1': JSON.stringify({ lessons: { moneyline: { done: true, best: 3, total: 4 } } }) }));
   const h = V.listHtml(p);
   assert.equal((h.match(/class="lesson-row" data-lesson-open=/g) || []).length, 10);
   assert.equal((h.match(/>Done</g) || []).length, 1);
   assert.equal((h.match(/>Not started</g) || []).length, 9);
-  assert.doesNotMatch(h, /Coming soon|\d\/\d|quiz/i);
+  assert.doesNotMatch(h, /Coming soon|\d\/\d|quiz/i, 'old 4-question scores are not shown');
+  const q = V.listHtml(V.createProgress(() => fakeStorage({ 'bl.learn.v1': JSON.stringify({ lessons: { moneyline: { done: true, quiz: { best: 2, total: 3 } }, props: { quiz: { best: 1, total: 3 } } } }) })));
+  assert.match(q, /data-lesson-open="moneyline">[\s\S]*?<span class="chip lesson-status chip-look">Done · quiz 2\/3<\/span>/);
+  assert.match(q, /data-lesson-open="props">[\s\S]*?<span class="chip lesson-status chip-wait">Quiz 1\/3<\/span>/);
   // Learning Center cards: lesson 1, lesson 6, lesson 7.
   assert.equal((h.match(/class="chip chip-video"><span aria-hidden="true">▶<\/span> video</g) || []).length, 9, 'video chip on the nine Betting 101 rows, not on Expected value');
   assert.deepEqual([...h.matchAll(/data-lesson-link="([^"]+)"/g)].map((m) => m[1]), ['american-odds', 'implied-vig', 'bankroll']);
@@ -157,7 +275,11 @@ test('lesson screen: progress, explanation, example, rule, end buttons; video sl
   assert.match(h, /data-lesson-done>Mark as done/);
   assert.match(h, /data-lesson-next="spreads-totals">Next lesson/);
   assert.match(h, /data-lesson-back>Back to Betting 101/);
-  assert.doesNotMatch(h, /quiz|Try it/i, 'no quiz');
+  assert.doesNotMatch(h, /Try it/i, 'no exercise');
+  // Optional quiz: after the rule and the video, before Mark as done.
+  assert.ok(h.indexOf('lesson-video') < h.indexOf('id="lesson-quiz"') && h.indexOf('id="lesson-quiz"') < h.indexOf('id="lesson-end"'), 'quiz after the video, before the end');
+  assert.match(h, /<section class="lesson-quiz" id="lesson-quiz" aria-labelledby="quiz-h">/);
+  assert.doesNotMatch(V.lessonHtml(Object.assign({}, l2, { quiz: undefined }), { done: false }), /lesson-quiz/, 'no quiz box without questions');
   assert.match(h, /<div class="lesson-video"><p class="eyebrow lesson-video-label">Watch the 1-minute video<\/p><div class="lesson-video-box"><video controls playsinline preload="none" poster="videos\/lesson-2\.jpg" src="videos\/lesson-2\.mp4"/);
   ['lesson-explain', 'lesson-example', 'lesson-rule'].forEach((c) => assert.ok(h.indexOf('class="' + c) < h.indexOf('lesson-video'), 'video after ' + c));
   assert.ok(h.indexOf('lesson-video') < h.indexOf('lesson-end'), 'video before the end buttons');
@@ -201,7 +323,8 @@ test('browser: Start here lists ten lessons; Mark as done and Next lesson save D
     const segs = await page.$$eval('.seg-row[aria-label="Learn"] .seg:not([hidden])', (els) => els.map((e) => e.textContent));
     assert.equal(segs[0], 'Start here');
     await page.click('.seg[data-tab="start"]');
-    assert.doesNotMatch(await page.textContent('#intro-start-list'), /with a quiz/);
+    assert.match(await page.textContent('#intro-start-list'), /optional 3-question quiz/);
+    assert.doesNotMatch(await page.textContent('#intro-start-list'), /No quizzes/);
     assert.equal(await page.locator('.lesson-row[data-lesson-open]').count(), 10);
     assert.equal(await page.locator('.is-soon').count(), 0);
     assert.match(await page.locator('[data-lesson-open="props"]').innerText(), /Done$/, 'old quiz save migrated');
@@ -260,6 +383,82 @@ test('browser: with storage blocked the lessons still work and nothing crashes',
     assert.match(await page.textContent('#lesson-end'), /lasts until you close the page/);
     await page.click('#lesson-end [data-lesson-back]');
     assert.match(await page.locator('[data-lesson-open="american-odds"]').innerText(), /Done$/, 'kept in memory for this visit');
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('browser: Quick quiz is optional; answer by keyboard, see right/wrong + why, score 2 of 3, best kept after reload', { skip }, async () => {
+  const browser = await playwright.chromium.launch();
+  try {
+    const { page, errors } = await setup(browser, () => { try { localStorage.setItem('bl-age-ok', 'yes'); } catch (e) { /* none */ } });
+    const quiz = L1.quiz;
+    await page.click('.seg[data-tab="start"]');
+    // Mark as done works without touching the quiz (lesson 2), and stays below the quiz.
+    await page.click('[data-lesson-open="moneyline"]');
+    assert.ok(await page.$eval('#lesson-quiz', (q) => !!(q.compareDocumentPosition(document.querySelector('[data-lesson-done]')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'Mark as done after the quiz');
+    await page.click('[data-lesson-done]');
+    assert.match(await page.textContent('#lesson-end'), /Done\.[\s\S]*Saved on this device/);
+    await page.click('#lesson-end [data-lesson-back]');
+    assert.match(await page.locator('[data-lesson-open="moneyline"]').innerText(), /Done$/);
+
+    await page.click('[data-lesson-open="american-odds"]');
+    assert.match(await page.textContent('#lesson-quiz'), /Quick quiz \(optional\)[\s\S]*Question 1 of 3/);
+    assert.ok(await page.$eval('.lesson-video', (v) => !!(v.compareDocumentPosition(document.querySelector('#lesson-quiz')) & Node.DOCUMENT_POSITION_FOLLOWING)), 'quiz after the video');
+    for (const b of await page.locator('.quiz-choice').all()) assert.ok((await b.boundingBox()).height >= 44, '44px choices');
+    assert.equal(await page.getAttribute('#quiz-feedback', 'aria-live'), 'polite');
+    // Question 1: wrong, chosen with the keyboard.
+    const wrong = (quiz[0].answer + 1) % 3;
+    await page.focus('[data-quiz-pick="' + wrong + '"]');
+    await page.keyboard.press('Enter');
+    assert.match(await page.textContent('#quiz-feedback'), /Not quite\. The answer is:/);
+    assert.ok((await page.textContent('#quiz-feedback')).includes(quiz[0].why.replace(/\s+/g, ' ').trim()), 'shows the why');
+    assert.ok(await page.locator('.quiz-feedback .learn').isVisible(), 'why in a learning box');
+    assert.equal(await page.locator('.quiz-choice:disabled').count(), 3, 'one answer per question');
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('data-quiz-next') !== null), true, 'focus on Next question');
+    await page.keyboard.press('Enter');
+    assert.match(await page.textContent('#lesson-quiz'), /Question 2 of 3/);
+    assert.equal(await page.evaluate(() => document.activeElement.getAttribute('data-quiz-pick')), '0', 'focus on the first choice');
+    // Questions 2 and 3: right.
+    await page.click('[data-quiz-pick="' + quiz[1].answer + '"]');
+    assert.match(await page.textContent('#quiz-feedback'), /Right\./);
+    await page.click('[data-quiz-next]');
+    await page.click('[data-quiz-pick="' + quiz[2].answer + '"]');
+    assert.match(await page.textContent('#quiz-feedback'), /Right\.[\s\S]*See my score/);
+    await page.click('[data-quiz-next]');
+    assert.match(await page.textContent('#quiz-score'), /You got 2 of 3\./);
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'quiz-score');
+    assert.match(await page.textContent('#lesson-quiz'), /Your best: 2 of 3[\s\S]*Best score saved on this device[\s\S]*Try again/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), 'fits 390 wide');
+    assert.ok(await page.locator('[data-lesson-done]').isVisible(), 'finishing the quiz does not mark the lesson done');
+    // Try again starts over; a lower score keeps the best.
+    await page.click('[data-quiz-again]');
+    assert.match(await page.textContent('#lesson-quiz'), /Question 1 of 3/);
+    for (let i = 0; i < 3; i++) { await page.click('[data-quiz-pick="' + ((quiz[i].answer + 1) % 3) + '"]'); await page.click('[data-quiz-next]'); }
+    assert.match(await page.textContent('#lesson-quiz'), /You got 0 of 3\.[\s\S]*/);
+    assert.match(await page.textContent('.quiz-note'), /Your best: 2 of 3/);
+    assert.deepEqual(JSON.parse(await page.evaluate(() => localStorage.getItem('bl.learn.v1'))).lessons['american-odds'], { quiz: { best: 2, total: 3 } });
+    await page.reload();
+    await page.click('.seg[data-tab="start"]');
+    assert.match(await page.locator('[data-lesson-open="american-odds"]').innerText(), /Quiz 2\/3$/, 'best kept after reload');
+    await page.click('[data-lesson-open="american-odds"]');
+    await page.click('[data-lesson-done]');
+    await page.click('#lesson-end [data-lesson-back]');
+    assert.match(await page.locator('[data-lesson-open="american-odds"]').innerText(), /Done · quiz 2\/3$/);
+    assert.deepEqual(errors, []);
+  } finally { await browser.close(); }
+});
+
+test('browser: Quick quiz with storage blocked still scores and nothing crashes', { skip }, async () => {
+  const browser = await playwright.chromium.launch();
+  try {
+    const { page, errors } = await setup(browser, () => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
+    await page.click('#age-yes');
+    await page.click('.seg[data-tab="start"]');
+    await page.click('[data-lesson-open="american-odds"]');
+    for (const q of L1.quiz) { await page.click('[data-quiz-pick="' + q.answer + '"]'); await page.click('[data-quiz-next]'); }
+    assert.match(await page.textContent('#lesson-quiz'), /You got 3 of 3\.[\s\S]*isn't saving/);
+    await page.click('#lesson-end [data-lesson-back]');
+    assert.match(await page.locator('[data-lesson-open="american-odds"]').innerText(), /Quiz 3\/3$/, 'kept in memory for this visit');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });

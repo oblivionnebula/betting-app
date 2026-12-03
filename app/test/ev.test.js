@@ -75,11 +75,11 @@ test('worst losing streak counts the longest run of losses', () => {
 });
 
 // ---- Lesson + screen ----
-test('Expected value lesson: no-quiz format, after the nine, numbers match ev.js, % is called a guess', () => {
+test('Expected value lesson: same format with its optional quiz, after the nine, numbers match ev.js, % is called a guess', () => {
   const l = LESSONS[9];
   assert.equal(l.id, 'expected-value');
   assert.deepEqual(V.checkLesson(l), []);
-  assert.equal(l.quiz, undefined);
+  assert.equal(l.quiz.length, 3, 'optional Quick quiz (E24)');
   assert.equal(l.video, null);
   assert.equal(l.tool, 'ev');
   const text = JSON.stringify(l);
