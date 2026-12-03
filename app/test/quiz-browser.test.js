@@ -177,10 +177,10 @@ test('browser (served on 127.0.0.1): quiz best and Done survive a real reload', 
   } finally { await browser.close(); server.close(); }
 });
 
-// Known bug found 2026-12-03 (E24 test): a double-click / quick double tap on "Next question" or "Try again" lands its
-// second click on a choice of the freshly drawn question and answers it for the user (and on "See my score" it can hit
-// Next lesson). Marked todo so the suite stays green; remove `todo` once fixed.
-test('browser: double-clicking Next question / Try again never answers the next question by itself', { skip, todo: skip ? false : 'E24 double-tap bug, see report 2026-12-03' }, async () => {
+// Bug found 2026-12-03 (E24 test), fixed: a double-click / quick double tap on "Next question" or "Try again" used to land
+// its second click on a choice of the freshly drawn question and answer it for the user (and on "See my score" it could hit
+// Next lesson). lesson-view.js now ignores the 2nd click (event.detail > 1) on quiz and lesson-end buttons.
+test('browser: double-clicking Next question / Try again never answers the next question by itself', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   const problems = [];
   try {
@@ -195,6 +195,27 @@ test('browser: double-clicking Next question / Try again never answers the next 
         await page.mouse.dblclick(r.x + r.width / 2, r.y + r.height / 2);
         if (await page.locator('.quiz-choice:disabled').count()) problems.push('Next question, scroll ' + off);
       }
+      // The same double-click on "See my score", "Try again" and "Mark as done", each with the button at this scroll spot.
+      async function dbl(sel) {
+        await page.locator(sel).evaluate((e) => e.scrollIntoView({ block: 'center' }));
+        await page.mouse.wheel(0, off); await page.waitForTimeout(60);
+        const b = await page.locator(sel).boundingBox();
+        if (!b || b.y < 60 || b.y > 780) return false;
+        await page.mouse.dblclick(b.x + b.width / 2, b.y + b.height / 2);
+        return true;
+      }
+      // Walk on (one click at a time) until the last question is answered and "See my score" shows.
+      while (!/See my score/.test((await page.locator('[data-quiz-next]').count()) ? await page.textContent('[data-quiz-next]') : '')) {
+        if (await page.locator('[data-quiz-next]').count()) { await page.click('[data-quiz-next]'); continue; }
+        const n = Number(/Question (\d) of/.exec(await page.textContent('.quiz-count'))[1]);
+        await page.click('[data-quiz-pick="' + L1.quiz[n - 1].answer + '"]');
+      }
+      if (await dbl('[data-quiz-next]')) { // See my score
+        if (!/Lesson 1 of/.test(await page.textContent('.lesson-progress'))) problems.push('See my score left the lesson, scroll ' + off);
+        if (!(await page.locator('[data-lesson-done]').count())) problems.push('See my score marked Done, scroll ' + off);
+      }
+      if ((await page.locator('[data-quiz-again]').count()) && (await dbl('[data-quiz-again]')) && await page.locator('.quiz-choice:disabled').count()) problems.push('Try again, scroll ' + off);
+      if ((await page.locator('[data-lesson-done]').count()) && (await dbl('[data-lesson-done]')) && !/Lesson 1 of/.test(await page.textContent('.lesson-progress'))) problems.push('Mark as done jumped on, scroll ' + off);
       await context.close();
     }
   } finally { await browser.close(); }
