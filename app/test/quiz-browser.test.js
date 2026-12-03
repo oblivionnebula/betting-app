@@ -1,17 +1,14 @@
 // E24 Tester checks in a real browser: Quick quiz edge cases (double taps, keyboard only, narrow phones,
 // Mark as done without the quiz, lesson 10's EV tool, best-score rules, old saves, other keys in bl.learn.v1,
-// storage that throws on save). Reload checks use a tiny local web server (127.0.0.1) instead of file://,
-// because file:// reloads are flaky in headless Chromium (BOARD T18).
+// storage that throws on save). Reload checks use the shared local test server (serve.js, 127.0.0.1) instead of
+// file://, because file:// reloads are flaky in headless Chromium (BOARD T18).
 // Run: node --test
 'use strict';
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const http = require('http');
-const fs = require('fs');
-const path = require('path');
-const { fileURLToPath } = require('url');
 const { LESSONS } = require('../src/lessons.js');
 const { FILE_URL } = require('./fixture-app.js');
+const { startServer } = require('./serve.js');
 
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
@@ -22,7 +19,7 @@ const KEY = 'bl.learn.v1';
 async function open(browser, url, opts) {
   opts = opts || {};
   const context = await browser.newContext({ viewport: { width: opts.width || 390, height: 844 } });
-  await context.route('**/*', (r) => (/^(file:|http:\/\/127\.0\.0\.1)/.test(r.request().url()) ? r.continue() : r.abort()));
+  await context.route('**/*', (r) => { const u = r.request().url(); return (u.startsWith('file:') || server.isOwn(u)) ? r.continue() : r.abort(); });
   await context.addInitScript(opts.init || (() => { try { localStorage.setItem('bl-age-ok', 'yes'); } catch (e) { /* none */ } }));
   const page = await context.newPage();
   const errors = [];
@@ -38,6 +35,10 @@ async function finishQuiz(page, lesson, picks) {
 }
 const rights = (l) => l.quiz.map((q) => q.answer);
 const wrongs = (l) => l.quiz.map((q) => (q.answer + 1) % 3);
+
+let server;
+test.before(async () => { server = await startServer(); });
+test.after(async () => { if (server) await server.close(); });
 
 test('browser: double-clicking a choice records one answer; keyboard-only quiz works; no sideways scroll at 390 and 320', { skip }, async () => {
   const browser = await playwright.chromium.launch();
@@ -148,15 +149,7 @@ test('browser: old {done,best,total} save shows Done; a "myths" key survives qui
 });
 
 test('browser (served on 127.0.0.1): quiz best and Done survive a real reload', { skip }, async () => {
-  const file = fileURLToPath(FILE_URL);
-  const server = http.createServer((req, res) => {
-    const p = path.join(path.dirname(file), decodeURIComponent(req.url.split('?')[0]));
-    if (!p.startsWith(path.dirname(file)) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
-    res.writeHead(200, { 'Content-Type': p.endsWith('.html') ? 'text/html' : 'application/octet-stream' });
-    fs.createReadStream(p).pipe(res);
-  });
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  const url = 'http://127.0.0.1:' + server.address().port + '/' + path.basename(file);
+  const url = server.urlFor(FILE_URL);
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors } = await open(browser, url);
@@ -174,7 +167,7 @@ test('browser (served on 127.0.0.1): quiz best and Done survive a real reload', 
     await page.click('[data-lesson-open="american-odds"]');
     assert.match(await page.textContent('.quiz-note'), /Your best: 2 of 3/);
     assert.deepEqual(errors, []);
-  } finally { await browser.close(); server.close(); }
+  } finally { await browser.close(); }
 });
 
 // Bug found 2026-12-03 (E24 test), fixed: a double-click / quick double tap on "Next question" or "Try again" used to land

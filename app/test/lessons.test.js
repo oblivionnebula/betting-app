@@ -16,6 +16,7 @@ let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
+const { startServer } = require('./serve.js'); // reload tests only: file:// reloads lose saves in headless Chromium (T18)
 const L1 = LESSONS[0];
 
 function fakeStorage(start) {
@@ -297,18 +298,24 @@ test('lesson screen: progress, explanation, example, rule, end buttons; video sl
 });
 
 // ---- Browser ----
-async function setup(browser, init) {
+let server;
+test.before(async () => { server = await startServer(); });
+test.after(async () => { if (server) await server.close(); });
+
+// served = true: load from the local test server (tests that reload); otherwise file://, the way Nebula opens it.
+async function setup(browser, init, served) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  await context.route('**/*', (r) => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));
+  const allowed = served ? (u) => server.isOwn(u) : (u) => u.startsWith('file:');
+  await context.route('**/*', (r) => (allowed(r.request().url()) ? r.continue() : r.abort()));
   await context.addInitScript(init);
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto(FILE_URL);
+  await page.goto(served ? server.urlFor(FILE_URL) : FILE_URL);
   return { context, page, errors };
 }
 
-test('browser: Start here lists ten lessons; Mark as done and Next lesson save Done; survives reload', { skip }, async () => {
+test('browser (served on 127.0.0.1): Start here lists ten lessons; Mark as done and Next lesson save Done; survives reload', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors } = await setup(browser, () => {
@@ -319,7 +326,7 @@ test('browser: Start here lists ten lessons; Mark as done and Next lesson save D
           sessionStorage.setItem('seeded', '1');
         }
       } catch (e) { /* none */ }
-    });
+    }, true);
     const segs = await page.$$eval('.seg-row[aria-label="Learn"] .seg:not([hidden])', (els) => els.map((e) => e.textContent));
     assert.equal(segs[0], 'Start here');
     await page.click('.seg[data-tab="start"]');
@@ -387,10 +394,10 @@ test('browser: with storage blocked the lessons still work and nothing crashes',
   } finally { await browser.close(); }
 });
 
-test('browser: Quick quiz is optional; answer by keyboard, see right/wrong + why, score 2 of 3, best kept after reload', { skip }, async () => {
+test('browser (served on 127.0.0.1): Quick quiz is optional; answer by keyboard, see right/wrong + why, score 2 of 3, best kept after reload', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
-    const { page, errors } = await setup(browser, () => { try { localStorage.setItem('bl-age-ok', 'yes'); } catch (e) { /* none */ } });
+    const { page, errors } = await setup(browser, () => { try { localStorage.setItem('bl-age-ok', 'yes'); } catch (e) { /* none */ } }, true);
     const quiz = L1.quiz;
     await page.click('.seg[data-tab="start"]');
     // Mark as done works without touching the quiz (lesson 2), and stays below the quiz.
