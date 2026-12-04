@@ -214,3 +214,46 @@ test('browser: double-clicking Next question / Try again never answers the next 
   } finally { await browser.close(); }
   assert.deepEqual(problems, []);
 });
+
+// T23 (Tester 2026-12-03), fixed: a quick double tap on "Back to Betting 101" used to land its 2nd click on a lesson row
+// of the list that had just been drawn and open that lesson (or hit "Try the calculator"). Both Back buttons, many scroll spots.
+test('browser: double-clicking Back to Betting 101 stays on the list; single click and keyboard still go back', { skip }, async () => {
+  const browser = await playwright.chromium.launch();
+  const problems = [];
+  try {
+    const { page, context, errors } = await open(browser, FILE_URL);
+    const onList = async () => (await page.locator('.seg[data-tab="start"][aria-current="page"]').count()) === 1 &&
+      (await page.locator('.lesson-list').count()) === 1 && (await page.locator('.lesson-progress').count()) === 0;
+    async function backToList() {
+      await page.click('.tab[data-tab="learn"]'); await page.click('.seg[data-tab="start"]');
+      if (await page.locator('.lesson-back').count()) await page.click('.lesson-back');
+    }
+    for (const sel of ['.lesson-back', '#lesson-end [data-lesson-back]']) {
+      for (let off = -250; off <= 250; off += 50) {
+        await page.click('[data-lesson-open="moneyline"]');
+        await page.locator(sel).evaluate((e) => e.scrollIntoView({ block: 'center' }));
+        await page.mouse.wheel(0, off); await page.waitForTimeout(60);
+        const b = await page.locator(sel).boundingBox();
+        if (!b || b.y < 60 || b.y > 780) { await page.click(sel); continue; }
+        await page.mouse.dblclick(b.x + b.width / 2, b.y + b.height / 2);
+        if (!(await onList())) { problems.push(sel + ', scroll ' + off); await backToList(); }
+      }
+    }
+    assert.deepEqual((await saved(page)) || {}, {}, 'no progress changed');
+    // single click still goes back
+    await page.click('[data-lesson-open="moneyline"]');
+    await page.click('.lesson-back');
+    assert.ok(await onList(), 'single click goes back');
+    // keyboard: Enter and Space on the focused Back button
+    for (const key of ['Enter', 'Space']) {
+      await page.click('[data-lesson-open="moneyline"]');
+      await page.focus('#lesson-end [data-lesson-back]');
+      await page.keyboard.press(key);
+      assert.ok(await onList(), key + ' goes back');
+      assert.equal(await page.evaluate(() => document.activeElement.getAttribute('data-lesson-open')), 'moneyline', key + ': focus on the row');
+    }
+    assert.deepEqual(errors, []);
+    await context.close();
+  } finally { await browser.close(); }
+  assert.deepEqual(problems, []);
+});

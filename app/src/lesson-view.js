@@ -412,7 +412,8 @@
       if (!t || !body.contains(t)) return;
       // These buttons redraw in place, so the 2nd click of a double-click/double-tap would land on whatever is drawn
       // under the finger (e.g. answer the next question). Only the first click counts; keyboard clicks have detail 0.
-      if (e.detail > 1 && t.matches('[data-quiz-pick], [data-quiz-next], [data-quiz-again], [data-lesson-done], [data-lesson-next]')) return;
+      // Back to Betting 101 draws the list, so its 2nd click lands on a lesson row or lesson link (T23): ignore those too.
+      if (e.detail > 1 && t.matches('[data-quiz-pick], [data-quiz-next], [data-quiz-again], [data-lesson-done], [data-lesson-next], [data-lesson-back], [data-lesson-open], [data-lesson-link]')) return;
       if (t.hasAttribute('data-lesson-open')) return open(t.getAttribute('data-lesson-open'));
       if (t.hasAttribute('data-lesson-link')) return open(t.getAttribute('data-lesson-link')); // the "Understand the odds" cards
       if (t.hasAttribute('data-lesson-back')) return showList(s && s.id);
