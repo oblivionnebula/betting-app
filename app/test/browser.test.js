@@ -11,6 +11,8 @@ try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 
 const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
+const ALLOWED_HOSTS = ['api.open-meteo.com', 'site.api.espn.com']; // weather + public scoreboard (same list as slip-browser.test.js)
+const allBlocked = []; // every outside request from every test in this file, checked by the last test (T24)
 const DEMO_TEXT = fs.readFileSync(path.join(__dirname, '..', 'samples', 'demo-snapshot.json'), 'utf8');
 
 let browser;
@@ -24,6 +26,7 @@ async function openPage(opts) {
     const u = route.request().url();
     if (u.startsWith('file:')) return route.continue();
     blocked.push(u);
+    allBlocked.push(u);
     return route.abort();
   });
   const page = await context.newPage();
@@ -597,4 +600,10 @@ test('Lab tab is hidden until opened with #lab, then shows the goal and seasons'
   assert.ok(await page.locator('#screen-picks').isVisible());
   assert.deepEqual(errors, []);
   await context.close();
+});
+
+// T24 (Tester 2026-12-03): keep this test last. It fails if any test above made the page contact a host not on the list.
+test('outside hosts: the page only ever tries the allowed hosts (all requests are blocked anyway)', { skip }, () => {
+  const hosts = [...new Set(allBlocked.map((u) => new URL(u).host))];
+  assert.ok(hosts.every((h) => ALLOWED_HOSTS.includes(h)), 'unexpected hosts: ' + hosts.join(', '));
 });
