@@ -5365,6 +5365,88 @@ window.BL_DATA = {"asof":"2026-12-01","source":"nflverse (free, open data). Cons
           answer: 0,
           why: 'One result proves nothing; only many bets show if your estimates are good.' }
       ]
+    },
+    {
+      // Lesson 11 (E9). All prices made up.
+      // Math: −110 BE 110÷210 = 52.38% → 52.4%. Close −130 BE 130÷230 = 56.52% → 56.5%; +110 BE 100÷210 = 47.62% → 47.6%;
+      //   total 104.14% → 104.1%. No-vig Team A 56.52÷104.14 = 54.27% → 54.3%. Gap 54.27 − 52.38 = 1.89 → 1.9 points.
+      //   EV if close is right: 0.5427 × 90.91 − 0.4573 × 100 = 49.34 − 45.73 = +$3.61.
+      //   −140 BE 140÷240 = 58.33% → 58.3% (4.06 points worse than 54.3%).
+      id: 'closing-line-value',
+      title: 'Closing line value (CLV)',
+      minutes: 3,
+      explain: [
+        'The closing line is the last price before kickoff. By then the market has the news, the injuries and the big bets.',
+        '[[clv|Closing line value]] (CLV) compares the price you got with the closing price. Better than the close = you beat the close.',
+        'Compare in %: your price\'s [[break-even|break-even]] vs the close\'s fair chance with the [[juice|vig]] taken out (lesson 6).',
+        'CLV is evidence you got a good price, not proof the bet wins. A bet that beat the close can still lose.',
+        'One bet proves nothing. Beating the close over hundreds of bets is the sharper sign, and even that doesn\'t promise wins.'
+      ],
+      example: {
+        title: 'Made-up game: you took Team A at −110 early in the week. It closed Team A −130 / Team B +110.',
+        lines: [
+          'Your price, −110: break-even 110 ÷ 210 = 52.4%.',
+          'The close: −130 = 56.5% and +110 = 47.6%. Together 104.1%; with the vig out, Team A is about 54.3%.',
+          'Fair close 54.3% vs your 52.4%: you beat the close by about 1.9 points. If the close is right, about +$3.61 per $100.',
+          'Team A still lost. Good price, losing bet: both can be true.'
+        ]
+      },
+      rule: 'CLV grades your price, not the result. Only many bets tell you anything.',
+      video: null,
+      quiz: [
+        { q: 'What is the closing line?',
+          choices: ['The last price before the game starts', 'The first price the book posts', 'The final score'],
+          answer: 0,
+          why: 'The close is the last price before kickoff, after the news and big bets are in.' },
+        { q: 'Made-up: Team A\'s fair closing chance is 54.3%. Which price you took beat the close?',
+          choices: ['−140 (break-even 58.3%)', '−110 (break-even 52.4%)', 'Both did'],
+          answer: 1,
+          why: '−110 needs only 52.4%, below the 54.3% fair close; −140 needs 58.3%, above it.' },
+        { q: 'You beat the close on one bet and it lost. What does that tell you?',
+          choices: ['The price was bad after all', 'CLV is useless', 'You still got a good price; one result proves little'],
+          answer: 2,
+          why: 'CLV grades the price, not the result; only many bets show if you beat the close for real.' }
+      ]
+    },
+    {
+      // Lesson 12 (E9). Every number invented.
+      // Math: 95 + 102 + 88 = 285 ÷ 3 = 95. 58 + 71 + 49 + 66 + 61 = 305 ÷ 5 = 61.
+      //   Highest of the five is 71 < 78.5 → 0 of 5 over. 8–2 = 80% of 10; 55–45 = 55% of 100.
+      id: 'regression-to-mean',
+      title: 'Regression to the mean',
+      minutes: 2,
+      explain: [
+        'Regression to the mean: a hot or cold stretch tends to drift back toward a player\'s or team\'s normal level.',
+        'Short stretches mix skill with luck ([[variance|variance]]). The fewer games, the bigger luck\'s share.',
+        'So a huge number from a few games usually comes back down, and a slump usually comes back up.',
+        'It\'s not "due": past games don\'t push the next one. The normal level just shows through as games pile up.',
+        'A hot streak can push the [[line|line]] up, so you may pay for a stretch that was partly luck. A 5-game [[hit-rate|hit rate]] proves little.'
+      ],
+      example: {
+        title: 'A made-up receiver (every number invented)',
+        lines: [
+          'Last 40 games: 60 yards a game. That\'s his normal level (the mean).',
+          'Then 3 hot games: 95, 102, 88. Average 285 ÷ 3 = 95 yards. Tiny sample.',
+          'His line jumps to 78.5. Next 5 games: 58, 71, 49, 66, 61 = 305 ÷ 5 = 61 yards.',
+          'Back near 60, and 0 of 5 went over 78.5. Real drifts are messier; this one is made up.'
+        ]
+      },
+      rule: 'Small samples swing. Over time, results drift back toward normal.',
+      video: null,
+      quiz: [
+        { q: 'A made-up receiver averages 60 yards over 40 games, then 95 over his last 3. What is more likely next?',
+          choices: ['About 95 again: he\'s hot', 'Under 30: he\'s due for a bad game', 'Closer to 60 than to 95'],
+          answer: 2,
+          why: '3 games is a tiny sample; results tend to drift back toward the 40-game average.' },
+        { q: 'Which record tells you more about a bettor?',
+          choices: ['8–2 over 10 bets', '55–45 over 100 bets', 'They tell you the same'],
+          answer: 1,
+          why: 'Bigger samples have less luck mixed in; 10 bets can swing a lot by chance.' },
+        { q: 'A team lost 4 in a row. Does regression mean it is "due" to win?',
+          choices: ['No: past games don\'t push the next one', 'Yes: it has to even out next game', 'Yes, but only at home'],
+          answer: 0,
+          why: 'Each game stands alone; the normal level only shows through over many games.' }
+      ]
     }
   ];
 
