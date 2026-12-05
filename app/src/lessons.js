@@ -501,7 +501,7 @@
           choices: ['The last price before the game starts', 'The first price the book posts', 'The final score'],
           answer: 0,
           why: 'The close is the last price before kickoff, after the news and big bets are in.' },
-        { q: 'Made-up: Team A\'s fair closing chance is 54.3%. Which price you took beat the close?',
+        { q: 'Made-up: Team A\'s fair closing chance is 54.3%. Which of these prices would have beaten the close?',
           choices: ['−140 (break-even 58.3%)', '−110 (break-even 52.4%)', 'Both did'],
           answer: 1,
           why: '−110 needs only 52.4%, below the 54.3% fair close; −140 needs 58.3%, above it.' },
@@ -553,8 +553,7 @@
     }
   ];
 
-  // All nine Betting 101 lessons are written. Lesson 10 (decimal and fractional odds) waits on Nebula (Q2),
-  // so it isn't listed.
+  // No lessons are waiting to be written, so nothing is listed as coming soon.
   var COMING_SOON = [];
 
   return { LESSONS: LESSONS, COMING_SOON: COMING_SOON };

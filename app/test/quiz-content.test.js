@@ -122,7 +122,7 @@ test('lesson 11 closing-line-value: break-evens, no-vig close, gap, EV and the �
   assert.equal(ex[0], 'Your price, −110: break-even 110 ÷ 210 = ' + pct1(mine) + '.');
   assert.equal(ex[1], 'The close: −130 = ' + pct1(a) + ' and +110 = ' + pct1(b) + '. Together ' + pct1(total) + '; with the vig out, Team A is about ' + pct1(fairA) + '.');
   assert.equal(ex[2], 'Fair close ' + pct1(fairA) + ' vs your ' + pct1(mine) + ': you beat the close by about ' + gap.toFixed(1) + ' points. If the close is right, about +' + money(evClose) + ' per $100.');
-  assert.equal(l.quiz[1].q, 'Made-up: Team A\'s fair closing chance is ' + pct1(fairA) + '. Which price you took beat the close?');
+  assert.equal(l.quiz[1].q, 'Made-up: Team A\'s fair closing chance is ' + pct1(fairA) + '. Which of these prices would have beaten the close?');
   assert.deepEqual(l.quiz[1].choices.slice(0, 2), ['−140 (break-even ' + pct1(be(-140)) + ')', '−110 (break-even ' + pct1(mine) + ')']);
   assert.equal(l.quiz[1].why, '−110 needs only ' + pct1(mine) + ', below the ' + pct1(fairA) + ' fair close; −140 needs ' + pct1(be(-140)) + ', above it.');
   assert.deepEqual(l.quiz.map((q) => q.answer), [0, 1, 2]);
