@@ -1967,7 +1967,7 @@ window.BL_DATA = {"asof":"2026-12-01","source":"nflverse (free, open data). Cons
       story: 'You buy concert tickets at $50. On the night of the show, the same seats sell for $70. You got a better price than the "closing" price, whether or not the show turns out good.',
       screen: 'This app doesn\'t track CLV. Prices here are snapshots with a capture time, so you can see when each price was copied.',
       rule: 'CLV grades the price you got, not whether the bet won.',
-      technical: 'Closing line value compares your odds (or line) with the closing odds, the last price before kickoff. Made-up example: you took −105 and it closed at −120. Break-even at −105 is 51.2%; at −120 it\'s 54.5%, so you beat the close by about 3.3 points.',
+      technical: 'Closing line value compares your price with the closing price, the last one before kickoff. Compare your break-even with the close\'s fair chance, with the vig taken out. Made-up example: you took Team A at −110 (break-even 52.4%). It closed −130 / +110: 56.5% + 47.6% = 104.1%, so with the vig out Team A is about 54.3%. You beat the close by about 1.9 points.',
       misconception: 'Beating the close doesn\'t mean the bet wins, and losing doesn\'t mean you got a bad price. CLV is a check on your prices over many bets, not on one result.',
       related: ['line', 'odds', 'steam', 'consensus', 'capture-time'] },
     'steam': { term: 'Steam (steam move)', aliases: ['steam move', 'steamed'],
@@ -5398,7 +5398,7 @@ window.BL_DATA = {"asof":"2026-12-01","source":"nflverse (free, open data). Cons
           choices: ['The last price before the game starts', 'The first price the book posts', 'The final score'],
           answer: 0,
           why: 'The close is the last price before kickoff, after the news and big bets are in.' },
-        { q: 'Made-up: Team A\'s fair closing chance is 54.3%. Which price you took beat the close?',
+        { q: 'Made-up: Team A\'s fair closing chance is 54.3%. Which of these prices would have beaten the close?',
           choices: ['−140 (break-even 58.3%)', '−110 (break-even 52.4%)', 'Both did'],
           answer: 1,
           why: '−110 needs only 52.4%, below the 54.3% fair close; −140 needs 58.3%, above it.' },
@@ -5450,8 +5450,7 @@ window.BL_DATA = {"asof":"2026-12-01","source":"nflverse (free, open data). Cons
     }
   ];
 
-  // All nine Betting 101 lessons are written. Lesson 10 (decimal and fractional odds) waits on Nebula (Q2),
-  // so it isn't listed.
+  // No lessons are waiting to be written, so nothing is listed as coming soon.
   var COMING_SOON = [];
 
   return { LESSONS: LESSONS, COMING_SOON: COMING_SOON };
