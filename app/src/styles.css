@@ -463,6 +463,12 @@ body.menu-open { overflow: hidden; }
 .ml-hit { margin: 10px 0 0; display: flex; flex-direction: column; }
 .ml-hit b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .ml-money { margin: 2px 0 0; color: var(--text-secondary); }
+/* "Why this pick" (Nebula, 2026-11-29): green markers for reasons, rose for "Watch out:". */
+.why-label { margin: 12px 0 0; font-weight: 700; }
+.why-list { margin-top: 4px; }
+.why-list li.why-watch::marker { color: var(--status-loss); }
+.why-note { margin: 6px 0 0; }
+.why-last5 { margin: 6px 0 0; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .ml-bt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--border-subtle); }
 .ml-bt-row .small { grid-column: 1 / -1; color: var(--text-secondary); }
 .pick-status { margin: 0 0 4px; }
@@ -674,6 +680,30 @@ button.lesson-row:hover { border-color: var(--border-strong); }
 .lesson-done { margin: 0 0 4px; }
 .lesson-done:focus { outline: none; }
 .lesson-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+/* Quick quiz (E24, optional): after the rule and video, before Mark as done. Right = emerald, wrong = rose, always with words too. */
+.lesson-quiz { margin: 16px 0 12px; padding: 16px 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); }
+.quiz-h { font: 700 18px/1.3 var(--font-heading); margin: 0 0 4px; }
+.quiz-opt { font-weight: 400; color: var(--text-secondary); }
+.quiz-note { margin: 0 0 10px; }
+.quiz-count { margin: 0 0 4px; color: var(--text-secondary); }
+.quiz-q { margin: 0 0 10px; font-weight: 600; font-size: 16px; line-height: 1.45; }
+.quiz-choices { display: grid; gap: 8px; }
+.quiz-choice { width: 100%; min-height: 44px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; text-align: left;
+  background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+  font: 400 15px/1.4 var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
+.quiz-choice:hover:not(:disabled) { border-color: var(--border-strong); }
+.quiz-choice:disabled { cursor: default; color: var(--text-secondary); }
+.quiz-choice.is-right { border: 2px solid var(--status-win); background: var(--status-win-soft); color: var(--text-primary); }
+.quiz-choice.is-wrong { border: 2px solid var(--status-loss); background: var(--status-loss-soft); color: var(--text-primary); }
+.quiz-tag { font: 700 12px var(--font-body); }
+.is-right .quiz-tag, .quiz-verdict.is-right b { color: var(--status-win); }
+.is-wrong .quiz-tag, .quiz-verdict.is-wrong b { color: var(--status-loss); }
+.quiz-verdict { margin: 12px 0 8px; }
+.quiz-feedback .learn { margin: 0 0 10px; }
+.quiz-why { margin: 0; padding-left: 18px; }
+.quiz-score { margin: 0 0 4px; font: 800 22px var(--font-heading); }
+.quiz-score:focus { outline: none; }
+.quiz-end .btn { margin-top: 8px; }
 /* Expected value lesson (E3): calculator + simulate buttons. Readouts reuse the slider .readout tiles. */
 .ev-tool { margin: 12px 0; }
 .ev-tool > .eyebrow:first-child { margin-top: 0; }
@@ -702,6 +732,21 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 .compare-table { table-layout: fixed; }
 .compare-table th, .compare-table td, .compare-odds { overflow-wrap: anywhere; word-break: break-word; }
 .compare-verdict { font-weight: 600; margin: 12px 0 8px; }
+
+/* Calculators > Same bet, two lines (E11). Reuses the .compare-* layout; the word (Win/Push/Loss) is always shown, colour is extra. */
+#ln-a, #ln-a-odds, #ln-b, #ln-b-odds { font-family: var(--font-mono); }
+#ln-kind { width: 100%; min-height: 44px; background: var(--bg-canvas); color: var(--text-primary); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); padding: 10px 12px; font: 16px/1.4 var(--font-body); }
+#ln-kind:focus { border-color: var(--accent-primary); outline: none; box-shadow: 0 0 0 3px var(--accent-primary-soft); }
+.lines-table td.ln-win { color: var(--status-win); }
+.lines-table td.ln-loss { color: var(--status-loss); }
+.lines-table td.ln-push { color: var(--text-secondary); }
+.lines-table tr.ln-differ th[scope="row"] { box-shadow: inset 3px 0 0 var(--accent-primary); padding-left: 8px; }
+#lines-card .learn { margin: 12px 0 8px; }
+#lines-card .learn ul { margin: 0; padding-left: 20px; }
+/* 44px tap target for the words in the bullets; underline moves to the text so it stays under the word. */
+#lines-card .learn .term { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; border-bottom: 0;
+  text-decoration: underline dotted 1.5px; text-underline-offset: 3px; }
 
 /* Learn > Start here: "Understand the odds" (Nebula 2026-11-28 brand v1 mockup). Three cards on desktop, stacked on phones.
    On wide screens the block is wider than the 560px column so three cards fit. */

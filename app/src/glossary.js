@@ -296,7 +296,7 @@
       story: 'You buy concert tickets at $50. On the night of the show, the same seats sell for $70. You got a better price than the "closing" price, whether or not the show turns out good.',
       screen: 'This app doesn\'t track CLV. Prices here are snapshots with a capture time, so you can see when each price was copied.',
       rule: 'CLV grades the price you got, not whether the bet won.',
-      technical: 'Closing line value compares your odds (or line) with the closing odds, the last price before kickoff. Made-up example: you took −105 and it closed at −120. Break-even at −105 is 51.2%; at −120 it\'s 54.5%, so you beat the close by about 3.3 points.',
+      technical: 'Closing line value compares your price with the closing price, the last one before kickoff. Compare your break-even with the close\'s fair chance, with the vig taken out. Made-up example: you took Team A at −110 (break-even 52.4%). It closed −130 / +110: 56.5% + 47.6% = 104.1%, so with the vig out Team A is about 54.3%. You beat the close by about 1.9 points.',
       misconception: 'Beating the close doesn\'t mean the bet wins, and losing doesn\'t mean you got a bad price. CLV is a check on your prices over many bets, not on one result.',
       related: ['line', 'odds', 'steam', 'consensus', 'capture-time'] },
     'steam': { term: 'Steam (steam move)', aliases: ['steam move', 'steamed'],

@@ -416,6 +416,7 @@
     if (t.matches('.tab, .seg')) return selectTab(t.getAttribute('data-tab'));
     if (t.matches('.brand-link')) return selectTab('learn');
     if (t.matches('[data-go-tab]')) {
+      if (e.detail > 1) return; // 2nd tap of a double tap on "Back to Betting 101" lands here when the list redraws (T23)
       selectTab(t.getAttribute('data-go-tab'));
       if (t.hasAttribute('data-odds')) setSliderOdds(Number(t.getAttribute('data-odds')));
       return;

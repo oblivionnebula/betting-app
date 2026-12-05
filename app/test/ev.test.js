@@ -75,11 +75,11 @@ test('worst losing streak counts the longest run of losses', () => {
 });
 
 // ---- Lesson + screen ----
-test('Expected value lesson: no-quiz format, after the nine, numbers match ev.js, % is called a guess', () => {
+test('Expected value lesson: same format with its optional quiz, after the nine, numbers match ev.js, % is called a guess', () => {
   const l = LESSONS[9];
   assert.equal(l.id, 'expected-value');
   assert.deepEqual(V.checkLesson(l), []);
-  assert.equal(l.quiz, undefined);
+  assert.equal(l.quiz.length, 3, 'optional Quick quiz (E24)');
   assert.equal(l.video, null);
   assert.equal(l.tool, 'ev');
   const text = JSON.stringify(l);
@@ -125,7 +125,7 @@ test('browser: acceptance 3 — −110, $100, 55% shows +$5.00; Simulate 1,000 s
     const row = page.locator('[data-lesson-open="expected-value"]');
     assert.match(await row.innerText(), /^10[\s\S]*Expected value[\s\S]*Not started/);
     await row.click();
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 10 of 10/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 10 of 12/);
     // Keyboard: type into the fields.
     await page.focus('#ev-odds');
     await page.keyboard.type('−110');
@@ -166,7 +166,7 @@ test('browser: acceptance 3 — −110, $100, 55% shows +$5.00; Simulate 1,000 s
     // Progress uses bl.learn.v1 like the other lessons.
     await page.click('[data-lesson-done]');
     assert.match(await page.evaluate(() => localStorage.getItem('bl.learn.v1')), /"expected-value":\{"done":true\}/);
-    assert.match(await page.textContent('#lesson-end'), /every lesson/);
+    assert.equal(await page.locator('#lesson-end [data-lesson-next="closing-line-value"]').count(), 1, 'E9: Expected value now leads on to CLV');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });

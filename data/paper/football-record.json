@@ -1,0 +1,144 @@
+{
+ "label": "Practice",
+ "top_line": "Practice picks. Not proven yet.",
+ "version": "w2-v1",
+ "updated": "2026-12-01T11:26:25Z",
+ "about": "Running paper record of the football read: saved before kickoff, graded after the final at the saved line and price, $100 per pick. Practice only, no real bets.",
+ "since": "2026-11-30T11:29:47Z",
+ "logged": 31,
+ "graded": 0,
+ "waiting": 31,
+ "no_pick": 11,
+ "total": {
+  "record": "0-0-0",
+  "wins": 0,
+  "losses": 0,
+  "pushes": 0,
+  "win_pct": null,
+  "profit_per_100": 0,
+  "bets": 0
+ },
+ "strong": {
+  "record": "0-0-0",
+  "wins": 0,
+  "losses": 0,
+  "pushes": 0,
+  "win_pct": null,
+  "profit_per_100": 0,
+  "bets": 0
+ },
+ "by_market": {
+  "who_wins": {
+   "record": "0-0-0",
+   "wins": 0,
+   "losses": 0,
+   "pushes": 0,
+   "win_pct": null,
+   "profit_per_100": 0,
+   "bets": 0,
+   "strong": {
+    "record": "0-0-0",
+    "wins": 0,
+    "losses": 0,
+    "pushes": 0,
+    "win_pct": null,
+    "profit_per_100": 0,
+    "bets": 0
+   },
+   "clv": {
+    "measured": 0,
+    "not_measurable": 0,
+    "points_measured": 0,
+    "line_moved": 0,
+    "line_unchanged": 0,
+    "avg_points": null,
+    "beat_close_points": 0,
+    "worse_than_close_points": 0,
+    "price_measured": 0,
+    "avg_price_pp": null,
+    "note": "Positive = our logged line/price was better than the closing line. avg_points averages every graded spread/total bet with a closing line; a line that did not move counts as 0. line_moved = how many of those lines moved. n/a until picks are graded."
+   },
+   "logged": 13,
+   "no_pick": 1
+  },
+  "spread": {
+   "record": "0-0-0",
+   "wins": 0,
+   "losses": 0,
+   "pushes": 0,
+   "win_pct": null,
+   "profit_per_100": 0,
+   "bets": 0,
+   "strong": {
+    "record": "0-0-0",
+    "wins": 0,
+    "losses": 0,
+    "pushes": 0,
+    "win_pct": null,
+    "profit_per_100": 0,
+    "bets": 0
+   },
+   "clv": {
+    "measured": 0,
+    "not_measurable": 0,
+    "points_measured": 0,
+    "line_moved": 0,
+    "line_unchanged": 0,
+    "avg_points": null,
+    "beat_close_points": 0,
+    "worse_than_close_points": 0,
+    "price_measured": 0,
+    "avg_price_pp": null,
+    "note": "Positive = our logged line/price was better than the closing line. avg_points averages every graded spread/total bet with a closing line; a line that did not move counts as 0. line_moved = how many of those lines moved. n/a until picks are graded."
+   },
+   "logged": 13,
+   "no_pick": 1
+  },
+  "total": {
+   "record": "0-0-0",
+   "wins": 0,
+   "losses": 0,
+   "pushes": 0,
+   "win_pct": null,
+   "profit_per_100": 0,
+   "bets": 0,
+   "strong": {
+    "record": "0-0-0",
+    "wins": 0,
+    "losses": 0,
+    "pushes": 0,
+    "win_pct": null,
+    "profit_per_100": 0,
+    "bets": 0
+   },
+   "clv": {
+    "measured": 0,
+    "not_measurable": 0,
+    "points_measured": 0,
+    "line_moved": 0,
+    "line_unchanged": 0,
+    "avg_points": null,
+    "beat_close_points": 0,
+    "worse_than_close_points": 0,
+    "price_measured": 0,
+    "avg_price_pp": null,
+    "note": "Positive = our logged line/price was better than the closing line. avg_points averages every graded spread/total bet with a closing line; a line that did not move counts as 0. line_moved = how many of those lines moved. n/a until picks are graded."
+   },
+   "logged": 5,
+   "no_pick": 9
+  }
+ },
+ "clv": {
+  "measured": 0,
+  "not_measurable": 0,
+  "points_measured": 0,
+  "line_moved": 0,
+  "line_unchanged": 0,
+  "avg_points": null,
+  "beat_close_points": 0,
+  "worse_than_close_points": 0,
+  "price_measured": 0,
+  "avg_price_pp": null,
+  "note": "Positive = our logged line/price was better than the closing line. avg_points averages every graded spread/total bet with a closing line; a line that did not move counts as 0. line_moved = how many of those lines moved. n/a until picks are graded."
+ }
+}

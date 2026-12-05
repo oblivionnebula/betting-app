@@ -1,0 +1,6442 @@
+{
+ "version": "w2-v1.1",
+ "label": "Practice",
+ "top_line": "Practice picks. Not proven yet.",
+ "season": 2026,
+ "week": 13,
+ "generated": "2026-12-01",
+ "rules": "backtests/w2_preregistration.md (frozen); factor code scripts/football_factors.py (same as the backtest); QB source rule backtests/w2_v1_1_preregistration.md (frozen): only the starting-QB input differs from w2-v1",
+ "how_to_read": "Each factor gives one vote. Pick = side with more votes. Strong = 4+ more votes, Lean = 2-3, No pick = 0-1. Who-wins and spread use the same read, so they always pick the same team.",
+ "honesty": "Every football-style model we tested so far lost to the market. These are practice picks, not proven, and may lose too.",
+ "data": {
+  "games": "data/nflverse/games.csv",
+  "play_by_play": "nflverse play-by-play 2009-2026",
+  "baselines": {
+   "season": 2026,
+   "L_epa": 0.0172310814858455,
+   "L_rz": 0.609015639374425,
+   "L_db": 0.03832835005621119
+  },
+  "injuries": "nflverse injuries_2026.csv: notes only, never counted",
+  "wind": "games.csv only; 'wind not known yet' until the app's forecast fills it",
+  "notes": {
+   "available": true,
+   "file": "research/2026-week13-notes.json",
+   "checked": "2026-11-30",
+   "dropped_without_source": 0,
+   "dropped_banned_words": [],
+   "note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB."
+  },
+  "missing_results": [],
+  "missing_results_note": ""
+ },
+ "games": [
+  {
+   "id": "2026_13_KC_LA",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-04T01:15:00Z",
+   "kickoff_et": "Thu Dec 3, 8:15 PM ET",
+   "home": "LA",
+   "away": "KC",
+   "home_name": "Los Angeles Rams",
+   "away_name": "Kansas City Chiefs",
+   "home_qb": "Matthew Stafford",
+   "away_qb": "Patrick Mahomes",
+   "roof": "dome",
+   "wind_mph": null,
+   "wind_note": null,
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0026498",
+      "away_usual": "00-0033873",
+      "home_qb": "00-0026498",
+      "away_qb": "00-0033873"
+     },
+     "sentence": "Both teams list their usual QB: Matthew Stafford for the Rams, Patrick Mahomes for the Chiefs. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): theScore game page (Packers at Rams, Nov 26, 2026); Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
+     "sources": [
+      {
+       "team": "LA",
+       "source_name": "theScore game page (Packers at Rams, Nov 26, 2026)",
+       "source_url": "https://www.thescore.com/nfl/event/140740"
+      },
+      {
+       "team": "KC",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0297,
+     "numbers": {
+      "home_off": 0.0948,
+      "home_def": -0.1316,
+      "away_off": 0.1256,
+      "away_def": -0.0711
+     },
+     "sentence": "Last 10 games, EPA per play: Rams offense +0.09, defense allows −0.13; Chiefs offense +0.13, defense allows −0.07. Gap 0.03 a play, under the 0.05 needed."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": "KC",
+     "value": -0.5651,
+     "numbers": {
+      "home_off": 5.7944,
+      "home_def": 4.8327,
+      "away_off": 6.3433,
+      "away_def": 4.8165
+     },
+     "sentence": "Last 10 games: Rams gain 5.8 yards a play and allow 4.8; Chiefs gain 6.3 and allow 4.8. Edge Chiefs by 0.6 yards."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.375,
+     "numbers": {
+      "home_margin": 0.25,
+      "away_margin": 0.625
+     },
+     "sentence": "Turnover margin per game, last 8: Rams +0.25, Chiefs +0.63. Too close to call (needs 0.5)."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.0268,
+     "numbers": {
+      "home_off": 0.6667,
+      "home_def": 0.4333,
+      "away_off": 0.6977,
+      "away_def": 0.4375
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Rams score on 67% and allow 43%; Chiefs score on 70% and allow 44%. Too close to call."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": "Under",
+     "value": -0.0502,
+     "numbers": {
+      "home_off": 0.6667,
+      "home_def": 0.4333,
+      "away_off": 0.6977,
+      "away_def": 0.4375,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 56%, vs 61% league-wide last season. More field goals, fewer touchdowns."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 2.4,
+     "numbers": {
+      "home_pd5": 15.4,
+      "away_pd5": 13.0
+     },
+     "sentence": "Point differential per game, last 5: Rams +15.4, Chiefs +13.0. Too close to call (needs 5 points)."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": "KC",
+     "value": -0.2065,
+     "numbers": {
+      "home_db": 0.0723,
+      "away_db": 0.2788
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Matthew Stafford +0.07, Patrick Mahomes +0.28. Edge Patrick Mahomes."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": 0.0723,
+      "away_db": 0.2788,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0,
+     "numbers": {
+      "miles": 1366.4947,
+      "zones": 2.0,
+      "travel": 0.0,
+      "rest": 0.0,
+      "home_rest": 8.0,
+      "away_rest": 7.0
+     },
+     "sentence": "Chiefs travel 1,366 miles (2 time zones); rest: Rams 8 days, Chiefs 7. No short week or long trip."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.7,
+     "numbers": {
+      "expected_points": 42.8,
+      "total_line": 43.5,
+      "home_pf": 26.7,
+      "home_pa": 17.3,
+      "away_pf": 25.0,
+      "away_pa": 16.6
+     },
+     "sentence": "Last 10 games: Rams score 26.7 and allow 17.3; Chiefs score 25.0 and allow 16.6. That points to 42.8, vs the line of 43.5. Within 3 points of the line."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.0128,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average −0.01 EPA a play compared with league average. Close to average (needs 0.03)."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "dome"
+     },
+     "sentence": "Indoor game: wind doesn't matter."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": "Under",
+     "value": null,
+     "numbers": {
+      "home_rank": 1.0,
+      "away_rank": 4.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Rams 1st, Chiefs 4th of 32. Two top-10 defenses."
+    }
+   ],
+   "factors_even": {
+    "side": 6,
+    "total": 4
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Rams at home. Not counted: the line already prices home field."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "KC",
+     "pick_name": "Kansas City Chiefs",
+     "strength": "Lean",
+     "net": -2,
+     "how_it_wins": [
+      "If the Chiefs keep out-gaining teams per play (0.6 yards better in this matchup), long drives add up.",
+      "If Patrick Mahomes keeps up his +0.28 EPA a dropback from his last 4 starts, the Chiefs' passing game carries them."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Chiefs' edges."
+     ],
+     "price": -130.0,
+     "no_vig": 0.544,
+     "market_check": "The market agrees."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "KC",
+     "strength": "Lean",
+     "net": -2,
+     "line_text": "The Chiefs need to win by more than 2.5.",
+     "price": -106.0,
+     "how_it_wins": [
+      "If the Chiefs keep out-gaining teams per play (0.6 yards better in this matchup), long drives add up.",
+      "If Patrick Mahomes keeps up his +0.28 EPA a dropback from his last 4 starts, the Chiefs' passing game carries them."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Chiefs' edges."
+     ],
+     "market_check": "The market agrees."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": "Under",
+     "strength": "Lean",
+     "net": -2,
+     "line": 43.5,
+     "line_text": "Under 43.5: the teams need to combine for fewer than 43.5 points.",
+     "price": -108.0,
+     "how_it_wins": [
+      "If red-zone trips keep ending in field goals, the score stays under 43.5.",
+      "If two top-10 defenses play to form, long scoring drives are rare."
+     ],
+     "how_it_loses": [
+      "One or two quick touchdowns or a defensive score can push it over 43.5."
+     ],
+     "market_check": "The market prices Over and Under about even at 43.5."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "LA": 111.0,
+     "KC": -130.0
+    },
+    "no_vig_win_chance": {
+     "LA": 0.456,
+     "KC": 0.544
+    },
+    "spread": {
+     "home_line": -2.5,
+     "text": "Chiefs favored by 2.5",
+     "odds": {
+      "LA": -113.0,
+      "KC": -106.0
+     }
+    },
+    "total": {
+     "line": 43.5,
+     "over_odds": -111.0,
+     "under_odds": -108.0,
+     "no_vig": {
+      "over": 0.503,
+      "under": 0.497
+     }
+    },
+    "favorite": "KC",
+    "available": true
+   },
+   "injuries": {
+    "LA": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Coleman Shelton",
+       "position": "C",
+       "status": "Out",
+       "injury": "Hamstring"
+      },
+      {
+       "name": "Steve Avila",
+       "position": "G",
+       "status": "Out",
+       "injury": "Hamstring"
+      },
+      {
+       "name": "Terrance Ferguson",
+       "position": "TE",
+       "status": "Out",
+       "injury": "Ankle"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "KC": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Omarr Norman-Lott",
+       "position": "DT",
+       "status": "Out",
+       "injury": "Knee"
+      },
+      {
+       "name": "Kenneth Walker III",
+       "position": "RB",
+       "status": "Out",
+       "injury": "Groin"
+      },
+      {
+       "name": "Jaylon Moore",
+       "position": "T",
+       "status": "Out",
+       "injury": "Ankle"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "KC",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article names Patrick Mahomes as the Kansas City Chiefs' quarterback, with no injury mentioned.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "KC",
+     "type": "injury",
+     "text": "On Nov 27, 2026, ESPN listed Chiefs guard Trey Smith (a starting offensive lineman) as Questionable, meaning he may or may not play, with an ankle sprain.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "LA",
+     "type": "qb",
+     "text": "Matthew Stafford played quarterback for the Los Angeles Rams in their 26-13 win over the Green Bay Packers on Nov 26, 2026.",
+     "source_name": "theScore game page (Packers at Rams, Nov 26, 2026)",
+     "source_url": "https://www.thescore.com/nfl/event/140740",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "LA",
+     "type": "injury",
+     "text": "On Nov 21, 2026, ESPN reported Rams star receiver Puka Nacua had knee (MCL) surgery and is on Injured Reserve, the list for players out for several weeks, with a 4-5 month recovery.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "LA",
+     "type": "injury",
+     "text": "On Nov 28, 2026, ESPN noted Rams receiver Davante Adams (hamstring, Injured Reserve) was not expected to start practicing again before Week 13.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": null,
+   "version": "w2-v1.1",
+   "qb_source": {
+    "LA": {
+     "team": "LA",
+     "used": "nflverse",
+     "qb_id": "00-0026498",
+     "qb_name": "Matthew Stafford",
+     "nflverse_qb_id": "00-0026498",
+     "nflverse_qb_name": "Matthew Stafford",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "KC": {
+     "team": "KC",
+     "used": "nflverse",
+     "qb_id": "00-0033873",
+     "qb_name": "Patrick Mahomes",
+     "nflverse_qb_id": "00-0033873",
+     "nflverse_qb_name": "Patrick Mahomes",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_CIN_CLE",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-06T18:00:00Z",
+   "kickoff_et": "Sun Dec 6, 1:00 PM ET",
+   "home": "CLE",
+   "away": "CIN",
+   "home_name": "Cleveland Browns",
+   "away_name": "Cincinnati Bengals",
+   "home_qb": "Shedeur Sanders",
+   "away_qb": "Joe Burrow",
+   "roof": "outdoors",
+   "wind_mph": null,
+   "wind_note": "wind not known yet",
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": "CIN",
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0033537",
+      "away_usual": "00-0036442",
+      "home_qb": "00-0040668",
+      "away_qb": "00-0036442"
+     },
+     "sentence": "Browns list Shedeur Sanders as their starter, not Deshaun Watson, who started 3 of their last 4 games. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): theScore game page (Raiders at Browns, Nov 29, 2026).",
+     "sources": [
+      {
+       "team": "CLE",
+       "source_name": "theScore game page (Raiders at Browns, Nov 29, 2026)",
+       "source_url": "https://www.thescore.com/nfl/event/140745"
+      },
+      {
+       "team": "CIN",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": "CIN",
+     "value": -0.1294,
+     "numbers": {
+      "home_off": -0.0352,
+      "home_def": -0.0421,
+      "away_off": 0.151,
+      "away_def": 0.0146
+     },
+     "sentence": "Last 10 games, EPA per play: Browns offense −0.04, defense allows −0.04; Bengals offense +0.15, defense allows +0.01. Edge Bengals by 0.13 a play."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": "CIN",
+     "value": -0.4585,
+     "numbers": {
+      "home_off": 5.1408,
+      "home_def": 5.0191,
+      "away_off": 6.197,
+      "away_def": 5.6169
+     },
+     "sentence": "Last 10 games: Browns gain 5.1 yards a play and allow 5.0; Bengals gain 6.2 and allow 5.6. Edge Bengals by 0.5 yards."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0,
+     "numbers": {
+      "home_margin": 0.125,
+      "away_margin": 0.125
+     },
+     "sentence": "Turnover margin per game, last 8: Browns +0.13, Bengals +0.13. Too close to call (needs 0.5)."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": "CIN",
+     "value": -0.2769,
+     "numbers": {
+      "home_off": 0.5294,
+      "home_def": 0.5405,
+      "away_off": 0.7292,
+      "away_def": 0.4634
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Browns score on 53% and allow 54%; Bengals score on 73% and allow 46%. Edge Bengals."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.0434,
+     "numbers": {
+      "home_off": 0.5294,
+      "home_def": 0.5405,
+      "away_off": 0.7292,
+      "away_def": 0.4634,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 57%, vs 61% league-wide last season. Close to average."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": "CIN",
+     "value": -14.2,
+     "numbers": {
+      "home_pd5": -3.8,
+      "away_pd5": 10.4
+     },
+     "sentence": "Point differential per game, last 5: Browns −3.8, Bengals +10.4. Edge Bengals."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": "CIN",
+     "value": -0.4241,
+     "numbers": {
+      "home_db": -0.0948,
+      "away_db": 0.3293
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Shedeur Sanders −0.09, Joe Burrow +0.33. Edge Joe Burrow."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": -0.0948,
+      "away_db": 0.3293,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0,
+     "numbers": {
+      "miles": 223.066,
+      "zones": 0.0,
+      "travel": 0.0,
+      "rest": 0.0,
+      "home_rest": 7.0,
+      "away_rest": 7.0
+     },
+     "sentence": "Bengals travel 223 miles (0 time zones); rest: Browns 7 days, Bengals 7. No short week or long trip."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.2,
+     "numbers": {
+      "expected_points": 43.7,
+      "total_line": 43.5,
+      "home_pf": 19.1,
+      "home_pa": 20.2,
+      "away_pf": 28.4,
+      "away_pa": 19.7
+     },
+     "sentence": "Last 10 games: Browns score 19.1 and allow 20.2; Bengals score 28.4 and allow 19.7. That points to 43.7, vs the line of 43.5. Within 3 points of the line."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.0048,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average +0.00 EPA a play compared with league average. Close to average (needs 0.03)."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "outdoors"
+     },
+     "sentence": "Wind not known yet."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_rank": 7.0,
+      "away_rank": 19.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Browns 7th, Bengals 19th of 32."
+    }
+   ],
+   "factors_even": {
+    "side": 2,
+    "total": 6
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Browns at home. Not counted: the line already prices home field."
+    },
+    {
+     "kind": "weather",
+     "counts": false,
+     "text": "Wind not known yet; the app's live forecast can fill it in. Rain/snow never count."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "CIN",
+     "pick_name": "Cincinnati Bengals",
+     "strength": "Strong",
+     "net": -6,
+     "how_it_wins": [
+      "If the Browns' change at QB (Shedeur Sanders) leads to stalled drives, the Bengals control the game.",
+      "If the Bengals keep their 0.13 EPA-a-play edge from the last 10 games, they move the ball better snap for snap."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Bengals' edges."
+     ],
+     "price": -362.0,
+     "no_vig": 0.753,
+     "market_check": "The market agrees."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "CIN",
+     "strength": "Strong",
+     "net": -6,
+     "line_text": "The Bengals need to win by more than 7.",
+     "price": -114.0,
+     "how_it_wins": [
+      "If the Browns' change at QB (Shedeur Sanders) leads to stalled drives, the Bengals control the game.",
+      "If the Bengals keep their 0.13 EPA-a-play edge from the last 10 games, they move the ball better snap for snap."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Bengals' edges."
+     ],
+     "market_check": "The market agrees."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": null,
+     "strength": "No pick",
+     "net": 0,
+     "line": 43.5,
+     "line_text": null,
+     "price": null,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "market_check": "No football pick. The market leans Under."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "CLE": 289.0,
+     "CIN": -362.0
+    },
+    "no_vig_win_chance": {
+     "CLE": 0.247,
+     "CIN": 0.753
+    },
+    "spread": {
+     "home_line": -7.0,
+     "text": "Bengals favored by 7",
+     "odds": {
+      "CLE": -105.0,
+      "CIN": -114.0
+     }
+    },
+    "total": {
+     "line": 43.5,
+     "over_odds": -102.0,
+     "under_odds": -118.0,
+     "no_vig": {
+      "over": 0.483,
+      "under": 0.517
+     }
+    },
+    "favorite": "CIN",
+    "available": true
+   },
+   "injuries": {
+    "CLE": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Derek Barnett",
+       "position": "DE",
+       "status": "Out",
+       "injury": "Hamstring"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "CIN": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Jalen Davis",
+       "position": "CB",
+       "status": "Doubtful",
+       "injury": "Hamstring"
+      },
+      {
+       "name": "Dalton Risner",
+       "position": "G",
+       "status": "Out",
+       "injury": "Knee"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "CIN",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article shows Joe Burrow as the Cincinnati Bengals' quarterback.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "CIN",
+     "type": "injury",
+     "text": "On Nov 29, 2026, ESPN listed Bengals receiver Tee Higgins as Out with a hamstring injury for that day's game against the New Orleans Saints.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "CLE",
+     "type": "qb",
+     "text": "Deshaun Watson played quarterback for the Cleveland Browns in their 16-13 loss to the Las Vegas Raiders on Nov 29, 2026, throwing for 270 yards.",
+     "source_name": "theScore game page (Raiders at Browns, Nov 29, 2026)",
+     "source_url": "https://www.thescore.com/nfl/event/140745",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "CLE",
+     "type": "injury",
+     "text": "On Nov 29, 2026, ESPN called Browns receiver Denzel Boston (quad injury, Questionable) a long shot to play that week.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": null,
+   "version": "w2-v1.1",
+   "qb_source": {
+    "CLE": {
+     "team": "CLE",
+     "used": "nflverse",
+     "qb_id": "00-0040668",
+     "qb_name": "Shedeur Sanders",
+     "nflverse_qb_id": "00-0040668",
+     "nflverse_qb_name": "Shedeur Sanders",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "CIN": {
+     "team": "CIN",
+     "used": "nflverse",
+     "qb_id": "00-0036442",
+     "qb_name": "Joe Burrow",
+     "nflverse_qb_id": "00-0036442",
+     "nflverse_qb_name": "Joe Burrow",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_DET_ATL",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-06T18:00:00Z",
+   "kickoff_et": "Sun Dec 6, 1:00 PM ET",
+   "home": "ATL",
+   "away": "DET",
+   "home_name": "Atlanta Falcons",
+   "away_name": "Detroit Lions",
+   "home_qb": "Michael Penix Jr.",
+   "away_qb": "Jared Goff",
+   "roof": null,
+   "wind_mph": null,
+   "wind_note": "wind not known yet",
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0039917",
+      "away_usual": "00-0033106",
+      "home_qb": "00-0039917",
+      "away_qb": "00-0033106"
+     },
+     "sentence": "Both teams list their usual QB: Michael Penix Jr. for the Falcons, Jared Goff for the Lions. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Bears at Lions, Nov 26, 2026).",
+     "sources": [
+      {
+       "team": "ATL",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      },
+      {
+       "team": "DET",
+       "source_name": "theScore game page (Bears at Lions, Nov 26, 2026)",
+       "source_url": "https://www.thescore.com/nfl/event/140741"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": "DET",
+     "value": -0.1907,
+     "numbers": {
+      "home_off": -0.0538,
+      "home_def": 0.0627,
+      "away_off": 0.1469,
+      "away_def": 0.0726
+     },
+     "sentence": "Last 10 games, EPA per play: Falcons offense −0.05, defense allows +0.06; Lions offense +0.15, defense allows +0.07. Edge Lions by 0.19 a play."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": "DET",
+     "value": -1.2932,
+     "numbers": {
+      "home_off": 5.7064,
+      "home_def": 5.7707,
+      "away_off": 6.4676,
+      "away_def": 5.2388
+     },
+     "sentence": "Last 10 games: Falcons gain 5.7 yards a play and allow 5.8; Lions gain 6.5 and allow 5.2. Edge Lions by 1.3 yards."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": "DET",
+     "value": -0.625,
+     "numbers": {
+      "home_margin": -0.75,
+      "away_margin": -0.125
+     },
+     "sentence": "Turnover margin per game, last 8: Falcons −0.75, Lions −0.13."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": "DET",
+     "value": -0.1135,
+     "numbers": {
+      "home_off": 0.5946,
+      "home_def": 0.7111,
+      "away_off": 0.6875,
+      "away_def": 0.6905
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Falcons score on 59% and allow 71%; Lions score on 69% and allow 69%. Edge Lions."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": "Over",
+     "value": 0.0619,
+     "numbers": {
+      "home_off": 0.5946,
+      "home_def": 0.7111,
+      "away_off": 0.6875,
+      "away_def": 0.6905,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 67%, vs 61% league-wide last season. More touchdowns, fewer field goals."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": "DET",
+     "value": -21.0,
+     "numbers": {
+      "home_pd5": -12.0,
+      "away_pd5": 9.0
+     },
+     "sentence": "Point differential per game, last 5: Falcons −12.0, Lions +9.0. Edge Lions."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": "DET",
+     "value": -0.4187,
+     "numbers": {
+      "home_db": -0.3024,
+      "away_db": 0.1162
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Michael Penix Jr. −0.30, Jared Goff +0.12. Edge Jared Goff."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": -0.3024,
+      "away_db": 0.1162,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0,
+     "numbers": {
+      "miles": 597.6868,
+      "zones": 0.0,
+      "travel": 0.0,
+      "rest": 0.0,
+      "home_rest": 7.0,
+      "away_rest": 10.0
+     },
+     "sentence": "Lions travel 598 miles (0 time zones); rest: Falcons 7 days, Lions 10. No short week or long trip."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": "Under",
+     "value": -3.05,
+     "numbers": {
+      "expected_points": 49.45,
+      "total_line": 52.5,
+      "home_pf": 20.2,
+      "home_pa": 26.6,
+      "away_pf": 29.2,
+      "away_pa": 22.9
+     },
+     "sentence": "Last 10 games: Falcons score 20.2 and allow 26.6; Lions score 29.2 and allow 22.9. That points to 49.4, vs the line of 52.5."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": "Over",
+     "value": 0.0399,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average +0.04 EPA a play compared with league average. Offenses have the upper hand."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": null
+     },
+     "sentence": "Wind not known yet."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": "Over",
+     "value": null,
+     "numbers": {
+      "home_rank": 24.0,
+      "away_rank": 27.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Falcons 24th, Lions 27th of 32. Two bottom-10 defenses."
+    }
+   ],
+   "factors_even": {
+    "side": 2,
+    "total": 2
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Falcons at home. Not counted: the line already prices home field."
+    },
+    {
+     "kind": "weather",
+     "counts": false,
+     "text": "Wind not known yet; the app's live forecast can fill it in. Rain/snow never count."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "DET",
+     "pick_name": "Detroit Lions",
+     "strength": "Strong",
+     "net": -6,
+     "how_it_wins": [
+      "If the Lions keep their 0.19 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the Lions keep out-gaining teams per play (1.3 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Lions' edges."
+     ],
+     "price": -258.0,
+     "no_vig": 0.692,
+     "market_check": "The market agrees."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "DET",
+     "strength": "Strong",
+     "net": -6,
+     "line_text": "The Lions need to win by more than 5.5.",
+     "price": -107.0,
+     "how_it_wins": [
+      "If the Lions keep their 0.19 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the Lions keep out-gaining teams per play (1.3 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Lions' edges."
+     ],
+     "market_check": "The market agrees."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": "Over",
+     "strength": "Lean",
+     "net": 2,
+     "line": 52.5,
+     "line_text": "Over 52.5: the teams need to combine for more than 52.5 points.",
+     "price": -111.0,
+     "how_it_wins": [
+      "If both teams keep finishing red-zone trips with touchdowns, the points pile up past 52.5.",
+      "If these offenses keep beating these defenses per play like the last 10 games, scoring goes up."
+     ],
+     "how_it_loses": [
+      "If both teams score and allow points like their last 10 games (about 49.4 total), it lands under 52.5."
+     ],
+     "market_check": "The market prices Over and Under about even at 52.5."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "ATL": 212.0,
+     "DET": -258.0
+    },
+    "no_vig_win_chance": {
+     "ATL": 0.308,
+     "DET": 0.692
+    },
+    "spread": {
+     "home_line": -5.5,
+     "text": "Lions favored by 5.5",
+     "odds": {
+      "ATL": -112.0,
+      "DET": -107.0
+     }
+    },
+    "total": {
+     "line": 52.5,
+     "over_odds": -111.0,
+     "under_odds": -108.0,
+     "no_vig": {
+      "over": 0.503,
+      "under": 0.497
+     }
+    },
+    "favorite": "DET",
+    "available": true
+   },
+   "injuries": {
+    "ATL": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Billy Bowman Jr.",
+       "position": "CB",
+       "status": "Out",
+       "injury": "Hamstring"
+      },
+      {
+       "name": "Matthew Bergeron",
+       "position": "G",
+       "status": "Out",
+       "injury": "Back"
+      },
+      {
+       "name": "DeMarcco Hellams",
+       "position": "S",
+       "status": "Out",
+       "injury": "Foot"
+      },
+      {
+       "name": "Jahan Dotson",
+       "position": "WR",
+       "status": "Out",
+       "injury": "Hamstring"
+      },
+      {
+       "name": "Zachariah Branch",
+       "position": "WR",
+       "status": "Out",
+       "injury": "Hamstring"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "DET": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Ennis Rakestraw Jr.",
+       "position": "CB",
+       "status": "Out",
+       "injury": "Shoulder"
+      },
+      {
+       "name": "Skyler Gill-Howard",
+       "position": "DT",
+       "status": "Out",
+       "injury": "Knee"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "DET",
+     "type": "qb",
+     "text": "Jared Goff played quarterback for the Detroit Lions in their 39-35 Thanksgiving loss to the Chicago Bears on Nov 26, 2026.",
+     "source_name": "theScore game page (Bears at Lions, Nov 26, 2026)",
+     "source_url": "https://www.thescore.com/nfl/event/140741",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "DET",
+     "type": "injury",
+     "text": "Lions star pass rusher Aidan Hutchinson was placed on Injured Reserve with a knee injury on Nov 18, 2026, per ESPN.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "ATL",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article names Michael Penix Jr. as the Atlanta Falcons' quarterback.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "ATL",
+     "type": "injury",
+     "text": "Falcons running back Brian Robinson Jr. has been on Injured Reserve with a hamstring injury since Nov 7, 2026, per ESPN.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": null,
+   "version": "w2-v1.1",
+   "qb_source": {
+    "ATL": {
+     "team": "ATL",
+     "used": "nflverse",
+     "qb_id": "00-0039917",
+     "qb_name": "Michael Penix Jr.",
+     "nflverse_qb_id": "00-0039917",
+     "nflverse_qb_name": "Michael Penix Jr.",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "DET": {
+     "team": "DET",
+     "used": "nflverse",
+     "qb_id": "00-0033106",
+     "qb_name": "Jared Goff",
+     "nflverse_qb_id": "00-0033106",
+     "nflverse_qb_name": "Jared Goff",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_GB_NO",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-06T18:00:00Z",
+   "kickoff_et": "Sun Dec 6, 1:00 PM ET",
+   "home": "NO",
+   "away": "GB",
+   "home_name": "New Orleans Saints",
+   "away_name": "Green Bay Packers",
+   "home_qb": "Tyler Shough",
+   "away_qb": "Jordan Love",
+   "roof": "dome",
+   "wind_mph": null,
+   "wind_note": null,
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0040743",
+      "away_usual": "00-0036264",
+      "home_qb": "00-0040743",
+      "away_qb": "00-0036264"
+     },
+     "sentence": "Both teams list their usual QB: Tyler Shough for the Saints, Jordan Love for the Packers. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Packers at Rams, Nov 26, 2026).",
+     "sources": [
+      {
+       "team": "NO",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      },
+      {
+       "team": "GB",
+       "source_name": "theScore game page (Packers at Rams, Nov 26, 2026)",
+       "source_url": "https://www.thescore.com/nfl/event/140740"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": "GB",
+     "value": -0.1338,
+     "numbers": {
+      "home_off": -0.0545,
+      "home_def": 0.031,
+      "away_off": 0.0139,
+      "away_def": -0.0345
+     },
+     "sentence": "Last 10 games, EPA per play: Saints offense −0.05, defense allows +0.03; Packers offense +0.01, defense allows −0.03. Edge Packers by 0.13 a play."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": "GB",
+     "value": -1.4703,
+     "numbers": {
+      "home_off": 4.648,
+      "home_def": 5.6913,
+      "away_off": 5.4539,
+      "away_def": 5.0269
+     },
+     "sentence": "Last 10 games: Saints gain 4.6 yards a play and allow 5.7; Packers gain 5.5 and allow 5.0. Edge Packers by 1.5 yards."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": "GB",
+     "value": -1.25,
+     "numbers": {
+      "home_margin": -0.625,
+      "away_margin": 0.625
+     },
+     "sentence": "Turnover margin per game, last 8: Saints −0.63, Packers +0.63."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.0012,
+     "numbers": {
+      "home_off": 0.6176,
+      "home_def": 0.5778,
+      "away_off": 0.641,
+      "away_def": 0.6
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Saints score on 62% and allow 58%; Packers score on 64% and allow 60%. Too close to call."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.0001,
+     "numbers": {
+      "home_off": 0.6176,
+      "home_def": 0.5778,
+      "away_off": 0.641,
+      "away_def": 0.6,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 61%, vs 61% league-wide last season. Close to average."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -3.2,
+     "numbers": {
+      "home_pd5": -5.2,
+      "away_pd5": -2.0
+     },
+     "sentence": "Point differential per game, last 5: Saints −5.2, Packers −2.0. Too close to call (needs 5 points)."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": "GB",
+     "value": -0.1564,
+     "numbers": {
+      "home_db": -0.0563,
+      "away_db": 0.1002
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Tyler Shough −0.06, Jordan Love +0.10. Edge Jordan Love."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": -0.0563,
+      "away_db": 0.1002,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0,
+     "numbers": {
+      "miles": 1011.3606,
+      "zones": 0.0,
+      "travel": 0.0,
+      "rest": 0.0,
+      "home_rest": 7.0,
+      "away_rest": 11.0
+     },
+     "sentence": "Packers travel 1,011 miles (0 time zones); rest: Saints 7 days, Packers 11. No short week or long trip."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -1.3,
+     "numbers": {
+      "expected_points": 43.2,
+      "total_line": 44.5,
+      "home_pf": 19.4,
+      "home_pa": 24.5,
+      "away_pf": 21.7,
+      "away_pa": 20.8
+     },
+     "sentence": "Last 10 games: Saints score 19.4 and allow 24.5; Packers score 21.7 and allow 20.8. That points to 43.2, vs the line of 44.5. Within 3 points of the line."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.0283,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average −0.03 EPA a play compared with league average. Close to average (needs 0.03)."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "dome"
+     },
+     "sentence": "Indoor game: wind doesn't matter."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_rank": 21.0,
+      "away_rank": 11.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Saints 21st, Packers 11th of 32."
+    }
+   ],
+   "factors_even": {
+    "side": 4,
+    "total": 6
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Saints at home. Not counted: the line already prices home field."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "GB",
+     "pick_name": "Green Bay Packers",
+     "strength": "Strong",
+     "net": -4,
+     "how_it_wins": [
+      "If the Packers keep their 0.13 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the Packers keep out-gaining teams per play (1.5 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Packers' edges."
+     ],
+     "price": -331.0,
+     "no_vig": 0.738,
+     "market_check": "The market agrees."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "GB",
+     "strength": "Strong",
+     "net": -4,
+     "line_text": "The Packers need to win by more than 7.",
+     "price": -108.0,
+     "how_it_wins": [
+      "If the Packers keep their 0.13 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the Packers keep out-gaining teams per play (1.5 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Packers' edges."
+     ],
+     "market_check": "The market agrees."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": null,
+     "strength": "No pick",
+     "net": 0,
+     "line": 44.5,
+     "line_text": null,
+     "price": null,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "market_check": "No football pick. The market leans Under."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "NO": 267.0,
+     "GB": -331.0
+    },
+    "no_vig_win_chance": {
+     "NO": 0.262,
+     "GB": 0.738
+    },
+    "spread": {
+     "home_line": -7.0,
+     "text": "Packers favored by 7",
+     "odds": {
+      "NO": -111.0,
+      "GB": -108.0
+     }
+    },
+    "total": {
+     "line": 44.5,
+     "over_odds": -105.0,
+     "under_odds": -115.0,
+     "no_vig": {
+      "over": 0.489,
+      "under": 0.511
+     }
+    },
+    "favorite": "GB",
+    "available": true
+   },
+   "injuries": {
+    "NO": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Juwan Johnson",
+       "position": "TE",
+       "status": "Out",
+       "injury": "Hamstring"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "GB": {
+     "available": true,
+     "report_week": 12,
+     "players": [],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "GB",
+     "type": "qb",
+     "text": "Jordan Love played quarterback for the Green Bay Packers in their 26-13 loss to the Los Angeles Rams on Nov 26, 2026.",
+     "source_name": "theScore game page (Packers at Rams, Nov 26, 2026)",
+     "source_url": "https://www.thescore.com/nfl/event/140740",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "GB",
+     "type": "injury",
+     "text": "On Nov 29, 2026, ESPN listed Packers running back Josh Jacobs as Out (finger) but said he is expected to play next Sunday at New Orleans.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "GB",
+     "type": "injury",
+     "text": "On Nov 29, 2026, ESPN listed Packers receiver Christian Watson as Questionable with a concussion, with some hope he plays next Sunday.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "NO",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article names Tyler Shough as the New Orleans Saints' quarterback.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "NO",
+     "type": "injury",
+     "text": "On Nov 29, 2026, ESPN listed Saints right tackle Taliese Fuaga as Out with a knee injury.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": null,
+   "version": "w2-v1.1",
+   "qb_source": {
+    "NO": {
+     "team": "NO",
+     "used": "nflverse",
+     "qb_id": "00-0040743",
+     "qb_name": "Tyler Shough",
+     "nflverse_qb_id": "00-0040743",
+     "nflverse_qb_name": "Tyler Shough",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "GB": {
+     "team": "GB",
+     "used": "nflverse",
+     "qb_id": "00-0036264",
+     "qb_name": "Jordan Love",
+     "nflverse_qb_id": "00-0036264",
+     "nflverse_qb_name": "Jordan Love",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_JAX_CHI",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-06T18:00:00Z",
+   "kickoff_et": "Sun Dec 6, 1:00 PM ET",
+   "home": "CHI",
+   "away": "JAX",
+   "home_name": "Chicago Bears",
+   "away_name": "Jacksonville Jaguars",
+   "home_qb": "Caleb Williams",
+   "away_qb": "Trevor Lawrence",
+   "roof": "outdoors",
+   "wind_mph": null,
+   "wind_note": "wind not known yet",
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0039918",
+      "away_usual": "00-0036971",
+      "home_qb": "00-0039918",
+      "away_qb": "00-0036971"
+     },
+     "sentence": "Both teams list their usual QB: Caleb Williams for the Bears, Trevor Lawrence for the Jaguars. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): theScore game page (Bears at Lions, Nov 26, 2026); Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
+     "sources": [
+      {
+       "team": "CHI",
+       "source_name": "theScore game page (Bears at Lions, Nov 26, 2026)",
+       "source_url": "https://www.thescore.com/nfl/event/140741"
+      },
+      {
+       "team": "JAX",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": "JAX",
+     "value": -0.1448,
+     "numbers": {
+      "home_off": 0.0084,
+      "home_def": -0.0411,
+      "away_off": 0.1077,
+      "away_def": -0.0865
+     },
+     "sentence": "Last 10 games, EPA per play: Bears offense +0.01, defense allows −0.04; Jaguars offense +0.11, defense allows −0.09. Edge Jaguars by 0.14 a play."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": "JAX",
+     "value": -0.9893,
+     "numbers": {
+      "home_off": 5.388,
+      "home_def": 5.7796,
+      "away_off": 5.9172,
+      "away_def": 5.3195
+     },
+     "sentence": "Last 10 games: Bears gain 5.4 yards a play and allow 5.8; Jaguars gain 5.9 and allow 5.3. Edge Jaguars by 1.0 yards."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": "JAX",
+     "value": -1.375,
+     "numbers": {
+      "home_margin": -0.875,
+      "away_margin": 0.5
+     },
+     "sentence": "Turnover margin per game, last 8: Bears −0.88, Jaguars +0.50."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": "JAX",
+     "value": -0.111,
+     "numbers": {
+      "home_off": 0.5306,
+      "home_def": 0.5714,
+      "away_off": 0.6327,
+      "away_def": 0.5625
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Bears score on 53% and allow 57%; Jaguars score on 63% and allow 56%. Edge Jaguars."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.0347,
+     "numbers": {
+      "home_off": 0.5306,
+      "home_def": 0.5714,
+      "away_off": 0.6327,
+      "away_def": 0.5625,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 57%, vs 61% league-wide last season. Close to average."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": "JAX",
+     "value": -9.8,
+     "numbers": {
+      "home_pd5": 7.6,
+      "away_pd5": 17.4
+     },
+     "sentence": "Point differential per game, last 5: Bears +7.6, Jaguars +17.4. Edge Jaguars."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": "JAX",
+     "value": -0.1687,
+     "numbers": {
+      "home_db": 0.0016,
+      "away_db": 0.1703
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Caleb Williams +0.00, Trevor Lawrence +0.17. Edge Trevor Lawrence."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": 0.0016,
+      "away_db": 0.1703,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0,
+     "numbers": {
+      "miles": 863.7249,
+      "zones": 1.0,
+      "travel": 0.0,
+      "rest": 0.0,
+      "home_rest": 10.0,
+      "away_rest": 7.0
+     },
+     "sentence": "Jaguars travel 864 miles (1 time zone); rest: Bears 10 days, Jaguars 7. No short week or long trip."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -2.3,
+     "numbers": {
+      "expected_points": 45.2,
+      "total_line": 47.5,
+      "home_pf": 24.2,
+      "home_pa": 19.5,
+      "away_pf": 29.0,
+      "away_pa": 17.7
+     },
+     "sentence": "Last 10 games: Bears score 24.2 and allow 19.5; Jaguars score 29.0 and allow 17.7. That points to 45.2, vs the line of 47.5. Within 3 points of the line."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.0201,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average −0.02 EPA a play compared with league average. Close to average (needs 0.03)."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "outdoors"
+     },
+     "sentence": "Wind not known yet."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": "Under",
+     "value": null,
+     "numbers": {
+      "home_rank": 9.0,
+      "away_rank": 2.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Bears 9th, Jaguars 2nd of 32. Two top-10 defenses."
+    }
+   ],
+   "factors_even": {
+    "side": 2,
+    "total": 5
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Bears at home. Not counted: the line already prices home field."
+    },
+    {
+     "kind": "weather",
+     "counts": false,
+     "text": "Wind not known yet; the app's live forecast can fill it in. Rain/snow never count."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "JAX",
+     "pick_name": "Jacksonville Jaguars",
+     "strength": "Strong",
+     "net": -6,
+     "how_it_wins": [
+      "If the Jaguars keep their 0.14 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the Jaguars keep out-gaining teams per play (1.0 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Jaguars' edges."
+     ],
+     "price": 160.0,
+     "no_vig": 0.369,
+     "market_check": "The market disagrees: it favors the Bears."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "JAX",
+     "strength": "Strong",
+     "net": -6,
+     "line_text": "The Jaguars cover if they win or lose by less than 3.5.",
+     "price": -112.0,
+     "how_it_wins": [
+      "If the Jaguars keep their 0.14 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the Jaguars keep out-gaining teams per play (1.0 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Jaguars' edges."
+     ],
+     "market_check": "The market disagrees: it favors the Bears."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": null,
+     "strength": "No pick",
+     "net": -1,
+     "line": 47.5,
+     "line_text": null,
+     "price": null,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "market_check": "No football pick. The market leans Under."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "CHI": -191.0,
+     "JAX": 160.0
+    },
+    "no_vig_win_chance": {
+     "CHI": 0.631,
+     "JAX": 0.369
+    },
+    "spread": {
+     "home_line": 3.5,
+     "text": "Bears favored by 3.5",
+     "odds": {
+      "CHI": -107.0,
+      "JAX": -112.0
+     }
+    },
+    "total": {
+     "line": 47.5,
+     "over_odds": -107.0,
+     "under_odds": -113.0,
+     "no_vig": {
+      "over": 0.494,
+      "under": 0.506
+     }
+    },
+    "favorite": "CHI",
+    "available": true
+   },
+   "injuries": {
+    "CHI": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Kyler Gordon",
+       "position": "CB",
+       "status": "Out",
+       "injury": "Shoulder"
+      },
+      {
+       "name": "Roschon Johnson",
+       "position": "RB",
+       "status": "Out",
+       "injury": "Ankle"
+      },
+      {
+       "name": "Elijah Hicks",
+       "position": "S",
+       "status": "Out",
+       "injury": "Concussion"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "JAX": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "BJ Green II",
+       "position": "DE",
+       "status": "Out",
+       "injury": "Forearm"
+      },
+      {
+       "name": "Patrick Mekari",
+       "position": "G",
+       "status": "Out",
+       "injury": "Back"
+      },
+      {
+       "name": "Bhayshul Tuten",
+       "position": "RB",
+       "status": "Out",
+       "injury": "Ankle"
+      },
+      {
+       "name": "Parker Washington",
+       "position": "WR",
+       "status": "Out",
+       "injury": "Shoulder"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "JAX",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article names Trevor Lawrence as the Jacksonville Jaguars' quarterback.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "JAX",
+     "type": "injury",
+     "text": "A Nov 29, 2026 article says Jaguars running back Bhayshul Tuten and receiver Parker Washington sat out Week 12 and will likely miss Week 13 too.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "CHI",
+     "type": "qb",
+     "text": "Caleb Williams played quarterback for the Chicago Bears in their 39-35 win at Detroit on Nov 26, 2026, throwing for 345 yards.",
+     "source_name": "theScore game page (Bears at Lions, Nov 26, 2026)",
+     "source_url": "https://www.thescore.com/nfl/event/140741",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "CHI",
+     "type": "injury",
+     "text": "On Nov 28, 2026, ESPN listed Bears tight end Colston Loveland as Doubtful (unlikely to play) with a knee injury, week to week.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": null,
+   "version": "w2-v1.1",
+   "qb_source": {
+    "CHI": {
+     "team": "CHI",
+     "used": "nflverse",
+     "qb_id": "00-0039918",
+     "qb_name": "Caleb Williams",
+     "nflverse_qb_id": "00-0039918",
+     "nflverse_qb_name": "Caleb Williams",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "JAX": {
+     "team": "JAX",
+     "used": "nflverse",
+     "qb_id": "00-0036971",
+     "qb_name": "Trevor Lawrence",
+     "nflverse_qb_id": "00-0036971",
+     "nflverse_qb_name": "Trevor Lawrence",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_LAC_TB",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-06T18:00:00Z",
+   "kickoff_et": "Sun Dec 6, 1:00 PM ET",
+   "home": "TB",
+   "away": "LAC",
+   "home_name": "Tampa Bay Buccaneers",
+   "away_name": "Los Angeles Chargers",
+   "home_qb": "Baker Mayfield",
+   "away_qb": "DJ Uiagalelei",
+   "roof": "outdoors",
+   "wind_mph": null,
+   "wind_note": "wind not known yet",
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": "TB",
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0034855",
+      "away_usual": "00-0036355",
+      "home_qb": "00-0034855",
+      "away_qb": "00-0040464"
+     },
+     "sentence": "Chargers list DJ Uiagalelei as their starter, not Justin Herbert, who started 3 of their last 4 games. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): NFL.com.",
+     "sources": [
+      {
+       "team": "TB",
+       "source_name": "FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026)",
+       "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296"
+      },
+      {
+       "team": "LAC",
+       "source_name": "NFL.com",
+       "source_url": "https://www.nfl.com/news/chargers-justin-herbert-concussion-out-dj-uiagalelei-first-career-start-patriots"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": "TB",
+     "value": 0.2021,
+     "numbers": {
+      "home_off": -0.0491,
+      "home_def": -0.0546,
+      "away_off": -0.1467,
+      "away_def": 0.0498
+     },
+     "sentence": "Last 10 games, EPA per play: Buccaneers offense −0.05, defense allows −0.05; Chargers offense −0.15, defense allows +0.05. Edge Buccaneers by 0.20 a play."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": "TB",
+     "value": 0.504,
+     "numbers": {
+      "home_off": 4.9937,
+      "home_def": 5.619,
+      "away_off": 4.68,
+      "away_def": 5.8093
+     },
+     "sentence": "Last 10 games: Buccaneers gain 5.0 yards a play and allow 5.6; Chargers gain 4.7 and allow 5.8. Edge Buccaneers by 0.5 yards."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": "TB",
+     "value": 2.25,
+     "numbers": {
+      "home_margin": 1.375,
+      "away_margin": -0.875
+     },
+     "sentence": "Turnover margin per game, last 8: Buccaneers +1.38, Chargers −0.88."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0283,
+     "numbers": {
+      "home_off": 0.5526,
+      "home_def": 0.6471,
+      "away_off": 0.5172,
+      "away_def": 0.64
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Buccaneers score on 55% and allow 65%; Chargers score on 52% and allow 64%. Too close to call."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.0198,
+     "numbers": {
+      "home_off": 0.5526,
+      "home_def": 0.6471,
+      "away_off": 0.5172,
+      "away_def": 0.64,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 59%, vs 61% league-wide last season. Close to average."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": "TB",
+     "value": 15.4,
+     "numbers": {
+      "home_pd5": 3.0,
+      "away_pd5": -12.4
+     },
+     "sentence": "Point differential per game, last 5: Buccaneers +3.0, Chargers −12.4. Edge Buccaneers."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": -0.109,
+      "away_db": null
+     },
+     "sentence": "DJ Uiagalelei: fewer than 2 recent starts, so no QB form lean."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": -0.109,
+      "away_db": null,
+      "league": 0.0383
+     },
+     "sentence": "One QB has fewer than 2 recent starts, so no QB form lean on the total."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": "TB",
+     "value": 1.0,
+     "numbers": {
+      "miles": 2151.7391,
+      "zones": 3.0,
+      "travel": 1.0,
+      "rest": 0.0,
+      "home_rest": 6.0,
+      "away_rest": 7.0
+     },
+     "sentence": "Chargers travel 2,152 miles (3 time zones); rest: Buccaneers 6 days, Chargers 7. Long trip for the Chargers; edge Buccaneers."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 2.95,
+     "numbers": {
+      "expected_points": 43.45,
+      "total_line": 40.5,
+      "home_pf": 21.6,
+      "home_pa": 21.4,
+      "away_pf": 16.4,
+      "away_pa": 27.5
+     },
+     "sentence": "Last 10 games: Buccaneers score 21.6 and allow 21.4; Chargers score 16.4 and allow 27.5. That points to 43.5, vs the line of 40.5. Within 3 points of the line."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": "Under",
+     "value": -0.0674,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average −0.07 EPA a play compared with league average. Defenses have the upper hand."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "outdoors"
+     },
+     "sentence": "Wind not known yet."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_rank": 6.0,
+      "away_rank": 23.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Buccaneers 6th, Chargers 23rd of 32."
+    }
+   ],
+   "factors_even": {
+    "side": 2,
+    "total": 5
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Buccaneers at home. Not counted: the line already prices home field."
+    },
+    {
+     "kind": "weather",
+     "counts": false,
+     "text": "Wind not known yet; the app's live forecast can fill it in. Rain/snow never count."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "TB",
+     "pick_name": "Tampa Bay Buccaneers",
+     "strength": "Strong",
+     "net": 6,
+     "how_it_wins": [
+      "If the Chargers' change at QB (DJ Uiagalelei) leads to stalled drives, the Buccaneers control the game.",
+      "If the Buccaneers keep their 0.20 EPA-a-play edge from the last 10 games, they move the ball better snap for snap."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Buccaneers' edges."
+     ],
+     "price": -376.0,
+     "no_vig": 0.759,
+     "market_check": "The market agrees."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "TB",
+     "strength": "Strong",
+     "net": 6,
+     "line_text": "The Buccaneers need to win by more than 7.",
+     "price": -112.0,
+     "how_it_wins": [
+      "If the Chargers' change at QB (DJ Uiagalelei) leads to stalled drives, the Buccaneers control the game.",
+      "If the Buccaneers keep their 0.20 EPA-a-play edge from the last 10 games, they move the ball better snap for snap."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Buccaneers' edges."
+     ],
+     "market_check": "The market agrees."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": null,
+     "strength": "No pick",
+     "net": -1,
+     "line": 40.5,
+     "line_text": null,
+     "price": null,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "market_check": "No football pick. The market prices Over and Under about even."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "TB": -376.0,
+     "LAC": 299.0
+    },
+    "no_vig_win_chance": {
+     "TB": 0.759,
+     "LAC": 0.241
+    },
+    "spread": {
+     "home_line": 7.0,
+     "text": "Buccaneers favored by 7",
+     "odds": {
+      "TB": -112.0,
+      "LAC": -107.0
+     }
+    },
+    "total": {
+     "line": 40.5,
+     "over_odds": -110.0,
+     "under_odds": -109.0,
+     "no_vig": {
+      "over": 0.501,
+      "under": 0.499
+     }
+    },
+    "favorite": "TB",
+    "available": true
+   },
+   "injuries": {
+    "TB": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Benjamin Morrison",
+       "position": "CB",
+       "status": "Out",
+       "injury": "Hamstring"
+      },
+      {
+       "name": "Josh Hayes",
+       "position": "CB",
+       "status": "Out",
+       "injury": "Knee"
+      },
+      {
+       "name": "Antoine Winfield Jr.",
+       "position": "S",
+       "status": "Out",
+       "injury": "Ankle"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "LAC": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Akheem Mesidor",
+       "position": "DE",
+       "status": "Doubtful",
+       "injury": "Ankle"
+      },
+      {
+       "name": "Brenen Thompson",
+       "position": "WR",
+       "status": "Doubtful",
+       "injury": "Hamstring"
+      },
+      {
+       "name": "Daiyan Henley",
+       "position": "LB",
+       "status": "Out",
+       "injury": "Knee"
+      },
+      {
+       "name": "Justin Herbert",
+       "position": "QB",
+       "status": "Out",
+       "injury": "Concussion"
+      },
+      {
+       "name": "Keaton Mitchell",
+       "position": "RB",
+       "status": "Out",
+       "injury": "Knee"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "LAC",
+     "type": "qb",
+     "text": "NFL.com reported Justin Herbert was in the concussion protocol and would miss the Los Angeles Chargers' Nov 29, 2026 game, with DJ Uiagalelei starting; his status for Week 13 had not been reported.",
+     "source_name": "NFL.com",
+     "source_url": "https://www.nfl.com/news/chargers-justin-herbert-concussion-out-dj-uiagalelei-first-career-start-patriots",
+     "conflicts_with_listed_qb": true,
+     "starter_name": "DJ Uiagalelei"
+    },
+    {
+     "team": "LAC",
+     "type": "news",
+     "text": "With DJ Uiagalelei at quarterback, the Chargers lost 35-10 to the New England Patriots on Nov 29, 2026, as he completed 15 of 34 passes.",
+     "source_name": "theScore game page (Patriots at Chargers, Nov 29, 2026)",
+     "source_url": "https://www.thescore.com/nfl/event/140754",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "TB",
+     "type": "qb",
+     "text": "Baker Mayfield is listed as the Tampa Bay Buccaneers' quarterback for their Nov 30, 2026 Monday night game against the Carolina Panthers.",
+     "source_name": "FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026)",
+     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "TB",
+     "type": "injury",
+     "text": "Buccaneers star safety Antoine Winfield Jr. is listed Out with an ankle injury for the Nov 30, 2026 game against Carolina.",
+     "source_name": "FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026)",
+     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": null,
+   "version": "w2-v1.1",
+   "qb_source": {
+    "TB": {
+     "team": "TB",
+     "used": "nflverse",
+     "qb_id": "00-0034855",
+     "qb_name": "Baker Mayfield",
+     "nflverse_qb_id": "00-0034855",
+     "nflverse_qb_name": "Baker Mayfield",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "LAC": {
+     "team": "LAC",
+     "used": "nflverse",
+     "qb_id": "00-0040464",
+     "qb_name": "DJ Uiagalelei",
+     "nflverse_qb_id": "00-0040464",
+     "nflverse_qb_name": "DJ Uiagalelei",
+     "note_qb_name": "DJ Uiagalelei",
+     "note_qb_id": "00-0040464",
+     "source_name": "NFL.com",
+     "source_url": "https://www.nfl.com/news/chargers-justin-herbert-concussion-out-dj-uiagalelei-first-career-start-patriots",
+     "reason": "sourced note names the same QB nflverse lists; nflverse used"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_SF_NYG",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-06T18:00:00Z",
+   "kickoff_et": "Sun Dec 6, 1:00 PM ET",
+   "home": "NYG",
+   "away": "SF",
+   "home_name": "New York Giants",
+   "away_name": "San Francisco 49ers",
+   "home_qb": "J.J. McCarthy",
+   "away_qb": "Mac Jones",
+   "roof": "outdoors",
+   "wind_mph": null,
+   "wind_note": "wind not known yet",
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": "NYG",
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0039923",
+      "away_usual": "00-0037834",
+      "home_qb": "00-0039923",
+      "away_qb": "00-0036972"
+     },
+     "sentence": "Sourced news (ClutchPoints) names Mac Jones as the 49ers starter, not Brock Purdy, who started 3 of their last 4 games. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): ClutchPoints.",
+     "sources": [
+      {
+       "team": "NYG",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      },
+      {
+       "team": "SF",
+       "source_name": "ClutchPoints",
+       "source_url": "https://clutchpoints.com/nfl/san-francisco-49ers/49ers-rumors-adam-schefters-brock-purdy-injury-update-clouds-week-13-return"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": "SF",
+     "value": -0.206,
+     "numbers": {
+      "home_off": -0.0236,
+      "home_def": -0.0269,
+      "away_off": 0.1888,
+      "away_def": -0.0205
+     },
+     "sentence": "Last 10 games, EPA per play: Giants offense −0.02, defense allows −0.03; 49ers offense +0.19, defense allows −0.02. Edge 49ers by 0.21 a play."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": "SF",
+     "value": -1.9033,
+     "numbers": {
+      "home_off": 5.2377,
+      "home_def": 5.2938,
+      "away_off": 6.7405,
+      "away_def": 4.8933
+     },
+     "sentence": "Last 10 games: Giants gain 5.2 yards a play and allow 5.3; 49ers gain 6.7 and allow 4.9. Edge 49ers by 1.9 yards."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": "SF",
+     "value": -1.25,
+     "numbers": {
+      "home_margin": -0.5,
+      "away_margin": 0.75
+     },
+     "sentence": "Turnover margin per game, last 8: Giants −0.50, 49ers +0.75."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": "SF",
+     "value": -0.2731,
+     "numbers": {
+      "home_off": 0.6,
+      "home_def": 0.6757,
+      "away_off": 0.8085,
+      "away_def": 0.6111
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Giants score on 60% and allow 68%; 49ers score on 81% and allow 61%. Edge 49ers."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": "Over",
+     "value": 0.0648,
+     "numbers": {
+      "home_off": 0.6,
+      "home_def": 0.6757,
+      "away_off": 0.8085,
+      "away_def": 0.6111,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 67%, vs 61% league-wide last season. More touchdowns, fewer field goals."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": "SF",
+     "value": -5.2,
+     "numbers": {
+      "home_pd5": 4.0,
+      "away_pd5": 9.2
+     },
+     "sentence": "Point differential per game, last 5: Giants +4.0, 49ers +9.2. Edge 49ers."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": "SF",
+     "value": -0.1107,
+     "numbers": {
+      "home_db": 0.0367,
+      "away_db": 0.1474
+     },
+     "sentence": "EPA per dropback, own last 4 starts: J.J. McCarthy +0.04, Mac Jones +0.15. Edge Mac Jones."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": 0.0367,
+      "away_db": 0.1474,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": "NYG",
+     "value": 1.0,
+     "numbers": {
+      "miles": 2546.7177,
+      "zones": 3.0,
+      "travel": 1.0,
+      "rest": 0.0,
+      "home_rest": 7.0,
+      "away_rest": 7.0
+     },
+     "sentence": "49ers travel 2,547 miles (3 time zones); rest: Giants 7 days, 49ers 7. Long trip for the 49ers; edge Giants."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": "Over",
+     "value": 3.55,
+     "numbers": {
+      "expected_points": 49.05,
+      "total_line": 45.5,
+      "home_pf": 23.2,
+      "home_pa": 22.4,
+      "away_pf": 30.9,
+      "away_pa": 21.6
+     },
+     "sentence": "Last 10 games: Giants score 23.2 and allow 22.4; 49ers score 30.9 and allow 21.6. That points to 49.0, vs the line of 45.5."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.0122,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average +0.01 EPA a play compared with league average. Close to average (needs 0.03)."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "outdoors"
+     },
+     "sentence": "Wind not known yet."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_rank": 12.0,
+      "away_rank": 16.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Giants 12th, 49ers 16th of 32."
+    }
+   ],
+   "factors_even": {
+    "side": 0,
+    "total": 4
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Giants at home. Not counted: the line already prices home field."
+    },
+    {
+     "kind": "weather",
+     "counts": false,
+     "text": "Wind not known yet; the app's live forecast can fill it in. Rain/snow never count."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "SF",
+     "pick_name": "San Francisco 49ers",
+     "strength": "Strong",
+     "net": -4,
+     "how_it_wins": [
+      "If the 49ers keep their 0.21 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the 49ers keep out-gaining teams per play (1.9 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "If the 49ers' change at QB (Mac Jones) leads to stalled drives, the Giants control the game."
+     ],
+     "price": -283.0,
+     "no_vig": 0.71,
+     "market_check": "The market agrees."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "SF",
+     "strength": "Strong",
+     "net": -4,
+     "line_text": "The 49ers need to win by more than 6.",
+     "price": -107.0,
+     "how_it_wins": [
+      "If the 49ers keep their 0.21 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the 49ers keep out-gaining teams per play (1.9 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "If the 49ers' change at QB (Mac Jones) leads to stalled drives, the Giants control the game."
+     ],
+     "market_check": "The market agrees."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": "Over",
+     "strength": "Lean",
+     "net": 2,
+     "line": 45.5,
+     "line_text": "Over 45.5: the teams need to combine for more than 45.5 points.",
+     "price": -114.0,
+     "how_it_wins": [
+      "If both teams keep finishing red-zone trips with touchdowns, the points pile up past 45.5.",
+      "If both teams score and allow points like their last 10 games (about 49.0 total), it lands over 45.5."
+     ],
+     "how_it_loses": [
+      "A slow start or a few red-zone stalls can keep it under 45.5."
+     ],
+     "market_check": "The market agrees."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "NYG": 232.0,
+     "SF": -283.0
+    },
+    "no_vig_win_chance": {
+     "NYG": 0.29,
+     "SF": 0.71
+    },
+    "spread": {
+     "home_line": -6.0,
+     "text": "49ers favored by 6",
+     "odds": {
+      "NYG": -112.0,
+      "SF": -107.0
+     }
+    },
+    "total": {
+     "line": 45.5,
+     "over_odds": -114.0,
+     "under_odds": -105.0,
+     "no_vig": {
+      "over": 0.51,
+      "under": 0.49
+     }
+    },
+    "favorite": "SF",
+    "available": true
+   },
+   "injuries": {
+    "NYG": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Shelby Harris",
+       "position": "DT",
+       "status": "Out",
+       "injury": "Illness"
+      },
+      {
+       "name": "Elijah Campbell",
+       "position": "S",
+       "status": "Out",
+       "injury": "Hamstring"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "SF": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Brock Purdy",
+       "position": "QB",
+       "status": "Out",
+       "injury": "Ankle"
+      },
+      {
+       "name": "Jordan Watkins",
+       "position": "WR",
+       "status": "Out",
+       "injury": "Groin"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "SF",
+     "type": "qb",
+     "text": "On Nov 29, 2026, ClutchPoints, citing ESPN's Adam Schefter, reported Brock Purdy missed Week 12 with an ankle sprain and may not return against the New York Giants, with Mac Jones starting in his place.",
+     "source_name": "ClutchPoints",
+     "source_url": "https://clutchpoints.com/nfl/san-francisco-49ers/49ers-rumors-adam-schefters-brock-purdy-injury-update-clouds-week-13-return",
+     "conflicts_with_listed_qb": true,
+     "starter_name": "Mac Jones"
+    },
+    {
+     "team": "SF",
+     "type": "injury",
+     "text": "San Francisco 49ers receiver Christian Kirk is on Injured Reserve after knee (meniscus) surgery, per ESPN on Nov 19, 2026.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "NYG",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article names J.J. McCarthy as the New York Giants' quarterback.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "NYG",
+     "type": "news",
+     "text": "Giants quarterback Jaxson Dart has been on Injured Reserve since left knee surgery, per ESPN on Sep 30, 2026.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "NYG",
+     "type": "injury",
+     "text": "Giants running back Tyrone Tracy Jr. is on Injured Reserve with a hamstring injury but could return when first eligible, per ESPN on Nov 18, 2026.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": "This read uses sourced news for the starting QB: Mac Jones for the 49ers (nflverse lists Brock Purdy). News can be wrong or change before kickoff, so treat it with extra caution.",
+   "version": "w2-v1.1",
+   "qb_source": {
+    "NYG": {
+     "team": "NYG",
+     "used": "nflverse",
+     "qb_id": "00-0039923",
+     "qb_name": "J.J. McCarthy",
+     "nflverse_qb_id": "00-0039923",
+     "nflverse_qb_name": "J.J. McCarthy",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "SF": {
+     "team": "SF",
+     "used": "research_note",
+     "qb_id": "00-0036972",
+     "qb_name": "Mac Jones",
+     "nflverse_qb_id": "00-0037834",
+     "nflverse_qb_name": "Brock Purdy",
+     "note_qb_name": "Mac Jones",
+     "note_qb_id": "00-0036972",
+     "source_name": "ClutchPoints",
+     "source_url": "https://clutchpoints.com/nfl/san-francisco-49ers/49ers-rumors-adam-schefters-brock-purdy-injury-update-clouds-week-13-return",
+     "reason": "sourced note names a different starter than nflverse lists; note used"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_WAS_TEN",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-06T18:00:00Z",
+   "kickoff_et": "Sun Dec 6, 1:00 PM ET",
+   "home": "TEN",
+   "away": "WAS",
+   "home_name": "Tennessee Titans",
+   "away_name": "Washington Commanders",
+   "home_qb": "Cam Ward",
+   "away_qb": "Jayden Daniels",
+   "roof": "outdoors",
+   "wind_mph": null,
+   "wind_note": "wind not known yet",
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0040676",
+      "away_usual": "00-0039910",
+      "home_qb": "00-0040676",
+      "away_qb": "00-0039910"
+     },
+     "sentence": "Both teams list their usual QB: Cam Ward for the Titans, Jayden Daniels for the Commanders. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Commanders at Cardinals, Nov 29, 2026).",
+     "sources": [
+      {
+       "team": "TEN",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      },
+      {
+       "team": "WAS",
+       "source_name": "theScore game page (Commanders at Cardinals, Nov 29, 2026)",
+       "source_url": "https://www.thescore.com/nfl/event/140753"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": "WAS",
+     "value": -0.1401,
+     "numbers": {
+      "home_off": -0.0431,
+      "home_def": 0.1223,
+      "away_off": -0.0163,
+      "away_def": 0.009
+     },
+     "sentence": "Last 10 games, EPA per play: Titans offense −0.04, defense allows +0.12; Commanders offense −0.02, defense allows +0.01. Edge Commanders by 0.14 a play."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": "WAS",
+     "value": -1.1059,
+     "numbers": {
+      "home_off": 5.1339,
+      "home_def": 6.1074,
+      "away_off": 5.4761,
+      "away_def": 5.3437
+     },
+     "sentence": "Last 10 games: Titans gain 5.1 yards a play and allow 6.1; Commanders gain 5.5 and allow 5.3. Edge Commanders by 1.1 yards."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": "WAS",
+     "value": -1.375,
+     "numbers": {
+      "home_margin": -0.125,
+      "away_margin": 1.25
+     },
+     "sentence": "Turnover margin per game, last 8: Titans −0.13, Commanders +1.25."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0239,
+     "numbers": {
+      "home_off": 0.5714,
+      "home_def": 0.6939,
+      "away_off": 0.5833,
+      "away_def": 0.7297
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Titans score on 57% and allow 69%; Commanders score on 58% and allow 73%. Too close to call."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.0356,
+     "numbers": {
+      "home_off": 0.5714,
+      "home_def": 0.6939,
+      "away_off": 0.5833,
+      "away_def": 0.7297,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 64%, vs 61% league-wide last season. Close to average."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": "WAS",
+     "value": -18.0,
+     "numbers": {
+      "home_pd5": -13.0,
+      "away_pd5": 5.0
+     },
+     "sentence": "Point differential per game, last 5: Titans −13.0, Commanders +5.0. Edge Commanders."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0398,
+     "numbers": {
+      "home_db": 0.0434,
+      "away_db": 0.0036
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Cam Ward +0.04, Jayden Daniels +0.00. Too close to call (needs 0.10)."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": 0.0434,
+      "away_db": 0.0036,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0,
+     "numbers": {
+      "miles": 574.5067,
+      "zones": 1.0,
+      "travel": 0.0,
+      "rest": 0.0,
+      "home_rest": 7.0,
+      "away_rest": 7.0
+     },
+     "sentence": "Commanders travel 575 miles (1 time zone); rest: Titans 7 days, Commanders 7. No short week or long trip."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.0,
+     "numbers": {
+      "expected_points": 48.5,
+      "total_line": 48.5,
+      "home_pf": 20.7,
+      "home_pa": 30.4,
+      "away_pf": 22.3,
+      "away_pa": 23.6
+     },
+     "sentence": "Last 10 games: Titans score 20.7 and allow 30.4; Commanders score 22.3 and allow 23.6. That points to 48.5, vs the line of 48.5. Within 3 points of the line."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.0007,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average +0.00 EPA a play compared with league average. Close to average (needs 0.03)."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "outdoors"
+     },
+     "sentence": "Wind not known yet."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_rank": 31.0,
+      "away_rank": 18.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Titans 31st, Commanders 18th of 32."
+    }
+   ],
+   "factors_even": {
+    "side": 4,
+    "total": 6
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Titans at home. Not counted: the line already prices home field."
+    },
+    {
+     "kind": "weather",
+     "counts": false,
+     "text": "Wind not known yet; the app's live forecast can fill it in. Rain/snow never count."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "WAS",
+     "pick_name": "Washington Commanders",
+     "strength": "Strong",
+     "net": -4,
+     "how_it_wins": [
+      "If the Commanders keep their 0.14 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the Commanders keep out-gaining teams per play (1.1 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Commanders' edges."
+     ],
+     "price": -268.0,
+     "no_vig": 0.7,
+     "market_check": "The market agrees."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "WAS",
+     "strength": "Strong",
+     "net": -4,
+     "line_text": "The Commanders need to win by more than 5.5.",
+     "price": -109.0,
+     "how_it_wins": [
+      "If the Commanders keep their 0.14 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the Commanders keep out-gaining teams per play (1.1 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Commanders' edges."
+     ],
+     "market_check": "The market agrees."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": null,
+     "strength": "No pick",
+     "net": 0,
+     "line": 48.5,
+     "line_text": null,
+     "price": null,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "market_check": "No football pick. The market prices Over and Under about even."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "TEN": 220.0,
+     "WAS": -268.0
+    },
+    "no_vig_win_chance": {
+     "TEN": 0.3,
+     "WAS": 0.7
+    },
+    "spread": {
+     "home_line": -5.5,
+     "text": "Commanders favored by 5.5",
+     "odds": {
+      "TEN": -110.0,
+      "WAS": -109.0
+     }
+    },
+    "total": {
+     "line": 48.5,
+     "over_odds": -110.0,
+     "under_odds": -109.0,
+     "no_vig": {
+      "over": 0.501,
+      "under": 0.499
+     }
+    },
+    "favorite": "WAS",
+    "available": true
+   },
+   "injuries": {
+    "TEN": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Cordale Flott",
+       "position": "CB",
+       "status": "Out",
+       "injury": "Neck"
+      },
+      {
+       "name": "Terrell Burgess",
+       "position": "S",
+       "status": "Out",
+       "injury": "Knee"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "WAS": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Amik Robertson",
+       "position": "CB",
+       "status": "Out",
+       "injury": "Ankle"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "WAS",
+     "type": "qb",
+     "text": "Jayden Daniels played quarterback for the Washington Commanders in their 27-17 win at Arizona on Nov 29, 2026.",
+     "source_name": "theScore game page (Commanders at Cardinals, Nov 29, 2026)",
+     "source_url": "https://www.thescore.com/nfl/event/140753",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "WAS",
+     "type": "injury",
+     "text": "Commanders star receiver Terry McLaurin is on Injured Reserve after knee surgery (Oct 30, 2026), and left tackle Laremy Tunsil is not expected back this regular season (Nov 20, 2026), per ESPN.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "TEN",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article names Cam Ward as the Tennessee Titans' quarterback.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "TEN",
+     "type": "injury",
+     "text": "Titans running back Tyjae Spears was placed on Injured Reserve with a knee injury on Nov 21, 2026, per ESPN.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": null,
+   "version": "w2-v1.1",
+   "qb_source": {
+    "TEN": {
+     "team": "TEN",
+     "used": "nflverse",
+     "qb_id": "00-0040676",
+     "qb_name": "Cam Ward",
+     "nflverse_qb_id": "00-0040676",
+     "nflverse_qb_name": "Cam Ward",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "WAS": {
+     "team": "WAS",
+     "used": "nflverse",
+     "qb_id": "00-0039910",
+     "qb_name": "Jayden Daniels",
+     "nflverse_qb_id": "00-0039910",
+     "nflverse_qb_name": "Jayden Daniels",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_MIA_DEN",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-06T21:05:00Z",
+   "kickoff_et": "Sun Dec 6, 4:05 PM ET",
+   "home": "DEN",
+   "away": "MIA",
+   "home_name": "Denver Broncos",
+   "away_name": "Miami Dolphins",
+   "home_qb": "Bo Nix",
+   "away_qb": "Kyle McCord",
+   "roof": "outdoors",
+   "wind_mph": null,
+   "wind_note": "wind not known yet",
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0039732",
+      "away_usual": "00-0040014",
+      "home_qb": "00-0039732",
+      "away_qb": "00-0040014"
+     },
+     "sentence": "Both teams list their usual QB: Bo Nix for the Broncos, Kyle McCord for the Dolphins. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): WTAE (Pittsburgh); Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
+     "sources": [
+      {
+       "team": "DEN",
+       "source_name": "WTAE (Pittsburgh)",
+       "source_url": "https://www.wtae.com/article/steelers-broncos-black-friday/74551374"
+      },
+      {
+       "team": "MIA",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": "DEN",
+     "value": 0.1694,
+     "numbers": {
+      "home_off": -0.0079,
+      "home_def": -0.0212,
+      "away_off": -0.0895,
+      "away_def": 0.0666
+     },
+     "sentence": "Last 10 games, EPA per play: Broncos offense −0.01, defense allows −0.02; Dolphins offense −0.09, defense allows +0.07. Edge Broncos by 0.17 a play."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": "DEN",
+     "value": 0.6555,
+     "numbers": {
+      "home_off": 4.7599,
+      "home_def": 5.2116,
+      "away_off": 4.7212,
+      "away_def": 5.8284
+     },
+     "sentence": "Last 10 games: Broncos gain 4.8 yards a play and allow 5.2; Dolphins gain 4.7 and allow 5.8. Edge Broncos by 0.7 yards."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": "DEN",
+     "value": 0.5,
+     "numbers": {
+      "home_margin": 0.375,
+      "away_margin": -0.125
+     },
+     "sentence": "Turnover margin per game, last 8: Broncos +0.38, Dolphins −0.13."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": "DEN",
+     "value": 0.1104,
+     "numbers": {
+      "home_off": 0.6053,
+      "home_def": 0.5405,
+      "away_off": 0.5357,
+      "away_def": 0.5814
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Broncos score on 61% and allow 54%; Dolphins score on 54% and allow 58%. Edge Broncos."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.0433,
+     "numbers": {
+      "home_off": 0.6053,
+      "home_def": 0.5405,
+      "away_off": 0.5357,
+      "away_def": 0.5814,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 57%, vs 61% league-wide last season. Close to average."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": "DEN",
+     "value": 12.0,
+     "numbers": {
+      "home_pd5": 3.0,
+      "away_pd5": -9.0
+     },
+     "sentence": "Point differential per game, last 5: Broncos +3.0, Dolphins −9.0. Edge Broncos."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": "DEN",
+     "value": 0.3015,
+     "numbers": {
+      "home_db": -0.0163,
+      "away_db": -0.3177
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Bo Nix −0.02, Kyle McCord −0.32. Edge Bo Nix."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": -0.0163,
+      "away_db": -0.3177,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": "DEN",
+     "value": 1.0,
+     "numbers": {
+      "miles": 1715.8575,
+      "zones": 2.0,
+      "travel": 1.0,
+      "rest": 0.0,
+      "home_rest": 9.0,
+      "away_rest": 7.0
+     },
+     "sentence": "Dolphins travel 1,716 miles (2 time zones); rest: Broncos 9 days, Dolphins 7. Long trip for the Dolphins; edge Broncos."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": "Over",
+     "value": 6.45,
+     "numbers": {
+      "expected_points": 41.95,
+      "total_line": 35.5,
+      "home_pf": 23.1,
+      "home_pa": 20.6,
+      "away_pf": 15.6,
+      "away_pa": 24.6
+     },
+     "sentence": "Last 10 games: Broncos score 23.1 and allow 20.6; Dolphins score 15.6 and allow 24.6. That points to 42.0, vs the line of 35.5."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": "Under",
+     "value": -0.0302,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average −0.03 EPA a play compared with league average. Defenses have the upper hand."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "outdoors"
+     },
+     "sentence": "Wind not known yet."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_rank": 15.0,
+      "away_rank": 25.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Broncos 15th, Dolphins 25th of 32."
+    }
+   ],
+   "factors_even": {
+    "side": 1,
+    "total": 4
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Broncos at home. Not counted: the line already prices home field."
+    },
+    {
+     "kind": "weather",
+     "counts": false,
+     "text": "Wind not known yet; the app's live forecast can fill it in. Rain/snow never count."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "DEN",
+     "pick_name": "Denver Broncos",
+     "strength": "Strong",
+     "net": 7,
+     "how_it_wins": [
+      "If the Broncos keep their 0.17 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the Broncos keep out-gaining teams per play (0.7 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Broncos' edges."
+     ],
+     "price": -1340.0,
+     "no_vig": 0.894,
+     "market_check": "The market agrees."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "DEN",
+     "strength": "Strong",
+     "net": 7,
+     "line_text": "The Broncos need to win by more than 14.5.",
+     "price": -113.0,
+     "how_it_wins": [
+      "If the Broncos keep their 0.17 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If the Broncos keep out-gaining teams per play (0.7 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Broncos' edges."
+     ],
+     "market_check": "The market agrees."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": null,
+     "strength": "No pick",
+     "net": 0,
+     "line": 35.5,
+     "line_text": null,
+     "price": null,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "market_check": "No football pick. The market leans Over."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "DEN": -1340.0,
+     "MIA": 810.0
+    },
+    "no_vig_win_chance": {
+     "DEN": 0.894,
+     "MIA": 0.106
+    },
+    "spread": {
+     "home_line": 14.5,
+     "text": "Broncos favored by 14.5",
+     "odds": {
+      "DEN": -113.0,
+      "MIA": -106.0
+     }
+    },
+    "total": {
+     "line": 35.5,
+     "over_odds": -117.0,
+     "under_odds": -103.0,
+     "no_vig": {
+      "over": 0.515,
+      "under": 0.485
+     }
+    },
+    "favorite": "DEN",
+    "available": true
+   },
+   "injuries": {
+    "DEN": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Sai'vion Jones",
+       "position": "DE",
+       "status": "Out",
+       "injury": "Hamstring"
+      },
+      {
+       "name": "Taylor Rapp",
+       "position": "S",
+       "status": "Out",
+       "injury": "Quadricep"
+      },
+      {
+       "name": "Caleb Lohner",
+       "position": "TE",
+       "status": "Out",
+       "injury": "Foot"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "MIA": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Julius Brents",
+       "position": "CB",
+       "status": "Out",
+       "injury": "Neck"
+      },
+      {
+       "name": "Bradley Pinion",
+       "position": "P",
+       "status": "Out",
+       "injury": "Groin"
+      },
+      {
+       "name": "Jared Wayne",
+       "position": "WR",
+       "status": "Out",
+       "injury": "Quadricep"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "MIA",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article shows Kyle McCord as the Miami Dolphins' quarterback.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "MIA",
+     "type": "injury",
+     "text": "Dolphins star running back De'Von Achane has been on Injured Reserve with a knee injury since Sep 28, 2026, per ESPN.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "DEN",
+     "type": "qb",
+     "text": "Bo Nix started at quarterback for the Denver Broncos in their 27-5 loss at Pittsburgh on Nov 27, 2026.",
+     "source_name": "WTAE (Pittsburgh)",
+     "source_url": "https://www.wtae.com/article/steelers-broncos-black-friday/74551374",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "DEN",
+     "type": "injury",
+     "text": "Broncos running back RJ Harvey has been on Injured Reserve with a knee injury since Oct 31, 2026, per ESPN.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": null,
+   "version": "w2-v1.1",
+   "qb_source": {
+    "DEN": {
+     "team": "DEN",
+     "used": "nflverse",
+     "qb_id": "00-0039732",
+     "qb_name": "Bo Nix",
+     "nflverse_qb_id": "00-0039732",
+     "nflverse_qb_name": "Bo Nix",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "MIA": {
+     "team": "MIA",
+     "used": "nflverse",
+     "qb_id": "00-0040014",
+     "qb_name": "Kyle McCord",
+     "nflverse_qb_id": "00-0040014",
+     "nflverse_qb_name": "Kyle McCord",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_PHI_ARI",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-06T21:05:00Z",
+   "kickoff_et": "Sun Dec 6, 4:05 PM ET",
+   "home": "ARI",
+   "away": "PHI",
+   "home_name": "Arizona Cardinals",
+   "away_name": "Philadelphia Eagles",
+   "home_qb": "Josh Johnson",
+   "away_qb": "Joe Milton III",
+   "roof": null,
+   "wind_mph": null,
+   "wind_note": "wind not known yet",
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0026300",
+      "away_usual": "00-0039398",
+      "home_qb": "00-0026300",
+      "away_qb": "00-0039398"
+     },
+     "sentence": "Both teams have their usual QB: Josh Johnson for the Cardinals, Joe Milton III for the Eagles. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026).",
+     "sources": [
+      {
+       "team": "ARI",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      },
+      {
+       "team": "PHI",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.017,
+     "numbers": {
+      "home_off": -0.0718,
+      "home_def": 0.1199,
+      "away_off": -0.1053,
+      "away_def": 0.0694
+     },
+     "sentence": "Last 10 games, EPA per play: Cardinals offense −0.07, defense allows +0.12; Eagles offense −0.11, defense allows +0.07. Gap 0.02 a play, under the 0.05 needed."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.0126,
+     "numbers": {
+      "home_off": 4.663,
+      "home_def": 5.7041,
+      "away_off": 4.3842,
+      "away_def": 5.4127
+     },
+     "sentence": "Last 10 games: Cardinals gain 4.7 yards a play and allow 5.7; Eagles gain 4.4 and allow 5.4. Gap 0.0 yards, under the 0.4 needed."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": "PHI",
+     "value": -1.125,
+     "numbers": {
+      "home_margin": -1.125,
+      "away_margin": 0.0
+     },
+     "sentence": "Turnover margin per game, last 8: Cardinals −1.13, Eagles even."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": "PHI",
+     "value": -0.3382,
+     "numbers": {
+      "home_off": 0.4857,
+      "home_def": 0.7143,
+      "away_off": 0.7143,
+      "away_def": 0.6047
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Cardinals score on 49% and allow 71%; Eagles score on 71% and allow 60%. Edge Eagles."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.0207,
+     "numbers": {
+      "home_off": 0.4857,
+      "home_def": 0.7143,
+      "away_off": 0.7143,
+      "away_def": 0.6047,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 63%, vs 61% league-wide last season. Close to average."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": "PHI",
+     "value": -7.6,
+     "numbers": {
+      "home_pd5": -15.2,
+      "away_pd5": -7.6
+     },
+     "sentence": "Point differential per game, last 5: Cardinals −15.2, Eagles −7.6. Edge Eagles."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.0834,
+     "numbers": {
+      "home_db": -0.0587,
+      "away_db": 0.0247
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Josh Johnson −0.06, Joe Milton III +0.02. Too close to call (needs 0.10)."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": -0.0587,
+      "away_db": 0.0247,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": "ARI",
+     "value": 1.0,
+     "numbers": {
+      "miles": 2085.6207,
+      "zones": 2.0,
+      "travel": 1.0,
+      "rest": 0.0,
+      "home_rest": 7.0,
+      "away_rest": 10.0
+     },
+     "sentence": "Eagles travel 2,086 miles (2 time zones); rest: Cardinals 7 days, Eagles 10. Long trip for the Eagles; edge Cardinals."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": "Over",
+     "value": 7.25,
+     "numbers": {
+      "expected_points": 45.75,
+      "total_line": 38.5,
+      "home_pf": 17.5,
+      "home_pa": 30.5,
+      "away_pf": 18.2,
+      "away_pa": 25.3
+     },
+     "sentence": "Last 10 games: Cardinals score 17.5 and allow 30.5; Eagles score 18.2 and allow 25.3. That points to 45.8, vs the line of 38.5."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.0142,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average −0.01 EPA a play compared with league average. Close to average (needs 0.03)."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": null
+     },
+     "sentence": "Wind not known yet."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": "Over",
+     "value": null,
+     "numbers": {
+      "home_rank": 30.0,
+      "away_rank": 26.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Cardinals 30th, Eagles 26th of 32. Two bottom-10 defenses."
+    }
+   ],
+   "factors_even": {
+    "side": 4,
+    "total": 4
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Cardinals at home. Not counted: the line already prices home field."
+    },
+    {
+     "kind": "weather",
+     "counts": false,
+     "text": "Wind not known yet; the app's live forecast can fill it in. Rain/snow never count."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "PHI",
+     "pick_name": "Philadelphia Eagles",
+     "strength": "Lean",
+     "net": -2,
+     "how_it_wins": [
+      "If the Eagles keep their turnover edge (even over their last 8, vs −1.13 for the Cardinals), they get extra possessions.",
+      "If the Eagles keep their red-zone edge (TDs on 71% of trips, allowing 60%), field goals won't keep the Cardinals close."
+     ],
+     "how_it_loses": [
+      "If the Eagles' long trip shows late in the game, the Cardinals have fresher legs."
+     ],
+     "price": -222.0,
+     "no_vig": 0.663,
+     "market_check": "The market agrees."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "PHI",
+     "strength": "Lean",
+     "net": -2,
+     "line_text": "The Eagles need to win by more than 4.5.",
+     "price": -114.0,
+     "how_it_wins": [
+      "If the Eagles keep their turnover edge (even over their last 8, vs −1.13 for the Cardinals), they get extra possessions.",
+      "If the Eagles keep their red-zone edge (TDs on 71% of trips, allowing 60%), field goals won't keep the Cardinals close."
+     ],
+     "how_it_loses": [
+      "If the Eagles' long trip shows late in the game, the Cardinals have fresher legs."
+     ],
+     "market_check": "The market agrees."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": "Over",
+     "strength": "Lean",
+     "net": 2,
+     "line": 38.5,
+     "line_text": "Over 38.5: the teams need to combine for more than 38.5 points.",
+     "price": -104.0,
+     "how_it_wins": [
+      "If both teams score and allow points like their last 10 games (about 45.8 total), it lands over 38.5.",
+      "If two bottom-10 defenses play to form, both offenses move the ball."
+     ],
+     "how_it_loses": [
+      "A slow start or a few red-zone stalls can keep it under 38.5."
+     ],
+     "market_check": "The market disagrees: it favors the Under."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "ARI": 185.0,
+     "PHI": -222.0
+    },
+    "no_vig_win_chance": {
+     "ARI": 0.337,
+     "PHI": 0.663
+    },
+    "spread": {
+     "home_line": -4.5,
+     "text": "Eagles favored by 4.5",
+     "odds": {
+      "ARI": -106.0,
+      "PHI": -114.0
+     }
+    },
+    "total": {
+     "line": 38.5,
+     "over_odds": -104.0,
+     "under_odds": -115.0,
+     "no_vig": {
+      "over": 0.488,
+      "under": 0.512
+     }
+    },
+    "favorite": "PHI",
+    "available": true
+   },
+   "injuries": {
+    "ARI": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Zachary Carter",
+       "position": "DT",
+       "status": "Out",
+       "injury": "Knee"
+      },
+      {
+       "name": "Jon Gaines II",
+       "position": "G",
+       "status": "Out",
+       "injury": "Ankle"
+      },
+      {
+       "name": "Carson Beck",
+       "position": "QB",
+       "status": "Out",
+       "injury": "Back"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "PHI": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Jonathan Jones",
+       "position": "CB",
+       "status": "Out",
+       "injury": "Ankle"
+      },
+      {
+       "name": "Arnold Ebiketie",
+       "position": "LB",
+       "status": "Out",
+       "injury": "Oblique"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "PHI",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article says Joe Milton III has been the Philadelphia Eagles' starting quarterback since their bye week.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "PHI",
+     "type": "injury",
+     "text": "Eagles quarterback Jalen Hurts is on Injured Reserve with blood clots in his lungs and is expected to miss the rest of the season, per ESPN on Oct 19, 2026.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "PHI",
+     "type": "injury",
+     "text": "On Nov 26, 2026, ESPN listed Eagles running back Saquon Barkley (stinger) and receiver DeVonta Smith (back) as Questionable.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "ARI",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article says Josh Johnson made another start for the Arizona Cardinals in Week 12; Week 13's starter is not confirmed.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": true,
+     "starter_name": "Josh Johnson"
+    },
+    {
+     "team": "ARI",
+     "type": "injury",
+     "text": "Cardinals quarterback Carson Beck was listed Out with a back injury for the Nov 29, 2026 game against Washington.",
+     "source_name": "FOX Sports game page (Commanders at Cardinals, Nov 29, 2026)",
+     "source_url": "https://www.foxsports.com/nfl/week-12-washington-commanders-vs-arizona-cardinals-nov-29-2026-game-boxscore-11294",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "ARI",
+     "type": "injury",
+     "text": "Cardinals running back Jeremiyah Love (ankle, Injured Reserve) became eligible to come off Injured Reserve after the Nov 29, 2026 game, per ESPN on Nov 27, 2026.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": "This read uses sourced news for the starting QB: Josh Johnson for the Cardinals (nflverse lists Carson Beck). News can be wrong or change before kickoff, so treat it with extra caution.",
+   "version": "w2-v1.1",
+   "qb_source": {
+    "ARI": {
+     "team": "ARI",
+     "used": "research_note",
+     "qb_id": "00-0026300",
+     "qb_name": "Josh Johnson",
+     "nflverse_qb_id": "00-0041561",
+     "nflverse_qb_name": "Carson Beck",
+     "note_qb_name": "Josh Johnson",
+     "note_qb_id": "00-0026300",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "reason": "sourced note names a different starter than nflverse lists; note used"
+    },
+    "PHI": {
+     "team": "PHI",
+     "used": "nflverse",
+     "qb_id": "00-0039398",
+     "qb_name": "Joe Milton III",
+     "nflverse_qb_id": "00-0039398",
+     "nflverse_qb_name": "Joe Milton III",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_BUF_NE",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-06T21:25:00Z",
+   "kickoff_et": "Sun Dec 6, 4:25 PM ET",
+   "home": "NE",
+   "away": "BUF",
+   "home_name": "New England Patriots",
+   "away_name": "Buffalo Bills",
+   "home_qb": "Tommy DeVito",
+   "away_qb": "Josh Allen",
+   "roof": "outdoors",
+   "wind_mph": null,
+   "wind_note": "wind not known yet",
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": "BUF",
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0039851",
+      "away_usual": "00-0034857",
+      "home_qb": "00-0038476",
+      "away_qb": "00-0034857"
+     },
+     "sentence": "Sourced news (Boston Globe) names Tommy DeVito as the Patriots starter, not Drake Maye, who started 4 of their last 4 games. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): Boston Globe.",
+     "sources": [
+      {
+       "team": "NE",
+       "source_name": "Boston Globe",
+       "source_url": "https://www.bostonglobe.com/2026/11/16/sports/drake-maye-injury"
+      },
+      {
+       "team": "BUF",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": "BUF",
+     "value": -0.1195,
+     "numbers": {
+      "home_off": 0.0475,
+      "home_def": 0.0248,
+      "away_off": 0.1005,
+      "away_def": -0.0416
+     },
+     "sentence": "Last 10 games, EPA per play: Patriots offense +0.05, defense allows +0.02; Bills offense +0.10, defense allows −0.04. Edge Bills by 0.12 a play."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.2846,
+     "numbers": {
+      "home_off": 6.0272,
+      "home_def": 5.6103,
+      "away_off": 5.7826,
+      "away_def": 5.0811
+     },
+     "sentence": "Last 10 games: Patriots gain 6.0 yards a play and allow 5.6; Bills gain 5.8 and allow 5.1. Gap 0.3 yards, under the 0.4 needed."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.25,
+     "numbers": {
+      "home_margin": -0.375,
+      "away_margin": -0.125
+     },
+     "sentence": "Turnover margin per game, last 8: Patriots −0.38, Bills −0.13. Too close to call (needs 0.5)."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.0385,
+     "numbers": {
+      "home_off": 0.7143,
+      "home_def": 0.6585,
+      "away_off": 0.6531,
+      "away_def": 0.5588
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Patriots score on 71% and allow 66%; Bills score on 65% and allow 56%. Too close to call."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.0372,
+     "numbers": {
+      "home_off": 0.7143,
+      "home_def": 0.6585,
+      "away_off": 0.6531,
+      "away_def": 0.5588,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 65%, vs 61% league-wide last season. Close to average."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": "BUF",
+     "value": -20.2,
+     "numbers": {
+      "home_pd5": -3.8,
+      "away_pd5": 16.4
+     },
+     "sentence": "Point differential per game, last 5: Patriots −3.8, Bills +16.4. Edge Bills."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.0462,
+     "numbers": {
+      "home_db": -0.1037,
+      "away_db": -0.0575
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Tommy DeVito −0.10, Josh Allen −0.06. Too close to call (needs 0.10)."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": -0.1037,
+      "away_db": -0.0575,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0,
+     "numbers": {
+      "miles": 386.3903,
+      "zones": 0.0,
+      "travel": 0.0,
+      "rest": 0.0,
+      "home_rest": 7.0,
+      "away_rest": 10.0
+     },
+     "sentence": "Bills travel 386 miles (0 time zones); rest: Patriots 7 days, Bills 10. No short week or long trip."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": "Over",
+     "value": 5.6,
+     "numbers": {
+      "expected_points": 48.1,
+      "total_line": 42.5,
+      "home_pf": 24.6,
+      "home_pa": 23.9,
+      "away_pf": 29.0,
+      "away_pa": 18.7
+     },
+     "sentence": "Last 10 games: Patriots score 24.6 and allow 23.9; Bills score 29.0 and allow 18.7. That points to 48.1, vs the line of 42.5."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.0156,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average +0.02 EPA a play compared with league average. Close to average (needs 0.03)."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "outdoors"
+     },
+     "sentence": "Wind not known yet."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_rank": 20.0,
+      "away_rank": 8.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Patriots 20th, Bills 8th of 32."
+    }
+   ],
+   "factors_even": {
+    "side": 5,
+    "total": 5
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Patriots at home. Not counted: the line already prices home field."
+    },
+    {
+     "kind": "weather",
+     "counts": false,
+     "text": "Wind not known yet; the app's live forecast can fill it in. Rain/snow never count."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "BUF",
+     "pick_name": "Buffalo Bills",
+     "strength": "Lean",
+     "net": -3,
+     "how_it_wins": [
+      "If the Patriots' change at QB (Tommy DeVito) leads to stalled drives, the Bills control the game.",
+      "If the Bills keep their 0.12 EPA-a-play edge from the last 10 games, they move the ball better snap for snap."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Bills' edges."
+     ],
+     "price": -480.0,
+     "no_vig": 0.795,
+     "market_check": "The market agrees."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "BUF",
+     "strength": "Lean",
+     "net": -3,
+     "line_text": "The Bills need to win by more than 9.5.",
+     "price": -113.0,
+     "how_it_wins": [
+      "If the Patriots' change at QB (Tommy DeVito) leads to stalled drives, the Bills control the game.",
+      "If the Bills keep their 0.12 EPA-a-play edge from the last 10 games, they move the ball better snap for snap."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Bills' edges."
+     ],
+     "market_check": "The market agrees."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": null,
+     "strength": "No pick",
+     "net": 1,
+     "line": 42.5,
+     "line_text": null,
+     "price": null,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "market_check": "No football pick. The market leans Over."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "NE": 370.0,
+     "BUF": -480.0
+    },
+    "no_vig_win_chance": {
+     "NE": 0.205,
+     "BUF": 0.795
+    },
+    "spread": {
+     "home_line": -9.5,
+     "text": "Bills favored by 9.5",
+     "odds": {
+      "NE": -106.0,
+      "BUF": -113.0
+     }
+    },
+    "total": {
+     "line": 42.5,
+     "over_odds": -118.0,
+     "under_odds": -102.0,
+     "no_vig": {
+      "over": 0.517,
+      "under": 0.483
+     }
+    },
+    "favorite": "BUF",
+    "available": true
+   },
+   "injuries": {
+    "NE": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Carlton Davis III",
+       "position": "CB",
+       "status": "Out",
+       "injury": "Knee"
+      },
+      {
+       "name": "Drake Maye",
+       "position": "QB",
+       "status": "Out",
+       "injury": "Fibula"
+      },
+      {
+       "name": "A.J. Brown",
+       "position": "WR",
+       "status": "Out",
+       "injury": "Hamstring"
+      },
+      {
+       "name": "Romeo Doubs",
+       "position": "WR",
+       "status": "Out",
+       "injury": "Shoulder"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "BUF": {
+     "available": true,
+     "report_week": 12,
+     "players": [],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "BUF",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article names Josh Allen as the Buffalo Bills' quarterback, with no injury mentioned.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "BUF",
+     "type": "injury",
+     "text": "Bills cornerback Christian Benford was Out with a groin injury and inactive against the Kansas City Chiefs on Nov 26, 2026, per ESPN.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "NE",
+     "type": "qb",
+     "text": "Drake Maye hurt his ankle on Nov 15, 2026 and is expected to be out indefinitely, so Tommy DeVito is the New England Patriots' starter, per the Boston Globe on Nov 16, 2026.",
+     "source_name": "Boston Globe",
+     "source_url": "https://www.bostonglobe.com/2026/11/16/sports/drake-maye-injury",
+     "conflicts_with_listed_qb": true,
+     "starter_name": "Tommy DeVito"
+    },
+    {
+     "team": "NE",
+     "type": "news",
+     "text": "Tommy DeVito started and won for the Patriots, 35-10 at the Los Angeles Chargers on Nov 29, 2026, completing 17 of 22 passes for 2 touchdowns.",
+     "source_name": "theScore game page (Patriots at Chargers, Nov 29, 2026)",
+     "source_url": "https://www.thescore.com/nfl/event/140754",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "NE",
+     "type": "injury",
+     "text": "Patriots receiver A.J. Brown was placed on Injured Reserve with a hamstring injury on Nov 28, 2026, per ESPN.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": "This read uses sourced news for the starting QB: Tommy DeVito for the Patriots (nflverse lists Drake Maye). News can be wrong or change before kickoff, so treat it with extra caution.",
+   "version": "w2-v1.1",
+   "qb_source": {
+    "NE": {
+     "team": "NE",
+     "used": "research_note",
+     "qb_id": "00-0038476",
+     "qb_name": "Tommy DeVito",
+     "nflverse_qb_id": "00-0039851",
+     "nflverse_qb_name": "Drake Maye",
+     "note_qb_name": "Tommy DeVito",
+     "note_qb_id": "00-0038476",
+     "source_name": "Boston Globe",
+     "source_url": "https://www.bostonglobe.com/2026/11/16/sports/drake-maye-injury",
+     "reason": "sourced note names a different starter than nflverse lists; note used"
+    },
+    "BUF": {
+     "team": "BUF",
+     "used": "nflverse",
+     "qb_id": "00-0034857",
+     "qb_name": "Josh Allen",
+     "nflverse_qb_id": "00-0034857",
+     "nflverse_qb_name": "Josh Allen",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_CAR_MIN",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-06T21:25:00Z",
+   "kickoff_et": "Sun Dec 6, 4:25 PM ET",
+   "home": "MIN",
+   "away": "CAR",
+   "home_name": "Minnesota Vikings",
+   "away_name": "Carolina Panthers",
+   "home_qb": "Kirk Cousins",
+   "away_qb": "Bryce Young",
+   "roof": "dome",
+   "wind_mph": null,
+   "wind_note": null,
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0029604",
+      "away_usual": "00-0039150",
+      "home_qb": "00-0029604",
+      "away_qb": "00-0039150"
+     },
+     "sentence": "Both teams list their usual QB: Kirk Cousins for the Vikings, Bryce Young for the Panthers. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026).",
+     "sources": [
+      {
+       "team": "MIN",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      },
+      {
+       "team": "CAR",
+       "source_name": "FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026)",
+       "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": "CAR",
+     "value": -0.0895,
+     "numbers": {
+      "home_off": -0.0931,
+      "home_def": -0.0707,
+      "away_off": 0.0452,
+      "away_def": -0.0219
+     },
+     "sentence": "Last 10 games, EPA per play: Vikings offense −0.09, defense allows −0.07; Panthers offense +0.05, defense allows −0.02. Edge Panthers by 0.09 a play."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.0997,
+     "numbers": {
+      "home_off": 4.9825,
+      "home_def": 4.7276,
+      "away_off": 5.5061,
+      "away_def": 5.1516
+     },
+     "sentence": "Last 10 games: Vikings gain 5.0 yards a play and allow 4.7; Panthers gain 5.5 and allow 5.2. Gap 0.1 yards, under the 0.4 needed."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.375,
+     "numbers": {
+      "home_margin": 0.625,
+      "away_margin": 0.25
+     },
+     "sentence": "Turnover margin per game, last 8: Vikings +0.63, Panthers +0.25. Too close to call (needs 0.5)."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0812,
+     "numbers": {
+      "home_off": 0.5,
+      "home_def": 0.5172,
+      "away_off": 0.6444,
+      "away_def": 0.7429
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Vikings score on 50% and allow 52%; Panthers score on 64% and allow 74%. Too close to call."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.0079,
+     "numbers": {
+      "home_off": 0.5,
+      "home_def": 0.5172,
+      "away_off": 0.6444,
+      "away_def": 0.7429,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 60%, vs 61% league-wide last season. Close to average."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -4.4,
+     "numbers": {
+      "home_pd5": -2.4,
+      "away_pd5": 2.0
+     },
+     "sentence": "Point differential per game, last 5: Vikings −2.4, Panthers +2.0. Too close to call (needs 5 points)."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": "CAR",
+     "value": -0.1773,
+     "numbers": {
+      "home_db": -0.0949,
+      "away_db": 0.0824
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Kirk Cousins −0.09, Bryce Young +0.08. Edge Bryce Young."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": -0.0949,
+      "away_db": 0.0824,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0,
+     "numbers": {
+      "miles": 937.8441,
+      "zones": 1.0,
+      "travel": 0.0,
+      "rest": 0.0,
+      "home_rest": 7.0,
+      "away_rest": 6.0
+     },
+     "sentence": "Panthers travel 938 miles (1 time zone); rest: Vikings 7 days, Panthers 6. No short week or long trip."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -2.85,
+     "numbers": {
+      "expected_points": 40.65,
+      "total_line": 43.5,
+      "home_pf": 17.5,
+      "home_pa": 15.3,
+      "away_pf": 25.5,
+      "away_pa": 23.0
+     },
+     "sentence": "Last 10 games: Vikings score 17.5 and allow 15.3; Panthers score 25.5 and allow 23.0. That points to 40.6, vs the line of 43.5. Within 3 points of the line."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": "Under",
+     "value": -0.0523,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average −0.05 EPA a play compared with league average. Defenses have the upper hand."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "dome"
+     },
+     "sentence": "Indoor game: wind doesn't matter."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_rank": 5.0,
+      "away_rank": 14.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Vikings 5th, Panthers 14th of 32."
+    }
+   ],
+   "factors_even": {
+    "side": 6,
+    "total": 5
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Vikings at home. Not counted: the line already prices home field."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "CAR",
+     "pick_name": "Carolina Panthers",
+     "strength": "Lean",
+     "net": -2,
+     "how_it_wins": [
+      "If the Panthers keep their 0.09 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If Bryce Young keeps up his +0.08 EPA a dropback from his last 4 starts, the Panthers' passing game carries them."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Panthers' edges."
+     ],
+     "price": 252.0,
+     "no_vig": 0.273,
+     "market_check": "The market disagrees: it favors the Vikings."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "CAR",
+     "strength": "Lean",
+     "net": -2,
+     "line_text": "The Panthers cover if they win or lose by less than 6.5.",
+     "price": -110.0,
+     "how_it_wins": [
+      "If the Panthers keep their 0.09 EPA-a-play edge from the last 10 games, they move the ball better snap for snap.",
+      "If Bryce Young keeps up his +0.08 EPA a dropback from his last 4 starts, the Panthers' passing game carries them."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Panthers' edges."
+     ],
+     "market_check": "The market disagrees: it favors the Vikings."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": null,
+     "strength": "No pick",
+     "net": -1,
+     "line": 43.5,
+     "line_text": null,
+     "price": null,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "market_check": "No football pick. The market leans Over."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "MIN": -311.0,
+     "CAR": 252.0
+    },
+    "no_vig_win_chance": {
+     "MIN": 0.727,
+     "CAR": 0.273
+    },
+    "spread": {
+     "home_line": 6.5,
+     "text": "Vikings favored by 6.5",
+     "odds": {
+      "MIN": -110.0,
+      "CAR": -110.0
+     }
+    },
+    "total": {
+     "line": 43.5,
+     "over_odds": -115.0,
+     "under_odds": -104.0,
+     "no_vig": {
+      "over": 0.512,
+      "under": 0.488
+     }
+    },
+    "favorite": "MIN",
+    "available": true
+   },
+   "injuries": {
+    "MIN": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Isaiah Rodgers",
+       "position": "CB",
+       "status": "Out",
+       "injury": "Thigh"
+      },
+      {
+       "name": "Christian Darrisaw",
+       "position": "T",
+       "status": "Out",
+       "injury": "Shoulder"
+      },
+      {
+       "name": "Jordan Addison",
+       "position": "WR",
+       "status": "Out",
+       "injury": "Thumb"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "CAR": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Bobby Okereke",
+       "position": "LB",
+       "status": "Out",
+       "injury": "Foot"
+      },
+      {
+       "name": "Patrick Jones II",
+       "position": "LB",
+       "status": "Out",
+       "injury": "Ankle"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "CAR",
+     "type": "qb",
+     "text": "Bryce Young is listed as the Carolina Panthers' quarterback for their Nov 30, 2026 Monday night game at Tampa Bay.",
+     "source_name": "FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026)",
+     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "CAR",
+     "type": "injury",
+     "text": "Panthers linebacker Bobby Okereke (foot) is listed Out for the Nov 30, 2026 game at Tampa Bay.",
+     "source_name": "FOX Sports game page (Panthers at Buccaneers, Nov 30, 2026)",
+     "source_url": "https://www.foxsports.com/nfl/week-12-carolina-panthers-vs-tampa-bay-buccaneers-nov-30-2026-game-boxscore-11296",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "MIN",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article shows Kirk Cousins as the Minnesota Vikings' quarterback.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "MIN",
+     "type": "news",
+     "text": "A Nov 29, 2026 article says Vikings left tackle Christian Darrisaw and receiver Jordan Addison, both Out in Week 12, are expected to return.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": null,
+   "version": "w2-v1.1",
+   "qb_source": {
+    "MIN": {
+     "team": "MIN",
+     "used": "nflverse",
+     "qb_id": "00-0029604",
+     "qb_name": "Kirk Cousins",
+     "nflverse_qb_id": "00-0029604",
+     "nflverse_qb_name": "Kirk Cousins",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "CAR": {
+     "team": "CAR",
+     "used": "nflverse",
+     "qb_id": "00-0039150",
+     "qb_name": "Bryce Young",
+     "nflverse_qb_id": "00-0039150",
+     "nflverse_qb_name": "Bryce Young",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_HOU_PIT",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-07T01:20:00Z",
+   "kickoff_et": "Sun Dec 6, 8:20 PM ET",
+   "home": "PIT",
+   "away": "HOU",
+   "home_name": "Pittsburgh Steelers",
+   "away_name": "Houston Texans",
+   "home_qb": "Mason Rudolph",
+   "away_qb": "C.J. Stroud",
+   "roof": "outdoors",
+   "wind_mph": null,
+   "wind_note": "wind not known yet",
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": "HOU",
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0023459",
+      "away_usual": "00-0039163",
+      "home_qb": "00-0034771",
+      "away_qb": "00-0039163"
+     },
+     "sentence": "Steelers list Mason Rudolph as their starter, not Aaron Rodgers, who started 3 of their last 4 games. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): Yahoo Sports.",
+     "sources": [
+      {
+       "team": "PIT",
+       "source_name": "Yahoo Sports",
+       "source_url": "https://sports.yahoo.com/nfl/articles/steelers-vs-broncos-qb-mason-203905859.html"
+      },
+      {
+       "team": "HOU",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.042,
+     "numbers": {
+      "home_off": -0.006,
+      "home_def": -0.0367,
+      "away_off": 0.0473,
+      "away_def": -0.0255
+     },
+     "sentence": "Last 10 games, EPA per play: Steelers offense −0.01, defense allows −0.04; Texans offense +0.05, defense allows −0.03. Gap 0.04 a play, under the 0.05 needed."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": "HOU",
+     "value": -0.5978,
+     "numbers": {
+      "home_off": 5.1054,
+      "home_def": 5.1215,
+      "away_off": 5.6748,
+      "away_def": 5.0931
+     },
+     "sentence": "Last 10 games: Steelers gain 5.1 yards a play and allow 5.1; Texans gain 5.7 and allow 5.1. Edge Texans by 0.6 yards."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.375,
+     "numbers": {
+      "home_margin": 0.75,
+      "away_margin": 0.375
+     },
+     "sentence": "Turnover margin per game, last 8: Steelers +0.75, Texans +0.38. Too close to call (needs 0.5)."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0285,
+     "numbers": {
+      "home_off": 0.5263,
+      "home_def": 0.5,
+      "away_off": 0.6341,
+      "away_def": 0.6364
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Steelers score on 53% and allow 50%; Texans score on 63% and allow 64%. Too close to call."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.0348,
+     "numbers": {
+      "home_off": 0.5263,
+      "home_def": 0.5,
+      "away_off": 0.6341,
+      "away_def": 0.6364,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 57%, vs 61% league-wide last season. Close to average."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -2.6,
+     "numbers": {
+      "home_pd5": 5.2,
+      "away_pd5": 7.8
+     },
+     "sentence": "Point differential per game, last 5: Steelers +5.2, Texans +7.8. Too close to call (needs 5 points)."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": "HOU",
+     "value": -0.187,
+     "numbers": {
+      "home_db": 0.0095,
+      "away_db": 0.1965
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Mason Rudolph +0.01, C.J. Stroud +0.20. Edge C.J. Stroud."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": 0.0095,
+      "away_db": 0.1965,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0,
+     "numbers": {
+      "miles": 1141.8767,
+      "zones": 1.0,
+      "travel": 0.0,
+      "rest": 0.0,
+      "home_rest": 9.0,
+      "away_rest": 7.0
+     },
+     "sentence": "Texans travel 1,142 miles (1 time zone); rest: Steelers 9 days, Texans 7. No short week or long trip."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": "Over",
+     "value": 3.35,
+     "numbers": {
+      "expected_points": 43.85,
+      "total_line": 40.5,
+      "home_pf": 22.1,
+      "home_pa": 19.3,
+      "away_pf": 25.4,
+      "away_pa": 20.9
+     },
+     "sentence": "Last 10 games: Steelers score 22.1 and allow 19.3; Texans score 25.4 and allow 20.9. That points to 43.9, vs the line of 40.5."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": -0.0225,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average −0.02 EPA a play compared with league average. Close to average (needs 0.03)."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "outdoors"
+     },
+     "sentence": "Wind not known yet."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_rank": 10.0,
+      "away_rank": 13.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Steelers 10th, Texans 13th of 32."
+    }
+   ],
+   "factors_even": {
+    "side": 5,
+    "total": 5
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Steelers at home. Not counted: the line already prices home field."
+    },
+    {
+     "kind": "weather",
+     "counts": false,
+     "text": "Wind not known yet; the app's live forecast can fill it in. Rain/snow never count."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": "HOU",
+     "pick_name": "Houston Texans",
+     "strength": "Lean",
+     "net": -3,
+     "how_it_wins": [
+      "If the Steelers' change at QB (Mason Rudolph) leads to stalled drives, the Texans control the game.",
+      "If the Texans keep out-gaining teams per play (0.6 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Texans' edges."
+     ],
+     "price": -147.0,
+     "no_vig": 0.572,
+     "market_check": "The market agrees."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": "HOU",
+     "strength": "Lean",
+     "net": -3,
+     "line_text": "The Texans need to win by more than 2.5.",
+     "price": -118.0,
+     "how_it_wins": [
+      "If the Steelers' change at QB (Mason Rudolph) leads to stalled drives, the Texans control the game.",
+      "If the Texans keep out-gaining teams per play (0.6 yards better in this matchup), long drives add up."
+     ],
+     "how_it_loses": [
+      "Turnovers and big plays can swing any game, and the market's price may already include the Texans' edges."
+     ],
+     "market_check": "The market agrees."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": null,
+     "strength": "No pick",
+     "net": 1,
+     "line": 40.5,
+     "line_text": null,
+     "price": null,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "market_check": "No football pick. The market prices Over and Under about even."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "PIT": 125.0,
+     "HOU": -147.0
+    },
+    "no_vig_win_chance": {
+     "PIT": 0.428,
+     "HOU": 0.572
+    },
+    "spread": {
+     "home_line": -2.5,
+     "text": "Texans favored by 2.5",
+     "odds": {
+      "PIT": -102.0,
+      "HOU": -118.0
+     }
+    },
+    "total": {
+     "line": 40.5,
+     "over_odds": -108.0,
+     "under_odds": -111.0,
+     "no_vig": {
+      "over": 0.497,
+      "under": 0.503
+     }
+    },
+    "favorite": "HOU",
+    "available": true
+   },
+   "injuries": {
+    "PIT": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Gennings Dunker",
+       "position": "G",
+       "status": "Out",
+       "injury": "Knee"
+      },
+      {
+       "name": "Alex Highsmith",
+       "position": "LB",
+       "status": "Out",
+       "injury": "Ankle"
+      },
+      {
+       "name": "Ben Skowronek",
+       "position": "WR",
+       "status": "Out",
+       "injury": "Calf"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "HOU": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Danielle Hunter",
+       "position": "DE",
+       "status": "Out",
+       "injury": "Hamstring"
+      },
+      {
+       "name": "Keylan Rutledge",
+       "position": "G",
+       "status": "Out",
+       "injury": "Neck"
+      },
+      {
+       "name": "Brevin Jordan",
+       "position": "TE",
+       "status": "Out",
+       "injury": "Finger"
+      },
+      {
+       "name": "Kayshon Boutte",
+       "position": "WR",
+       "status": "Out",
+       "injury": "Hip"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "HOU",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article names C.J. Stroud as the Houston Texans' quarterback.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "HOU",
+     "type": "injury",
+     "text": "Texans star pass rusher Will Anderson Jr. was ruled out for the rest of the Nov 29, 2026 game against the Baltimore Ravens with an eye injury, per ESPN.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "PIT",
+     "type": "qb",
+     "text": "The Pittsburgh Steelers benched and then released Aaron Rodgers and named Mason Rudolph their starter before the Nov 27, 2026 game, per Yahoo Sports.",
+     "source_name": "Yahoo Sports",
+     "source_url": "https://sports.yahoo.com/nfl/articles/steelers-vs-broncos-qb-mason-203905859.html",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "PIT",
+     "type": "news",
+     "text": "Mason Rudolph started and the Steelers beat the Denver Broncos 27-5 on Nov 27, 2026.",
+     "source_name": "WTAE (Pittsburgh)",
+     "source_url": "https://www.wtae.com/article/steelers-broncos-black-friday/74551374",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "PIT",
+     "type": "injury",
+     "text": "Steelers pass rusher Alex Highsmith was listed Out with an ankle injury on Nov 26, 2026, per ESPN.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": null,
+   "version": "w2-v1.1",
+   "qb_source": {
+    "PIT": {
+     "team": "PIT",
+     "used": "nflverse",
+     "qb_id": "00-0034771",
+     "qb_name": "Mason Rudolph",
+     "nflverse_qb_id": "00-0034771",
+     "nflverse_qb_name": "Mason Rudolph",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "HOU": {
+     "team": "HOU",
+     "used": "nflverse",
+     "qb_id": "00-0039163",
+     "qb_name": "C.J. Stroud",
+     "nflverse_qb_id": "00-0039163",
+     "nflverse_qb_name": "C.J. Stroud",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  },
+  {
+   "id": "2026_13_DAL_SEA",
+   "season": 2026,
+   "week": 13,
+   "kickoff_utc": "2026-12-08T01:15:00Z",
+   "kickoff_et": "Mon Dec 7, 8:15 PM ET",
+   "home": "SEA",
+   "away": "DAL",
+   "home_name": "Seattle Seahawks",
+   "away_name": "Dallas Cowboys",
+   "home_qb": "Sam Darnold",
+   "away_qb": "Dak Prescott",
+   "roof": "outdoors",
+   "wind_mph": null,
+   "wind_note": "wind not known yet",
+   "factors": [
+    {
+     "id": 1,
+     "key": "qb_change",
+     "name": "Starting QB",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_usual": "00-0034869",
+      "away_usual": "00-0033077",
+      "home_qb": "00-0034869",
+      "away_qb": "00-0033077"
+     },
+     "sentence": "Both teams list their usual QB: Sam Darnold for the Seahawks, Dak Prescott for the Cowboys. QB from the nflverse list, or from sourced news where it disagrees; confirm before kickoff. QB news (see notes): Sportsnaut (Week 13 power rankings, Nov 29, 2026); theScore game page (Eagles at Cowboys, Nov 26, 2026).",
+     "sources": [
+      {
+       "team": "SEA",
+       "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+       "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026"
+      },
+      {
+       "team": "DAL",
+       "source_name": "theScore game page (Eagles at Cowboys, Nov 26, 2026)",
+       "source_url": "https://www.thescore.com/nfl/event/140742"
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "key": "epa_matchup",
+     "name": "EPA matchup",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.0249,
+     "numbers": {
+      "home_off": -0.0225,
+      "home_def": -0.0715,
+      "away_off": 0.1227,
+      "away_def": 0.0985
+     },
+     "sentence": "Last 10 games, EPA per play: Seahawks offense −0.02, defense allows −0.07; Cowboys offense +0.12, defense allows +0.10. Gap 0.02 a play, under the 0.05 needed."
+    },
+    {
+     "id": 3,
+     "key": "yards_per_play",
+     "name": "Yards per play",
+     "market": "side",
+     "counts": true,
+     "lean": "SEA",
+     "value": 1.6082,
+     "numbers": {
+      "home_off": 5.3024,
+      "home_def": 4.1569,
+      "away_off": 5.8413,
+      "away_def": 6.3041
+     },
+     "sentence": "Last 10 games: Seahawks gain 5.3 yards a play and allow 4.2; Cowboys gain 5.8 and allow 6.3. Edge Seahawks by 1.6 yards."
+    },
+    {
+     "id": 4,
+     "key": "turnovers",
+     "name": "Turnovers",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.25,
+     "numbers": {
+      "home_margin": -0.5,
+      "away_margin": -0.25
+     },
+     "sentence": "Turnover margin per game, last 8: Seahawks −0.50, Cowboys −0.25. Too close to call (needs 0.5)."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_side",
+     "name": "Red zone",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": -0.0903,
+     "numbers": {
+      "home_off": 0.6341,
+      "home_def": 0.6429,
+      "away_off": 0.7755,
+      "away_def": 0.6939
+     },
+     "sentence": "Red-zone TD rate, last 10 games: Seahawks score on 63% and allow 64%; Cowboys score on 78% and allow 69%. Too close to call."
+    },
+    {
+     "id": 5,
+     "key": "red_zone_total",
+     "name": "Red zone",
+     "market": "total",
+     "counts": true,
+     "lean": "Over",
+     "value": 0.0776,
+     "numbers": {
+      "home_off": 0.6341,
+      "home_def": 0.6429,
+      "away_off": 0.7755,
+      "away_def": 0.6939,
+      "league": 0.609
+     },
+     "sentence": "Red-zone TD rates in this matchup average 69%, vs 61% league-wide last season. More touchdowns, fewer field goals."
+    },
+    {
+     "id": 6,
+     "key": "recent_form",
+     "name": "Recent form",
+     "market": "side",
+     "counts": true,
+     "lean": null,
+     "value": 0.8,
+     "numbers": {
+      "home_pd5": 3.8,
+      "away_pd5": 3.0
+     },
+     "sentence": "Point differential per game, last 5: Seahawks +3.8, Cowboys +3.0. Too close to call (needs 5 points)."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_side",
+     "name": "QB form",
+     "market": "side",
+     "counts": true,
+     "lean": "DAL",
+     "value": -0.3037,
+     "numbers": {
+      "home_db": 0.0221,
+      "away_db": 0.3257
+     },
+     "sentence": "EPA per dropback, own last 4 starts: Sam Darnold +0.02, Dak Prescott +0.33. Edge Dak Prescott."
+    },
+    {
+     "id": 7,
+     "key": "qb_form_total",
+     "name": "QB form",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_db": 0.0221,
+      "away_db": 0.3257,
+      "league": 0.0383
+     },
+     "sentence": "League average last season: +0.04 EPA a dropback. The two QBs aren't both well above or both well below it."
+    },
+    {
+     "id": 9,
+     "key": "rest_travel",
+     "name": "Rest & travel",
+     "market": "side",
+     "counts": true,
+     "lean": "SEA",
+     "value": 1.0,
+     "numbers": {
+      "miles": 1668.6711,
+      "zones": 2.0,
+      "travel": 1.0,
+      "rest": 0.0,
+      "home_rest": 8.0,
+      "away_rest": 11.0
+     },
+     "sentence": "Cowboys travel 1,669 miles (2 time zones); rest: Seahawks 8 days, Cowboys 11. Long trip for the Cowboys; edge Seahawks."
+    },
+    {
+     "id": 10,
+     "key": "scoring_pace",
+     "name": "Scoring pace",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.15,
+     "numbers": {
+      "expected_points": 51.65,
+      "total_line": 51.5,
+      "home_pf": 22.7,
+      "home_pa": 18.5,
+      "away_pf": 31.8,
+      "away_pa": 30.3
+     },
+     "sentence": "Last 10 games: Seahawks score 22.7 and allow 18.5; Cowboys score 31.8 and allow 30.3. That points to 51.6, vs the line of 51.5. Within 3 points of the line."
+    },
+    {
+     "id": 11,
+     "key": "epa_total",
+     "name": "Offense vs defense (EPA)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": 0.0146,
+     "numbers": {
+      "league": 0.0172
+     },
+     "sentence": "Both offenses vs both defenses average +0.01 EPA a play compared with league average. Close to average (needs 0.03)."
+    },
+    {
+     "id": 12,
+     "key": "wind",
+     "name": "Weather (wind)",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "roof": "outdoors"
+     },
+     "sentence": "Wind not known yet."
+    },
+    {
+     "id": 13,
+     "key": "defense_strength",
+     "name": "Defense strength",
+     "market": "total",
+     "counts": true,
+     "lean": null,
+     "value": null,
+     "numbers": {
+      "home_rank": 3.0,
+      "away_rank": 29.0
+     },
+     "sentence": "Defense rank by EPA allowed, last 10 games: Seahawks 3rd, Cowboys 29th of 32."
+    }
+   ],
+   "factors_even": {
+    "side": 5,
+    "total": 5
+   },
+   "context": [
+    {
+     "kind": "home_field",
+     "counts": false,
+     "text": "Seahawks at home. Not counted: the line already prices home field."
+    },
+    {
+     "kind": "weather",
+     "counts": false,
+     "text": "Wind not known yet; the app's live forecast can fill it in. Rain/snow never count."
+    }
+   ],
+   "picks": {
+    "who_wins": {
+     "label": "Practice",
+     "pick": null,
+     "pick_name": null,
+     "strength": "No pick",
+     "net": 1,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "price": null,
+     "no_vig": null,
+     "market_check": "No football pick. The market favors the Seahawks."
+    },
+    "spread": {
+     "label": "Practice",
+     "pick": null,
+     "strength": "No pick",
+     "net": 1,
+     "line_text": null,
+     "price": null,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "market_check": "No football pick. The market favors the Seahawks."
+    },
+    "total": {
+     "label": "Practice",
+     "pick": null,
+     "strength": "No pick",
+     "net": 1,
+     "line": 51.5,
+     "line_text": null,
+     "price": null,
+     "how_it_wins": [],
+     "how_it_loses": [],
+     "market_check": "No football pick. The market prices Over and Under about even."
+    }
+   },
+   "market": {
+    "source": "nflverse games.csv consensus line (sample data for practice)",
+    "moneyline": {
+     "SEA": -300.0,
+     "DAL": 244.0
+    },
+    "no_vig_win_chance": {
+     "SEA": 0.721,
+     "DAL": 0.279
+    },
+    "spread": {
+     "home_line": 6.5,
+     "text": "Seahawks favored by 6.5",
+     "odds": {
+      "SEA": -115.0,
+      "DAL": -105.0
+     }
+    },
+    "total": {
+     "line": 51.5,
+     "over_odds": -109.0,
+     "under_odds": -110.0,
+     "no_vig": {
+      "over": 0.499,
+      "under": 0.501
+     }
+    },
+    "favorite": "SEA",
+    "available": true
+   },
+   "injuries": {
+    "SEA": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Jarran Reed",
+       "position": "DT",
+       "status": "Out",
+       "injury": "Toe"
+      },
+      {
+       "name": "Quenton Nelson",
+       "position": "G",
+       "status": "Out",
+       "injury": "Knee"
+      },
+      {
+       "name": "Abraham Lucas",
+       "position": "T",
+       "status": "Out",
+       "injury": "Ankle"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    },
+    "DAL": {
+     "available": true,
+     "report_week": 12,
+     "players": [
+      {
+       "name": "Tyler Booker",
+       "position": "G",
+       "status": "Out",
+       "injury": "Ankle"
+      },
+      {
+       "name": "P.J. Locke",
+       "position": "S",
+       "status": "Out",
+       "injury": "Concussion"
+      },
+      {
+       "name": "Jake Ferguson",
+       "position": "TE",
+       "status": "Out",
+       "injury": "Knee"
+      },
+      {
+       "name": "Jonathan Mingo",
+       "position": "WR",
+       "status": "Out",
+       "injury": "Ankle"
+      }
+     ],
+     "note": "Week 12 report (latest in the file). That is last week's report; this week's isn't out yet. Notes only: injuries never change the pick.",
+     "source": "Source: nflverse injury report"
+    }
+   },
+   "notes": [
+    {
+     "team": "DAL",
+     "type": "qb",
+     "text": "theScore's page for the Nov 26, 2026 Thanksgiving game against the Philadelphia Eagles lists Dak Prescott as the Dallas Cowboys' quarterback.",
+     "source_name": "theScore game page (Eagles at Cowboys, Nov 26, 2026)",
+     "source_url": "https://www.thescore.com/nfl/event/140742",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "DAL",
+     "type": "injury",
+     "text": "Cowboys cornerback DaRon Bland went on Injured Reserve with an ankle injury on Nov 23, 2026 but is expected back this season, per ESPN.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "DAL",
+     "type": "injury",
+     "text": "On Nov 27, 2026, ESPN listed Cowboys defensive tackle Quinnen Williams as Questionable with a back strain.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "SEA",
+     "type": "qb",
+     "text": "A Nov 29, 2026 power-rankings article names Sam Darnold as the Seattle Seahawks' quarterback.",
+     "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+     "source_url": "https://sportsnaut.com/nfl/week-13-nfl-power-rankings-2026",
+     "conflicts_with_listed_qb": false
+    },
+    {
+     "team": "SEA",
+     "type": "injury",
+     "text": "ESPN's late-November 2026 injury report lists Seahawks guard Quenton Nelson and right tackle Abraham Lucas as Out, with no return date given.",
+     "source_name": "ESPN NFL injury report",
+     "source_url": "https://www.espn.com/nfl/injuries",
+     "conflicts_with_listed_qb": false
+    }
+   ],
+   "notes_note": "Sourced notes are text only, except a sourced starting-QB change: when a linked note names a different starting QB than the schedule list, the read uses that QB.",
+   "qb_warning": null,
+   "version": "w2-v1.1",
+   "qb_source": {
+    "SEA": {
+     "team": "SEA",
+     "used": "nflverse",
+     "qb_id": "00-0034869",
+     "qb_name": "Sam Darnold",
+     "nflverse_qb_id": "00-0034869",
+     "nflverse_qb_name": "Sam Darnold",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    },
+    "DAL": {
+     "team": "DAL",
+     "used": "nflverse",
+     "qb_id": "00-0033077",
+     "qb_name": "Dak Prescott",
+     "nflverse_qb_id": "00-0033077",
+     "nflverse_qb_name": "Dak Prescott",
+     "note_qb_name": null,
+     "note_qb_id": null,
+     "source_name": null,
+     "source_url": null,
+     "reason": "no sourced QB note"
+    }
+   },
+   "missing_results": [],
+   "missing_results_note": null
+  }
+ ]
+}

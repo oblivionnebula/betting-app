@@ -1,535 +1,7 @@
 {
- "asof": "2026-11-29",
+ "asof": "2026-12-01",
  "source": "nflverse (free, open data). Consensus lines, not BetMGM.",
  "upcoming": [
-  {
-   "id": "2026_12_NO_CIN",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "away": "NO",
-   "home": "CIN",
-   "awayName": "New Orleans Saints",
-   "homeName": "Cincinnati Bengals",
-   "stadium": "Paycor Stadium",
-   "lat": 39.0955,
-   "lon": -84.5161,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Tyler Shough",
-   "homeQB": "Joe Burrow",
-   "spread": 9.5,
-   "awaySpreadOdds": -113,
-   "homeSpreadOdds": -106,
-   "total": 47.5,
-   "overOdds": -112,
-   "underOdds": -107,
-   "awayML": 378,
-   "homeML": -490,
-   "leans": {
-    "projMargin": 11.3,
-    "projTotal": 48.3,
-    "modelHomeWin": 0.8,
-    "marketHomeWin": 0.799,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 1.8
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": 0.8
-    },
-    "ml": {
-     "side": null,
-     "score": null
-    }
-   }
-  },
-  {
-   "id": "2026_12_BAL_HOU",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "away": "BAL",
-   "home": "HOU",
-   "awayName": "Baltimore Ravens",
-   "homeName": "Houston Texans",
-   "stadium": "Reliant Stadium",
-   "lat": 29.6847,
-   "lon": -95.4107,
-   "roof": "unknown",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Jacoby Brissett",
-   "homeQB": "C.J. Stroud",
-   "spread": 6.5,
-   "awaySpreadOdds": -106,
-   "homeSpreadOdds": -113,
-   "total": 47.5,
-   "overOdds": -114,
-   "underOdds": -105,
-   "awayML": 246,
-   "homeML": -302,
-   "leans": {
-    "projMargin": 12.1,
-    "projTotal": 47.7,
-    "modelHomeWin": 0.815,
-    "marketHomeWin": 0.722,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": "HOME",
-     "score": 76,
-     "edge": 5.6
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": 0.2
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 71
-    }
-   }
-  },
-  {
-   "id": "2026_12_NYG_IND",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "away": "NYG",
-   "home": "IND",
-   "awayName": "New York Giants",
-   "homeName": "Indianapolis Colts",
-   "stadium": "Lucas Oil Stadium",
-   "lat": 39.7601,
-   "lon": -86.1639,
-   "roof": "unknown",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "J.J. McCarthy",
-   "homeQB": "Anthony Richardson",
-   "spread": -4.5,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -110,
-   "total": 41.5,
-   "overOdds": -114,
-   "underOdds": -105,
-   "awayML": -232,
-   "homeML": 192,
-   "leans": {
-    "projMargin": -3.8,
-    "projTotal": 45.4,
-    "modelHomeWin": 0.388,
-    "marketHomeWin": 0.329,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 0.7
-    },
-    "total": {
-     "side": "OVER",
-     "score": 62,
-     "edge": 3.9
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 62
-    }
-   }
-  },
-  {
-   "id": "2026_12_TEN_JAX",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "away": "TEN",
-   "home": "JAX",
-   "awayName": "Tennessee Titans",
-   "homeName": "Jacksonville Jaguars",
-   "stadium": "EverBank Stadium",
-   "lat": 30.3239,
-   "lon": -81.6373,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": "Cam Ward",
-   "homeQB": "Trevor Lawrence",
-   "spread": 13.5,
-   "awaySpreadOdds": -106,
-   "homeSpreadOdds": -113,
-   "total": 47.5,
-   "overOdds": -107,
-   "underOdds": -112,
-   "awayML": 670,
-   "homeML": -1040,
-   "leans": {
-    "projMargin": 19.8,
-    "projTotal": 46.7,
-    "modelHomeWin": 0.929,
-    "marketHomeWin": 0.875,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": "HOME",
-     "score": 81,
-     "edge": 6.3
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": -0.8
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 61
-    }
-   }
-  },
-  {
-   "id": "2026_12_NYJ_MIA",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "away": "NYJ",
-   "home": "MIA",
-   "awayName": "New York Jets",
-   "homeName": "Miami Dolphins",
-   "stadium": "Hard Rock Stadium",
-   "lat": 25.958,
-   "lon": -80.2389,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": "Geno Smith",
-   "homeQB": "Kyle McCord",
-   "spread": -6.5,
-   "awaySpreadOdds": -111,
-   "homeSpreadOdds": -108,
-   "total": 39.5,
-   "overOdds": -111,
-   "underOdds": -108,
-   "awayML": -304,
-   "homeML": 246,
-   "leans": {
-    "projMargin": -3.8,
-    "projTotal": 43.9,
-    "modelHomeWin": 0.389,
-    "marketHomeWin": 0.278,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 2.7
-    },
-    "total": {
-     "side": "OVER",
-     "score": 65,
-     "edge": 4.4
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 75
-    }
-   }
-  },
-  {
-   "id": "2026_12_ATL_MIN",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "away": "ATL",
-   "home": "MIN",
-   "awayName": "Atlanta Falcons",
-   "homeName": "Minnesota Vikings",
-   "stadium": "U.S. Bank Stadium",
-   "lat": 44.9737,
-   "lon": -93.2581,
-   "roof": "dome",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Michael Penix Jr.",
-   "homeQB": "Kirk Cousins",
-   "spread": 6.5,
-   "awaySpreadOdds": -102,
-   "homeSpreadOdds": -118,
-   "total": 41.5,
-   "overOdds": -104,
-   "underOdds": -115,
-   "awayML": 256,
-   "homeML": -316,
-   "leans": {
-    "projMargin": 4.2,
-    "projTotal": 43.0,
-    "modelHomeWin": 0.621,
-    "marketHomeWin": 0.73,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": -2.3
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": 1.5
-    },
-    "ml": {
-     "side": "AWAY",
-     "score": 75
-    }
-   }
-  },
-  {
-   "id": "2026_12_NE_LAC",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T21:05:00Z",
-   "away": "NE",
-   "home": "LAC",
-   "awayName": "New England Patriots",
-   "homeName": "Los Angeles Chargers",
-   "stadium": "SoFi Stadium",
-   "lat": 33.9535,
-   "lon": -118.3392,
-   "roof": "dome",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Drake Maye",
-   "homeQB": "DJ Uiagalelei",
-   "spread": -3.0,
-   "awaySpreadOdds": -118,
-   "homeSpreadOdds": -102,
-   "total": 36.5,
-   "overOdds": -104,
-   "underOdds": -116,
-   "awayML": -178,
-   "homeML": 150,
-   "leans": {
-    "projMargin": -9.9,
-    "projTotal": 46.2,
-    "modelHomeWin": 0.232,
-    "marketHomeWin": 0.385,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": "AWAY",
-     "score": 84,
-     "edge": -6.9
-    },
-    "total": {
-     "side": "OVER",
-     "score": 85,
-     "edge": 9.7
-    },
-    "ml": {
-     "side": "AWAY",
-     "score": 85
-    }
-   }
-  },
-  {
-   "id": "2026_12_WAS_ARI",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T21:25:00Z",
-   "away": "WAS",
-   "home": "ARI",
-   "awayName": "Washington Commanders",
-   "homeName": "Arizona Cardinals",
-   "stadium": "State Farm Stadium",
-   "lat": 33.5276,
-   "lon": -112.2626,
-   "roof": "unknown",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Jayden Daniels",
-   "homeQB": "Josh Johnson",
-   "spread": -6.5,
-   "awaySpreadOdds": -109,
-   "homeSpreadOdds": -110,
-   "total": 42.5,
-   "overOdds": -105,
-   "underOdds": -114,
-   "awayML": -313,
-   "homeML": 254,
-   "leans": {
-    "projMargin": -8.4,
-    "projTotal": 46.3,
-    "modelHomeWin": 0.267,
-    "marketHomeWin": 0.272,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": -1.9
-    },
-    "total": {
-     "side": "OVER",
-     "score": 62,
-     "edge": 3.8
-    },
-    "ml": {
-     "side": null,
-     "score": null
-    }
-   }
-  },
-  {
-   "id": "2026_12_SEA_SF",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T21:25:00Z",
-   "away": "SEA",
-   "home": "SF",
-   "awayName": "Seattle Seahawks",
-   "homeName": "San Francisco 49ers",
-   "stadium": "Levi's Stadium",
-   "lat": 37.403,
-   "lon": -121.97,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": "Sam Darnold",
-   "homeQB": "Mac Jones",
-   "spread": -1.5,
-   "awaySpreadOdds": -108,
-   "homeSpreadOdds": -111,
-   "total": 40.5,
-   "overOdds": -108,
-   "underOdds": -111,
-   "awayML": -120,
-   "homeML": 101,
-   "leans": {
-    "projMargin": 4.0,
-    "projTotal": 46.0,
-    "modelHomeWin": 0.617,
-    "marketHomeWin": 0.477,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": "HOME",
-     "score": 76,
-     "edge": 5.5
-    },
-    "total": {
-     "side": "OVER",
-     "score": 71,
-     "edge": 5.5
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 83
-    }
-   }
-  },
-  {
-   "id": "2026_12_LV_CLE",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-30T01:20:00Z",
-   "away": "LV",
-   "home": "CLE",
-   "awayName": "Las Vegas Raiders",
-   "homeName": "Cleveland Browns",
-   "stadium": "Huntington Bank Field",
-   "lat": 41.5061,
-   "lon": -81.6995,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Fernando Mendoza",
-   "homeQB": "Deshaun Watson",
-   "spread": 6.0,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -110,
-   "total": 37.5,
-   "overOdds": -113,
-   "underOdds": -106,
-   "awayML": 209,
-   "homeML": -253,
-   "leans": {
-    "projMargin": 7.8,
-    "projTotal": 47.2,
-    "modelHomeWin": 0.718,
-    "marketHomeWin": 0.689,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 1.8
-    },
-    "total": {
-     "side": "OVER",
-     "score": 85,
-     "edge": 9.7
-    },
-    "ml": {
-     "side": null,
-     "score": null
-    }
-   }
-  },
-  {
-   "id": "2026_12_CAR_TB",
-   "week": 12,
-   "date": "2026-11-30",
-   "kickoff": "2026-12-01T01:15:00Z",
-   "away": "CAR",
-   "home": "TB",
-   "awayName": "Carolina Panthers",
-   "homeName": "Tampa Bay Buccaneers",
-   "stadium": "Raymond James Stadium",
-   "lat": 27.9759,
-   "lon": -82.5033,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": "Bryce Young",
-   "homeQB": "Baker Mayfield",
-   "spread": 3.0,
-   "awaySpreadOdds": -107,
-   "homeSpreadOdds": -112,
-   "total": 43.5,
-   "overOdds": -110,
-   "underOdds": -109,
-   "awayML": 143,
-   "homeML": -170,
-   "leans": {
-    "projMargin": 4.1,
-    "projTotal": 47.2,
-    "modelHomeWin": 0.619,
-    "marketHomeWin": 0.605,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 1.1
-    },
-    "total": {
-     "side": "OVER",
-     "score": 61,
-     "edge": 3.7
-    },
-    "ml": {
-     "side": null,
-     "score": null
-    }
-   }
-  },
   {
    "id": "2026_13_KC_LA",
    "week": 13,
@@ -547,25 +19,25 @@
    "divisional": false,
    "awayQB": "Patrick Mahomes",
    "homeQB": "Matthew Stafford",
-   "spread": -1.5,
-   "awaySpreadOdds": -107,
-   "homeSpreadOdds": -112,
+   "spread": -2.5,
+   "awaySpreadOdds": -106,
+   "homeSpreadOdds": -113,
    "total": 43.5,
-   "overOdds": -106,
-   "underOdds": -113,
-   "awayML": -119,
-   "homeML": 101,
+   "overOdds": -111,
+   "underOdds": -108,
+   "awayML": -130,
+   "homeML": 111,
    "leans": {
     "projMargin": 0.0,
     "projTotal": 44.4,
     "modelHomeWin": 0.501,
-    "marketHomeWin": 0.478,
+    "marketHomeWin": 0.456,
     "qbChange": false,
     "fewGames": false,
     "spread": {
      "side": null,
      "score": null,
-     "edge": 1.5
+     "edge": 2.5
     },
     "total": {
      "side": null,
@@ -575,6 +47,34 @@
     "ml": {
      "side": null,
      "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 10\u201313 at Bills",
+      "W 34\u20137 vs Cardinals",
+      "W 35\u201313 at Falcons",
+      "W 35\u201312 vs Jets",
+      "L 24\u201328 at Broncos"
+     ],
+     "home": [
+      "W 26\u201313 vs Packers",
+      "W 34\u20136 at Cardinals",
+      "W 20\u201313 at Commanders",
+      "W 24\u20139 vs Chargers",
+      "W 35\u201321 at Raiders"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Chiefs: about 54% after removing the sportsbook's cut.",
+      "Chiefs are 8\u20133 this season; Rams are 7\u20134.",
+      "Watch out: Rams won 5 of their last 5; Chiefs won 3.",
+      "Chiefs score 25.5 and allow 16.0 a game; Rams score 24.9, allow 18.2.",
+      "Chiefs are 3\u20133 on the road this season."
+     ]
     }
    }
   },
@@ -595,14 +95,94 @@
    "divisional": false,
    "awayQB": "Jared Goff",
    "homeQB": "Michael Penix Jr.",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": -5.5,
+   "awaySpreadOdds": -107,
+   "homeSpreadOdds": -112,
+   "total": 52.5,
+   "overOdds": -111,
+   "underOdds": -108,
+   "awayML": -258,
+   "homeML": 212,
+   "leans": {
+    "projMargin": -9.4,
+    "projTotal": 48.2,
+    "modelHomeWin": 0.243,
+    "marketHomeWin": 0.308,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "AWAY",
+     "score": 66,
+     "edge": -3.9
+    },
+    "total": {
+     "side": "UNDER",
+     "score": 64,
+     "edge": -4.3
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 64
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 35\u201339 vs Bears",
+      "W 31\u201321 vs Buccaneers",
+      "W 35\u201310 vs Patriots",
+      "W 19\u20139 at Dolphins",
+      "W 19\u201315 vs Vikings"
+     ],
+     "home": [
+      "L 14\u201328 at Vikings",
+      "L 13\u201335 vs Chiefs",
+      "L 17\u201334 vs Bengals",
+      "L 0\u201316 at Buccaneers",
+      "W 29\u201320 vs 49ers"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Lions: about 69% after removing the sportsbook's cut.",
+      "Lions are 8\u20133 this season; Falcons are 3\u20138.",
+      "Lions won 4 of their last 5; Falcons won 1 of 5.",
+      "Lions score 29.4 and allow 23.5 a game; Falcons score 19.5, allow 26.0.",
+      "Lions are 2\u20132 on the road this season."
+     ]
+    },
+    "spread": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model expects the Lions by about 9; the line says Lions by 5.5.",
+      "Team strength, points better than average: Lions +4.7, Falcons \u22125.4.",
+      "Lions are 8\u20133 this season; Falcons are 3\u20138.",
+      "Lions won 4 of their last 5; Falcons won 1 of 5.",
+      "Lions had 3 more days of rest: our model adds 0.8 points."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Lions win about 76 in 100 games like this; market says 69.",
+      "Team strength, points better than average: Lions +4.7, Falcons \u22125.4.",
+      "Lions are 8\u20133 this season; Falcons are 3\u20138.",
+      "Lions won 4 of their last 5; Falcons won 1 of 5.",
+      "Lions had 3 more days of rest: our model adds 0.8 points."
+     ]
+    },
+    "total": {
+     "side": "UNDER",
+     "bullets": [
+      "Our model expects about 48 points; the over/under line is 52.5.",
+      "Lions games average 52.9 total points; Falcons games average 45.5.",
+      "Lions score 29.4 a game; Falcons allow 26.0.",
+      "Watch out: Lions games average 52.9 points.",
+      "Falcons score 19.5 a game; Lions allow 23.5."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_JAX_CHI",
@@ -621,14 +201,84 @@
    "divisional": false,
    "awayQB": "Trevor Lawrence",
    "homeQB": "Caleb Williams",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": 3.5,
+   "awaySpreadOdds": -112,
+   "homeSpreadOdds": -107,
+   "total": 47.5,
+   "overOdds": -107,
+   "underOdds": -113,
+   "awayML": 160,
+   "homeML": -191,
+   "leans": {
+    "projMargin": -3.2,
+    "projTotal": 47.0,
+    "modelHomeWin": 0.407,
+    "marketHomeWin": 0.631,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "AWAY",
+     "score": 83,
+     "edge": -6.7
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -0.5
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 85
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 37\u201320 vs Titans",
+      "L 18\u201323 at Giants",
+      "W 40\u201323 at Titans",
+      "W 33\u201310 at Ravens",
+      "W 42\u20137 vs Colts"
+     ],
+     "home": [
+      "W 39\u201335 at Lions",
+      "W 21\u201313 vs Saints",
+      "W 27\u201324 vs Buccaneers",
+      "W 34\u201317 at Seahawks",
+      "W 30\u201324 vs Patriots"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Bears: about 63% after removing the sportsbook's cut.",
+      "Bears are 9\u20132 this season; Jaguars are 8\u20133.",
+      "Watch out: Jaguars score 29.5, allow 17.0 a game; Bears score 27.4, allow 21.1.",
+      "Bears won 5 of their last 5; Jaguars won 4 of 5.",
+      "Bears are 5\u20131 at home this season."
+     ]
+    },
+    "spread": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model expects the Jaguars by about 3; the line says Bears by 3.5.",
+      "Team strength, points better than average: Jaguars +10.4, Bears +4.9.",
+      "Jaguars score 29.5 and allow 17.0 a game; Bears score 27.4, allow 21.1.",
+      "Watch out: Bears had 3 more days of rest: our model adds 0.8 points.",
+      "Watch out: Bears have the better record, 9\u20132 to 8\u20133."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Jaguars win about 59 in 100 games like this; market says 37.",
+      "Team strength, points better than average: Jaguars +10.4, Bears +4.9.",
+      "Jaguars score 29.5 and allow 17.0 a game; Bears score 27.4, allow 21.1.",
+      "Watch out: Bears had 3 more days of rest: our model adds 0.8 points.",
+      "Watch out: Bears have the better record, 9\u20132 to 8\u20133."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_CIN_CLE",
@@ -646,15 +296,75 @@
    "neutral": false,
    "divisional": true,
    "awayQB": "Joe Burrow",
-   "homeQB": "Deshaun Watson",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "homeQB": "Shedeur Sanders",
+   "spread": -7.0,
+   "awaySpreadOdds": -114,
+   "homeSpreadOdds": -105,
+   "total": 43.5,
+   "overOdds": -102,
+   "underOdds": -118,
+   "awayML": -362,
+   "homeML": 289,
+   "leans": {
+    "projMargin": -10.8,
+    "projTotal": 44.9,
+    "modelHomeWin": 0.211,
+    "marketHomeWin": 0.247,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": "AWAY",
+     "score": 65,
+     "edge": -3.8
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 1.4
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 19\u20139 vs Saints",
+      "L 20\u201322 at Commanders",
+      "W 38\u201318 vs Steelers",
+      "W 34\u201317 at Falcons",
+      "W 43\u201336 vs Titans"
+     ],
+     "home": [
+      "L 13\u201316 vs Raiders",
+      "W 27\u201324 vs Texans",
+      "L 22\u201323 at Saints",
+      "L 6\u201327 at Steelers",
+      "W 27\u201324 at Titans"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Bengals: about 75% after removing the sportsbook's cut.",
+      "Bengals are 8\u20133 this season; Browns are 6\u20135.",
+      "Bengals won 4 of their last 5; Browns won 2 of 5.",
+      "Bengals score 28.8 and allow 20.4 a game; Browns score 18.3, allow 21.5.",
+      "Bengals are 4\u20132 on the road this season."
+     ]
+    },
+    "spread": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model expects the Bengals by about 11; the line says Bengals by 7.",
+      "Team strength, points better than average: Bengals +6.3, Browns \u22123.0.",
+      "Bengals are 8\u20133 this season; Browns are 6\u20135.",
+      "Bengals won 4 of their last 5; Browns won 2 of 5.",
+      "Our model subtracts 3 points: Shedeur Sanders started just 1 of 11 Browns games."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_GB_NO",
@@ -673,14 +383,84 @@
    "divisional": false,
    "awayQB": "Jordan Love",
    "homeQB": "Tyler Shough",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": -7.0,
+   "awaySpreadOdds": -108,
+   "homeSpreadOdds": -111,
+   "total": 44.5,
+   "overOdds": -105,
+   "underOdds": -115,
+   "awayML": -331,
+   "homeML": 267,
+   "leans": {
+    "projMargin": -3.5,
+    "projTotal": 46.1,
+    "modelHomeWin": 0.398,
+    "marketHomeWin": 0.262,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 63,
+     "edge": 3.5
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 1.6
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 81
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 13\u201326 at Rams",
+      "L 10\u201330 vs Vikings",
+      "W 45\u201327 at Patriots",
+      "W 27\u201319 vs Panthers",
+      "L 17\u201320 at Lions"
+     ],
+     "home": [
+      "L 9\u201319 at Bengals",
+      "L 13\u201321 at Bears",
+      "L 17\u201320 vs Panthers",
+      "W 23\u201322 vs Browns",
+      "L 10\u201316 vs Steelers"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Packers: about 74% after removing the sportsbook's cut.",
+      "Packers are 6\u20135 this season; Saints are 3\u20138.",
+      "Packers won 2 of their last 5; Saints won 1 of 5.",
+      "Packers score 21.7 and allow 22.5 a game; Saints score 20.4, allow 25.1.",
+      "Packers are 3\u20133 on the road this season."
+     ]
+    },
+    "spread": {
+     "side": "HOME",
+     "bullets": [
+      "Our model expects the Packers by about 4; the line says Packers by 7.",
+      "Watch out: team strength favors the Packers: Packers \u22120.2, Saints \u22124.2.",
+      "Watch out: Packers had 4 more days of rest: our model adds 1.0 points.",
+      "Watch out: Packers have the better record, 6\u20135 to 3\u20138.",
+      "Watch out: Packers won 2 of their last 5; Saints won 1."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: Saints win about 40 in 100 games like this; market says 26.",
+      "Watch out: team strength favors the Packers: Packers \u22120.2, Saints \u22124.2.",
+      "Watch out: Packers had 4 more days of rest: our model adds 1.0 points.",
+      "Watch out: Packers have the better record, 6\u20135 to 3\u20138.",
+      "Watch out: Packers won 2 of their last 5; Saints won 1."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_SF_NYG",
@@ -699,14 +479,64 @@
    "divisional": false,
    "awayQB": "Brock Purdy",
    "homeQB": "J.J. McCarthy",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": -6.0,
+   "awaySpreadOdds": -107,
+   "homeSpreadOdds": -112,
+   "total": 45.5,
+   "overOdds": -114,
+   "underOdds": -105,
+   "awayML": -283,
+   "homeML": 232,
+   "leans": {
+    "projMargin": -5.9,
+    "projTotal": 47.6,
+    "modelHomeWin": 0.33,
+    "marketHomeWin": 0.29,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 0.1
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 2.1
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 20\u201317 vs Seahawks",
+      "W 35\u201310 vs Vikings",
+      "W 46\u201340 at Cowboys",
+      "W 38\u201317 vs Raiders",
+      "L 20\u201329 at Falcons"
+     ],
+     "home": [
+      "W 34\u201330 at Colts",
+      "W 23\u201318 vs Jaguars",
+      "L 21\u201324 vs Commanders",
+      "W 19\u201311 at Eagles",
+      "W 27\u201321 at Texans"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the 49ers: about 71% after removing the sportsbook's cut.",
+      "49ers are 10\u20131 this season; Giants are 7\u20133\u20131.",
+      "49ers won 4 of their last 5; Giants won 4 of 5.",
+      "49ers score 30.5 and allow 20.3 a game; Giants score 23.6, allow 22.2.",
+      "49ers are 3\u20131 on the road this season."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_LAC_TB",
@@ -723,16 +553,95 @@
    "roof": "outdoors",
    "neutral": false,
    "divisional": false,
-   "awayQB": "Justin Herbert",
+   "awayQB": "DJ Uiagalelei",
    "homeQB": "Baker Mayfield",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": 7.0,
+   "awaySpreadOdds": -107,
+   "homeSpreadOdds": -112,
+   "total": 40.5,
+   "overOdds": -110,
+   "underOdds": -109,
+   "awayML": 299,
+   "homeML": -376,
+   "leans": {
+    "projMargin": 12.5,
+    "projTotal": 44.6,
+    "modelHomeWin": 0.822,
+    "marketHomeWin": 0.759,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 75,
+     "edge": 5.5
+    },
+    "total": {
+     "side": "OVER",
+     "score": 63,
+     "edge": 4.1
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 63
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 10\u201335 vs Patriots",
+      "L 24\u201327 vs Jets",
+      "W 23\u201320 at Ravens",
+      "L 22\u201344 vs Texans",
+      "L 9\u201324 at Rams"
+     ],
+     "home": [
+      "L 20\u201338 vs Panthers",
+      "L 21\u201331 at Lions",
+      "L 24\u201327 at Bears",
+      "W 16\u20130 vs Falcons",
+      "W 43\u201313 at Panthers"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Buccaneers: about 76% after removing the sportsbook's cut.",
+      "Buccaneers are 3\u20138 this season; Chargers are 1\u201310.",
+      "Watch out: Buccaneers are only 1\u20135 at home this season.",
+      "Buccaneers won 2 of their last 5; Chargers won 1 of 5.",
+      "Buccaneers score 22.1 and allow 22.5 a game; Chargers score 16.2, allow 27.4."
+     ]
+    },
+    "spread": {
+     "side": "HOME",
+     "bullets": [
+      "Our model expects the Buccaneers by about 13; the line says Buccaneers by 7.",
+      "Team strength, points better than average: Buccaneers \u22120.5, Chargers \u22128.7.",
+      "Buccaneers are 3\u20138 this season; Chargers are 1\u201310.",
+      "Our model subtracts 3 points: DJ Uiagalelei started just 1 of 11 Chargers games.",
+      "Watch out: Buccaneers are only 1\u20135 at home this season."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: Buccaneers win about 82 in 100 games like this; market says 76.",
+      "Team strength, points better than average: Buccaneers \u22120.5, Chargers \u22128.7.",
+      "Buccaneers are 3\u20138 this season; Chargers are 1\u201310.",
+      "Our model subtracts 3 points: DJ Uiagalelei started just 1 of 11 Chargers games.",
+      "Watch out: Buccaneers are only 1\u20135 at home this season."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 45 points; the over/under line is 40.5.",
+      "Chargers games average 43.5 total points; Buccaneers games average 44.5.",
+      "Chargers score 16.2 a game; Buccaneers allow 22.5.",
+      "Buccaneers score 22.1 a game; Chargers allow 27.4."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_WAS_TEN",
@@ -751,14 +660,64 @@
    "divisional": false,
    "awayQB": "Jayden Daniels",
    "homeQB": "Cam Ward",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": -5.5,
+   "awaySpreadOdds": -109,
+   "homeSpreadOdds": -110,
+   "total": 48.5,
+   "overOdds": -110,
+   "underOdds": -109,
+   "awayML": -268,
+   "homeML": 220,
+   "leans": {
+    "projMargin": -5.7,
+    "projTotal": 47.1,
+    "modelHomeWin": 0.336,
+    "marketHomeWin": 0.3,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -0.2
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -1.4
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 27\u201317 at Cardinals",
+      "W 22\u201320 vs Bengals",
+      "W 24\u201321 at Giants",
+      "L 13\u201320 vs Rams",
+      "W 27\u201310 vs Eagles"
+     ],
+     "home": [
+      "L 20\u201337 at Jaguars",
+      "L 30\u201351 at Cowboys",
+      "L 23\u201340 vs Jaguars",
+      "L 36\u201343 at Bengals",
+      "L 24\u201327 vs Browns"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Commanders: about 70% after removing the sportsbook's cut.",
+      "Commanders are 5\u20135\u20131 this season; Titans are 1\u201310.",
+      "Watch out: Commanders are only 2\u20133 on the road this season.",
+      "Commanders won 4 of their last 5; Titans won 0 of 5.",
+      "Commanders score 22.3 and allow 23.6 a game; Titans score 19.7, allow 29.7."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_PHI_ARI",
@@ -777,14 +736,73 @@
    "divisional": false,
    "awayQB": "Joe Milton III",
    "homeQB": "Carson Beck",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": -4.5,
+   "awaySpreadOdds": -114,
+   "homeSpreadOdds": -106,
+   "total": 38.5,
+   "overOdds": -104,
+   "underOdds": -115,
+   "awayML": -222,
+   "homeML": 185,
+   "leans": {
+    "projMargin": -4.5,
+    "projTotal": 45.3,
+    "modelHomeWin": 0.37,
+    "marketHomeWin": 0.337,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 0.0
+    },
+    "total": {
+     "side": "OVER",
+     "score": 79,
+     "edge": 6.8
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 39\u201338 at Cowboys",
+      "W 19\u201316 vs Steelers",
+      "L 11\u201319 vs Giants",
+      "L 10\u201327 at Commanders",
+      "L 21\u201338 vs Cowboys"
+     ],
+     "home": [
+      "L 17\u201327 vs Commanders",
+      "L 7\u201334 at Chiefs",
+      "L 6\u201334 vs Rams",
+      "L 3\u201317 at Seahawks",
+      "W 33\u201330 at Cowboys"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Eagles: about 66% after removing the sportsbook's cut.",
+      "Eagles are 4\u20137 this season; Cardinals are 3\u20139.",
+      "Watch out: Eagles are only 2\u20133 on the road this season.",
+      "Eagles won 2 of their last 5; Cardinals won 1 of 5.",
+      "Eagles score 18.7 and allow 25.0 a game; Cardinals score 17.3, allow 29.2."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 45 points; the over/under line is 38.5.",
+      "Eagles games average 43.7 total points; Cardinals games average 46.5.",
+      "Eagles score 18.7 a game; Cardinals allow 29.2.",
+      "Cardinals score 17.3 a game; Eagles allow 25.0."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_MIA_DEN",
@@ -803,14 +821,83 @@
    "divisional": false,
    "awayQB": "Kyle McCord",
    "homeQB": "Bo Nix",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": 14.5,
+   "awaySpreadOdds": -106,
+   "homeSpreadOdds": -113,
+   "total": 35.5,
+   "overOdds": -117,
+   "underOdds": -103,
+   "awayML": 810,
+   "homeML": -1340,
+   "leans": {
+    "projMargin": 13.7,
+    "projTotal": 43.0,
+    "modelHomeWin": 0.844,
+    "marketHomeWin": 0.894,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -0.8
+    },
+    "total": {
+     "side": "OVER",
+     "score": 82,
+     "edge": 7.5
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 60
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 12\u201323 vs Jets",
+      "L 9\u201326 at Bills",
+      "L 22\u201324 at Colts",
+      "L 9\u201319 vs Lions",
+      "L 19\u201324 vs Patriots"
+     ],
+     "home": [
+      "L 5\u201327 at Steelers",
+      "W 38\u201324 vs Raiders",
+      "W 26\u201321 at Panthers",
+      "W 28\u201324 vs Chiefs",
+      "W 30\u201316 at Cardinals"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Broncos: about 89% after removing the sportsbook's cut.",
+      "Broncos are 8\u20133 this season; Dolphins are 1\u201310.",
+      "Broncos won 4 of their last 5; Dolphins won 0 of 5.",
+      "Broncos score 21.9 and allow 21.5 a game; Dolphins score 15.4, allow 24.8.",
+      "Broncos are 5\u20130 at home this season."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Dolphins win about 16 in 100 games like this; market says 11.",
+      "Watch out: team strength favors the Broncos: Broncos +0.9, Dolphins \u22127.7.",
+      "Watch out: our model subtracts 3 points: McCord started 3 of 11 Dolphins games.",
+      "Watch out: Broncos had 2 more days of rest: our model adds 0.5 points.",
+      "Watch out: Broncos have the better record, 8\u20133 to 1\u201310."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 43 points; the over/under line is 35.5.",
+      "Dolphins games average 40.2 total points; Broncos games average 43.5.",
+      "Dolphins score 15.4 a game; Broncos allow 21.5.",
+      "Broncos score 21.9 a game; Dolphins allow 24.8."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_CAR_MIN",
@@ -829,14 +916,84 @@
    "divisional": false,
    "awayQB": "Bryce Young",
    "homeQB": "Kirk Cousins",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": 6.5,
+   "awaySpreadOdds": -110,
+   "homeSpreadOdds": -110,
+   "total": 43.5,
+   "overOdds": -115,
+   "underOdds": -104,
+   "awayML": 252,
+   "homeML": -311,
+   "leans": {
+    "projMargin": 1.9,
+    "projTotal": 45.6,
+    "modelHomeWin": 0.555,
+    "marketHomeWin": 0.727,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": "AWAY",
+     "score": 70,
+     "edge": -4.6
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 2.1
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 85
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 38\u201320 at Buccaneers",
+      "W 35\u201333 vs Ravens",
+      "W 20\u201317 at Saints",
+      "L 21\u201326 vs Broncos",
+      "L 19\u201327 at Packers"
+     ],
+     "home": [
+      "W 28\u201314 vs Falcons",
+      "L 10\u201335 at 49ers",
+      "W 30\u201310 at Packers",
+      "L 6\u201323 vs Bills",
+      "L 15\u201319 at Lions"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Vikings: about 73% after removing the sportsbook's cut.",
+      "Vikings are 8\u20133 this season; Panthers are 6\u20135.",
+      "Watch out: Panthers won 3 of their last 5; Vikings won 2.",
+      "Vikings score 19.5 and allow 15.9 a game; Panthers score 26.5, allow 26.3.",
+      "Vikings are 4\u20131 at home this season."
+     ]
+    },
+    "spread": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model expects the Vikings by about 2; the line says Vikings by 6.5.",
+      "Watch out: team strength favors the Vikings: Vikings +3.0, Panthers \u22120.1.",
+      "Panthers won 3 of their last 5; Vikings won 2 of 5.",
+      "Our model subtracts 3 points: Kirk Cousins started just 3 of 11 Vikings games.",
+      "Watch out: Vikings had 1 more days of rest: our model adds 0.3 points."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Panthers win about 44 in 100 games like this; market says 27.",
+      "Watch out: team strength favors the Vikings: Vikings +3.0, Panthers \u22120.1.",
+      "Panthers won 3 of their last 5; Vikings won 2 of 5.",
+      "Our model subtracts 3 points: Kirk Cousins started just 3 of 11 Vikings games.",
+      "Watch out: Vikings had 1 more days of rest: our model adds 0.3 points."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_BUF_NE",
@@ -855,14 +1012,93 @@
    "divisional": true,
    "awayQB": "Josh Allen",
    "homeQB": "Drake Maye",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": -9.5,
+   "awaySpreadOdds": -113,
+   "homeSpreadOdds": -106,
+   "total": 42.5,
+   "overOdds": -118,
+   "underOdds": -102,
+   "awayML": -480,
+   "homeML": 370,
+   "leans": {
+    "projMargin": -6.1,
+    "projTotal": 47.2,
+    "modelHomeWin": 0.326,
+    "marketHomeWin": 0.205,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 63,
+     "edge": 3.4
+    },
+    "total": {
+     "side": "OVER",
+     "score": 67,
+     "edge": 4.7
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 78
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 13\u201310 vs Chiefs",
+      "W 26\u20139 vs Dolphins",
+      "W 31\u201312 at Jets",
+      "W 23\u20136 at Vikings",
+      "W 36\u201310 vs Ravens"
+     ],
+     "home": [
+      "W 35\u201310 at Chargers",
+      "L 10\u201335 at Lions",
+      "L 27\u201345 vs Packers",
+      "W 24\u201319 at Dolphins",
+      "L 24\u201330 at Bears"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Bills: about 80% after removing the sportsbook's cut.",
+      "Bills are 10\u20131 this season; Patriots are 6\u20135.",
+      "Bills won 5 of their last 5; Patriots won 2 of 5.",
+      "Bills score 29.6 and allow 19.8 a game; Patriots score 23.3, allow 22.9.",
+      "Bills are 5\u20130 on the road this season."
+     ]
+    },
+    "spread": {
+     "side": "HOME",
+     "bullets": [
+      "Our model expects the Bills by about 6; the line says Bills by 9.5.",
+      "Watch out: team strength favors the Bills: Bills +8.3, Patriots +1.5.",
+      "Patriots are 3\u20131 at home this season.",
+      "Watch out: Bills had 3 more days of rest: our model adds 0.8 points.",
+      "Watch out: Bills have the better record, 10\u20131 to 6\u20135."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: Patriots win about 33 in 100 games like this; market says 21.",
+      "Watch out: team strength favors the Bills: Bills +8.3, Patriots +1.5.",
+      "Patriots are 3\u20131 at home this season.",
+      "Watch out: Bills had 3 more days of rest: our model adds 0.8 points.",
+      "Watch out: Bills have the better record, 10\u20131 to 6\u20135."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 47 points; the over/under line is 42.5.",
+      "Bills games average 49.5 total points; Patriots games average 46.2.",
+      "Bills score 29.6 a game; Patriots allow 22.9.",
+      "Patriots score 23.3 a game; Bills allow 19.8."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_HOU_PIT",
@@ -881,14 +1117,73 @@
    "divisional": false,
    "awayQB": "C.J. Stroud",
    "homeQB": "Mason Rudolph",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": -2.5,
+   "awaySpreadOdds": -118,
+   "homeSpreadOdds": -102,
+   "total": 40.5,
+   "overOdds": -108,
+   "underOdds": -111,
+   "awayML": -147,
+   "homeML": 125,
+   "leans": {
+    "projMargin": -1.7,
+    "projTotal": 44.9,
+    "modelHomeWin": 0.451,
+    "marketHomeWin": 0.428,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 0.8
+    },
+    "total": {
+     "side": "OVER",
+     "score": 65,
+     "edge": 4.4
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 26\u201323 vs Ravens",
+      "W 26\u20133 vs Colts",
+      "L 24\u201327 at Browns",
+      "W 44\u201322 at Chargers",
+      "L 21\u201327 vs Giants"
+     ],
+     "home": [
+      "W 27\u20135 vs Broncos",
+      "L 16\u201319 at Eagles",
+      "L 18\u201338 at Bengals",
+      "W 27\u20136 vs Browns",
+      "W 16\u201310 at Saints"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Texans: about 57% after removing the sportsbook's cut.",
+      "Texans won 3 of their last 5; Steelers won 3 of 5.",
+      "Watch out: Steelers have the better record, 7\u20134 to 5\u20136.",
+      "Texans score 25.9 and allow 22.3 a game; Steelers score 21.9, allow 18.7.",
+      "Texans are 3\u20132 on the road this season."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 45 points; the over/under line is 40.5.",
+      "Texans games average 48.2 total points; Steelers games average 40.6.",
+      "Texans score 25.9 a game; Steelers allow 18.7.",
+      "Steelers score 21.9 a game; Texans allow 22.3."
+     ]
+    }
+   }
   },
   {
    "id": "2026_13_DAL_SEA",
@@ -907,14 +1202,84 @@
    "divisional": false,
    "awayQB": "Dak Prescott",
    "homeQB": "Sam Darnold",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": 6.5,
+   "awaySpreadOdds": -105,
+   "homeSpreadOdds": -115,
+   "total": 51.5,
+   "overOdds": -109,
+   "underOdds": -110,
+   "awayML": 244,
+   "homeML": -300,
+   "leans": {
+    "projMargin": 0.7,
+    "projTotal": 48.8,
+    "modelHomeWin": 0.521,
+    "marketHomeWin": 0.721,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": "AWAY",
+     "score": 77,
+     "edge": -5.8
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -2.7
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 85
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 38\u201339 vs Eagles",
+      "W 51\u201330 vs Titans",
+      "L 40\u201346 vs 49ers",
+      "W 27\u201323 at Colts",
+      "L 30\u201333 vs Cardinals"
+     ],
+     "home": [
+      "L 17\u201320 at 49ers",
+      "W 21\u201313 at Raiders",
+      "W 17\u20133 vs Cardinals",
+      "L 17\u201334 vs Bears",
+      "W 20\u20133 vs Chiefs"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Seahawks: about 72% after removing the sportsbook's cut.",
+      "Seahawks are 6\u20135 this season; Cowboys are 5\u20137.",
+      "Seahawks won 3 of their last 5; Cowboys won 2 of 5.",
+      "Seahawks score 21.8 and allow 17.7 a game; Cowboys score 31.3, allow 29.3.",
+      "Seahawks are 4\u20132 at home this season."
+     ]
+    },
+    "spread": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model expects the Seahawks by about 1; the line says Seahawks by 6.5.",
+      "Watch out: team strength favors the Seahawks: Seahawks +4.1, Cowboys +1.2.",
+      "Cowboys are 3\u20132 on the road this season.",
+      "Our model subtracts 3 points: Sam Darnold started just 5 of 11 Seahawks games.",
+      "Cowboys had 3 more days of rest: our model adds 0.8 points."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Cowboys win about 48 in 100 games like this; market says 28.",
+      "Watch out: team strength favors the Seahawks: Seahawks +4.1, Cowboys +1.2.",
+      "Cowboys are 3\u20132 on the road this season.",
+      "Our model subtracts 3 points: Sam Darnold started just 5 of 11 Seahawks games.",
+      "Cowboys had 3 more days of rest: our model adds 0.8 points."
+     ]
+    }
+   }
   },
   {
    "id": "2026_14_MIN_NE",
@@ -1279,339 +1644,35 @@
    "underOdds": null,
    "awayML": null,
    "homeML": null
+  },
+  {
+   "id": "2026_14_PIT_JAX",
+   "week": 14,
+   "date": "2026-12-14",
+   "kickoff": "2026-12-15T01:15:00Z",
+   "away": "PIT",
+   "home": "JAX",
+   "awayName": "Pittsburgh Steelers",
+   "homeName": "Jacksonville Jaguars",
+   "stadium": "EverBank Stadium",
+   "lat": 30.3239,
+   "lon": -81.6373,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null
   }
  ],
  "lastweek": [
-  {
-   "id": "2026_11_MIA_BUF",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "MIA",
-   "home": "BUF",
-   "awayName": "Miami Dolphins",
-   "homeName": "Buffalo Bills",
-   "stadium": "Highmark Stadium",
-   "lat": 42.7738,
-   "lon": -78.787,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": "Kyle McCord",
-   "homeQB": "Josh Allen",
-   "spread": 16.5,
-   "awaySpreadOdds": -108,
-   "homeSpreadOdds": -111,
-   "total": 45.5,
-   "overOdds": -105,
-   "underOdds": -114,
-   "awayML": 980,
-   "homeML": -1820,
-   "final": {
-    "away": 9,
-    "home": 26
-   }
-  },
-  {
-   "id": "2026_11_BAL_CAR",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "BAL",
-   "home": "CAR",
-   "awayName": "Baltimore Ravens",
-   "homeName": "Carolina Panthers",
-   "stadium": "Bank of America Stadium",
-   "lat": 35.2258,
-   "lon": -80.8528,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Jacoby Brissett",
-   "homeQB": "Bryce Young",
-   "spread": 2.5,
-   "awaySpreadOdds": -105,
-   "homeSpreadOdds": -114,
-   "total": 44.5,
-   "overOdds": -109,
-   "underOdds": -110,
-   "awayML": 119,
-   "homeML": -141,
-   "final": {
-    "away": 33,
-    "home": 35
-   }
-  },
-  {
-   "id": "2026_11_NO_CHI",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "NO",
-   "home": "CHI",
-   "awayName": "New Orleans Saints",
-   "homeName": "Chicago Bears",
-   "stadium": "Soldier Field",
-   "lat": 41.8623,
-   "lon": -87.6167,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Tyler Shough",
-   "homeQB": "Caleb Williams",
-   "spread": 11.5,
-   "awaySpreadOdds": -106,
-   "homeSpreadOdds": -113,
-   "total": 47.5,
-   "overOdds": -113,
-   "underOdds": -106,
-   "awayML": 488,
-   "homeML": -670,
-   "final": {
-    "away": 13,
-    "home": 21
-   }
-  },
-  {
-   "id": "2026_11_TEN_DAL",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "TEN",
-   "home": "DAL",
-   "awayName": "Tennessee Titans",
-   "homeName": "Dallas Cowboys",
-   "stadium": "AT&T Stadium",
-   "lat": 32.7473,
-   "lon": -97.0945,
-   "roof": "closed",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Cam Ward",
-   "homeQB": "Dak Prescott",
-   "spread": 7.5,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -109,
-   "total": 55.5,
-   "overOdds": -102,
-   "underOdds": -117,
-   "awayML": 288,
-   "homeML": -359,
-   "final": {
-    "away": 30,
-    "home": 51
-   }
-  },
-  {
-   "id": "2026_11_TB_DET",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "TB",
-   "home": "DET",
-   "awayName": "Tampa Bay Buccaneers",
-   "homeName": "Detroit Lions",
-   "stadium": "Ford Field",
-   "lat": 42.34,
-   "lon": -83.0456,
-   "roof": "dome",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Baker Mayfield",
-   "homeQB": "Jared Goff",
-   "spread": 3.5,
-   "awaySpreadOdds": -102,
-   "homeSpreadOdds": -118,
-   "total": 48.5,
-   "overOdds": -108,
-   "underOdds": -111,
-   "awayML": 184,
-   "homeML": -221,
-   "final": {
-    "away": 21,
-    "home": 31
-   }
-  },
-  {
-   "id": "2026_11_ARI_KC",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "ARI",
-   "home": "KC",
-   "awayName": "Arizona Cardinals",
-   "homeName": "Kansas City Chiefs",
-   "stadium": "GEHA Field at Arrowhead Stadium",
-   "lat": 39.0489,
-   "lon": -94.4839,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Josh Johnson",
-   "homeQB": "Patrick Mahomes",
-   "spread": 15.5,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -109,
-   "total": 40.5,
-   "overOdds": -107,
-   "underOdds": -112,
-   "awayML": 850,
-   "homeML": -1460,
-   "final": {
-    "away": 7,
-    "home": 34
-   }
-  },
-  {
-   "id": "2026_11_PIT_PHI",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "PIT",
-   "home": "PHI",
-   "awayName": "Pittsburgh Steelers",
-   "homeName": "Philadelphia Eagles",
-   "stadium": "Lincoln Financial Field",
-   "lat": 39.9008,
-   "lon": -75.1675,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Aaron Rodgers",
-   "homeQB": "Joe Milton III",
-   "spread": -3.5,
-   "awaySpreadOdds": -114,
-   "homeSpreadOdds": -105,
-   "total": 37.5,
-   "overOdds": -107,
-   "underOdds": -112,
-   "awayML": -196,
-   "homeML": 164,
-   "final": {
-    "away": 16,
-    "home": 19
-   }
-  },
-  {
-   "id": "2026_11_NYJ_LAC",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T21:05:00Z",
-   "away": "NYJ",
-   "home": "LAC",
-   "awayName": "New York Jets",
-   "homeName": "Los Angeles Chargers",
-   "stadium": "SoFi Stadium",
-   "lat": 33.9535,
-   "lon": -118.3392,
-   "roof": "dome",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Geno Smith",
-   "homeQB": "Justin Herbert",
-   "spread": 3.0,
-   "awaySpreadOdds": -102,
-   "homeSpreadOdds": -118,
-   "total": 43.5,
-   "overOdds": -103,
-   "underOdds": -117,
-   "awayML": 152,
-   "homeML": -181,
-   "final": {
-    "away": 27,
-    "home": 24
-   }
-  },
-  {
-   "id": "2026_11_LV_DEN",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T21:25:00Z",
-   "away": "LV",
-   "home": "DEN",
-   "awayName": "Las Vegas Raiders",
-   "homeName": "Denver Broncos",
-   "stadium": "Empower Field at Mile High",
-   "lat": 39.7439,
-   "lon": -105.0201,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": "Fernando Mendoza",
-   "homeQB": "Bo Nix",
-   "spread": 11.5,
-   "awaySpreadOdds": -113,
-   "homeSpreadOdds": -106,
-   "total": 41.5,
-   "overOdds": -107,
-   "underOdds": -112,
-   "awayML": 474,
-   "homeML": -650,
-   "final": {
-    "away": 24,
-    "home": 38
-   }
-  },
-  {
-   "id": "2026_11_JAX_NYG",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T21:25:00Z",
-   "away": "JAX",
-   "home": "NYG",
-   "awayName": "Jacksonville Jaguars",
-   "homeName": "New York Giants",
-   "stadium": "MetLife Stadium",
-   "lat": 40.8135,
-   "lon": -74.0745,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Trevor Lawrence",
-   "homeQB": "J.J. McCarthy",
-   "spread": -6.0,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -110,
-   "total": 45.5,
-   "overOdds": -107,
-   "underOdds": -112,
-   "awayML": -261,
-   "homeML": 215,
-   "final": {
-    "away": 18,
-    "home": 23
-   }
-  },
-  {
-   "id": "2026_11_MIN_SF",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-23T01:20:00Z",
-   "away": "MIN",
-   "home": "SF",
-   "awayName": "Minnesota Vikings",
-   "homeName": "San Francisco 49ers",
-   "stadium": "Estadio Banorte",
-   "lat": 37.403,
-   "lon": -121.97,
-   "roof": "outdoors",
-   "neutral": true,
-   "divisional": false,
-   "awayQB": "Kirk Cousins",
-   "homeQB": "Brock Purdy",
-   "spread": 4.5,
-   "awaySpreadOdds": -116,
-   "homeSpreadOdds": -103,
-   "total": 44.5,
-   "overOdds": -117,
-   "underOdds": -102,
-   "awayML": 170,
-   "homeML": -203,
-   "final": {
-    "away": 10,
-    "home": 35
-   }
-  },
   {
    "id": "2026_11_CIN_WAS",
    "week": 11,
@@ -1790,6 +1851,336 @@
    "final": {
     "away": 5,
     "home": 27
+   }
+  },
+  {
+   "id": "2026_12_NO_CIN",
+   "week": 12,
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "NO",
+   "home": "CIN",
+   "awayName": "New Orleans Saints",
+   "homeName": "Cincinnati Bengals",
+   "stadium": "Paycor Stadium",
+   "lat": 39.0955,
+   "lon": -84.5161,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Tyler Shough",
+   "homeQB": "Joe Burrow",
+   "spread": 9.5,
+   "awaySpreadOdds": -113,
+   "homeSpreadOdds": -106,
+   "total": 47.5,
+   "overOdds": -112,
+   "underOdds": -107,
+   "awayML": 378,
+   "homeML": -490,
+   "final": {
+    "away": 9,
+    "home": 19
+   }
+  },
+  {
+   "id": "2026_12_BAL_HOU",
+   "week": 12,
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "BAL",
+   "home": "HOU",
+   "awayName": "Baltimore Ravens",
+   "homeName": "Houston Texans",
+   "stadium": "Reliant Stadium",
+   "lat": 29.6847,
+   "lon": -95.4107,
+   "roof": "closed",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Jacoby Brissett",
+   "homeQB": "C.J. Stroud",
+   "spread": 6.5,
+   "awaySpreadOdds": -106,
+   "homeSpreadOdds": -113,
+   "total": 47.5,
+   "overOdds": -114,
+   "underOdds": -105,
+   "awayML": 246,
+   "homeML": -302,
+   "final": {
+    "away": 23,
+    "home": 26
+   }
+  },
+  {
+   "id": "2026_12_NYG_IND",
+   "week": 12,
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "NYG",
+   "home": "IND",
+   "awayName": "New York Giants",
+   "homeName": "Indianapolis Colts",
+   "stadium": "Lucas Oil Stadium",
+   "lat": 39.7601,
+   "lon": -86.1639,
+   "roof": "closed",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "J.J. McCarthy",
+   "homeQB": "Anthony Richardson",
+   "spread": -4.5,
+   "awaySpreadOdds": -110,
+   "homeSpreadOdds": -110,
+   "total": 41.5,
+   "overOdds": -114,
+   "underOdds": -105,
+   "awayML": -232,
+   "homeML": 192,
+   "final": {
+    "away": 34,
+    "home": 30
+   }
+  },
+  {
+   "id": "2026_12_TEN_JAX",
+   "week": 12,
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "TEN",
+   "home": "JAX",
+   "awayName": "Tennessee Titans",
+   "homeName": "Jacksonville Jaguars",
+   "stadium": "EverBank Stadium",
+   "lat": 30.3239,
+   "lon": -81.6373,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": "Cam Ward",
+   "homeQB": "Trevor Lawrence",
+   "spread": 13.5,
+   "awaySpreadOdds": -106,
+   "homeSpreadOdds": -113,
+   "total": 47.5,
+   "overOdds": -107,
+   "underOdds": -112,
+   "awayML": 670,
+   "homeML": -1040,
+   "final": {
+    "away": 20,
+    "home": 37
+   }
+  },
+  {
+   "id": "2026_12_NYJ_MIA",
+   "week": 12,
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "NYJ",
+   "home": "MIA",
+   "awayName": "New York Jets",
+   "homeName": "Miami Dolphins",
+   "stadium": "Hard Rock Stadium",
+   "lat": 25.958,
+   "lon": -80.2389,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": "Geno Smith",
+   "homeQB": "Kyle McCord",
+   "spread": -6.5,
+   "awaySpreadOdds": -111,
+   "homeSpreadOdds": -108,
+   "total": 39.5,
+   "overOdds": -111,
+   "underOdds": -108,
+   "awayML": -304,
+   "homeML": 246,
+   "final": {
+    "away": 23,
+    "home": 12
+   }
+  },
+  {
+   "id": "2026_12_ATL_MIN",
+   "week": 12,
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T18:00:00Z",
+   "away": "ATL",
+   "home": "MIN",
+   "awayName": "Atlanta Falcons",
+   "homeName": "Minnesota Vikings",
+   "stadium": "U.S. Bank Stadium",
+   "lat": 44.9737,
+   "lon": -93.2581,
+   "roof": "dome",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Michael Penix Jr.",
+   "homeQB": "Kirk Cousins",
+   "spread": 6.5,
+   "awaySpreadOdds": -102,
+   "homeSpreadOdds": -118,
+   "total": 41.5,
+   "overOdds": -104,
+   "underOdds": -115,
+   "awayML": 256,
+   "homeML": -316,
+   "final": {
+    "away": 14,
+    "home": 28
+   }
+  },
+  {
+   "id": "2026_12_NE_LAC",
+   "week": 12,
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T21:05:00Z",
+   "away": "NE",
+   "home": "LAC",
+   "awayName": "New England Patriots",
+   "homeName": "Los Angeles Chargers",
+   "stadium": "SoFi Stadium",
+   "lat": 33.9535,
+   "lon": -118.3392,
+   "roof": "dome",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Drake Maye",
+   "homeQB": "DJ Uiagalelei",
+   "spread": -3.0,
+   "awaySpreadOdds": -117,
+   "homeSpreadOdds": -102,
+   "total": 36.5,
+   "overOdds": -104,
+   "underOdds": -115,
+   "awayML": -178,
+   "homeML": 150,
+   "final": {
+    "away": 35,
+    "home": 10
+   }
+  },
+  {
+   "id": "2026_12_WAS_ARI",
+   "week": 12,
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T21:25:00Z",
+   "away": "WAS",
+   "home": "ARI",
+   "awayName": "Washington Commanders",
+   "homeName": "Arizona Cardinals",
+   "stadium": "State Farm Stadium",
+   "lat": 33.5276,
+   "lon": -112.2626,
+   "roof": "open",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Jayden Daniels",
+   "homeQB": "Josh Johnson",
+   "spread": -6.0,
+   "awaySpreadOdds": -113,
+   "homeSpreadOdds": -106,
+   "total": 41.5,
+   "overOdds": -114,
+   "underOdds": -105,
+   "awayML": -310,
+   "homeML": 252,
+   "final": {
+    "away": 27,
+    "home": 17
+   }
+  },
+  {
+   "id": "2026_12_SEA_SF",
+   "week": 12,
+   "date": "2026-11-29",
+   "kickoff": "2026-11-29T21:25:00Z",
+   "away": "SEA",
+   "home": "SF",
+   "awayName": "Seattle Seahawks",
+   "homeName": "San Francisco 49ers",
+   "stadium": "Levi's Stadium",
+   "lat": 37.403,
+   "lon": -121.97,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": "Sam Darnold",
+   "homeQB": "Mac Jones",
+   "spread": -1.5,
+   "awaySpreadOdds": -104,
+   "homeSpreadOdds": -115,
+   "total": 40.5,
+   "overOdds": -108,
+   "underOdds": -111,
+   "awayML": -115,
+   "homeML": -102,
+   "final": {
+    "away": 17,
+    "home": 20
+   }
+  },
+  {
+   "id": "2026_12_LV_CLE",
+   "week": 12,
+   "date": "2026-11-29",
+   "kickoff": "2026-11-30T01:20:00Z",
+   "away": "LV",
+   "home": "CLE",
+   "awayName": "Las Vegas Raiders",
+   "homeName": "Cleveland Browns",
+   "stadium": "Huntington Bank Field",
+   "lat": 41.5061,
+   "lon": -81.6995,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Fernando Mendoza",
+   "homeQB": "Deshaun Watson",
+   "spread": 6.5,
+   "awaySpreadOdds": -113,
+   "homeSpreadOdds": -106,
+   "total": 37.5,
+   "overOdds": -101,
+   "underOdds": -119,
+   "awayML": 228,
+   "homeML": -279,
+   "final": {
+    "away": 16,
+    "home": 13
+   }
+  },
+  {
+   "id": "2026_12_CAR_TB",
+   "week": 12,
+   "date": "2026-11-30",
+   "kickoff": "2026-12-01T01:15:00Z",
+   "away": "CAR",
+   "home": "TB",
+   "awayName": "Carolina Panthers",
+   "homeName": "Tampa Bay Buccaneers",
+   "stadium": "Raymond James Stadium",
+   "lat": 27.9759,
+   "lon": -82.5033,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": "Bryce Young",
+   "homeQB": "Baker Mayfield",
+   "spread": 3.5,
+   "awaySpreadOdds": -116,
+   "homeSpreadOdds": -103,
+   "total": 43.5,
+   "overOdds": -115,
+   "underOdds": -104,
+   "awayML": 159,
+   "homeML": -190,
+   "final": {
+    "away": 38,
+    "home": 20
    }
   }
  ],
@@ -2026,10 +2417,13 @@
    }
   ],
   "gamelines_lastweek": {
-   "spread": "3\u20135",
-   "total": "3\u20134",
-   "moneyline": "4\u20135",
-   "pnl": -498
+   "season": 2026,
+   "week": 12,
+   "bets": 25,
+   "pnl": 74,
+   "spread": "4\u20132",
+   "total": "4\u20135",
+   "moneyline": "6\u20134"
   }
  },
  "backtests": [

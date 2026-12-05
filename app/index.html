@@ -478,6 +478,12 @@ body.menu-open { overflow: hidden; }
 .ml-hit { margin: 10px 0 0; display: flex; flex-direction: column; }
 .ml-hit b { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
 .ml-money { margin: 2px 0 0; color: var(--text-secondary); }
+/* "Why this pick" (Nebula, 2026-11-29): green markers for reasons, rose for "Watch out:". */
+.why-label { margin: 12px 0 0; font-weight: 700; }
+.why-list { margin-top: 4px; }
+.why-list li.why-watch::marker { color: var(--status-loss); }
+.why-note { margin: 6px 0 0; }
+.why-last5 { margin: 6px 0 0; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
 .ml-bt-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; padding: 8px 0; border-top: 1px solid var(--border-subtle); }
 .ml-bt-row .small { grid-column: 1 / -1; color: var(--text-secondary); }
 .pick-status { margin: 0 0 4px; }
@@ -689,6 +695,30 @@ button.lesson-row:hover { border-color: var(--border-strong); }
 .lesson-done { margin: 0 0 4px; }
 .lesson-done:focus { outline: none; }
 .lesson-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+/* Quick quiz (E24, optional): after the rule and video, before Mark as done. Right = emerald, wrong = rose, always with words too. */
+.lesson-quiz { margin: 16px 0 12px; padding: 16px 18px; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius); }
+.quiz-h { font: 700 18px/1.3 var(--font-heading); margin: 0 0 4px; }
+.quiz-opt { font-weight: 400; color: var(--text-secondary); }
+.quiz-note { margin: 0 0 10px; }
+.quiz-count { margin: 0 0 4px; color: var(--text-secondary); }
+.quiz-q { margin: 0 0 10px; font-weight: 600; font-size: 16px; line-height: 1.45; }
+.quiz-choices { display: grid; gap: 8px; }
+.quiz-choice { width: 100%; min-height: 44px; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 10px 14px; text-align: left;
+  background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+  font: 400 15px/1.4 var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
+.quiz-choice:hover:not(:disabled) { border-color: var(--border-strong); }
+.quiz-choice:disabled { cursor: default; color: var(--text-secondary); }
+.quiz-choice.is-right { border: 2px solid var(--status-win); background: var(--status-win-soft); color: var(--text-primary); }
+.quiz-choice.is-wrong { border: 2px solid var(--status-loss); background: var(--status-loss-soft); color: var(--text-primary); }
+.quiz-tag { font: 700 12px var(--font-body); }
+.is-right .quiz-tag, .quiz-verdict.is-right b { color: var(--status-win); }
+.is-wrong .quiz-tag, .quiz-verdict.is-wrong b { color: var(--status-loss); }
+.quiz-verdict { margin: 12px 0 8px; }
+.quiz-feedback .learn { margin: 0 0 10px; }
+.quiz-why { margin: 0; padding-left: 18px; }
+.quiz-score { margin: 0 0 4px; font: 800 22px var(--font-heading); }
+.quiz-score:focus { outline: none; }
+.quiz-end .btn { margin-top: 8px; }
 /* Expected value lesson (E3): calculator + simulate buttons. Readouts reuse the slider .readout tiles. */
 .ev-tool { margin: 12px 0; }
 .ev-tool > .eyebrow:first-child { margin-top: 0; }
@@ -717,6 +747,21 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 .compare-table { table-layout: fixed; }
 .compare-table th, .compare-table td, .compare-odds { overflow-wrap: anywhere; word-break: break-word; }
 .compare-verdict { font-weight: 600; margin: 12px 0 8px; }
+
+/* Calculators > Same bet, two lines (E11). Reuses the .compare-* layout; the word (Win/Push/Loss) is always shown, colour is extra. */
+#ln-a, #ln-a-odds, #ln-b, #ln-b-odds { font-family: var(--font-mono); }
+#ln-kind { width: 100%; min-height: 44px; background: var(--bg-canvas); color: var(--text-primary); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); padding: 10px 12px; font: 16px/1.4 var(--font-body); }
+#ln-kind:focus { border-color: var(--accent-primary); outline: none; box-shadow: 0 0 0 3px var(--accent-primary-soft); }
+.lines-table td.ln-win { color: var(--status-win); }
+.lines-table td.ln-loss { color: var(--status-loss); }
+.lines-table td.ln-push { color: var(--text-secondary); }
+.lines-table tr.ln-differ th[scope="row"] { box-shadow: inset 3px 0 0 var(--accent-primary); padding-left: 8px; }
+#lines-card .learn { margin: 12px 0 8px; }
+#lines-card .learn ul { margin: 0; padding-left: 20px; }
+/* 44px tap target for the words in the bullets; underline moves to the text so it stays under the word. */
+#lines-card .learn .term { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; border-bottom: 0;
+  text-decoration: underline dotted 1.5px; text-underline-offset: 3px; }
 
 /* Learn > Start here: "Understand the odds" (Nebula 2026-11-28 brand v1 mockup). Three cards on desktop, stacked on phones.
    On wide screens the block is wider than the 560px column so three cards fit. */
@@ -811,7 +856,7 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
   <section class="screen" id="screen-start" data-group="learn" aria-labelledby="start-title" hidden><h2 class="screen-title" id="start-title">Learning Center</h2>
     <aside class="page-intro" data-intro="start" aria-labelledby="intro-start-t">
       <div class="page-intro-head"><p class="page-intro-title" id="intro-start-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-start-list">Hide</button></div>
-      <ul class="page-intro-list" id="intro-start-list"><li>Betting 101: nine short beginner lessons, then Expected value with a calculator.</li><li>Lesson 1 teaches how to read <button type="button" class="term" data-term="odds">odds</button>. No quizzes, just one rule.</li><li>Progress saves on this device only. Learning only, no bets.</li></ul>
+      <ul class="page-intro-list" id="intro-start-list"><li>Betting 101: nine short beginner lessons, then Expected value with a calculator.</li><li>Start with <button type="button" class="term" data-term="odds">odds</button>. Short bullets, one rule, and an optional 3-question quiz.</li><li>Progress saves on this device only. Learning only, no bets.</li></ul>
     </aside><div id="start-body"></div></section>
   <section class="screen" id="screen-picks" data-group="learn" aria-labelledby="picks-title" hidden><h2 class="screen-title" id="picks-title">Our Picks</h2>
     <aside class="page-intro" data-intro="picks" aria-labelledby="intro-picks-t">
@@ -852,6 +897,8 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
       <div class="learn" role="note"><p class="learn-label">🧠 What this means</p><p>Minus odds = favorite: you risk more to win $100. Plus odds = underdog: $100 wins more. The bigger the minus, the more often you must win.</p></div></div>
     <h3 class="eyebrow" id="compare-title">Compare two prices</h3>
     <div id="compare-mount" role="group" aria-labelledby="compare-title"></div>
+    <h3 class="eyebrow" id="lines-title">Same bet, two lines</h3>
+    <div id="lines-mount" role="group" aria-labelledby="lines-title"></div>
   </section>
 
   <section class="screen" id="screen-practice" data-group="calculators" aria-labelledby="practice-title" hidden>
@@ -962,7 +1009,7 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 window.BL_DEMO = {"metadata":{"schema_version":"1.0","status":"demo","generated_at":"2026-12-06T09:00:00-05:00","source":"Made-up demo data (example only)","notes":"DEMO: every player, team, stat and price here is invented for practice. Not real, not current."},"games":[{"id":"demo_2026_14_RIV_LAK","season":2026,"week":14,"away":"RIV","home":"LAK","away_name":"Riverton Comets (example team)","home_name":"Lakeshore Owls (example team)","kickoff":"2026-12-06T13:00:00-05:00","timezone":"America/New_York"},{"id":"demo_2026_14_HBR_SPR","season":2026,"week":14,"away":"HBR","home":"SPR","away_name":"Harbor City Gulls (example team)","home_name":"Springvale Elks (example team)","kickoff":"2026-12-06T16:25:00-05:00","timezone":"America/New_York"}],"markets":[{"id":"demo-m1","game_id":"demo_2026_14_RIV_LAK","player_id":"demo-wr-vale","player_name":"Jordan Vale (Example WR)","prop_type":"receiving_yards","side":"over","line":62.5,"american_odds":-115,"sportsbook":"betmgm","snapshot_type":"current","captured_at":"2026-12-06T08:45:00-05:00","source_ref":"Demo example price"},{"id":"demo-m1-other","game_id":"demo_2026_14_RIV_LAK","player_id":"demo-wr-vale","player_name":"Jordan Vale (Example WR)","prop_type":"receiving_yards","side":"over","line":62.5,"american_odds":-105,"sportsbook":"Other book","snapshot_type":"current","captured_at":"2026-12-06T08:40:00-05:00","source_ref":"Demo example price"},{"id":"demo-m2","game_id":"demo_2026_14_HBR_SPR","player_id":"demo-rb-hale","player_name":"Marcus Hale (Example RB)","prop_type":"rushing_yards","side":"over","line":74.5,"american_odds":-110,"sportsbook":"betmgm","snapshot_type":"current","captured_at":"2026-12-05T15:00:00-05:00","source_ref":"Demo example price"},{"id":"demo-m2-other","game_id":"demo_2026_14_HBR_SPR","player_id":"demo-rb-hale","player_name":"Marcus Hale (Example RB)","prop_type":"rushing_yards","side":"over","line":74.5,"american_odds":-120,"sportsbook":"Other book","snapshot_type":"current","captured_at":"2026-12-06T08:30:00-05:00","source_ref":"Demo example price"},{"id":"demo-m3","game_id":"demo_2026_14_RIV_LAK","player_id":"demo-te-banks","player_name":"Theo Banks (Example TE)","prop_type":"receptions","side":"over","line":5,"american_odds":105,"sportsbook":"betmgm","snapshot_type":"current","captured_at":"2026-12-06T08:50:00-05:00","source_ref":"Demo example price"}],"evidence":[{"player_id":"demo-wr-vale","game_date":"2026-11-29","opponent":"SPR","stat_type":"receiving_yards","value":71,"unit":"yards","role_note":"Starter, 9 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-11-22","opponent":"HBR","stat_type":"receiving_yards","value":88,"unit":"yards","role_note":"Starter, 10 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-11-15","opponent":"MTN","stat_type":"receiving_yards","value":45,"unit":"yards","role_note":"Starter, 6 targets, tough cornerback matchup","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-11-08","opponent":"BAY","stat_type":"receiving_yards","value":64,"unit":"yards","role_note":"Starter, 8 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-11-01","opponent":"LAK","stat_type":"receiving_yards","value":12,"unit":"yards","role_note":"Left early (hamstring), 14 snaps","comparable_role":false,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-10-25","opponent":"PIN","stat_type":"receiving_yards","value":79,"unit":"yards","role_note":"Starter, 9 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-wr-vale","game_date":"2026-10-18","opponent":"MTN","stat_type":"receiving_yards","value":58,"unit":"yards","role_note":"Starter, 7 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-rb-hale","game_date":"2026-11-29","opponent":"RIV","stat_type":"rushing_yards","value":81,"unit":"yards","role_note":"RB1, 18 carries","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-rb-hale","game_date":"2026-11-22","opponent":"BAY","stat_type":"rushing_yards","value":66,"unit":"yards","role_note":"RB1, 16 carries","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-rb-hale","game_date":"2026-11-15","opponent":"PIN","stat_type":"rushing_yards","value":102,"unit":"yards","role_note":"RB1, 21 carries","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-rb-hale","game_date":"2026-11-08","opponent":"LAK","stat_type":"rushing_yards","value":77,"unit":"yards","role_note":"RB1, 17 carries","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-rb-hale","game_date":"2026-11-01","opponent":"MTN","stat_type":"rushing_yards","value":59,"unit":"yards","role_note":"RB1, 14 carries, team trailed most of the game","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-11-29","opponent":"HBR","stat_type":"receptions","value":6,"unit":"catches","role_note":"Starting TE, 8 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-11-22","opponent":"PIN","stat_type":"receptions","value":5,"unit":"catches","role_note":"Starting TE, 7 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-11-15","opponent":"BAY","stat_type":"receptions","value":7,"unit":"catches","role_note":"Starting TE, 9 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-11-08","opponent":"MTN","stat_type":"receptions","value":0,"unit":"catches","role_note":"Played the full game but only 2 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-11-01","opponent":"SPR","stat_type":"receptions","value":6,"unit":"catches","role_note":"Starting TE, 8 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-10-25","opponent":"RIV","stat_type":"receptions","value":8,"unit":"catches","role_note":"Starting TE, 10 targets","comparable_role":true,"source":"Demo example stats"},{"player_id":"demo-te-banks","game_date":"2026-10-18","opponent":"HBR","stat_type":"receptions","value":null,"unit":"catches","role_note":"Stat missing from the demo source","comparable_role":null,"source":"Demo example stats"}],"analysis":[{"market_id":"demo-m2","rationale":"He is the clear RB1 and has topped 74.5 rushing yards in 3 of his last 5 games.","counterargument":"When his team falls behind they stop running; he had only 59 yards in the last game they trailed.","projection":null,"takeaway":"I'm passing on Marcus Hale over 74.5 rushing yards for now. The BetMGM price I have is from yesterday, and I don't judge a bet on an old price."},{"market_id":"demo-m1","rationale":"He has cleared 62.5 receiving yards in 4 of his last 6 full games, on steady 7 to 10 targets.","counterargument":"LAK has a top cornerback (assumption: he shadows Vale), and Vale's one game against a shutdown corner ended at 45 yards.","projection":{"probability":0.58,"by":"Demo model (example only)","method":"Example method: average targets times yards per target, adjusted for opponent","inputs":["Last 6 full games (targets, yards)","Opponent pass defense rank (example)","Expected game script: close game (assumption)"],"uncertainty":"Wide: could be anywhere from about 50% to 66%. Small sample and made-up numbers."},"takeaway":"Jordan Vale over 62.5 receiving yards at -115 needs to hit about 53.5% of the time to break even. He's cleared it in 4 of his last 6 full games, but a tough cornerback is the real risk, so I'm watching it, not promising it."},{"market_id":"demo-m3","rationale":"He has caught 6 or more passes in 4 of his last 6 games as the starting tight end.","counterargument":"He had 0 catches on just 2 targets against MTN, so a game plan that ignores him is a real possibility.","projection":null,"takeaway":"Theo Banks over 5 catches at +105: exactly 5 is a push and I get my money back. He's had 6 or more in 4 of his last 6, but with no projection yet, this is a closer look, not a call."}]};
 
 // Real data (from app/samples/app-data.json)
-window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Consensus lines, not BetMGM.","upcoming":[{"id":"2026_12_NO_CIN","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"NO","home":"CIN","awayName":"New Orleans Saints","homeName":"Cincinnati Bengals","stadium":"Paycor Stadium","lat":39.0955,"lon":-84.5161,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Tyler Shough","homeQB":"Joe Burrow","spread":9.5,"awaySpreadOdds":-113,"homeSpreadOdds":-106,"total":47.5,"overOdds":-112,"underOdds":-107,"awayML":378,"homeML":-490,"leans":{"projMargin":11.3,"projTotal":48.3,"modelHomeWin":0.8,"marketHomeWin":0.799,"qbChange":false,"fewGames":false,"spread":{"side":null,"score":null,"edge":1.8},"total":{"side":null,"score":null,"edge":0.8},"ml":{"side":null,"score":null}}},{"id":"2026_12_BAL_HOU","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"BAL","home":"HOU","awayName":"Baltimore Ravens","homeName":"Houston Texans","stadium":"Reliant Stadium","lat":29.6847,"lon":-95.4107,"roof":"unknown","neutral":false,"divisional":false,"awayQB":"Jacoby Brissett","homeQB":"C.J. Stroud","spread":6.5,"awaySpreadOdds":-106,"homeSpreadOdds":-113,"total":47.5,"overOdds":-114,"underOdds":-105,"awayML":246,"homeML":-302,"leans":{"projMargin":12.1,"projTotal":47.7,"modelHomeWin":0.815,"marketHomeWin":0.722,"qbChange":true,"fewGames":false,"spread":{"side":"HOME","score":76,"edge":5.6},"total":{"side":null,"score":null,"edge":0.2},"ml":{"side":"HOME","score":71}}},{"id":"2026_12_NYG_IND","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"NYG","home":"IND","awayName":"New York Giants","homeName":"Indianapolis Colts","stadium":"Lucas Oil Stadium","lat":39.7601,"lon":-86.1639,"roof":"unknown","neutral":false,"divisional":false,"awayQB":"J.J. McCarthy","homeQB":"Anthony Richardson","spread":-4.5,"awaySpreadOdds":-110,"homeSpreadOdds":-110,"total":41.5,"overOdds":-114,"underOdds":-105,"awayML":-232,"homeML":192,"leans":{"projMargin":-3.8,"projTotal":45.4,"modelHomeWin":0.388,"marketHomeWin":0.329,"qbChange":false,"fewGames":false,"spread":{"side":null,"score":null,"edge":0.7},"total":{"side":"OVER","score":62,"edge":3.9},"ml":{"side":"HOME","score":62}}},{"id":"2026_12_TEN_JAX","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"TEN","home":"JAX","awayName":"Tennessee Titans","homeName":"Jacksonville Jaguars","stadium":"EverBank Stadium","lat":30.3239,"lon":-81.6373,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Cam Ward","homeQB":"Trevor Lawrence","spread":13.5,"awaySpreadOdds":-106,"homeSpreadOdds":-113,"total":47.5,"overOdds":-107,"underOdds":-112,"awayML":670,"homeML":-1040,"leans":{"projMargin":19.8,"projTotal":46.7,"modelHomeWin":0.929,"marketHomeWin":0.875,"qbChange":false,"fewGames":false,"spread":{"side":"HOME","score":81,"edge":6.3},"total":{"side":null,"score":null,"edge":-0.8},"ml":{"side":"HOME","score":61}}},{"id":"2026_12_NYJ_MIA","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"NYJ","home":"MIA","awayName":"New York Jets","homeName":"Miami Dolphins","stadium":"Hard Rock Stadium","lat":25.958,"lon":-80.2389,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Geno Smith","homeQB":"Kyle McCord","spread":-6.5,"awaySpreadOdds":-111,"homeSpreadOdds":-108,"total":39.5,"overOdds":-111,"underOdds":-108,"awayML":-304,"homeML":246,"leans":{"projMargin":-3.8,"projTotal":43.9,"modelHomeWin":0.389,"marketHomeWin":0.278,"qbChange":true,"fewGames":false,"spread":{"side":null,"score":null,"edge":2.7},"total":{"side":"OVER","score":65,"edge":4.4},"ml":{"side":"HOME","score":75}}},{"id":"2026_12_ATL_MIN","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"ATL","home":"MIN","awayName":"Atlanta Falcons","homeName":"Minnesota Vikings","stadium":"U.S. Bank Stadium","lat":44.9737,"lon":-93.2581,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Michael Penix Jr.","homeQB":"Kirk Cousins","spread":6.5,"awaySpreadOdds":-102,"homeSpreadOdds":-118,"total":41.5,"overOdds":-104,"underOdds":-115,"awayML":256,"homeML":-316,"leans":{"projMargin":4.2,"projTotal":43,"modelHomeWin":0.621,"marketHomeWin":0.73,"qbChange":true,"fewGames":false,"spread":{"side":null,"score":null,"edge":-2.3},"total":{"side":null,"score":null,"edge":1.5},"ml":{"side":"AWAY","score":75}}},{"id":"2026_12_NE_LAC","week":12,"date":"2026-11-29","kickoff":"2026-11-29T21:05:00Z","away":"NE","home":"LAC","awayName":"New England Patriots","homeName":"Los Angeles Chargers","stadium":"SoFi Stadium","lat":33.9535,"lon":-118.3392,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Drake Maye","homeQB":"DJ Uiagalelei","spread":-3,"awaySpreadOdds":-118,"homeSpreadOdds":-102,"total":36.5,"overOdds":-104,"underOdds":-116,"awayML":-178,"homeML":150,"leans":{"projMargin":-9.9,"projTotal":46.2,"modelHomeWin":0.232,"marketHomeWin":0.385,"qbChange":true,"fewGames":false,"spread":{"side":"AWAY","score":84,"edge":-6.9},"total":{"side":"OVER","score":85,"edge":9.7},"ml":{"side":"AWAY","score":85}}},{"id":"2026_12_WAS_ARI","week":12,"date":"2026-11-29","kickoff":"2026-11-29T21:25:00Z","away":"WAS","home":"ARI","awayName":"Washington Commanders","homeName":"Arizona Cardinals","stadium":"State Farm Stadium","lat":33.5276,"lon":-112.2626,"roof":"unknown","neutral":false,"divisional":false,"awayQB":"Jayden Daniels","homeQB":"Josh Johnson","spread":-6.5,"awaySpreadOdds":-109,"homeSpreadOdds":-110,"total":42.5,"overOdds":-105,"underOdds":-114,"awayML":-313,"homeML":254,"leans":{"projMargin":-8.4,"projTotal":46.3,"modelHomeWin":0.267,"marketHomeWin":0.272,"qbChange":true,"fewGames":false,"spread":{"side":null,"score":null,"edge":-1.9},"total":{"side":"OVER","score":62,"edge":3.8},"ml":{"side":null,"score":null}}},{"id":"2026_12_SEA_SF","week":12,"date":"2026-11-29","kickoff":"2026-11-29T21:25:00Z","away":"SEA","home":"SF","awayName":"Seattle Seahawks","homeName":"San Francisco 49ers","stadium":"Levi's Stadium","lat":37.403,"lon":-121.97,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Sam Darnold","homeQB":"Mac Jones","spread":-1.5,"awaySpreadOdds":-108,"homeSpreadOdds":-111,"total":40.5,"overOdds":-108,"underOdds":-111,"awayML":-120,"homeML":101,"leans":{"projMargin":4,"projTotal":46,"modelHomeWin":0.617,"marketHomeWin":0.477,"qbChange":false,"fewGames":false,"spread":{"side":"HOME","score":76,"edge":5.5},"total":{"side":"OVER","score":71,"edge":5.5},"ml":{"side":"HOME","score":83}}},{"id":"2026_12_LV_CLE","week":12,"date":"2026-11-29","kickoff":"2026-11-30T01:20:00Z","away":"LV","home":"CLE","awayName":"Las Vegas Raiders","homeName":"Cleveland Browns","stadium":"Huntington Bank Field","lat":41.5061,"lon":-81.6995,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Fernando Mendoza","homeQB":"Deshaun Watson","spread":6,"awaySpreadOdds":-110,"homeSpreadOdds":-110,"total":37.5,"overOdds":-113,"underOdds":-106,"awayML":209,"homeML":-253,"leans":{"projMargin":7.8,"projTotal":47.2,"modelHomeWin":0.718,"marketHomeWin":0.689,"qbChange":true,"fewGames":false,"spread":{"side":null,"score":null,"edge":1.8},"total":{"side":"OVER","score":85,"edge":9.7},"ml":{"side":null,"score":null}}},{"id":"2026_12_CAR_TB","week":12,"date":"2026-11-30","kickoff":"2026-12-01T01:15:00Z","away":"CAR","home":"TB","awayName":"Carolina Panthers","homeName":"Tampa Bay Buccaneers","stadium":"Raymond James Stadium","lat":27.9759,"lon":-82.5033,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Bryce Young","homeQB":"Baker Mayfield","spread":3,"awaySpreadOdds":-107,"homeSpreadOdds":-112,"total":43.5,"overOdds":-110,"underOdds":-109,"awayML":143,"homeML":-170,"leans":{"projMargin":4.1,"projTotal":47.2,"modelHomeWin":0.619,"marketHomeWin":0.605,"qbChange":false,"fewGames":false,"spread":{"side":null,"score":null,"edge":1.1},"total":{"side":"OVER","score":61,"edge":3.7},"ml":{"side":null,"score":null}}},{"id":"2026_13_KC_LA","week":13,"date":"2026-12-03","kickoff":"2026-12-04T01:15:00Z","away":"KC","home":"LA","awayName":"Kansas City Chiefs","homeName":"Los Angeles Rams","stadium":"SoFi Stadium","lat":33.9535,"lon":-118.3392,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Patrick Mahomes","homeQB":"Matthew Stafford","spread":-1.5,"awaySpreadOdds":-107,"homeSpreadOdds":-112,"total":43.5,"overOdds":-106,"underOdds":-113,"awayML":-119,"homeML":101,"leans":{"projMargin":0,"projTotal":44.4,"modelHomeWin":0.501,"marketHomeWin":0.478,"qbChange":false,"fewGames":false,"spread":{"side":null,"score":null,"edge":1.5},"total":{"side":null,"score":null,"edge":0.9},"ml":{"side":null,"score":null}}},{"id":"2026_13_DET_ATL","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"DET","home":"ATL","awayName":"Detroit Lions","homeName":"Atlanta Falcons","stadium":"Mercedes-Benz Stadium","lat":33.7554,"lon":-84.4008,"roof":"unknown","neutral":false,"divisional":false,"awayQB":"Jared Goff","homeQB":"Michael Penix Jr.","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_JAX_CHI","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"JAX","home":"CHI","awayName":"Jacksonville Jaguars","homeName":"Chicago Bears","stadium":"Soldier Field","lat":41.8623,"lon":-87.6167,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Trevor Lawrence","homeQB":"Caleb Williams","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_CIN_CLE","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"CIN","home":"CLE","awayName":"Cincinnati Bengals","homeName":"Cleveland Browns","stadium":"Huntington Bank Field","lat":41.5061,"lon":-81.6995,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Joe Burrow","homeQB":"Deshaun Watson","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_GB_NO","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"GB","home":"NO","awayName":"Green Bay Packers","homeName":"New Orleans Saints","stadium":"Caesars Superdome","lat":29.9511,"lon":-90.0812,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Jordan Love","homeQB":"Tyler Shough","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_SF_NYG","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"SF","home":"NYG","awayName":"San Francisco 49ers","homeName":"New York Giants","stadium":"MetLife Stadium","lat":40.8135,"lon":-74.0745,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Brock Purdy","homeQB":"J.J. McCarthy","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_LAC_TB","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"LAC","home":"TB","awayName":"Los Angeles Chargers","homeName":"Tampa Bay Buccaneers","stadium":"Raymond James Stadium","lat":27.9759,"lon":-82.5033,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Justin Herbert","homeQB":"Baker Mayfield","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_WAS_TEN","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"WAS","home":"TEN","awayName":"Washington Commanders","homeName":"Tennessee Titans","stadium":"Nissan Stadium","lat":36.1665,"lon":-86.7713,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Jayden Daniels","homeQB":"Cam Ward","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_PHI_ARI","week":13,"date":"2026-12-06","kickoff":"2026-12-06T21:05:00Z","away":"PHI","home":"ARI","awayName":"Philadelphia Eagles","homeName":"Arizona Cardinals","stadium":"State Farm Stadium","lat":33.5276,"lon":-112.2626,"roof":"unknown","neutral":false,"divisional":false,"awayQB":"Joe Milton III","homeQB":"Carson Beck","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_MIA_DEN","week":13,"date":"2026-12-06","kickoff":"2026-12-06T21:05:00Z","away":"MIA","home":"DEN","awayName":"Miami Dolphins","homeName":"Denver Broncos","stadium":"Empower Field at Mile High","lat":39.7439,"lon":-105.0201,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Kyle McCord","homeQB":"Bo Nix","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_CAR_MIN","week":13,"date":"2026-12-06","kickoff":"2026-12-06T21:25:00Z","away":"CAR","home":"MIN","awayName":"Carolina Panthers","homeName":"Minnesota Vikings","stadium":"U.S. Bank Stadium","lat":44.9737,"lon":-93.2581,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Bryce Young","homeQB":"Kirk Cousins","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_BUF_NE","week":13,"date":"2026-12-06","kickoff":"2026-12-06T21:25:00Z","away":"BUF","home":"NE","awayName":"Buffalo Bills","homeName":"New England Patriots","stadium":"Gillette Stadium","lat":42.0909,"lon":-71.2643,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Josh Allen","homeQB":"Drake Maye","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_HOU_PIT","week":13,"date":"2026-12-06","kickoff":"2026-12-07T01:20:00Z","away":"HOU","home":"PIT","awayName":"Houston Texans","homeName":"Pittsburgh Steelers","stadium":"Acrisure Stadium","lat":40.4468,"lon":-80.0158,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"C.J. Stroud","homeQB":"Mason Rudolph","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_13_DAL_SEA","week":13,"date":"2026-12-07","kickoff":"2026-12-08T01:15:00Z","away":"DAL","home":"SEA","awayName":"Dallas Cowboys","homeName":"Seattle Seahawks","stadium":"Lumen Field","lat":47.5952,"lon":-122.3316,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Dak Prescott","homeQB":"Sam Darnold","spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_MIN_NE","week":14,"date":"2026-12-10","kickoff":"2026-12-11T01:15:00Z","away":"MIN","home":"NE","awayName":"Minnesota Vikings","homeName":"New England Patriots","stadium":"Gillette Stadium","lat":42.0909,"lon":-71.2643,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_TB_BAL","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"TB","home":"BAL","awayName":"Tampa Bay Buccaneers","homeName":"Baltimore Ravens","stadium":"M&T Bank Stadium","lat":39.278,"lon":-76.6227,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_NO_CAR","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"NO","home":"CAR","awayName":"New Orleans Saints","homeName":"Carolina Panthers","stadium":"Bank of America Stadium","lat":35.2258,"lon":-80.8528,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_ATL_CLE","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"ATL","home":"CLE","awayName":"Atlanta Falcons","homeName":"Cleveland Browns","stadium":"Huntington Bank Field","lat":41.5061,"lon":-81.6995,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_TEN_DET","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"TEN","home":"DET","awayName":"Tennessee Titans","homeName":"Detroit Lions","stadium":"Ford Field","lat":42.34,"lon":-83.0456,"roof":"dome","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_CHI_MIA","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"CHI","home":"MIA","awayName":"Chicago Bears","homeName":"Miami Dolphins","stadium":"Hard Rock Stadium","lat":25.958,"lon":-80.2389,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_DEN_NYJ","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"DEN","home":"NYJ","awayName":"Denver Broncos","homeName":"New York Jets","stadium":"MetLife Stadium","lat":40.8135,"lon":-74.0745,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_IND_PHI","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"IND","home":"PHI","awayName":"Indianapolis Colts","homeName":"Philadelphia Eagles","stadium":"Lincoln Financial Field","lat":39.9008,"lon":-75.1675,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_HOU_WAS","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"HOU","home":"WAS","awayName":"Houston Texans","homeName":"Washington Commanders","stadium":"Northwest Stadium","lat":38.9078,"lon":-76.8645,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_LAC_LV","week":14,"date":"2026-12-13","kickoff":"2026-12-13T21:05:00Z","away":"LAC","home":"LV","awayName":"Los Angeles Chargers","homeName":"Las Vegas Raiders","stadium":"Allegiant Stadium","lat":36.0909,"lon":-115.1833,"roof":"dome","neutral":false,"divisional":true,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_KC_CIN","week":14,"date":"2026-12-13","kickoff":"2026-12-13T21:25:00Z","away":"KC","home":"CIN","awayName":"Kansas City Chiefs","homeName":"Cincinnati Bengals","stadium":"Paycor Stadium","lat":39.0955,"lon":-84.5161,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_NYG_SEA","week":14,"date":"2026-12-13","kickoff":"2026-12-13T21:25:00Z","away":"NYG","home":"SEA","awayName":"New York Giants","homeName":"Seattle Seahawks","stadium":"Lumen Field","lat":47.5952,"lon":-122.3316,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_LA_SF","week":14,"date":"2026-12-13","kickoff":"2026-12-13T21:25:00Z","away":"LA","home":"SF","awayName":"Los Angeles Rams","homeName":"San Francisco 49ers","stadium":"Levi's Stadium","lat":37.403,"lon":-121.97,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_BUF_GB","week":14,"date":"2026-12-13","kickoff":"2026-12-14T01:20:00Z","away":"BUF","home":"GB","awayName":"Buffalo Bills","homeName":"Green Bay Packers","stadium":"Lambeau Field","lat":44.5013,"lon":-88.0622,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null}],"lastweek":[{"id":"2026_11_MIA_BUF","week":11,"date":"2026-11-22","kickoff":"2026-11-22T18:00:00Z","away":"MIA","home":"BUF","awayName":"Miami Dolphins","homeName":"Buffalo Bills","stadium":"Highmark Stadium","lat":42.7738,"lon":-78.787,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Kyle McCord","homeQB":"Josh Allen","spread":16.5,"awaySpreadOdds":-108,"homeSpreadOdds":-111,"total":45.5,"overOdds":-105,"underOdds":-114,"awayML":980,"homeML":-1820,"final":{"away":9,"home":26}},{"id":"2026_11_BAL_CAR","week":11,"date":"2026-11-22","kickoff":"2026-11-22T18:00:00Z","away":"BAL","home":"CAR","awayName":"Baltimore Ravens","homeName":"Carolina Panthers","stadium":"Bank of America Stadium","lat":35.2258,"lon":-80.8528,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Jacoby Brissett","homeQB":"Bryce Young","spread":2.5,"awaySpreadOdds":-105,"homeSpreadOdds":-114,"total":44.5,"overOdds":-109,"underOdds":-110,"awayML":119,"homeML":-141,"final":{"away":33,"home":35}},{"id":"2026_11_NO_CHI","week":11,"date":"2026-11-22","kickoff":"2026-11-22T18:00:00Z","away":"NO","home":"CHI","awayName":"New Orleans Saints","homeName":"Chicago Bears","stadium":"Soldier Field","lat":41.8623,"lon":-87.6167,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Tyler Shough","homeQB":"Caleb Williams","spread":11.5,"awaySpreadOdds":-106,"homeSpreadOdds":-113,"total":47.5,"overOdds":-113,"underOdds":-106,"awayML":488,"homeML":-670,"final":{"away":13,"home":21}},{"id":"2026_11_TEN_DAL","week":11,"date":"2026-11-22","kickoff":"2026-11-22T18:00:00Z","away":"TEN","home":"DAL","awayName":"Tennessee Titans","homeName":"Dallas Cowboys","stadium":"AT&T Stadium","lat":32.7473,"lon":-97.0945,"roof":"closed","neutral":false,"divisional":false,"awayQB":"Cam Ward","homeQB":"Dak Prescott","spread":7.5,"awaySpreadOdds":-110,"homeSpreadOdds":-109,"total":55.5,"overOdds":-102,"underOdds":-117,"awayML":288,"homeML":-359,"final":{"away":30,"home":51}},{"id":"2026_11_TB_DET","week":11,"date":"2026-11-22","kickoff":"2026-11-22T18:00:00Z","away":"TB","home":"DET","awayName":"Tampa Bay Buccaneers","homeName":"Detroit Lions","stadium":"Ford Field","lat":42.34,"lon":-83.0456,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Baker Mayfield","homeQB":"Jared Goff","spread":3.5,"awaySpreadOdds":-102,"homeSpreadOdds":-118,"total":48.5,"overOdds":-108,"underOdds":-111,"awayML":184,"homeML":-221,"final":{"away":21,"home":31}},{"id":"2026_11_ARI_KC","week":11,"date":"2026-11-22","kickoff":"2026-11-22T18:00:00Z","away":"ARI","home":"KC","awayName":"Arizona Cardinals","homeName":"Kansas City Chiefs","stadium":"GEHA Field at Arrowhead Stadium","lat":39.0489,"lon":-94.4839,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Josh Johnson","homeQB":"Patrick Mahomes","spread":15.5,"awaySpreadOdds":-110,"homeSpreadOdds":-109,"total":40.5,"overOdds":-107,"underOdds":-112,"awayML":850,"homeML":-1460,"final":{"away":7,"home":34}},{"id":"2026_11_PIT_PHI","week":11,"date":"2026-11-22","kickoff":"2026-11-22T18:00:00Z","away":"PIT","home":"PHI","awayName":"Pittsburgh Steelers","homeName":"Philadelphia Eagles","stadium":"Lincoln Financial Field","lat":39.9008,"lon":-75.1675,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Aaron Rodgers","homeQB":"Joe Milton III","spread":-3.5,"awaySpreadOdds":-114,"homeSpreadOdds":-105,"total":37.5,"overOdds":-107,"underOdds":-112,"awayML":-196,"homeML":164,"final":{"away":16,"home":19}},{"id":"2026_11_NYJ_LAC","week":11,"date":"2026-11-22","kickoff":"2026-11-22T21:05:00Z","away":"NYJ","home":"LAC","awayName":"New York Jets","homeName":"Los Angeles Chargers","stadium":"SoFi Stadium","lat":33.9535,"lon":-118.3392,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Geno Smith","homeQB":"Justin Herbert","spread":3,"awaySpreadOdds":-102,"homeSpreadOdds":-118,"total":43.5,"overOdds":-103,"underOdds":-117,"awayML":152,"homeML":-181,"final":{"away":27,"home":24}},{"id":"2026_11_LV_DEN","week":11,"date":"2026-11-22","kickoff":"2026-11-22T21:25:00Z","away":"LV","home":"DEN","awayName":"Las Vegas Raiders","homeName":"Denver Broncos","stadium":"Empower Field at Mile High","lat":39.7439,"lon":-105.0201,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Fernando Mendoza","homeQB":"Bo Nix","spread":11.5,"awaySpreadOdds":-113,"homeSpreadOdds":-106,"total":41.5,"overOdds":-107,"underOdds":-112,"awayML":474,"homeML":-650,"final":{"away":24,"home":38}},{"id":"2026_11_JAX_NYG","week":11,"date":"2026-11-22","kickoff":"2026-11-22T21:25:00Z","away":"JAX","home":"NYG","awayName":"Jacksonville Jaguars","homeName":"New York Giants","stadium":"MetLife Stadium","lat":40.8135,"lon":-74.0745,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Trevor Lawrence","homeQB":"J.J. McCarthy","spread":-6,"awaySpreadOdds":-110,"homeSpreadOdds":-110,"total":45.5,"overOdds":-107,"underOdds":-112,"awayML":-261,"homeML":215,"final":{"away":18,"home":23}},{"id":"2026_11_MIN_SF","week":11,"date":"2026-11-22","kickoff":"2026-11-23T01:20:00Z","away":"MIN","home":"SF","awayName":"Minnesota Vikings","homeName":"San Francisco 49ers","stadium":"Estadio Banorte","lat":37.403,"lon":-121.97,"roof":"outdoors","neutral":true,"divisional":false,"awayQB":"Kirk Cousins","homeQB":"Brock Purdy","spread":4.5,"awaySpreadOdds":-116,"homeSpreadOdds":-103,"total":44.5,"overOdds":-117,"underOdds":-102,"awayML":170,"homeML":-203,"final":{"away":10,"home":35}},{"id":"2026_11_CIN_WAS","week":11,"date":"2026-11-23","kickoff":"2026-11-24T01:15:00Z","away":"CIN","home":"WAS","awayName":"Cincinnati Bengals","homeName":"Washington Commanders","stadium":"Northwest Stadium","lat":38.9078,"lon":-76.8645,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Joe Burrow","homeQB":"Jayden Daniels","spread":-6,"awaySpreadOdds":-119,"homeSpreadOdds":100,"total":54.5,"overOdds":-111,"underOdds":-108,"awayML":-292,"homeML":238,"final":{"away":20,"home":22}},{"id":"2026_12_GB_LA","week":12,"date":"2026-11-25","kickoff":"2026-11-26T01:00:00Z","away":"GB","home":"LA","awayName":"Green Bay Packers","homeName":"Los Angeles Rams","stadium":"SoFi Stadium","lat":33.9535,"lon":-118.3392,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Jordan Love","homeQB":"Matthew Stafford","spread":2.5,"awaySpreadOdds":-104,"homeSpreadOdds":-115,"total":43.5,"overOdds":-112,"underOdds":-107,"awayML":116,"homeML":-137,"final":{"away":13,"home":26}},{"id":"2026_12_CHI_DET","week":12,"date":"2026-11-26","kickoff":"2026-11-26T18:00:00Z","away":"CHI","home":"DET","awayName":"Chicago Bears","homeName":"Detroit Lions","stadium":"Ford Field","lat":42.34,"lon":-83.0456,"roof":"dome","neutral":false,"divisional":true,"awayQB":"Caleb Williams","homeQB":"Jared Goff","spread":-1.5,"awaySpreadOdds":-103,"homeSpreadOdds":-117,"total":56.5,"overOdds":-106,"underOdds":-113,"awayML":-116,"homeML":-101,"final":{"away":39,"home":35}},{"id":"2026_12_PHI_DAL","week":12,"date":"2026-11-26","kickoff":"2026-11-26T21:30:00Z","away":"PHI","home":"DAL","awayName":"Philadelphia Eagles","homeName":"Dallas Cowboys","stadium":"AT&T Stadium","lat":32.7473,"lon":-97.0945,"roof":"closed","neutral":false,"divisional":true,"awayQB":"Joe Milton III","homeQB":"Dak Prescott","spread":8.5,"awaySpreadOdds":-110,"homeSpreadOdds":-109,"total":49.5,"overOdds":-117,"underOdds":-103,"awayML":351,"homeML":-451,"final":{"away":39,"home":38}},{"id":"2026_12_KC_BUF","week":12,"date":"2026-11-26","kickoff":"2026-11-27T01:20:00Z","away":"KC","home":"BUF","awayName":"Kansas City Chiefs","homeName":"Buffalo Bills","stadium":"Highmark Stadium","lat":42.7738,"lon":-78.787,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Patrick Mahomes","homeQB":"Josh Allen","spread":3,"awaySpreadOdds":-119,"homeSpreadOdds":-101,"total":46.5,"overOdds":-105,"underOdds":-115,"awayML":131,"homeML":-156,"final":{"away":10,"home":13}},{"id":"2026_12_DEN_PIT","week":12,"date":"2026-11-27","kickoff":"2026-11-27T20:00:00Z","away":"DEN","home":"PIT","awayName":"Denver Broncos","homeName":"Pittsburgh Steelers","stadium":"Acrisure Stadium","lat":40.4468,"lon":-80.0158,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Bo Nix","homeQB":"Mason Rudolph","spread":-4.5,"awaySpreadOdds":-119,"homeSpreadOdds":-101,"total":36.5,"overOdds":-112,"underOdds":-107,"awayML":-239,"homeML":198,"final":{"away":5,"home":27}}],"results":{"forward":[{"player":"Jaylen Waddle","team":"DEN","side":"UNDER","line":42.5,"odds":-111,"grade":"B","score":87,"why":["Typical game 30 yds vs line 42.5 (-31%) over his last 8 games.","Targets down (4.3 last 3 vs 6.4 before) — supports the under.","Low-scoring game expected (total 37.5)","Price -111 needs 52.6% to break even."],"watch":["Outdoor game: the live forecast is on the Games tab and updates automatically.","Capped at B: the rule is still unproven (needs 100+ tested bets at 54%+ before any A)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Evan Engram","team":"DEN","side":"UNDER","line":20.5,"odds":-105,"grade":"B","score":75,"why":["Typical game 10 yds vs line 20.5 (-54%) over his last 8 games.","Low-scoring game expected (total 37.5)","Price -105 needs 51.2% to break even."],"watch":["Targets moving the other way (5.3 last 3 vs 3.1 before).","Outdoor game: the live forecast is on the Games tab and updates automatically."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Darnell Washington","team":"PIT","side":"OVER","line":15.5,"odds":-115,"grade":"C","score":70,"why":["Typical game 24 yds vs line 15.5 (+52%) over his last 8 games.","Targets steady (3.7 last 3 vs 3.3 before).","Team underdog by 4.5 — no blowout run-the-clock risk.","Price -115 needs 53.5% to break even."],"watch":["Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Pat Bryant","team":"DEN","side":"OVER","line":24.5,"odds":-135,"grade":"C","score":70,"why":["Typical game 43 yds vs line 24.5 (+76%) over his last 6 games.","Targets up (4.0 last 3 vs 3.0 before) — supports the over.","Team favored by 4.5 — no blowout run-the-clock risk.","Price -135 needs 57.4% to break even."],"watch":["Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"DK Metcalf","team":"PIT","side":"OVER","line":28.5,"odds":-105,"grade":"C","score":65,"why":["Typical game 42 yds vs line 28.5 (+49%) over his last 8 games.","Team underdog by 4.5 — no blowout run-the-clock risk.","Price -105 needs 51.2% to break even."],"watch":["Targets moving the other way (5.3 last 3 vs 8.3 before).","Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Roman Wilson","team":"PIT","side":"OVER","line":14.5,"odds":100,"grade":"C","score":65,"why":["Typical game 36 yds vs line 14.5 (+145%) over his last 6 games.","Team underdog by 4.5 — no blowout run-the-clock risk.","Price +100 needs 50.0% to break even."],"watch":["Targets moving the other way (4.3 last 3 vs 6.0 before).","Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Pat Freiermuth","team":"PIT","side":"OVER","line":20.5,"odds":-120,"grade":"D","score":55,"why":["Typical game 32 yds vs line 20.5 (+59%) over his last 8 games.","Team underdog by 4.5 — no blowout run-the-clock risk.","Price -120 needs 54.5% to break even."],"watch":["Targets moving the other way (3.3 last 3 vs 4.7 before).","Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Jaylen Warren","team":"PIT","side":"OVER","line":16.5,"odds":-135,"grade":"D","score":50,"why":["Typical game 30 yds vs line 16.5 (+85%) over his last 8 games.","Team underdog by 4.5 — no blowout run-the-clock risk.","Price -135 needs 57.4% to break even."],"watch":["Targets moving the other way (3.7 last 3 vs 4.9 before).","Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"}],"lookback":[{"player":"Matthew Golden","team":"Green Bay Packers","game":"Packers @ Rams (Wed)","side":"OVER","line":74.5,"odds":-115,"grade":"B","score":79,"actual":39,"result":"Lost","note":"Targets were up, but he caught only 39 yards."},{"player":"Amon-Ra St. Brown","team":"Detroit Lions","game":"Bears @ Lions (Thu)","side":"UNDER","line":86.5,"odds":-115,"grade":"C","score":68,"actual":146,"result":"Lost","note":"The game became a 39–35 shootout. The line did move our way (86.5 → 82.5)."},{"player":"Josh Downs","team":"Kansas City Chiefs","game":"Chiefs @ Bills (Thu)","side":"UNDER","line":40.5,"odds":-122,"grade":"C","score":66,"actual":13,"result":"Won","note":"His targets were dropping, and the line moved our way too (40.5 → 35.5)."},{"player":"Khalil Shakir","team":"Buffalo Bills","game":"Chiefs @ Bills (Thu)","side":"OVER","line":39.5,"odds":-113,"grade":"B","score":80,"actual":33,"result":"Lost","note":"Rain and wind in Buffalo. Our weather data was missing, which is why weather is now automatic."}],"gamelines_lastweek":{"spread":"3–5","total":"3–4","moneyline":"4–5","pnl":-498}},"backtests":[{"name":"Last-5 hot streak (receiving yards)","what":"Bet the Over when a receiver beat today's line in 3 of his last 5 games.","bets":18,"won":9,"lost":9,"needed":53.5,"verdict":"No edge","detail":"A coin flip. The sportsbook already raises the line after a hot streak."},{"name":"Median Gap v2 (32 top receivers)","what":"Bet when his typical game (median of last 8) is 15%+ away from the opening line.","bets":99,"won":50,"lost":49,"needed":53.5,"verdict":"No edge","detail":"50.5%. But the line moved our way 46 times vs 27, a real signal, just not enough yet."},{"name":"Median Gap v3 (+ targets, game situation, weather)","what":"v2 plus: targets not falling, team not a big favorite, no bad weather.","bets":40,"won":21,"lost":19,"needed":53.5,"verdict":"Promising, not proven","detail":"52.5% and the line moved our way 2 to 1. Needs 100+ more bets."},{"name":"Game-line model v1: spread","what":"Our own team-strength number vs the spread, 2023–2026.","bets":354,"won":169,"lost":185,"needed":52.4,"verdict":"No edge","detail":"When our simple model disagreed with the line, the line was usually right."},{"name":"Game-line model v1: total","what":"Projected points vs the over/under, 2023–2026.","bets":241,"won":103,"lost":138,"needed":52.4,"verdict":"No edge","detail":"The worst result: sportsbooks price scoring very well."},{"name":"Game-line model v1: moneyline","what":"Our win chance vs the sportsbook's win chance, 2023–2026.","bets":508,"won":239,"lost":269,"needed":null,"verdict":"No edge","detail":"Lost money overall (−4.7%)."},{"name":"League baseline: every WR receiving Over","what":"All receiving-yard Overs for wide receivers since 2023 (6,232 bets).","bets":6232,"won":3056,"lost":3176,"needed":53.4,"verdict":"Loses","detail":"Blindly betting Overs wins 49.0%, below what the price needs."}],"lab":{"goal":{"pct":55,"bets":200,"text":"55%+ over 200+ bets the rule has never seen"},"best":{"name":"Median Gap v3 (receiving yards)","pct":52.5,"bets":40,"won":21,"lost":19},"gamelines":{"spread":[{"season":2023,"won":46,"lost":51,"pushes":3,"pnl":-902,"roi":-9},{"season":2024,"won":62,"lost":56,"pushes":1,"pnl":32,"roi":0.3},{"season":2025,"won":43,"lost":57,"pushes":0,"pnl":-1833,"roi":-18.3},{"season":2026,"won":18,"lost":21,"pushes":1,"pnl":-466,"roi":-11.7},{"season":"All","won":169,"lost":185,"pushes":5,"pnl":-3170,"roi":-8.8}],"total":[{"season":2023,"won":29,"lost":37,"pushes":0,"pnl":-1056,"roi":-16},{"season":2024,"won":21,"lost":28,"pushes":0,"pnl":-891,"roi":-18.2},{"season":2025,"won":32,"lost":40,"pushes":0,"pnl":-1081,"roi":-15},{"season":2026,"won":21,"lost":33,"pushes":0,"pnl":-1389,"roi":-25.7},{"season":"All","won":103,"lost":138,"pushes":0,"pnl":-4417,"roi":-18.3}],"ml":[{"season":2023,"won":68,"lost":76,"pushes":0,"pnl":-1042,"roi":-7.2},{"season":2024,"won":78,"lost":86,"pushes":0,"pnl":-2390,"roi":-14.6},{"season":2025,"won":65,"lost":71,"pushes":0,"pnl":1050,"roi":7.7},{"season":2026,"won":28,"lost":36,"pushes":1,"pnl":-27,"roi":-0.4},{"season":"All","won":239,"lost":269,"pushes":1,"pnl":-2409,"roi":-4.7}]},"next":["Full-season team-strength model using play-by-play efficiency (EPA), tested on seasons it never saw (board task T17).","Add injuries and starting-QB news before the line moves (free nflverse injury data).","Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.","Forward test: 8 Broncos–Steelers receiving picks locked before kickoff today. Graded after the game.","Keep logging v3 picks every week until it reaches 200 bets."]},"realProps":{"game":"Broncos @ Steelers","day":"Fri Nov 27","kickoff":"2026-11-27T20:00:00.000Z","captured":"2026-11-27T08:05:52.621Z","props":[{"player":"Bo Nix","team":"DEN","market":"player_pass_yds","line":203.5,"over":-115,"under":-115,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z"},{"player":"Jonah Coleman","team":"DEN","market":"player_rush_yds","line":74.5,"over":-115,"under":-115,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z"},{"player":"Jaylen Waddle","team":"DEN","market":"player_reception_yds","line":42.5,"over":-120,"under":-111,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z","graded":{"side":"UNDER","grade":"B","score":87,"why":["Typical game 30 yds vs line 42.5 (-31%) over his last 8 games.","Targets down (4.3 last 3 vs 6.4 before) — supports the under.","Low-scoring game expected (total 37.5)","Price -111 needs 52.6% to break even."],"tested":"Rule-tested picks: 21-19 (52.5%) in 40 bets — promising, not proven","watch":["Outdoor game: the live forecast is on the Games tab and updates automatically.","Capped at B: the rule is still unproven (needs 100+ tested bets at 54%+ before any A)."]}},{"player":"Darnell Washington","team":"PIT","market":"player_reception_yds","line":15.5,"over":-115,"under":-115,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z","graded":{"side":"OVER","grade":"C","score":70,"why":["Typical game 24 yds vs line 15.5 (+52%) over his last 8 games.","Targets steady (3.7 last 3 vs 3.3 before).","Team underdog by 4.5 — no blowout run-the-clock risk.","Price -115 needs 53.5% to break even."],"tested":"Rule-tested picks: 21-19 (52.5%) in 40 bets — promising, not proven","watch":["Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."]}},{"player":"Courtland Sutton","team":"DEN","market":"player_receptions","line":2.5,"over":-135,"under":100,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z"},{"player":"DK Metcalf","team":"PIT","market":"player_anytime_td","line":null,"over":425,"under":null,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z"}]},"mostLikely":{"seasons":"2016–2025","source":"NFL 2016–2025, closing prices, free nflverse data","buckets":[{"label":"−300 or bigger","max":-300,"min":null,"games":725,"won":584,"winPct":80.6,"per100":-1.56},{"label":"−200 to −299","max":-200,"min":-299,"games":589,"won":414,"winPct":70.3,"per100":-1.05},{"label":"−100 to −199","max":-100,"min":-199,"games":1301,"won":749,"winPct":57.6,"per100":-3.76},{"label":"All favorites","max":-100,"min":null,"games":2615,"won":1747,"winPct":66.8,"per100":-2.54}]}};
+window.BL_DATA = {"asof":"2026-12-01","source":"nflverse (free, open data). Consensus lines, not BetMGM.","upcoming":[{"id":"2026_13_KC_LA","week":13,"date":"2026-12-03","kickoff":"2026-12-04T01:15:00Z","away":"KC","home":"LA","awayName":"Kansas City Chiefs","homeName":"Los Angeles Rams","stadium":"SoFi Stadium","lat":33.9535,"lon":-118.3392,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Patrick Mahomes","homeQB":"Matthew Stafford","spread":-2.5,"awaySpreadOdds":-106,"homeSpreadOdds":-113,"total":43.5,"overOdds":-111,"underOdds":-108,"awayML":-130,"homeML":111,"leans":{"projMargin":0,"projTotal":44.4,"modelHomeWin":0.501,"marketHomeWin":0.456,"qbChange":false,"fewGames":false,"spread":{"side":null,"score":null,"edge":2.5},"total":{"side":null,"score":null,"edge":0.9},"ml":{"side":null,"score":null}},"why":{"last5":{"away":["L 10–13 at Bills","W 34–7 vs Cardinals","W 35–13 at Falcons","W 35–12 vs Jets","L 24–28 at Broncos"],"home":["W 26–13 vs Packers","W 34–6 at Cardinals","W 20–13 at Commanders","W 24–9 vs Chargers","W 35–21 at Raiders"]},"likely":{"side":"AWAY","bullets":["The betting market favors the Chiefs: about 54% after removing the sportsbook's cut.","Chiefs are 8–3 this season; Rams are 7–4.","Watch out: Rams won 5 of their last 5; Chiefs won 3.","Chiefs score 25.5 and allow 16.0 a game; Rams score 24.9, allow 18.2.","Chiefs are 3–3 on the road this season."]}}},{"id":"2026_13_DET_ATL","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"DET","home":"ATL","awayName":"Detroit Lions","homeName":"Atlanta Falcons","stadium":"Mercedes-Benz Stadium","lat":33.7554,"lon":-84.4008,"roof":"unknown","neutral":false,"divisional":false,"awayQB":"Jared Goff","homeQB":"Michael Penix Jr.","spread":-5.5,"awaySpreadOdds":-107,"homeSpreadOdds":-112,"total":52.5,"overOdds":-111,"underOdds":-108,"awayML":-258,"homeML":212,"leans":{"projMargin":-9.4,"projTotal":48.2,"modelHomeWin":0.243,"marketHomeWin":0.308,"qbChange":false,"fewGames":false,"spread":{"side":"AWAY","score":66,"edge":-3.9},"total":{"side":"UNDER","score":64,"edge":-4.3},"ml":{"side":"AWAY","score":64}},"why":{"last5":{"away":["L 35–39 vs Bears","W 31–21 vs Buccaneers","W 35–10 vs Patriots","W 19–9 at Dolphins","W 19–15 vs Vikings"],"home":["L 14–28 at Vikings","L 13–35 vs Chiefs","L 17–34 vs Bengals","L 0–16 at Buccaneers","W 29–20 vs 49ers"]},"likely":{"side":"AWAY","bullets":["The betting market favors the Lions: about 69% after removing the sportsbook's cut.","Lions are 8–3 this season; Falcons are 3–8.","Lions won 4 of their last 5; Falcons won 1 of 5.","Lions score 29.4 and allow 23.5 a game; Falcons score 19.5, allow 26.0.","Lions are 2–2 on the road this season."]},"spread":{"side":"AWAY","bullets":["Our model expects the Lions by about 9; the line says Lions by 5.5.","Team strength, points better than average: Lions +4.7, Falcons −5.4.","Lions are 8–3 this season; Falcons are 3–8.","Lions won 4 of their last 5; Falcons won 1 of 5.","Lions had 3 more days of rest: our model adds 0.8 points."]},"ml":{"side":"AWAY","bullets":["Our model: Lions win about 76 in 100 games like this; market says 69.","Team strength, points better than average: Lions +4.7, Falcons −5.4.","Lions are 8–3 this season; Falcons are 3–8.","Lions won 4 of their last 5; Falcons won 1 of 5.","Lions had 3 more days of rest: our model adds 0.8 points."]},"total":{"side":"UNDER","bullets":["Our model expects about 48 points; the over/under line is 52.5.","Lions games average 52.9 total points; Falcons games average 45.5.","Lions score 29.4 a game; Falcons allow 26.0.","Watch out: Lions games average 52.9 points.","Falcons score 19.5 a game; Lions allow 23.5."]}}},{"id":"2026_13_JAX_CHI","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"JAX","home":"CHI","awayName":"Jacksonville Jaguars","homeName":"Chicago Bears","stadium":"Soldier Field","lat":41.8623,"lon":-87.6167,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Trevor Lawrence","homeQB":"Caleb Williams","spread":3.5,"awaySpreadOdds":-112,"homeSpreadOdds":-107,"total":47.5,"overOdds":-107,"underOdds":-113,"awayML":160,"homeML":-191,"leans":{"projMargin":-3.2,"projTotal":47,"modelHomeWin":0.407,"marketHomeWin":0.631,"qbChange":false,"fewGames":false,"spread":{"side":"AWAY","score":83,"edge":-6.7},"total":{"side":null,"score":null,"edge":-0.5},"ml":{"side":"AWAY","score":85}},"why":{"last5":{"away":["W 37–20 vs Titans","L 18–23 at Giants","W 40–23 at Titans","W 33–10 at Ravens","W 42–7 vs Colts"],"home":["W 39–35 at Lions","W 21–13 vs Saints","W 27–24 vs Buccaneers","W 34–17 at Seahawks","W 30–24 vs Patriots"]},"likely":{"side":"HOME","bullets":["The betting market favors the Bears: about 63% after removing the sportsbook's cut.","Bears are 9–2 this season; Jaguars are 8–3.","Watch out: Jaguars score 29.5, allow 17.0 a game; Bears score 27.4, allow 21.1.","Bears won 5 of their last 5; Jaguars won 4 of 5.","Bears are 5–1 at home this season."]},"spread":{"side":"AWAY","bullets":["Our model expects the Jaguars by about 3; the line says Bears by 3.5.","Team strength, points better than average: Jaguars +10.4, Bears +4.9.","Jaguars score 29.5 and allow 17.0 a game; Bears score 27.4, allow 21.1.","Watch out: Bears had 3 more days of rest: our model adds 0.8 points.","Watch out: Bears have the better record, 9–2 to 8–3."]},"ml":{"side":"AWAY","bullets":["Our model: Jaguars win about 59 in 100 games like this; market says 37.","Team strength, points better than average: Jaguars +10.4, Bears +4.9.","Jaguars score 29.5 and allow 17.0 a game; Bears score 27.4, allow 21.1.","Watch out: Bears had 3 more days of rest: our model adds 0.8 points.","Watch out: Bears have the better record, 9–2 to 8–3."]}}},{"id":"2026_13_CIN_CLE","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"CIN","home":"CLE","awayName":"Cincinnati Bengals","homeName":"Cleveland Browns","stadium":"Huntington Bank Field","lat":41.5061,"lon":-81.6995,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Joe Burrow","homeQB":"Shedeur Sanders","spread":-7,"awaySpreadOdds":-114,"homeSpreadOdds":-105,"total":43.5,"overOdds":-102,"underOdds":-118,"awayML":-362,"homeML":289,"leans":{"projMargin":-10.8,"projTotal":44.9,"modelHomeWin":0.211,"marketHomeWin":0.247,"qbChange":true,"fewGames":false,"spread":{"side":"AWAY","score":65,"edge":-3.8},"total":{"side":null,"score":null,"edge":1.4},"ml":{"side":null,"score":null}},"why":{"last5":{"away":["W 19–9 vs Saints","L 20–22 at Commanders","W 38–18 vs Steelers","W 34–17 at Falcons","W 43–36 vs Titans"],"home":["L 13–16 vs Raiders","W 27–24 vs Texans","L 22–23 at Saints","L 6–27 at Steelers","W 27–24 at Titans"]},"likely":{"side":"AWAY","bullets":["The betting market favors the Bengals: about 75% after removing the sportsbook's cut.","Bengals are 8–3 this season; Browns are 6–5.","Bengals won 4 of their last 5; Browns won 2 of 5.","Bengals score 28.8 and allow 20.4 a game; Browns score 18.3, allow 21.5.","Bengals are 4–2 on the road this season."]},"spread":{"side":"AWAY","bullets":["Our model expects the Bengals by about 11; the line says Bengals by 7.","Team strength, points better than average: Bengals +6.3, Browns −3.0.","Bengals are 8–3 this season; Browns are 6–5.","Bengals won 4 of their last 5; Browns won 2 of 5.","Our model subtracts 3 points: Shedeur Sanders started just 1 of 11 Browns games."]}}},{"id":"2026_13_GB_NO","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"GB","home":"NO","awayName":"Green Bay Packers","homeName":"New Orleans Saints","stadium":"Caesars Superdome","lat":29.9511,"lon":-90.0812,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Jordan Love","homeQB":"Tyler Shough","spread":-7,"awaySpreadOdds":-108,"homeSpreadOdds":-111,"total":44.5,"overOdds":-105,"underOdds":-115,"awayML":-331,"homeML":267,"leans":{"projMargin":-3.5,"projTotal":46.1,"modelHomeWin":0.398,"marketHomeWin":0.262,"qbChange":false,"fewGames":false,"spread":{"side":"HOME","score":63,"edge":3.5},"total":{"side":null,"score":null,"edge":1.6},"ml":{"side":"HOME","score":81}},"why":{"last5":{"away":["L 13–26 at Rams","L 10–30 vs Vikings","W 45–27 at Patriots","W 27–19 vs Panthers","L 17–20 at Lions"],"home":["L 9–19 at Bengals","L 13–21 at Bears","L 17–20 vs Panthers","W 23–22 vs Browns","L 10–16 vs Steelers"]},"likely":{"side":"AWAY","bullets":["The betting market favors the Packers: about 74% after removing the sportsbook's cut.","Packers are 6–5 this season; Saints are 3–8.","Packers won 2 of their last 5; Saints won 1 of 5.","Packers score 21.7 and allow 22.5 a game; Saints score 20.4, allow 25.1.","Packers are 3–3 on the road this season."]},"spread":{"side":"HOME","bullets":["Our model expects the Packers by about 4; the line says Packers by 7.","Watch out: team strength favors the Packers: Packers −0.2, Saints −4.2.","Watch out: Packers had 4 more days of rest: our model adds 1.0 points.","Watch out: Packers have the better record, 6–5 to 3–8.","Watch out: Packers won 2 of their last 5; Saints won 1."]},"ml":{"side":"HOME","bullets":["Our model: Saints win about 40 in 100 games like this; market says 26.","Watch out: team strength favors the Packers: Packers −0.2, Saints −4.2.","Watch out: Packers had 4 more days of rest: our model adds 1.0 points.","Watch out: Packers have the better record, 6–5 to 3–8.","Watch out: Packers won 2 of their last 5; Saints won 1."]}}},{"id":"2026_13_SF_NYG","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"SF","home":"NYG","awayName":"San Francisco 49ers","homeName":"New York Giants","stadium":"MetLife Stadium","lat":40.8135,"lon":-74.0745,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Brock Purdy","homeQB":"J.J. McCarthy","spread":-6,"awaySpreadOdds":-107,"homeSpreadOdds":-112,"total":45.5,"overOdds":-114,"underOdds":-105,"awayML":-283,"homeML":232,"leans":{"projMargin":-5.9,"projTotal":47.6,"modelHomeWin":0.33,"marketHomeWin":0.29,"qbChange":false,"fewGames":false,"spread":{"side":null,"score":null,"edge":0.1},"total":{"side":null,"score":null,"edge":2.1},"ml":{"side":null,"score":null}},"why":{"last5":{"away":["W 20–17 vs Seahawks","W 35–10 vs Vikings","W 46–40 at Cowboys","W 38–17 vs Raiders","L 20–29 at Falcons"],"home":["W 34–30 at Colts","W 23–18 vs Jaguars","L 21–24 vs Commanders","W 19–11 at Eagles","W 27–21 at Texans"]},"likely":{"side":"AWAY","bullets":["The betting market favors the 49ers: about 71% after removing the sportsbook's cut.","49ers are 10–1 this season; Giants are 7–3–1.","49ers won 4 of their last 5; Giants won 4 of 5.","49ers score 30.5 and allow 20.3 a game; Giants score 23.6, allow 22.2.","49ers are 3–1 on the road this season."]}}},{"id":"2026_13_LAC_TB","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"LAC","home":"TB","awayName":"Los Angeles Chargers","homeName":"Tampa Bay Buccaneers","stadium":"Raymond James Stadium","lat":27.9759,"lon":-82.5033,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"DJ Uiagalelei","homeQB":"Baker Mayfield","spread":7,"awaySpreadOdds":-107,"homeSpreadOdds":-112,"total":40.5,"overOdds":-110,"underOdds":-109,"awayML":299,"homeML":-376,"leans":{"projMargin":12.5,"projTotal":44.6,"modelHomeWin":0.822,"marketHomeWin":0.759,"qbChange":true,"fewGames":false,"spread":{"side":"HOME","score":75,"edge":5.5},"total":{"side":"OVER","score":63,"edge":4.1},"ml":{"side":"HOME","score":63}},"why":{"last5":{"away":["L 10–35 vs Patriots","L 24–27 vs Jets","W 23–20 at Ravens","L 22–44 vs Texans","L 9–24 at Rams"],"home":["L 20–38 vs Panthers","L 21–31 at Lions","L 24–27 at Bears","W 16–0 vs Falcons","W 43–13 at Panthers"]},"likely":{"side":"HOME","bullets":["The betting market favors the Buccaneers: about 76% after removing the sportsbook's cut.","Buccaneers are 3–8 this season; Chargers are 1–10.","Watch out: Buccaneers are only 1–5 at home this season.","Buccaneers won 2 of their last 5; Chargers won 1 of 5.","Buccaneers score 22.1 and allow 22.5 a game; Chargers score 16.2, allow 27.4."]},"spread":{"side":"HOME","bullets":["Our model expects the Buccaneers by about 13; the line says Buccaneers by 7.","Team strength, points better than average: Buccaneers −0.5, Chargers −8.7.","Buccaneers are 3–8 this season; Chargers are 1–10.","Our model subtracts 3 points: DJ Uiagalelei started just 1 of 11 Chargers games.","Watch out: Buccaneers are only 1–5 at home this season."]},"ml":{"side":"HOME","bullets":["Our model: Buccaneers win about 82 in 100 games like this; market says 76.","Team strength, points better than average: Buccaneers −0.5, Chargers −8.7.","Buccaneers are 3–8 this season; Chargers are 1–10.","Our model subtracts 3 points: DJ Uiagalelei started just 1 of 11 Chargers games.","Watch out: Buccaneers are only 1–5 at home this season."]},"total":{"side":"OVER","bullets":["Our model expects about 45 points; the over/under line is 40.5.","Chargers games average 43.5 total points; Buccaneers games average 44.5.","Chargers score 16.2 a game; Buccaneers allow 22.5.","Buccaneers score 22.1 a game; Chargers allow 27.4."]}}},{"id":"2026_13_WAS_TEN","week":13,"date":"2026-12-06","kickoff":"2026-12-06T18:00:00Z","away":"WAS","home":"TEN","awayName":"Washington Commanders","homeName":"Tennessee Titans","stadium":"Nissan Stadium","lat":36.1665,"lon":-86.7713,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Jayden Daniels","homeQB":"Cam Ward","spread":-5.5,"awaySpreadOdds":-109,"homeSpreadOdds":-110,"total":48.5,"overOdds":-110,"underOdds":-109,"awayML":-268,"homeML":220,"leans":{"projMargin":-5.7,"projTotal":47.1,"modelHomeWin":0.336,"marketHomeWin":0.3,"qbChange":false,"fewGames":false,"spread":{"side":null,"score":null,"edge":-0.2},"total":{"side":null,"score":null,"edge":-1.4},"ml":{"side":null,"score":null}},"why":{"last5":{"away":["W 27–17 at Cardinals","W 22–20 vs Bengals","W 24–21 at Giants","L 13–20 vs Rams","W 27–10 vs Eagles"],"home":["L 20–37 at Jaguars","L 30–51 at Cowboys","L 23–40 vs Jaguars","L 36–43 at Bengals","L 24–27 vs Browns"]},"likely":{"side":"AWAY","bullets":["The betting market favors the Commanders: about 70% after removing the sportsbook's cut.","Commanders are 5–5–1 this season; Titans are 1–10.","Watch out: Commanders are only 2–3 on the road this season.","Commanders won 4 of their last 5; Titans won 0 of 5.","Commanders score 22.3 and allow 23.6 a game; Titans score 19.7, allow 29.7."]}}},{"id":"2026_13_PHI_ARI","week":13,"date":"2026-12-06","kickoff":"2026-12-06T21:05:00Z","away":"PHI","home":"ARI","awayName":"Philadelphia Eagles","homeName":"Arizona Cardinals","stadium":"State Farm Stadium","lat":33.5276,"lon":-112.2626,"roof":"unknown","neutral":false,"divisional":false,"awayQB":"Joe Milton III","homeQB":"Carson Beck","spread":-4.5,"awaySpreadOdds":-114,"homeSpreadOdds":-106,"total":38.5,"overOdds":-104,"underOdds":-115,"awayML":-222,"homeML":185,"leans":{"projMargin":-4.5,"projTotal":45.3,"modelHomeWin":0.37,"marketHomeWin":0.337,"qbChange":false,"fewGames":false,"spread":{"side":null,"score":null,"edge":0},"total":{"side":"OVER","score":79,"edge":6.8},"ml":{"side":null,"score":null}},"why":{"last5":{"away":["W 39–38 at Cowboys","W 19–16 vs Steelers","L 11–19 vs Giants","L 10–27 at Commanders","L 21–38 vs Cowboys"],"home":["L 17–27 vs Commanders","L 7–34 at Chiefs","L 6–34 vs Rams","L 3–17 at Seahawks","W 33–30 at Cowboys"]},"likely":{"side":"AWAY","bullets":["The betting market favors the Eagles: about 66% after removing the sportsbook's cut.","Eagles are 4–7 this season; Cardinals are 3–9.","Watch out: Eagles are only 2–3 on the road this season.","Eagles won 2 of their last 5; Cardinals won 1 of 5.","Eagles score 18.7 and allow 25.0 a game; Cardinals score 17.3, allow 29.2."]},"total":{"side":"OVER","bullets":["Our model expects about 45 points; the over/under line is 38.5.","Eagles games average 43.7 total points; Cardinals games average 46.5.","Eagles score 18.7 a game; Cardinals allow 29.2.","Cardinals score 17.3 a game; Eagles allow 25.0."]}}},{"id":"2026_13_MIA_DEN","week":13,"date":"2026-12-06","kickoff":"2026-12-06T21:05:00Z","away":"MIA","home":"DEN","awayName":"Miami Dolphins","homeName":"Denver Broncos","stadium":"Empower Field at Mile High","lat":39.7439,"lon":-105.0201,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Kyle McCord","homeQB":"Bo Nix","spread":14.5,"awaySpreadOdds":-106,"homeSpreadOdds":-113,"total":35.5,"overOdds":-117,"underOdds":-103,"awayML":810,"homeML":-1340,"leans":{"projMargin":13.7,"projTotal":43,"modelHomeWin":0.844,"marketHomeWin":0.894,"qbChange":true,"fewGames":false,"spread":{"side":null,"score":null,"edge":-0.8},"total":{"side":"OVER","score":82,"edge":7.5},"ml":{"side":"AWAY","score":60}},"why":{"last5":{"away":["L 12–23 vs Jets","L 9–26 at Bills","L 22–24 at Colts","L 9–19 vs Lions","L 19–24 vs Patriots"],"home":["L 5–27 at Steelers","W 38–24 vs Raiders","W 26–21 at Panthers","W 28–24 vs Chiefs","W 30–16 at Cardinals"]},"likely":{"side":"HOME","bullets":["The betting market favors the Broncos: about 89% after removing the sportsbook's cut.","Broncos are 8–3 this season; Dolphins are 1–10.","Broncos won 4 of their last 5; Dolphins won 0 of 5.","Broncos score 21.9 and allow 21.5 a game; Dolphins score 15.4, allow 24.8.","Broncos are 5–0 at home this season."]},"ml":{"side":"AWAY","bullets":["Our model: Dolphins win about 16 in 100 games like this; market says 11.","Watch out: team strength favors the Broncos: Broncos +0.9, Dolphins −7.7.","Watch out: our model subtracts 3 points: McCord started 3 of 11 Dolphins games.","Watch out: Broncos had 2 more days of rest: our model adds 0.5 points.","Watch out: Broncos have the better record, 8–3 to 1–10."]},"total":{"side":"OVER","bullets":["Our model expects about 43 points; the over/under line is 35.5.","Dolphins games average 40.2 total points; Broncos games average 43.5.","Dolphins score 15.4 a game; Broncos allow 21.5.","Broncos score 21.9 a game; Dolphins allow 24.8."]}}},{"id":"2026_13_CAR_MIN","week":13,"date":"2026-12-06","kickoff":"2026-12-06T21:25:00Z","away":"CAR","home":"MIN","awayName":"Carolina Panthers","homeName":"Minnesota Vikings","stadium":"U.S. Bank Stadium","lat":44.9737,"lon":-93.2581,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Bryce Young","homeQB":"Kirk Cousins","spread":6.5,"awaySpreadOdds":-110,"homeSpreadOdds":-110,"total":43.5,"overOdds":-115,"underOdds":-104,"awayML":252,"homeML":-311,"leans":{"projMargin":1.9,"projTotal":45.6,"modelHomeWin":0.555,"marketHomeWin":0.727,"qbChange":true,"fewGames":false,"spread":{"side":"AWAY","score":70,"edge":-4.6},"total":{"side":null,"score":null,"edge":2.1},"ml":{"side":"AWAY","score":85}},"why":{"last5":{"away":["W 38–20 at Buccaneers","W 35–33 vs Ravens","W 20–17 at Saints","L 21–26 vs Broncos","L 19–27 at Packers"],"home":["W 28–14 vs Falcons","L 10–35 at 49ers","W 30–10 at Packers","L 6–23 vs Bills","L 15–19 at Lions"]},"likely":{"side":"HOME","bullets":["The betting market favors the Vikings: about 73% after removing the sportsbook's cut.","Vikings are 8–3 this season; Panthers are 6–5.","Watch out: Panthers won 3 of their last 5; Vikings won 2.","Vikings score 19.5 and allow 15.9 a game; Panthers score 26.5, allow 26.3.","Vikings are 4–1 at home this season."]},"spread":{"side":"AWAY","bullets":["Our model expects the Vikings by about 2; the line says Vikings by 6.5.","Watch out: team strength favors the Vikings: Vikings +3.0, Panthers −0.1.","Panthers won 3 of their last 5; Vikings won 2 of 5.","Our model subtracts 3 points: Kirk Cousins started just 3 of 11 Vikings games.","Watch out: Vikings had 1 more days of rest: our model adds 0.3 points."]},"ml":{"side":"AWAY","bullets":["Our model: Panthers win about 44 in 100 games like this; market says 27.","Watch out: team strength favors the Vikings: Vikings +3.0, Panthers −0.1.","Panthers won 3 of their last 5; Vikings won 2 of 5.","Our model subtracts 3 points: Kirk Cousins started just 3 of 11 Vikings games.","Watch out: Vikings had 1 more days of rest: our model adds 0.3 points."]}}},{"id":"2026_13_BUF_NE","week":13,"date":"2026-12-06","kickoff":"2026-12-06T21:25:00Z","away":"BUF","home":"NE","awayName":"Buffalo Bills","homeName":"New England Patriots","stadium":"Gillette Stadium","lat":42.0909,"lon":-71.2643,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Josh Allen","homeQB":"Drake Maye","spread":-9.5,"awaySpreadOdds":-113,"homeSpreadOdds":-106,"total":42.5,"overOdds":-118,"underOdds":-102,"awayML":-480,"homeML":370,"leans":{"projMargin":-6.1,"projTotal":47.2,"modelHomeWin":0.326,"marketHomeWin":0.205,"qbChange":false,"fewGames":false,"spread":{"side":"HOME","score":63,"edge":3.4},"total":{"side":"OVER","score":67,"edge":4.7},"ml":{"side":"HOME","score":78}},"why":{"last5":{"away":["W 13–10 vs Chiefs","W 26–9 vs Dolphins","W 31–12 at Jets","W 23–6 at Vikings","W 36–10 vs Ravens"],"home":["W 35–10 at Chargers","L 10–35 at Lions","L 27–45 vs Packers","W 24–19 at Dolphins","L 24–30 at Bears"]},"likely":{"side":"AWAY","bullets":["The betting market favors the Bills: about 80% after removing the sportsbook's cut.","Bills are 10–1 this season; Patriots are 6–5.","Bills won 5 of their last 5; Patriots won 2 of 5.","Bills score 29.6 and allow 19.8 a game; Patriots score 23.3, allow 22.9.","Bills are 5–0 on the road this season."]},"spread":{"side":"HOME","bullets":["Our model expects the Bills by about 6; the line says Bills by 9.5.","Watch out: team strength favors the Bills: Bills +8.3, Patriots +1.5.","Patriots are 3–1 at home this season.","Watch out: Bills had 3 more days of rest: our model adds 0.8 points.","Watch out: Bills have the better record, 10–1 to 6–5."]},"ml":{"side":"HOME","bullets":["Our model: Patriots win about 33 in 100 games like this; market says 21.","Watch out: team strength favors the Bills: Bills +8.3, Patriots +1.5.","Patriots are 3–1 at home this season.","Watch out: Bills had 3 more days of rest: our model adds 0.8 points.","Watch out: Bills have the better record, 10–1 to 6–5."]},"total":{"side":"OVER","bullets":["Our model expects about 47 points; the over/under line is 42.5.","Bills games average 49.5 total points; Patriots games average 46.2.","Bills score 29.6 a game; Patriots allow 22.9.","Patriots score 23.3 a game; Bills allow 19.8."]}}},{"id":"2026_13_HOU_PIT","week":13,"date":"2026-12-06","kickoff":"2026-12-07T01:20:00Z","away":"HOU","home":"PIT","awayName":"Houston Texans","homeName":"Pittsburgh Steelers","stadium":"Acrisure Stadium","lat":40.4468,"lon":-80.0158,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"C.J. Stroud","homeQB":"Mason Rudolph","spread":-2.5,"awaySpreadOdds":-118,"homeSpreadOdds":-102,"total":40.5,"overOdds":-108,"underOdds":-111,"awayML":-147,"homeML":125,"leans":{"projMargin":-1.7,"projTotal":44.9,"modelHomeWin":0.451,"marketHomeWin":0.428,"qbChange":true,"fewGames":false,"spread":{"side":null,"score":null,"edge":0.8},"total":{"side":"OVER","score":65,"edge":4.4},"ml":{"side":null,"score":null}},"why":{"last5":{"away":["W 26–23 vs Ravens","W 26–3 vs Colts","L 24–27 at Browns","W 44–22 at Chargers","L 21–27 vs Giants"],"home":["W 27–5 vs Broncos","L 16–19 at Eagles","L 18–38 at Bengals","W 27–6 vs Browns","W 16–10 at Saints"]},"likely":{"side":"AWAY","bullets":["The betting market favors the Texans: about 57% after removing the sportsbook's cut.","Texans won 3 of their last 5; Steelers won 3 of 5.","Watch out: Steelers have the better record, 7–4 to 5–6.","Texans score 25.9 and allow 22.3 a game; Steelers score 21.9, allow 18.7.","Texans are 3–2 on the road this season."]},"total":{"side":"OVER","bullets":["Our model expects about 45 points; the over/under line is 40.5.","Texans games average 48.2 total points; Steelers games average 40.6.","Texans score 25.9 a game; Steelers allow 18.7.","Steelers score 21.9 a game; Texans allow 22.3."]}}},{"id":"2026_13_DAL_SEA","week":13,"date":"2026-12-07","kickoff":"2026-12-08T01:15:00Z","away":"DAL","home":"SEA","awayName":"Dallas Cowboys","homeName":"Seattle Seahawks","stadium":"Lumen Field","lat":47.5952,"lon":-122.3316,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Dak Prescott","homeQB":"Sam Darnold","spread":6.5,"awaySpreadOdds":-105,"homeSpreadOdds":-115,"total":51.5,"overOdds":-109,"underOdds":-110,"awayML":244,"homeML":-300,"leans":{"projMargin":0.7,"projTotal":48.8,"modelHomeWin":0.521,"marketHomeWin":0.721,"qbChange":true,"fewGames":false,"spread":{"side":"AWAY","score":77,"edge":-5.8},"total":{"side":null,"score":null,"edge":-2.7},"ml":{"side":"AWAY","score":85}},"why":{"last5":{"away":["L 38–39 vs Eagles","W 51–30 vs Titans","L 40–46 vs 49ers","W 27–23 at Colts","L 30–33 vs Cardinals"],"home":["L 17–20 at 49ers","W 21–13 at Raiders","W 17–3 vs Cardinals","L 17–34 vs Bears","W 20–3 vs Chiefs"]},"likely":{"side":"HOME","bullets":["The betting market favors the Seahawks: about 72% after removing the sportsbook's cut.","Seahawks are 6–5 this season; Cowboys are 5–7.","Seahawks won 3 of their last 5; Cowboys won 2 of 5.","Seahawks score 21.8 and allow 17.7 a game; Cowboys score 31.3, allow 29.3.","Seahawks are 4–2 at home this season."]},"spread":{"side":"AWAY","bullets":["Our model expects the Seahawks by about 1; the line says Seahawks by 6.5.","Watch out: team strength favors the Seahawks: Seahawks +4.1, Cowboys +1.2.","Cowboys are 3–2 on the road this season.","Our model subtracts 3 points: Sam Darnold started just 5 of 11 Seahawks games.","Cowboys had 3 more days of rest: our model adds 0.8 points."]},"ml":{"side":"AWAY","bullets":["Our model: Cowboys win about 48 in 100 games like this; market says 28.","Watch out: team strength favors the Seahawks: Seahawks +4.1, Cowboys +1.2.","Cowboys are 3–2 on the road this season.","Our model subtracts 3 points: Sam Darnold started just 5 of 11 Seahawks games.","Cowboys had 3 more days of rest: our model adds 0.8 points."]}}},{"id":"2026_14_MIN_NE","week":14,"date":"2026-12-10","kickoff":"2026-12-11T01:15:00Z","away":"MIN","home":"NE","awayName":"Minnesota Vikings","homeName":"New England Patriots","stadium":"Gillette Stadium","lat":42.0909,"lon":-71.2643,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_TB_BAL","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"TB","home":"BAL","awayName":"Tampa Bay Buccaneers","homeName":"Baltimore Ravens","stadium":"M&T Bank Stadium","lat":39.278,"lon":-76.6227,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_NO_CAR","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"NO","home":"CAR","awayName":"New Orleans Saints","homeName":"Carolina Panthers","stadium":"Bank of America Stadium","lat":35.2258,"lon":-80.8528,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_ATL_CLE","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"ATL","home":"CLE","awayName":"Atlanta Falcons","homeName":"Cleveland Browns","stadium":"Huntington Bank Field","lat":41.5061,"lon":-81.6995,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_TEN_DET","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"TEN","home":"DET","awayName":"Tennessee Titans","homeName":"Detroit Lions","stadium":"Ford Field","lat":42.34,"lon":-83.0456,"roof":"dome","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_CHI_MIA","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"CHI","home":"MIA","awayName":"Chicago Bears","homeName":"Miami Dolphins","stadium":"Hard Rock Stadium","lat":25.958,"lon":-80.2389,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_DEN_NYJ","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"DEN","home":"NYJ","awayName":"Denver Broncos","homeName":"New York Jets","stadium":"MetLife Stadium","lat":40.8135,"lon":-74.0745,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_IND_PHI","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"IND","home":"PHI","awayName":"Indianapolis Colts","homeName":"Philadelphia Eagles","stadium":"Lincoln Financial Field","lat":39.9008,"lon":-75.1675,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_HOU_WAS","week":14,"date":"2026-12-13","kickoff":"2026-12-13T18:00:00Z","away":"HOU","home":"WAS","awayName":"Houston Texans","homeName":"Washington Commanders","stadium":"Northwest Stadium","lat":38.9078,"lon":-76.8645,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_LAC_LV","week":14,"date":"2026-12-13","kickoff":"2026-12-13T21:05:00Z","away":"LAC","home":"LV","awayName":"Los Angeles Chargers","homeName":"Las Vegas Raiders","stadium":"Allegiant Stadium","lat":36.0909,"lon":-115.1833,"roof":"dome","neutral":false,"divisional":true,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_KC_CIN","week":14,"date":"2026-12-13","kickoff":"2026-12-13T21:25:00Z","away":"KC","home":"CIN","awayName":"Kansas City Chiefs","homeName":"Cincinnati Bengals","stadium":"Paycor Stadium","lat":39.0955,"lon":-84.5161,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_NYG_SEA","week":14,"date":"2026-12-13","kickoff":"2026-12-13T21:25:00Z","away":"NYG","home":"SEA","awayName":"New York Giants","homeName":"Seattle Seahawks","stadium":"Lumen Field","lat":47.5952,"lon":-122.3316,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_LA_SF","week":14,"date":"2026-12-13","kickoff":"2026-12-13T21:25:00Z","away":"LA","home":"SF","awayName":"Los Angeles Rams","homeName":"San Francisco 49ers","stadium":"Levi's Stadium","lat":37.403,"lon":-121.97,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_BUF_GB","week":14,"date":"2026-12-13","kickoff":"2026-12-14T01:20:00Z","away":"BUF","home":"GB","awayName":"Buffalo Bills","homeName":"Green Bay Packers","stadium":"Lambeau Field","lat":44.5013,"lon":-88.0622,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null},{"id":"2026_14_PIT_JAX","week":14,"date":"2026-12-14","kickoff":"2026-12-15T01:15:00Z","away":"PIT","home":"JAX","awayName":"Pittsburgh Steelers","homeName":"Jacksonville Jaguars","stadium":"EverBank Stadium","lat":30.3239,"lon":-81.6373,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":null,"homeQB":null,"spread":null,"awaySpreadOdds":null,"homeSpreadOdds":null,"total":null,"overOdds":null,"underOdds":null,"awayML":null,"homeML":null}],"lastweek":[{"id":"2026_11_CIN_WAS","week":11,"date":"2026-11-23","kickoff":"2026-11-24T01:15:00Z","away":"CIN","home":"WAS","awayName":"Cincinnati Bengals","homeName":"Washington Commanders","stadium":"Northwest Stadium","lat":38.9078,"lon":-76.8645,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Joe Burrow","homeQB":"Jayden Daniels","spread":-6,"awaySpreadOdds":-119,"homeSpreadOdds":100,"total":54.5,"overOdds":-111,"underOdds":-108,"awayML":-292,"homeML":238,"final":{"away":20,"home":22}},{"id":"2026_12_GB_LA","week":12,"date":"2026-11-25","kickoff":"2026-11-26T01:00:00Z","away":"GB","home":"LA","awayName":"Green Bay Packers","homeName":"Los Angeles Rams","stadium":"SoFi Stadium","lat":33.9535,"lon":-118.3392,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Jordan Love","homeQB":"Matthew Stafford","spread":2.5,"awaySpreadOdds":-104,"homeSpreadOdds":-115,"total":43.5,"overOdds":-112,"underOdds":-107,"awayML":116,"homeML":-137,"final":{"away":13,"home":26}},{"id":"2026_12_CHI_DET","week":12,"date":"2026-11-26","kickoff":"2026-11-26T18:00:00Z","away":"CHI","home":"DET","awayName":"Chicago Bears","homeName":"Detroit Lions","stadium":"Ford Field","lat":42.34,"lon":-83.0456,"roof":"dome","neutral":false,"divisional":true,"awayQB":"Caleb Williams","homeQB":"Jared Goff","spread":-1.5,"awaySpreadOdds":-103,"homeSpreadOdds":-117,"total":56.5,"overOdds":-106,"underOdds":-113,"awayML":-116,"homeML":-101,"final":{"away":39,"home":35}},{"id":"2026_12_PHI_DAL","week":12,"date":"2026-11-26","kickoff":"2026-11-26T21:30:00Z","away":"PHI","home":"DAL","awayName":"Philadelphia Eagles","homeName":"Dallas Cowboys","stadium":"AT&T Stadium","lat":32.7473,"lon":-97.0945,"roof":"closed","neutral":false,"divisional":true,"awayQB":"Joe Milton III","homeQB":"Dak Prescott","spread":8.5,"awaySpreadOdds":-110,"homeSpreadOdds":-109,"total":49.5,"overOdds":-117,"underOdds":-103,"awayML":351,"homeML":-451,"final":{"away":39,"home":38}},{"id":"2026_12_KC_BUF","week":12,"date":"2026-11-26","kickoff":"2026-11-27T01:20:00Z","away":"KC","home":"BUF","awayName":"Kansas City Chiefs","homeName":"Buffalo Bills","stadium":"Highmark Stadium","lat":42.7738,"lon":-78.787,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Patrick Mahomes","homeQB":"Josh Allen","spread":3,"awaySpreadOdds":-119,"homeSpreadOdds":-101,"total":46.5,"overOdds":-105,"underOdds":-115,"awayML":131,"homeML":-156,"final":{"away":10,"home":13}},{"id":"2026_12_DEN_PIT","week":12,"date":"2026-11-27","kickoff":"2026-11-27T20:00:00Z","away":"DEN","home":"PIT","awayName":"Denver Broncos","homeName":"Pittsburgh Steelers","stadium":"Acrisure Stadium","lat":40.4468,"lon":-80.0158,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Bo Nix","homeQB":"Mason Rudolph","spread":-4.5,"awaySpreadOdds":-119,"homeSpreadOdds":-101,"total":36.5,"overOdds":-112,"underOdds":-107,"awayML":-239,"homeML":198,"final":{"away":5,"home":27}},{"id":"2026_12_NO_CIN","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"NO","home":"CIN","awayName":"New Orleans Saints","homeName":"Cincinnati Bengals","stadium":"Paycor Stadium","lat":39.0955,"lon":-84.5161,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Tyler Shough","homeQB":"Joe Burrow","spread":9.5,"awaySpreadOdds":-113,"homeSpreadOdds":-106,"total":47.5,"overOdds":-112,"underOdds":-107,"awayML":378,"homeML":-490,"final":{"away":9,"home":19}},{"id":"2026_12_BAL_HOU","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"BAL","home":"HOU","awayName":"Baltimore Ravens","homeName":"Houston Texans","stadium":"Reliant Stadium","lat":29.6847,"lon":-95.4107,"roof":"closed","neutral":false,"divisional":false,"awayQB":"Jacoby Brissett","homeQB":"C.J. Stroud","spread":6.5,"awaySpreadOdds":-106,"homeSpreadOdds":-113,"total":47.5,"overOdds":-114,"underOdds":-105,"awayML":246,"homeML":-302,"final":{"away":23,"home":26}},{"id":"2026_12_NYG_IND","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"NYG","home":"IND","awayName":"New York Giants","homeName":"Indianapolis Colts","stadium":"Lucas Oil Stadium","lat":39.7601,"lon":-86.1639,"roof":"closed","neutral":false,"divisional":false,"awayQB":"J.J. McCarthy","homeQB":"Anthony Richardson","spread":-4.5,"awaySpreadOdds":-110,"homeSpreadOdds":-110,"total":41.5,"overOdds":-114,"underOdds":-105,"awayML":-232,"homeML":192,"final":{"away":34,"home":30}},{"id":"2026_12_TEN_JAX","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"TEN","home":"JAX","awayName":"Tennessee Titans","homeName":"Jacksonville Jaguars","stadium":"EverBank Stadium","lat":30.3239,"lon":-81.6373,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Cam Ward","homeQB":"Trevor Lawrence","spread":13.5,"awaySpreadOdds":-106,"homeSpreadOdds":-113,"total":47.5,"overOdds":-107,"underOdds":-112,"awayML":670,"homeML":-1040,"final":{"away":20,"home":37}},{"id":"2026_12_NYJ_MIA","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"NYJ","home":"MIA","awayName":"New York Jets","homeName":"Miami Dolphins","stadium":"Hard Rock Stadium","lat":25.958,"lon":-80.2389,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Geno Smith","homeQB":"Kyle McCord","spread":-6.5,"awaySpreadOdds":-111,"homeSpreadOdds":-108,"total":39.5,"overOdds":-111,"underOdds":-108,"awayML":-304,"homeML":246,"final":{"away":23,"home":12}},{"id":"2026_12_ATL_MIN","week":12,"date":"2026-11-29","kickoff":"2026-11-29T18:00:00Z","away":"ATL","home":"MIN","awayName":"Atlanta Falcons","homeName":"Minnesota Vikings","stadium":"U.S. Bank Stadium","lat":44.9737,"lon":-93.2581,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Michael Penix Jr.","homeQB":"Kirk Cousins","spread":6.5,"awaySpreadOdds":-102,"homeSpreadOdds":-118,"total":41.5,"overOdds":-104,"underOdds":-115,"awayML":256,"homeML":-316,"final":{"away":14,"home":28}},{"id":"2026_12_NE_LAC","week":12,"date":"2026-11-29","kickoff":"2026-11-29T21:05:00Z","away":"NE","home":"LAC","awayName":"New England Patriots","homeName":"Los Angeles Chargers","stadium":"SoFi Stadium","lat":33.9535,"lon":-118.3392,"roof":"dome","neutral":false,"divisional":false,"awayQB":"Drake Maye","homeQB":"DJ Uiagalelei","spread":-3,"awaySpreadOdds":-117,"homeSpreadOdds":-102,"total":36.5,"overOdds":-104,"underOdds":-115,"awayML":-178,"homeML":150,"final":{"away":35,"home":10}},{"id":"2026_12_WAS_ARI","week":12,"date":"2026-11-29","kickoff":"2026-11-29T21:25:00Z","away":"WAS","home":"ARI","awayName":"Washington Commanders","homeName":"Arizona Cardinals","stadium":"State Farm Stadium","lat":33.5276,"lon":-112.2626,"roof":"open","neutral":false,"divisional":false,"awayQB":"Jayden Daniels","homeQB":"Josh Johnson","spread":-6,"awaySpreadOdds":-113,"homeSpreadOdds":-106,"total":41.5,"overOdds":-114,"underOdds":-105,"awayML":-310,"homeML":252,"final":{"away":27,"home":17}},{"id":"2026_12_SEA_SF","week":12,"date":"2026-11-29","kickoff":"2026-11-29T21:25:00Z","away":"SEA","home":"SF","awayName":"Seattle Seahawks","homeName":"San Francisco 49ers","stadium":"Levi's Stadium","lat":37.403,"lon":-121.97,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Sam Darnold","homeQB":"Mac Jones","spread":-1.5,"awaySpreadOdds":-104,"homeSpreadOdds":-115,"total":40.5,"overOdds":-108,"underOdds":-111,"awayML":-115,"homeML":-102,"final":{"away":17,"home":20}},{"id":"2026_12_LV_CLE","week":12,"date":"2026-11-29","kickoff":"2026-11-30T01:20:00Z","away":"LV","home":"CLE","awayName":"Las Vegas Raiders","homeName":"Cleveland Browns","stadium":"Huntington Bank Field","lat":41.5061,"lon":-81.6995,"roof":"outdoors","neutral":false,"divisional":false,"awayQB":"Fernando Mendoza","homeQB":"Deshaun Watson","spread":6.5,"awaySpreadOdds":-113,"homeSpreadOdds":-106,"total":37.5,"overOdds":-101,"underOdds":-119,"awayML":228,"homeML":-279,"final":{"away":16,"home":13}},{"id":"2026_12_CAR_TB","week":12,"date":"2026-11-30","kickoff":"2026-12-01T01:15:00Z","away":"CAR","home":"TB","awayName":"Carolina Panthers","homeName":"Tampa Bay Buccaneers","stadium":"Raymond James Stadium","lat":27.9759,"lon":-82.5033,"roof":"outdoors","neutral":false,"divisional":true,"awayQB":"Bryce Young","homeQB":"Baker Mayfield","spread":3.5,"awaySpreadOdds":-116,"homeSpreadOdds":-103,"total":43.5,"overOdds":-115,"underOdds":-104,"awayML":159,"homeML":-190,"final":{"away":38,"home":20}}],"results":{"forward":[{"player":"Jaylen Waddle","team":"DEN","side":"UNDER","line":42.5,"odds":-111,"grade":"B","score":87,"why":["Typical game 30 yds vs line 42.5 (-31%) over his last 8 games.","Targets down (4.3 last 3 vs 6.4 before) — supports the under.","Low-scoring game expected (total 37.5)","Price -111 needs 52.6% to break even."],"watch":["Outdoor game: the live forecast is on the Games tab and updates automatically.","Capped at B: the rule is still unproven (needs 100+ tested bets at 54%+ before any A)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Evan Engram","team":"DEN","side":"UNDER","line":20.5,"odds":-105,"grade":"B","score":75,"why":["Typical game 10 yds vs line 20.5 (-54%) over his last 8 games.","Low-scoring game expected (total 37.5)","Price -105 needs 51.2% to break even."],"watch":["Targets moving the other way (5.3 last 3 vs 3.1 before).","Outdoor game: the live forecast is on the Games tab and updates automatically."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Darnell Washington","team":"PIT","side":"OVER","line":15.5,"odds":-115,"grade":"C","score":70,"why":["Typical game 24 yds vs line 15.5 (+52%) over his last 8 games.","Targets steady (3.7 last 3 vs 3.3 before).","Team underdog by 4.5 — no blowout run-the-clock risk.","Price -115 needs 53.5% to break even."],"watch":["Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Pat Bryant","team":"DEN","side":"OVER","line":24.5,"odds":-135,"grade":"C","score":70,"why":["Typical game 43 yds vs line 24.5 (+76%) over his last 6 games.","Targets up (4.0 last 3 vs 3.0 before) — supports the over.","Team favored by 4.5 — no blowout run-the-clock risk.","Price -135 needs 57.4% to break even."],"watch":["Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"DK Metcalf","team":"PIT","side":"OVER","line":28.5,"odds":-105,"grade":"C","score":65,"why":["Typical game 42 yds vs line 28.5 (+49%) over his last 8 games.","Team underdog by 4.5 — no blowout run-the-clock risk.","Price -105 needs 51.2% to break even."],"watch":["Targets moving the other way (5.3 last 3 vs 8.3 before).","Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Roman Wilson","team":"PIT","side":"OVER","line":14.5,"odds":100,"grade":"C","score":65,"why":["Typical game 36 yds vs line 14.5 (+145%) over his last 6 games.","Team underdog by 4.5 — no blowout run-the-clock risk.","Price +100 needs 50.0% to break even."],"watch":["Targets moving the other way (4.3 last 3 vs 6.0 before).","Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Pat Freiermuth","team":"PIT","side":"OVER","line":20.5,"odds":-120,"grade":"D","score":55,"why":["Typical game 32 yds vs line 20.5 (+59%) over his last 8 games.","Team underdog by 4.5 — no blowout run-the-clock risk.","Price -120 needs 54.5% to break even."],"watch":["Targets moving the other way (3.3 last 3 vs 4.7 before).","Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"},{"player":"Jaylen Warren","team":"PIT","side":"OVER","line":16.5,"odds":-135,"grade":"D","score":50,"why":["Typical game 30 yds vs line 16.5 (+85%) over his last 8 games.","Team underdog by 4.5 — no blowout run-the-clock risk.","Price -135 needs 57.4% to break even."],"watch":["Targets moving the other way (3.7 last 3 vs 4.9 before).","Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."],"game":"Denver Broncos @ Pittsburgh Steelers","market":"Receiving yards","status":"waiting"}],"lookback":[{"player":"Matthew Golden","team":"Green Bay Packers","game":"Packers @ Rams (Wed)","side":"OVER","line":74.5,"odds":-115,"grade":"B","score":79,"actual":39,"result":"Lost","note":"Targets were up, but he caught only 39 yards."},{"player":"Amon-Ra St. Brown","team":"Detroit Lions","game":"Bears @ Lions (Thu)","side":"UNDER","line":86.5,"odds":-115,"grade":"C","score":68,"actual":146,"result":"Lost","note":"The game became a 39–35 shootout. The line did move our way (86.5 → 82.5)."},{"player":"Josh Downs","team":"Kansas City Chiefs","game":"Chiefs @ Bills (Thu)","side":"UNDER","line":40.5,"odds":-122,"grade":"C","score":66,"actual":13,"result":"Won","note":"His targets were dropping, and the line moved our way too (40.5 → 35.5)."},{"player":"Khalil Shakir","team":"Buffalo Bills","game":"Chiefs @ Bills (Thu)","side":"OVER","line":39.5,"odds":-113,"grade":"B","score":80,"actual":33,"result":"Lost","note":"Rain and wind in Buffalo. Our weather data was missing, which is why weather is now automatic."}],"gamelines_lastweek":{"season":2026,"week":12,"bets":25,"pnl":74,"spread":"4–2","total":"4–5","moneyline":"6–4"}},"backtests":[{"name":"Last-5 hot streak (receiving yards)","what":"Bet the Over when a receiver beat today's line in 3 of his last 5 games.","bets":18,"won":9,"lost":9,"needed":53.5,"verdict":"No edge","detail":"A coin flip. The sportsbook already raises the line after a hot streak."},{"name":"Median Gap v2 (32 top receivers)","what":"Bet when his typical game (median of last 8) is 15%+ away from the opening line.","bets":99,"won":50,"lost":49,"needed":53.5,"verdict":"No edge","detail":"50.5%. But the line moved our way 46 times vs 27, a real signal, just not enough yet."},{"name":"Median Gap v3 (+ targets, game situation, weather)","what":"v2 plus: targets not falling, team not a big favorite, no bad weather.","bets":40,"won":21,"lost":19,"needed":53.5,"verdict":"Promising, not proven","detail":"52.5% and the line moved our way 2 to 1. Needs 100+ more bets."},{"name":"Game-line model v1: spread","what":"Our own team-strength number vs the spread, 2023–2026.","bets":354,"won":169,"lost":185,"needed":52.4,"verdict":"No edge","detail":"When our simple model disagreed with the line, the line was usually right."},{"name":"Game-line model v1: total","what":"Projected points vs the over/under, 2023–2026.","bets":241,"won":103,"lost":138,"needed":52.4,"verdict":"No edge","detail":"The worst result: sportsbooks price scoring very well."},{"name":"Game-line model v1: moneyline","what":"Our win chance vs the sportsbook's win chance, 2023–2026.","bets":508,"won":239,"lost":269,"needed":null,"verdict":"No edge","detail":"Lost money overall (−4.7%)."},{"name":"League baseline: every WR receiving Over","what":"All receiving-yard Overs for wide receivers since 2023 (6,232 bets).","bets":6232,"won":3056,"lost":3176,"needed":53.4,"verdict":"Loses","detail":"Blindly betting Overs wins 49.0%, below what the price needs."}],"lab":{"goal":{"pct":55,"bets":200,"text":"55%+ over 200+ bets the rule has never seen"},"best":{"name":"Median Gap v3 (receiving yards)","pct":52.5,"bets":40,"won":21,"lost":19},"gamelines":{"spread":[{"season":2023,"won":46,"lost":51,"pushes":3,"pnl":-902,"roi":-9},{"season":2024,"won":62,"lost":56,"pushes":1,"pnl":32,"roi":0.3},{"season":2025,"won":43,"lost":57,"pushes":0,"pnl":-1833,"roi":-18.3},{"season":2026,"won":18,"lost":21,"pushes":1,"pnl":-466,"roi":-11.7},{"season":"All","won":169,"lost":185,"pushes":5,"pnl":-3170,"roi":-8.8}],"total":[{"season":2023,"won":29,"lost":37,"pushes":0,"pnl":-1056,"roi":-16},{"season":2024,"won":21,"lost":28,"pushes":0,"pnl":-891,"roi":-18.2},{"season":2025,"won":32,"lost":40,"pushes":0,"pnl":-1081,"roi":-15},{"season":2026,"won":21,"lost":33,"pushes":0,"pnl":-1389,"roi":-25.7},{"season":"All","won":103,"lost":138,"pushes":0,"pnl":-4417,"roi":-18.3}],"ml":[{"season":2023,"won":68,"lost":76,"pushes":0,"pnl":-1042,"roi":-7.2},{"season":2024,"won":78,"lost":86,"pushes":0,"pnl":-2390,"roi":-14.6},{"season":2025,"won":65,"lost":71,"pushes":0,"pnl":1050,"roi":7.7},{"season":2026,"won":28,"lost":36,"pushes":1,"pnl":-27,"roi":-0.4},{"season":"All","won":239,"lost":269,"pushes":1,"pnl":-2409,"roi":-4.7}]},"next":["Full-season team-strength model using play-by-play efficiency (EPA), tested on seasons it never saw (board task T17).","Add injuries and starting-QB news before the line moves (free nflverse injury data).","Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.","Forward test: 8 Broncos–Steelers receiving picks locked before kickoff today. Graded after the game.","Keep logging v3 picks every week until it reaches 200 bets."]},"realProps":{"game":"Broncos @ Steelers","day":"Fri Nov 27","kickoff":"2026-11-27T20:00:00.000Z","captured":"2026-11-27T08:05:52.621Z","props":[{"player":"Bo Nix","team":"DEN","market":"player_pass_yds","line":203.5,"over":-115,"under":-115,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z"},{"player":"Jonah Coleman","team":"DEN","market":"player_rush_yds","line":74.5,"over":-115,"under":-115,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z"},{"player":"Jaylen Waddle","team":"DEN","market":"player_reception_yds","line":42.5,"over":-120,"under":-111,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z","graded":{"side":"UNDER","grade":"B","score":87,"why":["Typical game 30 yds vs line 42.5 (-31%) over his last 8 games.","Targets down (4.3 last 3 vs 6.4 before) — supports the under.","Low-scoring game expected (total 37.5)","Price -111 needs 52.6% to break even."],"tested":"Rule-tested picks: 21-19 (52.5%) in 40 bets — promising, not proven","watch":["Outdoor game: the live forecast is on the Games tab and updates automatically.","Capped at B: the rule is still unproven (needs 100+ tested bets at 54%+ before any A)."]}},{"player":"Darnell Washington","team":"PIT","market":"player_reception_yds","line":15.5,"over":-115,"under":-115,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z","graded":{"side":"OVER","grade":"C","score":70,"why":["Typical game 24 yds vs line 15.5 (+52%) over his last 8 games.","Targets steady (3.7 last 3 vs 3.3 before).","Team underdog by 4.5 — no blowout run-the-clock risk.","Price -115 needs 53.5% to break even."],"tested":"Rule-tested picks: 21-19 (52.5%) in 40 bets — promising, not proven","watch":["Outdoor game: the live forecast is on the Games tab and updates automatically.","Game total is low (37.5) — fewer plays overall (−10)."]}},{"player":"Courtland Sutton","team":"DEN","market":"player_receptions","line":2.5,"over":-135,"under":100,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z"},{"player":"DK Metcalf","team":"PIT","market":"player_anytime_td","line":null,"over":425,"under":null,"book":"BetMGM","captured":"2026-11-27T08:05:52.621Z"}]},"mostLikely":{"seasons":"2016–2025","source":"NFL 2016–2025, closing prices, free nflverse data","buckets":[{"label":"−300 or bigger","max":-300,"min":null,"games":725,"won":584,"winPct":80.6,"per100":-1.56},{"label":"−200 to −299","max":-200,"min":-299,"games":589,"won":414,"winPct":70.3,"per100":-1.05},{"label":"−100 to −199","max":-100,"min":-199,"games":1301,"won":749,"winPct":57.6,"per100":-3.76},{"label":"All favorites","max":-100,"min":null,"games":2615,"won":1747,"winPct":66.8,"per100":-2.54}]}};
 
 // ---- odds.js ----
 // American odds math: break-even, payouts, and display formatting.
@@ -1305,11 +1352,32 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
     return (f.rain ? '🌧️ ' : '') + bits.join(' + ') + ' — usually fewer points';
   }
 
+  // Banned promise words (W2l), same rule as scripts/football_read.py banned_in: "lock", "guarantee", "free money"
+  // are never allowed, except inside an exact real QB full name from the data (e.g. "Drew Lock" is a player).
+  // Only whole names in the same case are skipped, so "a lock", "Bob Lock" or "Drew Locks" are still caught.
+  var PROMISE_WORDS = /\b(lock|locks|guaranteed|guarantee|free money)\b/i;
+  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function withoutNames(text, names, re) {
+    re = re || PROMISE_WORDS;
+    var t = String(text == null ? '' : text);
+    Array.from(names || []).filter(function (n, i, all) { return typeof n === 'string' && re.test(n) && all.indexOf(n) === i; })
+      .sort(function (a, b) { return b.length - a.length; })
+      .forEach(function (n) { t = t.replace(new RegExp('(?<!\\w)' + escapeRe(n) + '(?!\\w)', 'g'), ' '); });
+    return t;
+  }
+  // The banned word found (e.g. "lock"), or null.
+  function bannedIn(text, names, re) {
+    re = re || PROMISE_WORDS;
+    var m = withoutNames(text, names, re).match(re);
+    return m ? m[0] : null;
+  }
+
   return { money: money, STAKE: STAKE, winOn: winOn, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, confidenceWord: confidenceWord,
     MODEL_PROVEN: MODEL_PROVEN, CONFIDENCE_NOTE: CONFIDENCE_NOTE,
     noVigChance: noVigChance, chanceBand: chanceBand, aboutFraction: aboutFraction, chanceLine: chanceLine, chanceDetail: chanceDetail,
     COIN_FLIP_NOTE: COIN_FLIP_NOTE,
-    propQuestion: propQuestion, spreadSide: spreadSide, winBy: winBy, shortText: shortText, badWeatherLine: badWeatherLine };
+    propQuestion: propQuestion, spreadSide: spreadSide, winBy: winBy, shortText: shortText, badWeatherLine: badWeatherLine,
+    PROMISE_WORDS: PROMISE_WORDS, withoutNames: withoutNames, bannedIn: bannedIn };
 });
 
 // ---- grading.js ----
@@ -1916,7 +1984,7 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
       story: 'You buy concert tickets at $50. On the night of the show, the same seats sell for $70. You got a better price than the "closing" price, whether or not the show turns out good.',
       screen: 'This app doesn\'t track CLV. Prices here are snapshots with a capture time, so you can see when each price was copied.',
       rule: 'CLV grades the price you got, not whether the bet won.',
-      technical: 'Closing line value compares your odds (or line) with the closing odds, the last price before kickoff. Made-up example: you took −105 and it closed at −120. Break-even at −105 is 51.2%; at −120 it\'s 54.5%, so you beat the close by about 3.3 points.',
+      technical: 'Closing line value compares your price with the closing price, the last one before kickoff. Compare your break-even with the close\'s fair chance, with the vig taken out. Made-up example: you took Team A at −110 (break-even 52.4%). It closed −130 / +110: 56.5% + 47.6% = 104.1%, so with the vig out Team A is about 54.3%. You beat the close by about 1.9 points.',
       misconception: 'Beating the close doesn\'t mean the bet wins, and losing doesn\'t mean you got a bad price. CLV is a check on your prices over many bets, not on one result.',
       related: ['line', 'odds', 'steam', 'consensus', 'capture-time'] },
     'steam': { term: 'Steam (steam move)', aliases: ['steam move', 'steamed'],
@@ -2166,9 +2234,10 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
   function moreId(s) { return 'more-' + String(s).replace(/[^A-Za-z0-9_-]/g, '-'); }
   function isOpen(id) { return opened[id] === true; }
   function setOpen(id, open) { opened[id] = !!open; }
-  function moreHtml(id, bodyHtml) {
+  // label (optional): the closed-state text instead of "Show me more ▾", e.g. "Why? Show me more ▾".
+  function moreHtml(id, bodyHtml, label) {
     var open = isOpen(id);
-    return '<button type="button" class="more-btn" aria-expanded="' + open + '" aria-controls="' + esc(id) + '">' + (open ? LESS : MORE) + '</button>' +
+    return '<button type="button" class="more-btn" aria-expanded="' + open + '" aria-controls="' + esc(id) + '"' + (label ? ' data-more="' + esc(label) + '"' : '') + '>' + esc(open ? LESS : (label || MORE)) + '</button>' +
       '<div class="more" id="' + esc(id) + '"' + (open ? '' : ' hidden') + '>' + bodyHtml + '</div>';
   }
   // Same thing built with DOM nodes (news.js puts untrusted text in with textContent only). Returns { button, box }.
@@ -2184,7 +2253,7 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
     var id = btn.getAttribute('aria-controls'), open = btn.getAttribute('aria-expanded') !== 'true', box = doc.getElementById(id);
     setOpen(id, open);
     btn.setAttribute('aria-expanded', String(open));
-    btn.textContent = open ? LESS : MORE;
+    btn.textContent = open ? LESS : (btn.getAttribute('data-more') || MORE);
     if (box) box.hidden = !open;
   }
 
@@ -3438,6 +3507,7 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
     if (t.matches('.tab, .seg')) return selectTab(t.getAttribute('data-tab'));
     if (t.matches('.brand-link')) return selectTab('learn');
     if (t.matches('[data-go-tab]')) {
+      if (e.detail > 1) return; // 2nd tap of a double tap on "Back to Betting 101" lands here when the list redraws (T23)
       selectTab(t.getAttribute('data-go-tab'));
       if (t.hasAttribute('data-odds')) setSliderOdds(Number(t.getAttribute('data-odds')));
       return;
@@ -4658,10 +4728,42 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
   // "Hits about 81% of the time" / "Money: about −$1.56 per $100 bet over time".
   function hitText(b) { return 'Hits about ' + Math.round(b.winPct) + '% of the time'; }
   function moneyText(b) { return 'Money: about ' + (b.per100 < 0 ? '−' : '+') + plain.money(Math.abs(b.per100)) + ' per $100 bet over time'; }
+  // ---- "Why this pick" in football words (Nebula, 2026-11-29) ----
+  // Bullets come from the data build (scripts/pick_reasons.py): this season's scores and the model's own inputs. Never made up here.
+  var WHY_NOTE = 'Reasons explain the pick — they don\'t guarantee it.', WHY_MORE = 'Why? Show me more ▾', WATCH = 'Watch out:';
+  // The bullets for this game's pick (key 'likely' | 'spread' | 'total' | 'ml'), only when the side matches. [] otherwise.
+  function whyFor(g, key, side) {
+    var w = g && g.why && g.why[key];
+    return w && w.side === side && Array.isArray(w.bullets) ? w.bullets.slice(0, 5) : [];
+  }
+  function whyListHtml(list) {
+    return '<ul class="why why-list">' + list.map(function (t) {
+      t = String(t);
+      return t.indexOf(WATCH) === 0 ? '<li class="why-watch"><b>' + WATCH + '</b>' + esc(t.slice(WATCH.length)) + '</li>' : '<li>' + esc(t) + '</li>';
+    }).join('') + '</ul>';
+  }
+  function whyHtml(list) {
+    return list.length ? '<p class="why-label">Why</p>' + whyListHtml(list) + '<p class="small muted why-note">' + esc(WHY_NOTE) + '</p>' : '';
+  }
+  // "Raiders last 5 (newest first): L 24–38 at Broncos · W 38–33 at Jets …" for both teams.
+  function last5Html(g) {
+    var l = g.why && g.why.last5;
+    if (!l) return '';
+    return [['away', g.awayName], ['home', g.homeName]].map(function (x) {
+      return l[x[0]] && l[x[0]].length ? '<p class="small why-last5">' + esc(nickname(x[1]) + ' last ' + l[x[0]].length + ' (newest first): ' + l[x[0]].join(' · ')) + '</p>' : '';
+    }).join('');
+  }
+
+  // Card face as before (Nebula, 2026-11-29); the whole Why list, the note and both teams' last 5 scores lead "Why? Show me more".
   function likelyCardHtml(m) {
-    return '<article class="card ml-card" data-ml-game="' + esc(m.g.id) + '">' + games.gameHead(m.g) + games.questionRow(m.g, 'ml', m.side) +
+    var why = whyFor(m.g, 'likely', m.side);
+    var h = '<article class="card ml-card" data-ml-game="' + esc(m.g.id) + '">' + games.gameHead(m.g) + games.questionRow(m.g, 'ml', m.side) +
       '<p class="ml-hit"><span class="small muted">In past games at this price</span><b>' + esc(hitText(m.bucket)) + '</b></p>' +
-      '<p class="small ml-money">' + esc(moneyText(m.bucket)) + '</p></article>';
+      '<p class="small ml-money">' + esc(moneyText(m.bucket)) + '</p>';
+    if (why.length) {
+      h += render.moreHtml(render.moreId('ml-' + m.g.id), whyHtml(why) + last5Html(m.g), WHY_MORE);
+    }
+    return h + '</article>';
   }
 
   function nickname(name) { var w = String(name || '').trim().split(/\s+/); return w[w.length - 1] || ''; }
@@ -4738,16 +4840,19 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
     h += games.questionRow(g, p.market);
     h += '<p class="small pick-grade">' + term('model-lean', 'Grade ' + p.grade) + '</p>';
     // Details only: the game, the pick and its grade are already on the card above.
-    var d = '<p class="pick-line">Sportsbook way: <b class="num">' + esc(bookText(p)) + '</b></p>';
+    // The Why list leads Show me more; old data without it falls back to the one-line reason.
+    var whyList = whyFor(g, p.market, p.side);
+    var d = whyHtml(whyList) + '<p class="pick-line">Sportsbook way: <b class="num">' + esc(bookText(p)) + '</b></p>';
     var c = chanceOf(p);
     if (c) d += '<p class="pick-conf pick-chance">Chance it hits: <b>' + esc(plain.chanceBand(c.p)) + '</b> — about ' + esc(plain.aboutFraction(c.p)) + '</p>';
-    var why = pickReason(p);
+    var why = whyList.length ? '' : pickReason(p);
     if (why) d += '<p class="pick-reason">' + esc(why) + '</p>';
     if (!final && over) d += '<p class="small muted pick-result">Game over. The result shows here when the final score comes in.</p>';
     else if (!final && l) d += render.learnBox('<p>' + esc(marketText(l.odds)) + '</p>', 'What the market thinks');
     if (c) d += '<p class="small pick-chance-more">' + esc(plain.chanceDetail(c, p.market)) + '</p>';
     var tested = testedText(p.market, data.backtests);
     if (tested) d += '<p class="tested">' + esc(tested) + ' Not proven yet, so practice only.</p>';
+    d += last5Html(g);
     d += '<div class="pick-news"><p class="news-label">News for this game</p><div class="pick-news-list" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div></div>';
     h += render.moreHtml(render.moreId('pk-' + g.id + '-' + p.market), d);
     return h + '</article>';
@@ -4803,13 +4908,16 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
   }
 
   return { start: start, topPicks: topPicks, mostLikely: mostLikely, bucketFor: bucketFor, hitText: hitText, moneyText: moneyText, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, bookText: bookText, nickname: nickname,
-    marketText: marketText, chanceOf: chanceOf, pickReason: pickReason, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
+    marketText: marketText, chanceOf: chanceOf, pickReason: pickReason, whyFor: whyFor, whyHtml: whyHtml, last5Html: last5Html, likelyCardHtml: likelyCardHtml, WHY_NOTE: WHY_NOTE, WHY_MORE: WHY_MORE, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
 });
 
 // ---- lessons.js ----
 // Learn > Start here > Betting 101: the lessons, as plain data (docs/specs/improvements-12.md, E1).
-// Nebula's decision (2026-11-28): nine short lessons, NO quizzes. Each lesson = a short plain-words
-// explanation (explain[]), one example with made-up prices on $100 bets (example), and a one-line rule.
+// Nebula's decisions (2026-11-28): nine short lessons. Each lesson = 3–5 short plain-words bullets
+// (explain[]), one example with made-up prices on $100 bets (example), and a one-line rule.
+// Each lesson now also has an optional short quiz (Nebula 2026-11-28, replaces the earlier "no quizzes"):
+//   quiz: [ { q, choices: [3 strings], answer: index 0–2, why: one-line bullet shown after answering } ], 2–3 questions.
+//   Skippable: "Done" never requires the quiz. Questions only test facts already in that lesson; plain text, no [[marks]].
 // Readable in about 2 minutes. `video` = the lesson's 1-minute video (Nebula approved 2026-11-28), shown after the rule;
 // files live in app/videos/ next to index.html (relative paths only, never base64). null = no video yet.
 // After the nine, an "Expected value" lesson (spec E3) in the same format, plus `tool: 'ev'` = the EV calculator.
@@ -4856,7 +4964,23 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Minus = what you risk to win $100. Plus = what $100 wins.',
-      video: { src: 'videos/lesson-1.mp4', poster: 'videos/lesson-1.jpg', seconds: 54.0 }
+      video: { src: 'videos/lesson-1.mp4', poster: 'videos/lesson-1.jpg', seconds: 54.0 },
+      // Quiz math: −150 = risk $150 to win $100. +200 on $100: profit $200 (with stake back = $300 total).
+      //   −200 BE 66.7% vs +250 BE 28.6% (from the example above) → −200 must win more often.
+      quiz: [
+        { q: 'Team A is −150. What does that mean on a $100 basis?',
+          choices: ['Risk $100 to win $150', 'Risk $150 to win $100', 'Risk $150 to win $150'],
+          answer: 1,
+          why: 'Minus odds show what you risk to win $100.' },
+        { q: 'You bet $100 on Team B at +200 and it wins. What is your profit?',
+          choices: ['$100', '$300', '$200'],
+          answer: 2,
+          why: 'Plus odds show what $100 wins: $200 profit, and your $100 stake comes back too.' },
+        { q: 'Which price has to win more often just to break even?',
+          choices: ['−200', '+250', 'Both need the same'],
+          answer: 0,
+          why: '−200 breaks even at 66.7%; +250 needs only 28.6%.' }
+      ]
     },
 
     // 2 ---------------------------------------------------------------------------------------
@@ -4871,7 +4995,7 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         'A [[moneyline|moneyline]] bet is the simplest bet there is: pick who wins the game. The score doesn\'t matter.',
         'The team with [[minus-odds|minus odds]] is the favorite: the market thinks it wins more often, so it pays less.',
         'The team with [[plus-odds|plus odds]] is the underdog: it wins less often, so it pays more.',
-        'Favorite doesn\'t mean safe, and it doesn\'t mean a better bet. A favorite can lose, and its price already charges you for being likely to win.'
+        'Favorite doesn\'t mean safe or a better bet. Favorites can lose, and the price already charges you for being likely to win.'
       ],
       example: {
         title: 'Team A −180 vs Team B +155 (made-up prices)',
@@ -4883,7 +5007,22 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Favorite = more likely to win, not a better bet.',
-      video: { src: 'videos/lesson-2.mp4', poster: 'videos/lesson-2.jpg', seconds: 54.2 }
+      video: { src: 'videos/lesson-2.mp4', poster: 'videos/lesson-2.jpg', seconds: 54.2 },
+      // Quiz math: none beyond the example (Team A −180 = favorite, Team B +155 = underdog).
+      quiz: [
+        { q: 'What has to happen for a moneyline bet to win?',
+          choices: ['Your team wins by more than a set number of points', 'Your team wins the game, by any score', 'Both teams score a lot of points'],
+          answer: 1,
+          why: 'Moneyline = pick who wins; the score doesn\'t matter.' },
+        { q: 'Team A is −180 and Team B is +155. Which team is the favorite?',
+          choices: ['Team B, because 155 is the bigger number', 'Neither: the odds don\'t say', 'Team A, the one with minus odds'],
+          answer: 2,
+          why: 'Minus odds = favorite: the market thinks it wins more often, so it pays less.' },
+        { q: 'Is the favorite always the better bet?',
+          choices: ['No: favorites can lose, and the price already charges you for being likely', 'Yes: it wins more often, so it\'s safe', 'Yes, as long as the odds have a minus sign'],
+          answer: 0,
+          why: 'Favorite = more likely to win, not a better bet.' }
+      ]
     },
 
     // 3 ---------------------------------------------------------------------------------------
@@ -4911,7 +5050,24 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Spread = who wins after the head start. Total = both scores added up.',
-      video: { src: 'videos/lesson-3.mp4', poster: 'videos/lesson-3.jpg', seconds: 57.5 }
+      video: { src: 'videos/lesson-3.mp4', poster: 'videos/lesson-3.jpg', seconds: 57.5 },
+      // Quiz math: Team A 20, Team B 17 → Team B +3.5: 17 + 3.5 = 20.5 > 20 → wins.
+      //   Total 41.5, final 24–17: 24 + 17 = 41 < 41.5 → Under wins.
+      //   Total 45, exactly 45 → push, $100 back (a win at −110 would have been +$90.91).
+      quiz: [
+        { q: 'Final score: Team A 20, Team B 17. You have Team B +3.5. What happens?',
+          choices: ['It loses, because Team B lost the game', 'It wins: 17 + 3.5 = 20.5, more than 20', 'It\'s a push'],
+          answer: 1,
+          why: 'With +3.5, Team B can lose by 3 and the bet still wins.' },
+        { q: 'The total is 41.5. The final score is 24 to 17. Which side wins?',
+          choices: ['Over, because 24 is a lot of points', 'Push', 'Under: 24 + 17 = 41, less than 41.5'],
+          answer: 2,
+          why: 'A total adds both teams\' points together and compares them with the line.' },
+        { q: 'The total is 45 (a whole number) and the teams score exactly 45. What happens to $100 on the Over at −110?',
+          choices: ['Push: your $100 comes back', 'It wins $90.91', 'It loses $100'],
+          answer: 0,
+          why: 'Landing exactly on a whole-number line is a push; lines ending in .5 can\'t tie.' }
+      ]
     },
 
     // 4 ---------------------------------------------------------------------------------------
@@ -4927,7 +5083,7 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         'A [[prop|prop]] is a bet on one detail inside a game instead of the final score.',
         'Player props are the most common: a player\'s [[receiving-yards|receiving yards]], [[receptions|catches]], or whether they score a touchdown.',
         'Most props have a line and you pick Over or Under. Some are yes-or-no, like [[anytime-td|anytime touchdown]].',
-        'A [[hit-rate|hit rate]] like "4 of the last 5" sounds strong, but 5 games is a tiny sample. One injury or a new role can change everything.'
+        'A [[hit-rate|hit rate]] like "4 of the last 5" sounds strong, but it\'s a tiny sample. An injury or new role can change everything.'
       ],
       example: {
         title: 'One made-up receiver, three made-up props',
@@ -4939,7 +5095,22 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'A prop is a bet on one detail; a short streak is not proof.',
-      video: { src: 'videos/lesson-4.mp4', poster: 'videos/lesson-4.jpg', seconds: 54.7 }
+      video: { src: 'videos/lesson-4.mp4', poster: 'videos/lesson-4.jpg', seconds: 54.7 },
+      // Quiz math: line 62.5 yards, he gets 63 → 63 > 62.5 → Over wins. 4 of 5 = 80% (tiny sample).
+      quiz: [
+        { q: 'What is a prop bet?',
+          choices: ['A bet on the final score', 'A bet that joins several games into one ticket', 'A bet on one detail inside a game, like a player\'s yards'],
+          answer: 2,
+          why: 'A prop is about one detail, not who wins the game.' },
+        { q: 'A made-up receiver\'s line is 62.5 receiving yards. He gets 63. Which side wins?',
+          choices: ['Under', 'Over', 'Push'],
+          answer: 1,
+          why: '63 is more than 62.5, so the Over wins.' },
+        { q: 'He went over his line in 4 of his last 5 games. What does that tell you?',
+          choices: ['Very little: 5 games is a tiny sample', 'He will go over again next game', 'The Under has no chance'],
+          answer: 0,
+          why: 'A short streak is not proof; an injury or new role can change everything.' }
+      ]
     },
 
     // 5 ---------------------------------------------------------------------------------------
@@ -4957,7 +5128,7 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
       explain: [
         'A [[parlay|parlay]] joins several bets, called [[leg|legs]], into one ticket. Every leg must win, or the whole ticket loses.',
         'The payout is big because winning every leg is hard. Each leg you add makes it harder still.',
-        'The book\'s cut ([[juice|the vig]]) is inside every leg, and a parlay stacks those cuts on top of each other. More legs = a bigger edge for the book.',
+        'Every leg has the book\'s cut ([[juice|the vig]]) built in, and a parlay stacks those cuts. More legs = a bigger edge for the book.',
         'Legs from the same game can be connected ([[correlation|correlation]]), so the simple math doesn\'t always apply.'
       ],
       example: {
@@ -4970,7 +5141,23 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Every leg must win, and every leg adds to the book\'s edge.',
-      video: { src: 'videos/lesson-5.mp4', poster: 'videos/lesson-5.jpg', seconds: 59.8 }
+      video: { src: 'videos/lesson-5.mp4', poster: 'videos/lesson-5.jpg', seconds: 59.8 },
+      // Quiz math: 2 true 50/50 legs: 0.5 × 0.5 = 0.25 = 25% both win (75% = chance at least one loses).
+      //   Book's edge from the example: about 4.5% (1 leg) → 8.9% (2 legs) → 17% (4 legs).
+      quiz: [
+        { q: 'You have a 3-leg parlay. Two legs win and one loses. What happens?',
+          choices: ['You get paid for the two winners', 'The whole ticket loses', 'It\'s a push and your stake comes back'],
+          answer: 1,
+          why: 'Every leg must win, or the whole ticket loses.' },
+        { q: 'A 2-leg parlay where each leg is a true 50/50. What is the chance both win?',
+          choices: ['50%, the same as one leg', '75%', '25%'],
+          answer: 2,
+          why: 'Both must win: 50% × 50% = 25%.' },
+        { q: 'What happens to the book\'s edge as you add legs?',
+          choices: ['It grows, because each leg\'s cut stacks on the others', 'It stays the same', 'It shrinks, because the payout gets bigger'],
+          answer: 0,
+          why: 'In the example: about 4.5% for 1 leg, 8.9% for 2, and 17% for 4.' }
+      ]
     },
 
     // 6 ---------------------------------------------------------------------------------------
@@ -4985,7 +5172,7 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
       explain: [
         'Implied probability is the [[break-even|break-even]] % hidden inside a price: how often the bet must win to come out even.',
         'Minus odds: |odds| ÷ (|odds| + 100). Plus odds: 100 ÷ (odds + 100).',
-        'Add up both sides of a bet and you get more than 100%. That extra is the [[juice|vig]]: the sportsbook\'s cut, built into the prices.',
+        'Add up both sides and you get more than 100%. The extra is the [[juice|vig]]: the sportsbook\'s built-in cut.',
         'The vig is why winning half your bets still loses money.'
       ],
       example: {
@@ -4997,7 +5184,24 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Both sides add up to more than 100%. The extra is the vig, and you pay it.',
-      video: { src: 'videos/lesson-6.mp4', poster: 'videos/lesson-6.jpg', seconds: 58.3 }
+      video: { src: 'videos/lesson-6.mp4', poster: 'videos/lesson-6.jpg', seconds: 58.3 },
+      // Quiz math: −150: 150 ÷ (150 + 100) = 150 ÷ 250 = 60%. Mix-ups: 40% (= +150: 100 ÷ 250), 66.7% (= 100 ÷ 150).
+      //   −110 / −110: 52.4% + 52.4% = 104.8% → 4.8% extra = vig.
+      //   50 of 100 at −110, $100 each: 50 × 90.91 = 4,545.45 − 50 × 100 = 5,000 → −$454.55.
+      quiz: [
+        { q: 'What is the implied probability (break-even %) of −150?',
+          choices: ['40%', '66.7%', '60%'],
+          answer: 2,
+          why: 'Minus odds: 150 ÷ (150 + 100) = 60%.' },
+        { q: 'Both sides of a made-up game are −110: 52.4% + 52.4% = 104.8%. What is the extra 4.8%?',
+          choices: ['Your edge over the sportsbook', 'The vig: the sportsbook\'s built-in cut', 'A rounding mistake'],
+          answer: 1,
+          why: 'Both sides add up to more than 100%; the extra is the vig, and you pay it.' },
+        { q: 'You win exactly 50 of 100 bets at −110, $100 each. Where do you end up?',
+          choices: ['Down $454.55', 'Even: $0', 'Up $45.45'],
+          answer: 0,
+          why: 'Wins pay $90.91 but losses cost $100: $4,545.45 − $5,000 = −$454.55.' }
+      ]
     },
 
     // 7 ---------------------------------------------------------------------------------------
@@ -5024,7 +5228,22 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Bet a flat, small amount you can afford to lose, and never chase.',
-      video: { src: 'videos/lesson-7.mp4', poster: 'videos/lesson-7.jpg', seconds: 57.6 }
+      video: { src: 'videos/lesson-7.mp4', poster: 'videos/lesson-7.jpg', seconds: 57.6 },
+      // Quiz math: $2,000 × 2% = $40 per unit. Mix-ups: $200 (= 10%), $20 (= 1%).
+      quiz: [
+        { q: 'Which money belongs in a bankroll?',
+          choices: ['Rent money, if you plan to win it back', 'Money you can truly afford to lose', 'This month\'s bill money'],
+          answer: 1,
+          why: 'Rent and bills are never part of a bankroll.' },
+        { q: 'Made-up $2,000 bankroll, and 1 unit = 2% of it. How much is one unit?',
+          choices: ['$40', '$200', '$20'],
+          answer: 0,
+          why: '2% of $2,000 = $40.' },
+        { q: 'You lost 3 bets in a row at $100 each. What does this lesson say to do next?',
+          choices: ['Double the next bet to $200 to win it back', 'Raise your unit until you\'re even', 'Keep the same flat amount, or stop. Don\'t chase.'],
+          answer: 2,
+          why: 'Losing streaks are normal; chasing turns the same bad luck into much bigger damage.' }
+      ]
     },
 
     // 8 ---------------------------------------------------------------------------------------
@@ -5052,7 +5271,23 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Same bet, different price: the better price lowers the bar you need to clear.',
-      video: { src: 'videos/lesson-8.mp4', poster: 'videos/lesson-8.jpg', seconds: 56.1 }
+      video: { src: 'videos/lesson-8.mp4', poster: 'videos/lesson-8.jpg', seconds: 56.1 },
+      // Quiz math (from the example): −105 → $95.24 profit, BE 51.2%; −115 → $86.96 profit, BE 53.5%.
+      //   Team B loses by exactly 3: +3.5 → wins by 0.5; +3 → ties exactly → push.
+      quiz: [
+        { q: 'The same bet is −115 at Book A and −105 at Book B. Which price is better for you?',
+          choices: ['Book B, −105', 'Book A, −115', 'It\'s the same bet, so it doesn\'t matter'],
+          answer: 0,
+          why: 'On $100, −105 wins $95.24; −115 wins only $86.96.' },
+        { q: 'What does a better price do to your break-even %?',
+          choices: ['Raises it', 'Nothing: break-even depends only on the teams', 'Lowers it, so you need to win less often'],
+          answer: 2,
+          why: '−115 needs 53.5% to break even; −105 needs only 51.2%.' },
+        { q: 'Team B loses by exactly 3. How do Team B +3.5 and Team B +3 do?',
+          choices: ['Both win', '+3.5 wins; +3 is a push', 'Both are a push'],
+          answer: 1,
+          why: 'Half a point matters: +3 only ties a 3-point loss, +3.5 beats it.' }
+      ]
     },
 
     // 9 ---------------------------------------------------------------------------------------
@@ -5070,7 +5305,8 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         'Handicapping means making your own estimate of how likely something is, then comparing it with the price.',
         'Write your estimate first, before you look at the odds, so the price doesn\'t sway you.',
         'Turn the price into its [[break-even|break-even]] %. Only a clear gap between your estimate and that % is an [[edge|edge]].',
-        'Your estimate is a guess, like a weather [[projection|forecast]]. Say how unsure you are and what would change your mind. One win or loss proves nothing.'
+        'Your estimate is a guess, like a weather [[projection|forecast]]. Say how unsure you are.',
+        'Note what would change your mind. One win or loss proves nothing.'
       ],
       example: {
         title: 'Made-up game: Team B +155, and a made-up estimate',
@@ -5082,7 +5318,22 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         ]
       },
       rule: 'Estimate first, compare with break-even second, and remember your estimate can be wrong.',
-      video: { src: 'videos/lesson-9.mp4', poster: 'videos/lesson-9.jpg', seconds: 59.9 }
+      video: { src: 'videos/lesson-9.mp4', poster: 'videos/lesson-9.jpg', seconds: 59.9 },
+      // Quiz math: +150 → BE 100 ÷ (150 + 100) = 100 ÷ 250 = 40%. Mix-ups: 60% (= −150), 50% (coin flip).
+      quiz: [
+        { q: 'When should you write down your own estimate?',
+          choices: ['After checking the odds', 'Before you look at the odds', 'After the game, to see if you were right'],
+          answer: 1,
+          why: 'Writing it first keeps the price from swaying you.' },
+        { q: 'Team A is +150 (made-up). What break-even % do you compare your estimate with?',
+          choices: ['60%', '50%', '40%'],
+          answer: 2,
+          why: 'Plus odds: 100 ÷ (150 + 100) = 40%.' },
+        { q: 'Your estimate said 42%, and the bet won. What does that prove?',
+          choices: ['Nothing: one win or loss proves nothing', 'Your estimate was right', 'You have a real edge'],
+          answer: 0,
+          why: 'Your estimate is a guess, like a forecast; only many results tell you anything.' }
+      ]
     },
 
     // Expected value (spec E3) ---------------------------------------------------------------
@@ -5096,11 +5347,11 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
       title: 'Expected value',
       minutes: 3,
       explain: [
-        '[[ev|Expected value]] (EV) is the average result of a bet if you could make it again and again. It starts from your own estimate of how often the bet wins.',
-        'Compare your estimate with the price\'s [[break-even|break-even]] %. Above break-even is +EV: over many bets like it, you\'d expect to come out ahead. Below is −EV: you\'d expect to lose.',
+        '[[ev|Expected value]] (EV) is a bet\'s average result if you made it again and again, based on your own win estimate.',
+        'Above the price\'s [[break-even|break-even]] % is +EV: expect to come out ahead over many bets. Below is −EV: expect to lose.',
         'EV per bet = chance it wins × profit − chance it loses × [[stake|stake]].',
-        'A winning bet can be a bad decision, and a losing bet can be a good one. A −EV bet still wins sometimes; a +EV bet still loses often.',
-        'That\'s why one result proves nothing. Only many bets show whether your estimates were any good, and your estimate is a guess that can be wrong.'
+        'A winning bet can be a bad decision, and a losing bet can be a good one: −EV bets win sometimes, +EV bets lose often.',
+        'That\'s why one result proves nothing. Only many bets show if your estimates are good, and any estimate can be wrong.'
       ],
       example: {
         title: 'A made-up bet at −110, $100 stake, and a made-up estimate of 55%',
@@ -5113,12 +5364,110 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
       },
       rule: 'Judge a bet by its price and your estimate, not by one result.',
       tool: 'ev',
-      video: null
+      video: null,
+      // Quiz math: +100 on $100 (win $100), estimate 60%: 0.60 × 100 − 0.40 × 100 = 60 − 40 = +$20 per bet.
+      //   Mix-ups: +$60 (forgets the losses), −$20 (sign flipped).
+      //   −110 at 50%: below BE 52.4% → −EV: 0.50 × 90.91 − 0.50 × 100 = 45.45 − 50.00 = −$4.55.
+      quiz: [
+        { q: 'A made-up bet at +100 ($100 wins $100). Your estimate: it wins 60% of the time. What is the EV per bet?',
+          choices: ['+$60', '+$20', '−$20'],
+          answer: 1,
+          why: '0.60 × $100 − 0.40 × $100 = $60 − $40 = +$20.' },
+        { q: 'A bet at −110 needs 52.4% to break even. Your estimate is 50%. Is it +EV or −EV?',
+          choices: ['+EV, because 50% is a fair coin flip', 'It depends on whether it wins', '−EV, because 50% is below 52.4%'],
+          answer: 2,
+          why: 'Below break-even is −EV: over many bets like it, you\'d expect to lose (about −$4.55 per $100).' },
+        { q: 'You made a +EV bet and it lost. What does that tell you?',
+          choices: ['Not much: +EV bets still lose often', 'It was a bad decision', 'Your estimate must have been wrong'],
+          answer: 0,
+          why: 'One result proves nothing; only many bets show if your estimates are good.' }
+      ]
+    },
+    {
+      // Lesson 11 (E9). All prices made up.
+      // Math: −110 BE 110÷210 = 52.38% → 52.4%. Close −130 BE 130÷230 = 56.52% → 56.5%; +110 BE 100÷210 = 47.62% → 47.6%;
+      //   total 104.14% → 104.1%. No-vig Team A 56.52÷104.14 = 54.27% → 54.3%. Gap 54.27 − 52.38 = 1.89 → 1.9 points.
+      //   EV if close is right: 0.5427 × 90.91 − 0.4573 × 100 = 49.34 − 45.73 = +$3.61.
+      //   −140 BE 140÷240 = 58.33% → 58.3% (4.06 points worse than 54.3%).
+      id: 'closing-line-value',
+      title: 'Closing line value (CLV)',
+      minutes: 3,
+      explain: [
+        'The closing line is the last price before kickoff. By then the market has the news, the injuries and the big bets.',
+        '[[clv|Closing line value]] (CLV) compares the price you got with the closing price. Better than the close = you beat the close.',
+        'Compare in %: your price\'s [[break-even|break-even]] vs the close\'s fair chance with the [[juice|vig]] taken out (lesson 6).',
+        'CLV is evidence you got a good price, not proof the bet wins. A bet that beat the close can still lose.',
+        'One bet proves nothing. Beating the close over hundreds of bets is the sharper sign, and even that doesn\'t promise wins.'
+      ],
+      example: {
+        title: 'Made-up game: you took Team A at −110 early in the week. It closed Team A −130 / Team B +110.',
+        lines: [
+          'Your price, −110: break-even 110 ÷ 210 = 52.4%.',
+          'The close: −130 = 56.5% and +110 = 47.6%. Together 104.1%; with the vig out, Team A is about 54.3%.',
+          'Fair close 54.3% vs your 52.4%: you beat the close by about 1.9 points. If the close is right, about +$3.61 per $100.',
+          'Team A still lost. Good price, losing bet: both can be true.'
+        ]
+      },
+      rule: 'CLV grades your price, not the result. Only many bets tell you anything.',
+      video: null,
+      quiz: [
+        { q: 'What is the closing line?',
+          choices: ['The last price before the game starts', 'The first price the book posts', 'The final score'],
+          answer: 0,
+          why: 'The close is the last price before kickoff, after the news and big bets are in.' },
+        { q: 'Made-up: Team A\'s fair closing chance is 54.3%. Which of these prices would have beaten the close?',
+          choices: ['−140 (break-even 58.3%)', '−110 (break-even 52.4%)', 'Both would have'],
+          answer: 1,
+          why: '−110 needs only 52.4%, below the 54.3% fair close; −140 needs 58.3%, above it.' },
+        { q: 'You beat the close on one bet and it lost. What does that tell you?',
+          choices: ['The price was bad after all', 'CLV is useless', 'You still got a good price; one result proves little'],
+          answer: 2,
+          why: 'CLV grades the price, not the result; only many bets show if you beat the close for real.' }
+      ]
+    },
+    {
+      // Lesson 12 (E9). Every number invented.
+      // Math: 95 + 102 + 88 = 285 ÷ 3 = 95. 58 + 71 + 49 + 66 + 61 = 305 ÷ 5 = 61.
+      //   Highest of the five is 71 < 78.5 → 0 of 5 over. 8–2 = 80% of 10; 55–45 = 55% of 100.
+      id: 'regression-to-mean',
+      title: 'Regression to the mean',
+      minutes: 2,
+      explain: [
+        'Regression to the mean: a hot or cold stretch tends to drift back toward a player\'s or team\'s normal level.',
+        'Short stretches mix skill with luck ([[variance|variance]]). The fewer games, the bigger luck\'s share.',
+        'So a huge number from a few games usually comes back down, and a slump usually comes back up.',
+        'It\'s not "due": past games don\'t push the next one. The normal level just shows through as games pile up.',
+        'A hot streak can push the [[line|line]] up, so you may pay for a stretch that was partly luck. A 5-game [[hit-rate|hit rate]] proves little.'
+      ],
+      example: {
+        title: 'A made-up receiver (every number invented)',
+        lines: [
+          'Last 40 games: 60 yards a game. That\'s his normal level (the mean).',
+          'Then 3 hot games: 95, 102, 88. Average 285 ÷ 3 = 95 yards. Tiny sample.',
+          'His line jumps to 78.5. Next 5 games: 58, 71, 49, 66, 61 = 305 ÷ 5 = 61 yards.',
+          'Back near 60, and 0 of 5 went over 78.5. Real drifts are messier; this one is made up.'
+        ]
+      },
+      rule: 'Small samples swing. Over time, results drift back toward normal.',
+      video: null,
+      quiz: [
+        { q: 'A made-up receiver averages 60 yards over 40 games, then 95 over his last 3. What is more likely next?',
+          choices: ['About 95 again: he\'s hot', 'Under 30: he\'s due for a bad game', 'Closer to 60 than to 95'],
+          answer: 2,
+          why: '3 games is a tiny sample; results tend to drift back toward the 40-game average.' },
+        { q: 'Which record tells you more about a bettor?',
+          choices: ['8–2 over 10 bets', '55–45 over 100 bets', 'They tell you the same'],
+          answer: 1,
+          why: 'Bigger samples have less luck mixed in; 10 bets can swing a lot by chance.' },
+        { q: 'A team lost 4 in a row. Does regression mean it is "due" to win?',
+          choices: ['No: past games don\'t push the next one', 'Yes: it has to even out next game', 'Yes, but only at home'],
+          answer: 0,
+          why: 'Each game stands alone; the normal level only shows through over many games.' }
+      ]
     }
   ];
 
-  // All nine Betting 101 lessons are written. Lesson 10 (decimal and fractional odds) waits on Nebula (Q2),
-  // so it isn't listed.
+  // The decimal and fractional odds lesson (E10) waits on Nebula (Q2), so it isn't listed yet.
   var COMING_SOON = [];
 
   return { LESSONS: LESSONS, COMING_SOON: COMING_SOON };
@@ -5220,6 +5569,7 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
 // Pure math and HTML (tested with node --test), plus start(doc) for the page. Math comes from odds.js and ev.js.
 // Practice only: fictional book names ("Book A" / "Book B"), no real prices, no links, nothing is placed.
 // The win % is always the user's own guess: every answer says so.
+// Also "Same bet, two lines" (spec E11): one bet at two different lines, Win/Push/Loss by final score. Made-up teams only.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'), require('./ev.js'), require('./render.js'));
   else { root.BL = root.BL || {}; root.BL.compare = factory(root.BL.odds, root.BL.ev, root.BL.render); }
@@ -5294,8 +5644,169 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
       '<p class="learn learn-line" role="note">🧠 ' + esc(r.caveat) + '</p>';
   }
 
+  // ---- "Same bet, two lines" (spec E11): one bet at two different numbers, graded final score by final score ----
+  // No win % and no "better bet" verdict: that needs a guess of how often games land in between (spec Q2).
+  var MINUS = '−';
+  var LINE_KINDS = ['spread', 'over', 'under'];
+  var LINE_ERROR_SPREAD = 'Spread lines look like −2.5 or +3: a sign, then a whole number or .5, up to 30.';
+  var LINE_ERROR_TOTAL = 'Totals look like 44.5 or 45: a whole number or .5, from 1 to 100.';
+  var SAME_LINE_ERROR = 'Pick two different lines. For one line at two prices, use Compare two prices above.';
+  var GAP_ERROR = 'Keep the two lines within 3 points of each other.';
+  var MAX_GAP = 3;
+  var LINES_CAVEAT = 'Which is the better deal depends on how often games land on the numbers in between. That\'s an estimate, and it can be wrong.';
+
+  function lineKind(kind) { return LINE_KINDS.indexOf(kind) >= 0 ? kind : 'spread'; }
+
+  // "−2.5", "+3", "0" (spread) or "44.5" (totals) -> number, or null. Whole numbers or .5 only.
+  function parseLine(text, kind) {
+    if (typeof text !== 'string') return null;
+    var s = text.trim().replace(/[−–—]/g, '-').replace(/\s+/g, '');
+    var m = /^([+-]?)(\d+)(\.5)?$/.exec(s);
+    if (!m) return null;
+    var n = Number(m[2]) + (m[3] ? 0.5 : 0);
+    if (lineKind(kind) === 'spread') {
+      if (n === 0) return 0;
+      if (!m[1] || n > 30) return null;
+      return m[1] === '-' ? -n : n;
+    }
+    if (m[1] || n < 1 || n > 100) return null;
+    return n;
+  }
+
+  function lineLabel(kind, L) {
+    if (kind === 'over') return 'Over ' + L;
+    if (kind === 'under') return 'Under ' + L;
+    return L === 0 ? '0' : L < 0 ? MINUS + Math.abs(L) : '+' + L;
+  }
+
+  // Outcome x: spread = Team A points − Team B points; totals = both teams' points. Same rule as slip.gradeLeg.
+  function gradeLine(kind, L, x) {
+    var d = kind === 'over' ? x - L : kind === 'under' ? L - x : x + L;
+    return d > 0 ? 'win' : d < 0 ? 'loss' : 'push';
+  }
+
+  function outcomeLabel(kind, x) {
+    if (kind !== 'spread') return x + ' total points';
+    return x > 0 ? 'Team A wins by ' + x : x < 0 ? 'Team A loses by ' + Math.abs(x) : 'Tie game';
+  }
+
+  // field = which box is wrong: 'a', 'a-odds', 'b' or 'b-odds'.
+  function compareLines(kind, aText, aOddsText, bText, bOddsText) {
+    kind = lineKind(kind);
+    var lineErr = kind === 'spread' ? LINE_ERROR_SPREAD : LINE_ERROR_TOTAL;
+    var a = parseLine(aText, kind);
+    if (a === null) return { ok: false, field: 'a', error: lineErr };
+    var ao = odds.parseAmericanOdds(aOddsText);
+    if (ao === null) return { ok: false, field: 'a-odds', error: odds.ODDS_ERROR };
+    var b = parseLine(bText, kind);
+    if (b === null) return { ok: false, field: 'b', error: lineErr };
+    var bo = odds.parseAmericanOdds(bOddsText);
+    if (bo === null) return { ok: false, field: 'b-odds', error: odds.ODDS_ERROR };
+    if (a === b) return { ok: false, field: 'b', error: SAME_LINE_ERROR };
+    if (Math.abs(a - b) > MAX_GAP) return { ok: false, field: 'b', error: GAP_ERROR };
+
+    var lines = [[a, ao], [b, bo]].map(function (p) {
+      return { line: p[0], label: lineLabel(kind, p[0]), odds: p[1], profit: odds.profit(p[1], STAKE), breakEven: odds.breakEven(p[1]) };
+    });
+    var t = lines.map(function (l) { return kind === 'spread' ? -l.line : l.line; });
+    var lo = Math.ceil(Math.min(t[0], t[1])) - 1, hi = Math.floor(Math.max(t[0], t[1])) + 1;
+    var rows = [], differ = [];
+    for (var x = lo; x <= hi; x++) {
+      var xx = x + 0; // never "-0"
+      var results = lines.map(function (l) { return gradeLine(kind, l.line, xx); });
+      var money = lines.map(function (l, i) { return results[i] === 'win' ? l.profit : results[i] === 'loss' ? -STAKE : 0; });
+      var row = { x: xx, label: outcomeLabel(kind, xx), results: results, money: money };
+      rows.push(row);
+      if (results[0] !== results[1]) differ.push(row.label);
+    }
+    // Friendlier number: spread and Under = the higher line; Over = the lower line.
+    var friendlier = kind === 'over' ? (a < b ? 0 : 1) : (a > b ? 0 : 1);
+    var F = lines[friendlier], O = lines[1 - friendlier];
+    var priceNote = F.profit >= O.profit - 1e-9
+      ? F.label + ' is the friendlier number and pays at least as much, so it is never worse here.'
+      : F.label + ' is the friendlier number but costs more: ' + F.label + ' at ' + odds.formatOdds(F.odds) + ' needs ' + odds.formatPct(F.breakEven) +
+        ' to break even; ' + O.label + ' at ' + odds.formatOdds(O.odds) + ' needs ' + odds.formatPct(O.breakEven) + '.';
+    return {
+      ok: true, kind: kind, lines: lines, rows: rows, differ: differ, friendlier: friendlier,
+      summary: 'Different results only when: ' + differ.join(', ') + '. Every other final score gives the same result on both.',
+      priceNote: priceNote, caveat: LINES_CAVEAT
+    };
+  }
+
+  var LINES_LEARN = '<ul>' +
+    '<li>Same bet, different ' + render.term('line', 'line') + ' = a different bet.</li>' +
+    '<li>Team A ' + MINUS + '2.5 wins if Team A wins by 3 or more. Team A ' + MINUS + '3.5 needs 4 or more.</li>' +
+    '<li>Team A wins by exactly 3: ' + MINUS + '2.5 wins, ' + MINUS + '3 is a ' + render.term('push', 'push') + ' (money back), ' + MINUS + '3.5 loses.</li>' +
+    '<li>The .5 is called the ' + render.term('half-point', 'hook') + '. It makes a tie with the line impossible.</li>' +
+    '<li>A friendlier number usually comes at a worse price. Whether it\'s worth it depends on how often games land in between, and that\'s an estimate.</li></ul>';
+
+  function linesFormHtml() {
+    function input(id, label, ph) {
+      return '<div class="field"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="text" inputmode="text" autocomplete="off" placeholder="' + ph + '"></div>';
+    }
+    return '<div class="card compare-card" id="lines-card">' +
+      '<div class="field"><label for="ln-kind">Bet</label><select id="ln-kind">' +
+      '<option value="spread">Spread (Team A)</option><option value="over">Total: Over</option><option value="under">Total: Under</option></select></div>' +
+      '<div class="compare-prices">' + input('ln-a', 'Line A', '-2.5') + input('ln-a-odds', 'Price for line A', '-125') + '</div>' +
+      '<div class="compare-prices">' + input('ln-b', 'Line B', '-3.5') + input('ln-b-odds', 'Price for line B', '+105') + '</div>' +
+      '<div id="ln-out" aria-live="polite">' + linesResultHtml(null) + '</div>' +
+      render.learnBox(LINES_LEARN, 'Learning moment') +
+      '<p class="small muted">Made-up teams and practice prices only. Nothing here places a bet.</p></div>';
+  }
+
+  var RESULT_WORD = { win: 'Win', push: 'Push', loss: 'Loss' };
+
+  // r = compareLines(...) result, or null before anything is typed.
+  function linesResultHtml(r) {
+    if (!r) return '<p class="small muted">Type two lines and their prices to see where they differ.</p>';
+    if (!r.ok) return '<p class="import-msg error">' + esc(r.error) + '</p>';
+    function cells(fn, cls) {
+      return r.lines.map(function (l) { return '<td class="num' + (cls ? ' ' + cls : '') + '">' + esc(fn(l)) + '</td>'; }).join('');
+    }
+    var head = r.lines.map(function (l) {
+      return '<th scope="col">' + esc(l.label) + ' <span class="compare-odds">' + esc(odds.formatOdds(l.odds)) + '</span></th>';
+    }).join('');
+    var body = r.rows.map(function (row) {
+      var diff = r.differ.indexOf(row.label) >= 0;
+      return '<tr' + (diff ? ' class="ln-differ"' : '') + '><th scope="row">' + esc(row.label) + '</th>' +
+        row.results.map(function (res, i) {
+          return '<td class="num ln-' + res + '">' + RESULT_WORD[res] + ' ' + esc(ev.signedMoney(row.money[i])) + '</td>';
+        }).join('') + '</tr>';
+    }).join('');
+    return '<p class="small">Same bet at two made-up lines, on a $100 bet.</p>' +
+      '<table class="be-table compare-table lines-table"><thead><tr><th scope="col"><span class="visually-hidden">On $100</span></th>' + head + '</tr></thead><tbody>' +
+      '<tr><th scope="row">Profit on $100</th>' + cells(function (l) { return odds.formatMoney(l.profit); }) + '</tr>' +
+      '<tr><th scope="row">' + render.term('break-even', 'Break-even') + '</th>' + cells(function (l) { return odds.formatPct(l.breakEven); }, 'be') + '</tr>' +
+      body + '</tbody></table>' +
+      '<p>' + esc(r.summary) + '</p>' +
+      '<p class="compare-verdict">' + esc(r.priceNote) + '</p>' +
+      '<p class="learn learn-line" role="note">🧠 ' + esc(r.caveat) + '</p>';
+  }
+
+  function startLines(doc) {
+    var mount = doc.getElementById('lines-mount');
+    if (!mount) return null;
+    mount.innerHTML = linesFormHtml();
+    var ids = { a: 'ln-a', 'a-odds': 'ln-a-odds', b: 'ln-b', 'b-odds': 'ln-b-odds' };
+    function v(id) { return doc.getElementById(id).value; }
+    function update() {
+      var empty = Object.keys(ids).every(function (k) { return v(ids[k]).trim() === ''; });
+      var r = empty ? null : compareLines(v('ln-kind'), v('ln-a'), v('ln-a-odds'), v('ln-b'), v('ln-b-odds'));
+      Object.keys(ids).forEach(function (k) {
+        var el = doc.getElementById(ids[k]);
+        if (r && !r.ok && r.field === k) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+      });
+      doc.getElementById('ln-out').innerHTML = linesResultHtml(r);
+    }
+    function onChange(e) { if (e.target && /^ln-(kind|a|a-odds|b|b-odds)$/.test(e.target.id)) update(); }
+    mount.addEventListener('input', onChange);
+    mount.addEventListener('change', onChange);
+    return { update: update };
+  }
+
   // ---- DOM ----
   function start(doc) {
+    startLines(doc);
     var mount = doc.getElementById('compare-mount');
     if (!mount) return null;
     mount.innerHTML = formHtml();
@@ -5316,7 +5827,10 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
     return { update: update };
   }
 
-  return { BET_TYPES: BET_TYPES, BOOKS: BOOKS, CAVEAT: CAVEAT, compare: compare, formHtml: formHtml, resultHtml: resultHtml, start: start };
+  return { BET_TYPES: BET_TYPES, BOOKS: BOOKS, CAVEAT: CAVEAT, compare: compare, formHtml: formHtml, resultHtml: resultHtml, start: start,
+    LINE_KINDS: LINE_KINDS, LINE_ERROR_SPREAD: LINE_ERROR_SPREAD, LINE_ERROR_TOTAL: LINE_ERROR_TOTAL, SAME_LINE_ERROR: SAME_LINE_ERROR,
+    GAP_ERROR: GAP_ERROR, LINES_CAVEAT: LINES_CAVEAT, parseLine: parseLine, compareLines: compareLines,
+    linesFormHtml: linesFormHtml, linesResultHtml: linesResultHtml, startLines: startLines };
 });
 
 // ---- lesson-view.js ----
@@ -5324,7 +5838,7 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
 // Lesson content is plain data in lessons.js; this file checks, saves and draws it.
 // Progress is per device in localStorage under 'bl.learn.v1', always inside try/catch:
 // if the browser blocks storage, progress is kept in memory for this visit and nothing breaks.
-// Education only: progress is just Done / Not started per lesson, never bets, stakes or wins.
+// Education only: progress is just Done / Not started per lesson (plus the optional quiz's best score), never bets, stakes or wins.
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'), require('./ev.js'));
   else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons, root.BL.ev); }
@@ -5360,7 +5874,8 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
   }
 
   // Problems with a lesson's data, as plain sentences. [] = ready to show.
-  // Shape (Nebula 2026-11-28: nine short lessons, no quizzes): id, title, minutes, explain[], example{title, lines[]}, rule, video.
+  // Shape (Nebula 2026-11-28): id, title, minutes, explain[], example{title, lines[]}, rule, video,
+  // and an optional short quiz: quiz[ { q, choices[3], answer (index), why } ], 2–3 questions. "Done" never needs the quiz.
   function checkLesson(l) {
     var e = [];
     if (!l || typeof l.id !== 'string' || !l.id) return ['missing id'];
@@ -5371,7 +5886,22 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
     if (typeof l.rule !== 'string' || !l.rule) e.push(l.id + ': needs a one-line rule');
     if (l.video != null && !videoOf(l)) e.push(l.id + ': video needs a src (or null)');
     if (l.tool != null && l.tool !== 'ev') e.push(l.id + ': unknown tool ' + l.tool);
+    if (l.quiz != null) {
+      if (!Array.isArray(l.quiz) || l.quiz.length < 2 || l.quiz.length > 3) e.push(l.id + ': quiz needs 2 or 3 questions');
+      else l.quiz.forEach(function (q, i) {
+        var n = l.id + ': quiz question ' + (i + 1);
+        if (!q || typeof q.q !== 'string' || !q.q) return e.push(n + ' needs a question');
+        if (!Array.isArray(q.choices) || q.choices.length !== 3 || q.choices.some(function (c) { return typeof c !== 'string' || !c; })) e.push(n + ' needs 3 choices');
+        if (!(Number.isInteger(q.answer) && q.answer >= 0 && q.answer < 3)) e.push(n + ': answer must be 0, 1 or 2');
+        if (typeof q.why !== 'string' || !q.why) e.push(n + ' needs a why');
+      });
+    }
     return e;
+  }
+
+  // How many answers are right. answers[i] = the chosen index for question i.
+  function quizScore(quiz, answers) {
+    return (quiz || []).filter(function (q, i) { return answers && answers[i] === q.answer; }).length;
   }
 
   // A lesson's video as { src, poster }, or null when there isn't one. `video` may be a src string or { src, poster }.
@@ -5382,23 +5912,48 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
     return null;
   }
 
-  // Marks a lesson Done. Returns a new progress object (other keys kept for later features).
+  function copy(progress) { return normalize(JSON.parse(JSON.stringify(progress && typeof progress === 'object' ? progress : {}))); }
+
+  // Marks a lesson Done. Returns a new progress object (other keys, e.g. Mythbusters answers, kept). A quiz best stays.
   function recordDone(progress, id) {
-    var p = normalize(JSON.parse(JSON.stringify(progress && typeof progress === 'object' ? progress : {})));
-    p.lessons[id] = { done: true };
+    var p = copy(progress);
+    p.lessons[id] = Object.assign({}, p.lessons[id], { done: true });
     return p;
   }
 
-  // Older saves (when lessons had quizzes) stored { done, best, total }. Keep only Done; drop the scores.
+  // Saves a finished quiz; keeps the best score. Returns a new progress object. Done is not changed.
+  function recordQuiz(progress, id, score, total) {
+    var p = copy(progress), e = Object.assign({}, p.lessons[id]), old = e.quiz;
+    if (!old || score > old.best || old.total !== total) e.quiz = { best: score, total: total };
+    p.lessons[id] = e;
+    return p;
+  }
+
+  function validQuiz(q) {
+    return q && typeof q === 'object' && Number.isInteger(q.total) && q.total > 0 && Number.isInteger(q.best) && q.best >= 0 && q.best <= q.total;
+  }
+
+  // Each lesson entry is { done: true } and/or { quiz: { best, total } }. Older saves (from the first quiz design)
+  // stored { done, best, total } for 4-question quizzes that no longer exist: keep their Done, drop those scores.
+  // Keys outside `lessons` are left alone.
   function normalize(p) {
     var out = p && typeof p === 'object' && !Array.isArray(p) ? p : {}, old = out.lessons, lessons = {};
-    if (old && typeof old === 'object') Object.keys(old).forEach(function (id) { if (old[id] && old[id].done) lessons[id] = { done: true }; });
+    if (old && typeof old === 'object') Object.keys(old).forEach(function (id) {
+      var o = old[id], e = {};
+      if (!o || typeof o !== 'object') return;
+      if (o.done) e.done = true;
+      if (validQuiz(o.quiz)) e.quiz = { best: o.quiz.best, total: o.quiz.total };
+      if (e.done || e.quiz) lessons[id] = e;
+    });
     out.lessons = lessons;
     return out;
   }
 
+  // List row status: "Done", "Not started", plus "quiz 2/3" when the quiz has a best score.
   function statusText(entry) {
-    return entry && entry.done ? 'Done' : 'Not started';
+    var done = !!(entry && entry.done), q = entry && entry.quiz;
+    if (!q) return done ? 'Done' : 'Not started';
+    return (done ? 'Done · quiz ' : 'Quiz ') + q.best + '/' + q.total;
   }
 
   // Progress for this device. getStorage returns localStorage (or throws when the browser blocks it).
@@ -5412,11 +5967,22 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
     return {
       get: function (id) { return mem.lessons[id] || null; },
       // Returns true when it was saved on the device, false when it only lasts for this visit.
-      markDone: function (id) {
-        mem = recordDone(mem, id);
-        try { getStorage().setItem(KEY, JSON.stringify(mem)); return true; } catch (e) { return false; }
-      }
+      markDone: function (id) { mem = recordDone(mem, id); return save(); },
+      // Same return value as markDone.
+      saveQuiz: function (id, score, total) { mem = recordQuiz(mem, id, score, total); return save(); }
     };
+    // Re-reads the saved object first so keys written by other screens (e.g. Mythbusters) aren't lost.
+    function save() {
+      try {
+        var st = getStorage(), cur = null;
+        try { cur = JSON.parse(st.getItem(KEY)); } catch (e) { cur = null; } // broken text: replace it
+        var out = cur && typeof cur === 'object' && !Array.isArray(cur) ? cur : {};
+        Object.keys(mem).forEach(function (k) { if (k !== 'lessons') out[k] = out[k] === undefined ? mem[k] : out[k]; });
+        out.lessons = mem.lessons;
+        st.setItem(KEY, JSON.stringify(out));
+        return true;
+      } catch (e) { return false; }
+    }
   }
 
   // ---- HTML ----
@@ -5486,8 +6052,46 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
     if (l.tool === 'ev') h += evToolHtml();
     h += '<div class="lesson-rule"><p class="eyebrow">Rule to remember</p><p class="lesson-rule-text">' + inline(l.rule) + '</p></div>';
     h += videoHtml(l);
+    if (l.quiz && l.quiz.length) h += '<section class="lesson-quiz" id="lesson-quiz" aria-labelledby="quiz-h">' + quizHtml(l, newQuiz(), s && s.quizBest) + '</section>';
     h += '<div class="lesson-end" id="lesson-end">' + endHtml(l, s) + '</div>';
     return h;
+  }
+
+  // ---- Quick quiz (optional, Nebula 2026-11-28). One question at a time; tap a choice to see right/wrong and the why. ----
+  // q = { i: question index, answers: [chosen index per question], done: true after "See my score" }.
+  // best = the saved { best, total } or null; saved = false when the browser isn't saving.
+  function newQuiz() { return { i: 0, answers: [] }; }
+  function quizHtml(l, q, best, saved) {
+    var quiz = l.quiz, n = quiz.length;
+    var h = '<h4 class="quiz-h" id="quiz-h">Quick quiz <span class="quiz-opt">(optional)</span></h4>' +
+      '<p class="small muted quiz-note">' + n + ' questions. Skip it if you like: Mark as done works either way.' +
+      (best ? ' Your best: <span class="num">' + best.best + '</span> of <span class="num">' + best.total + '</span>.' : '') + '</p>';
+    if (q.done) {
+      var score = quizScore(quiz, q.answers);
+      h += '<div class="quiz-end"><p class="quiz-score" id="quiz-score" tabindex="-1">You got <span class="num">' + score + '</span> of <span class="num">' + n + '</span>.</p>' +
+        '<p class="small muted">' + (saved === false ? 'Your browser isn\'t saving, so your best score lasts until you close the page.' : 'Best score saved on this device.') + '</p>' +
+        '<button type="button" class="btn btn-secondary" data-quiz-again>Try again</button></div>';
+      return h;
+    }
+    var item = quiz[q.i], picked = q.answers.length > q.i ? q.answers[q.i] : null, answered = picked !== null;
+    h += '<p class="small quiz-count">Question <span class="num">' + (q.i + 1) + '</span> of <span class="num">' + n + '</span></p>' +
+      '<p class="quiz-q" id="quiz-q">' + inline(item.q) + '</p><div class="quiz-choices" role="group" aria-labelledby="quiz-q">';
+    item.choices.forEach(function (c, k) {
+      var cls = '', tag = '';
+      if (answered && k === item.answer) { cls = ' is-right'; tag = k === picked ? 'Your answer, right' : 'Right answer'; }
+      else if (answered && k === picked) { cls = ' is-wrong'; tag = 'Your answer'; }
+      h += '<button type="button" class="quiz-choice' + cls + '" data-quiz-pick="' + k + '"' + (answered ? ' disabled' : '') + '>' +
+        '<span class="quiz-choice-text">' + inline(c) + '</span>' + (tag ? '<span class="quiz-tag">' + tag + '</span>' : '') + '</button>';
+    });
+    h += '</div><div class="quiz-feedback" id="quiz-feedback" aria-live="polite">';
+    if (answered) {
+      var right = picked === item.answer;
+      h += '<p class="quiz-verdict ' + (right ? 'is-right' : 'is-wrong') + '"><b>' + (right ? 'Right.' : 'Not quite.') + '</b>' +
+        (right ? '' : ' The answer is: ' + inline(item.choices[item.answer]) + '.') + '</p>' +
+        render.learnBox('<ul class="quiz-why"><li>' + inline(item.why) + '</li></ul>', 'Why') +
+        '<button type="button" class="btn btn-primary" data-quiz-next>' + (q.i + 1 < n ? 'Next question' : 'See my score') + '</button>';
+    }
+    return h + '</div>';
   }
 
   // Bottom of the lesson: Mark as done (or the Done note), then Next lesson / Back to Betting 101.
@@ -5563,7 +6167,7 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
       var l = lessonById(id);
       if (!l) return;
       var st = progress.get(id);
-      s = { id: id, done: !!(st && st.done), saved: true };
+      s = { id: id, done: !!(st && st.done), saved: true, quizBest: (st && st.quiz) || null, quiz: newQuiz(), quizSaved: true };
       body.innerHTML = lessonHtml(l, s);
       var t = doc.getElementById('lesson-title');
       if (t) { t.focus(); t.scrollIntoView({ block: 'start' }); }
@@ -5578,6 +6182,30 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
       video.addEventListener('error', hide);
       var poster = video.getAttribute('poster');
       if (poster && typeof Image === 'function') { var img = new Image(); img.onerror = hide; img.src = poster; }
+    }
+    // Redraws only the quiz box, then moves focus: to Next after an answer (the feedback is read out by aria-live),
+    // to the score at the end, to the first choice on a new question.
+    function drawQuiz(focus) {
+      var box = doc.getElementById('lesson-quiz'), l = s && lessonById(s.id);
+      if (!box || !l) return;
+      box.innerHTML = quizHtml(l, s.quiz, s.quizBest, s.quizSaved);
+      var el = box.querySelector(focus);
+      if (el) el.focus();
+    }
+    function quizPick(k) {
+      var q = s.quiz;
+      if (q.answers.length !== q.i) return; // already answered
+      q.answers.push(k);
+      drawQuiz('[data-quiz-next]');
+    }
+    function quizNext() {
+      var l = lessonById(s.id), q = s.quiz;
+      if (q.answers.length <= q.i) return;
+      if (q.i + 1 < l.quiz.length) { q.i++; return drawQuiz('[data-quiz-pick]'); }
+      q.done = true;
+      s.quizSaved = progress.saveQuiz(s.id, quizScore(l.quiz, q.answers), l.quiz.length);
+      s.quizBest = progress.get(s.id).quiz;
+      drawQuiz('#quiz-score');
     }
     function markDone() {
       if (!s || s.done) return;
@@ -5616,12 +6244,19 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
       lastSim = null;
     });
     doc.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again]');
+      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again], [data-quiz-pick], [data-quiz-next], [data-quiz-again]');
       if (!t || !body.contains(t)) return;
+      // These buttons redraw in place, so the 2nd click of a double-click/double-tap would land on whatever is drawn
+      // under the finger (e.g. answer the next question). Only the first click counts; keyboard clicks have detail 0.
+      // Back to Betting 101 draws the list, so its 2nd click lands on a lesson row or lesson link (T23): ignore those too.
+      if (e.detail > 1 && t.matches('[data-quiz-pick], [data-quiz-next], [data-quiz-again], [data-lesson-done], [data-lesson-next], [data-lesson-back], [data-lesson-open], [data-lesson-link]')) return;
       if (t.hasAttribute('data-lesson-open')) return open(t.getAttribute('data-lesson-open'));
       if (t.hasAttribute('data-lesson-link')) return open(t.getAttribute('data-lesson-link')); // the "Understand the odds" cards
       if (t.hasAttribute('data-lesson-back')) return showList(s && s.id);
       if (t.hasAttribute('data-lesson-next')) { markDone(); return open(t.getAttribute('data-lesson-next')); } // reaching Next = finished this one
+      if (t.hasAttribute('data-quiz-pick') && s) return quizPick(Number(t.getAttribute('data-quiz-pick')));
+      if (t.hasAttribute('data-quiz-next') && s) return quizNext();
+      if (t.hasAttribute('data-quiz-again') && s) { s.quiz = newQuiz(); return drawQuiz('[data-quiz-pick]'); }
       if (t.hasAttribute('data-ev-sim') || t.hasAttribute('data-ev-again')) return runSim(Number(t.getAttribute('data-ev-sim') || t.getAttribute('data-ev-again')), t.hasAttribute('data-ev-again'));
       if (t.hasAttribute('data-lesson-done') && s) {
         markDone();
@@ -5635,8 +6270,8 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
     return { open: open, showList: showList };
   }
 
-  return { KEY: KEY, inline: inline, termsIn: termsIn, checkLesson: checkLesson, videoOf: videoOf, recordDone: recordDone, statusText: statusText,
-    createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, start: start };
+  return { KEY: KEY, inline: inline, termsIn: termsIn, checkLesson: checkLesson, videoOf: videoOf, recordDone: recordDone, recordQuiz: recordQuiz,
+    quizScore: quizScore, statusText: statusText, createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, quizHtml: quizHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, start: start };
 });
 
 // ---- results.js ----
@@ -5681,10 +6316,13 @@ window.BL_DATA = {"asof":"2026-11-29","source":"nflverse (free, open data). Cons
         '<p class="small">Grade ' + esc(p.grade) + ' · actual <strong class="num">' + p.actual + ' yards</strong></p><p class="small">' + esc(p.note) + '</p></article>';
     });
 
+    // W2k: computed by build_app_data.py for the most recent week with every game final; always named by its week.
     var g = R.gamelines_lastweek;
-    h += '<h2 class="eyebrow">Game lines: last week</h2><article class="card"><p>Our first game-line model on last week\'s games: ' +
+    if (!g || !g.week) return h;
+    var money = g.pnl > 0 ? 'Up <span class="num">$' + g.pnl + '</span>' : g.pnl < 0 ? 'Down <span class="num">$' + Math.abs(g.pnl) + '</span>' : 'Even';
+    h += '<h2 class="eyebrow">Game lines: week ' + esc(String(g.week)) + '</h2><article class="card"><p>Our first game-line model on week ' + esc(String(g.week)) + ' games (' + esc(String(g.season)) + '): ' +
       term('spread', 'spread') + ' <strong class="num">' + esc(g.spread) + '</strong>, ' + term('total', 'total') + ' <strong class="num">' + esc(g.total) + '</strong>, ' +
-      term('moneyline', 'moneyline') + ' <strong class="num">' + esc(g.moneyline) + '</strong>. Down <span class="num">$' + Math.abs(g.pnl) + '</span> at $100 a bet.</p>' +
+      term('moneyline', 'moneyline') + ' <strong class="num">' + esc(g.moneyline) + '</strong>. ' + money + ' at $100 a bet.</p>' +
       render.learnBox('<p>Lesson: the line already knows about injuries and starting quarterbacks. A simple model that disagrees with it is usually wrong. See Backtest.</p>') + '</article>';
     return h;
   }
