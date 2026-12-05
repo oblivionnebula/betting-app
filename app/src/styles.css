@@ -733,6 +733,21 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 .compare-table th, .compare-table td, .compare-odds { overflow-wrap: anywhere; word-break: break-word; }
 .compare-verdict { font-weight: 600; margin: 12px 0 8px; }
 
+/* Calculators > Same bet, two lines (E11). Reuses the .compare-* layout; the word (Win/Push/Loss) is always shown, colour is extra. */
+#ln-a, #ln-a-odds, #ln-b, #ln-b-odds { font-family: var(--font-mono); }
+#ln-kind { width: 100%; min-height: 44px; background: var(--bg-canvas); color: var(--text-primary); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm); padding: 10px 12px; font: 16px/1.4 var(--font-body); }
+#ln-kind:focus { border-color: var(--accent-primary); outline: none; box-shadow: 0 0 0 3px var(--accent-primary-soft); }
+.lines-table td.ln-win { color: var(--status-win); }
+.lines-table td.ln-loss { color: var(--status-loss); }
+.lines-table td.ln-push { color: var(--text-secondary); }
+.lines-table tr.ln-differ th[scope="row"] { box-shadow: inset 3px 0 0 var(--accent-primary); padding-left: 8px; }
+#lines-card .learn { margin: 12px 0 8px; }
+#lines-card .learn ul { margin: 0; padding-left: 20px; }
+/* 44px tap target for the words in the bullets; underline moves to the text so it stays under the word. */
+#lines-card .learn .term { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; border-bottom: 0;
+  text-decoration: underline dotted 1.5px; text-underline-offset: 3px; }
+
 /* Learn > Start here: "Understand the odds" (Nebula 2026-11-28 brand v1 mockup). Three cards on desktop, stacked on phones.
    On wide screens the block is wider than the 560px column so three cards fit. */
 .odds-hero { margin: 8px 0 20px; }
