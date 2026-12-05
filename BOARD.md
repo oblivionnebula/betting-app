@@ -40,6 +40,7 @@ T18. [x] **In review (PR #16, night 2026-12-03).** Reload tests load the app fro
 T23. [x] **In review (PR #16, night 2026-12-04).** Guard also covers lesson rows/cards (`[data-lesson-open]`, `[data-lesson-link]`) and "Try the calculator" (`ui.js`), because the second tap lands on the newly drawn list. — **Small: double-tap on "Back to Betting 101"** opens a lesson underneath (pre-existing, Tester 2026-12-03: 16–23 of 25 positions; no progress changes). Add `[data-lesson-back]` to the `e.detail > 1` guard in `app/src/lesson-view.js`.
 T24. [x] **In review (PR #16, night 2026-12-04).** Allowed hosts: api.open-meteo.com, site.api.espn.com. — **Small test gap:** `browser.test.js` doesn't check which outside hosts the page contacts (Tester 2026-12-03). Add the same host guard the slip test uses.
 T25. [ ] **Small wording (Reviewer 2026-12-04):** lesson 11 quiz Q2 "Which price you took beat the close?" → "Which of these prices would have beaten the close?" Also remove the stale lesson-10 note in the `COMING_SOON` comment in `app/src/lessons.js`.
+E11. [ ] **Price compare v2: "Same bet, two lines"** — spec `docs/specs/e11-price-compare-v2.md`. New Calculators card under "Compare two prices": two lines + two made-up prices (spread / Over / Under) → final-score table showing where they win, push or lose (−2.5 wins, −3 pushes, −3.5 loses at a 3-point margin), break-even % per price, no "better bet" verdict. Defaults for Q1–Q3 in the spec; build can go ahead.
 T26. [ ] **(Teacher) Glossary CLV example vs lesson 11** — the glossary `clv` entry compares break-even % with the vig left in (3.3 points); lesson 11 takes the vig out. Make them consistent so beginners don't see two methods.
 
 00. [ ] **NEW PRIORITY (Nebula, 2026-11-27 2:52am): game lines first, props later.** Order: (1) T2 Game lines board — spread, total, moneyline for every game with break-even %, '?' terms and automatic weather; (2) T15 game-line backtests (FREE — nflverse has closing spread/total/moneyline + final scores for every game since 1999, no credits); (3) T1 Best Props after that.
@@ -58,7 +59,8 @@ T26. [ ] **(Teacher) Glossary CLV example vs lesson 11** — the glossary `clv` 
 
 ## Backlog — education roadmap (after E1–E6, blueprint order; spec `docs/specs/improvements-12.md`)
 - [x] **E7, E8 — Betting 101 lessons 4–9** — built in PR #10 (no-quiz format), in review.
-- [ ] **E11 — Price compare v2**: line-change effect (same bet at −2.5 vs −3.5), pick spread/total from a fictional board.
+- [x] **E11 — Price compare v2** — moved to Ready (spec `docs/specs/e11-price-compare-v2.md`).
+- [ ] **E11b — Pick a line from a made-up game board** (after E11): 3 fictional games; tapping a spread/total fills Line A + price in "Same bet, two lines". Outline at the bottom of the E11 spec; needs a Designer screen spec first.
 - [ ] **E12 — Line Movement Academy** (#4): open/close, steam, reverse line movement, public %, news/limits; fictional −2.5 → −4.5: what you can / can't conclude; line move vs price move.
 - [ ] **E13 — Glossary: search the whole learning library** (#5): lessons, myths and words from one search box.
 - [ ] **E14 — Player Prop University, NFL module** (#6): averages with sample size, usage/role, matchup, injuries, home/away; fictional players.
