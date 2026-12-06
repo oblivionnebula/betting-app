@@ -125,7 +125,7 @@ test('browser: acceptance 3 — −110, $100, 55% shows +$5.00; Simulate 1,000 s
     const row = page.locator('[data-lesson-open="expected-value"]');
     assert.match(await row.innerText(), /^10[\s\S]*Expected value[\s\S]*Not started/);
     await row.click();
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 10 of 12/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 10 of 14/);
     // Keyboard: type into the fields.
     await page.focus('#ev-odds');
     await page.keyboard.type('−110');

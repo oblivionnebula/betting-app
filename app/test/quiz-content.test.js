@@ -16,14 +16,14 @@ const profit100 = (o) => (o < 0 ? 100 * 100 / -o : o);
 const money = (x) => '$' + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const right = (id, n) => { const q = byId[id].quiz[n]; return q.choices[q.answer]; };
 
-test('quiz shape: 12 lessons x 3 questions, 3 distinct choices, answers not all in the same slot', () => {
-  assert.equal(LESSONS.length, 12);
+test('quiz shape: 14 lessons x 3 questions, 3 distinct choices, answers not all in the same slot', () => {
+  assert.equal(LESSONS.length, 14);
   const slots = [0, 0, 0];
   LESSONS.forEach((l) => {
     assert.equal(l.quiz.length, 3, l.id);
     l.quiz.forEach((q) => { assert.equal(new Set(q.choices.map((c) => c.toLowerCase())).size, 3); slots[q.answer]++; });
   });
-  assert.equal(slots.reduce((a, b) => a + b), 36);
+  assert.equal(slots.reduce((a, b) => a + b), 42);
   slots.forEach((s) => assert.ok(s >= 5, 'answers spread over positions ' + slots));
 });
 
@@ -150,13 +150,83 @@ test('lesson 12 regression-to-mean: averages, 0 of 5 over, record sizes recomput
 });
 
 test('lessons 11–12: no banned words even as substrings (lock, clock, block, guarantee, free money, sure thing, can\'t lose)', () => {
-  LESSONS.slice(10).forEach((l) => {
+  LESSONS.slice(10, 12).forEach((l) => {
     const text = JSON.stringify(l);
     assert.doesNotMatch(text, /lock|guarantee|free money|sure thing|can't lose/i, l.id);
     assert.equal(plain.bannedIn(text), null, l.id);
     assert.equal(l.video, null, l.id); assert.equal(l.tool, undefined, l.id); assert.equal(l.exercise, undefined, l.id);
   });
-  assert.deepEqual(LESSONS.slice(10).map((l) => [l.title, l.minutes]), [['Closing line value (CLV)', 3], ['Regression to the mean', 2]]);
+  assert.deepEqual(LESSONS.slice(10, 12).map((l) => [l.title, l.minutes]), [['Closing line value (CLV)', 3], ['Regression to the mean', 2]]);
+});
+
+// E12: lessons 13–14 (line movement), every number recomputed from scratch.
+// A favorite at −N.5 covers when it wins by more than N.5; an Over L.5 hits when the total is more than L.5.
+const covers = (spread, margin) => margin + spread > 0;
+const minWin = (spread) => Math.floor(-spread) + 1;
+const overNeeds = (line) => Math.floor(line) + 1;
+
+test('lesson 13 line-movement: break-evens, 4.1-point gap, win by 3+/5+, 52+ points and margin-4 outcomes recomputed', () => {
+  const l = byId['line-movement'];
+  const b110 = be(-110), b130 = be(-130), gap = (b130 - b110) * 100;
+  assert.equal(pct1(b110), '52.4%'); assert.equal(pct1(b130), '56.5%');
+  assert.equal(gap.toFixed(2), '4.14'); assert.equal(gap.toFixed(1), '4.1');
+  assert.equal(minWin(-2.5), 3); assert.equal(minWin(-4.5), 5);
+  assert.equal(overNeeds(49.5), 50); assert.equal(overNeeds(51.5), 52);
+  // Margin 3 or 4: −2.5 wins, −4.5 loses. 5+: both win. Under 3 or a loss: both lose.
+  [3, 4].forEach((m) => { assert.ok(covers(-2.5, m), 'm' + m); assert.ok(!covers(-4.5, m), 'm' + m); });
+  [5, 6, 10].forEach((m) => assert.ok(covers(-2.5, m) && covers(-4.5, m), 'm' + m));
+  [2, 1, 0, -3].forEach((m) => assert.ok(!covers(-2.5, m) && !covers(-4.5, m), 'm' + m));
+  const ex = l.example.lines;
+  assert.equal(ex[0], 'Open: Team A −2.5 −110. Must win by ' + minWin(-2.5) + '+. Break-even 110 ÷ 210 = ' + pct1(b110) + '.');
+  assert.equal(ex[1], 'Close: Team A −4.5 −110. Must win by ' + minWin(-4.5) + '+. Break-even still ' + pct1(b110) + ': the line moved, the price didn\'t.');
+  assert.equal(ex[3], 'Price move: Over 49.5 at −110 → Over 49.5 at −130. Still needs ' + overNeeds(49.5) + '+ points, but break-even goes ' +
+    pct1(b110) + ' → 130 ÷ 230 = ' + pct1(b130) + ', about ' + gap.toFixed(1) + ' points more.');
+  assert.deepEqual(l.quiz.map((q) => q.answer), [1, 0, 2]);
+  assert.equal(right('line-movement', 0), 'The line: the Over now needs ' + overNeeds(51.5) + '+ points, not ' + overNeeds(49.5) + '+');
+  assert.equal(l.quiz[0].why, 'Same −110, so break-even stays ' + pct1(b110) + '; the number moved, so the bet needs ' + overNeeds(51.5) + '+ points now.');
+  assert.equal(right('line-movement', 1), pct1(b130));
+  assert.ok(l.quiz[1].choices.includes(pct1(b110)), 'old break-even is a wrong choice');
+  assert.equal(l.quiz[1].why, '130 ÷ 230 = ' + pct1(b130) + '. The line stayed at 49.5; only the price moved.');
+  assert.ok(covers(-2.5, 4)); assert.equal(right('line-movement', 2), 'Wins: 4 is more than 2.5');
+});
+
+test('lesson 14 reading-line-moves: same game, 2 points toward Team A, 5+ not 3+, 52.4% at both, answers', () => {
+  const l = byId['reading-line-moves'];
+  assert.equal(-2.5 - -4.5, 2);
+  assert.equal(minWin(-2.5), 3); assert.equal(minWin(-4.5), 5);
+  const ex = l.example.lines;
+  assert.equal(ex[2], 'You can conclude: Team A got ' + (-2.5 - -4.5) + ' points more expensive. It must now win by ' + minWin(-4.5) + '+, not ' +
+    minWin(-2.5) + '+, at the same ' + pct1(be(-110)) + ' break-even. The market now expects Team A to win by more.');
+  assert.match(ex[0], /^A made-up website says 70% of bets were on Team B\.$/);
+  assert.match(l.example.title, /^Same made-up game: Team A −2\.5 −110 at the open, −4\.5 −110 at the close$/);
+  // The only "70%" is the labeled made-up website number; the only other % values are price math (52.4%)
+  // and the quoted website number in quiz question 3 (80%). No statistic is presented as real.
+  const all = JSON.stringify(l);
+  assert.deepEqual([...new Set(all.match(/[\d.]+%/g))].sort(), ['52.4%', '70%', '80%']);
+  assert.equal((all.match(/\b80%/g) || []).length, 1, '80% only in the quiz question about a website');
+  assert.deepEqual(l.quiz.map((q) => q.answer), [2, 1, 0]);
+  assert.equal(right('reading-line-moves', 0), 'Reverse line movement');
+  assert.equal(right('reading-line-moves', 1), 'Team A now has to win by ' + minWin(-4.5) + '+ to cover');
+  assert.match(right('reading-line-moves', 2), /^With care/);
+});
+
+test('lessons 13–14: no banned words even as substrings, plain titles, no video/tool/exercise, honesty points present', () => {
+  const two = LESSONS.slice(12);
+  two.forEach((l) => {
+    const text = JSON.stringify(l);
+    assert.doesNotMatch(text, /lock|guarantee|free money|sure thing|can't lose/i, l.id);
+    assert.equal(plain.bannedIn(text), null, l.id);
+    assert.equal(l.video, null, l.id); assert.equal(l.tool, undefined, l.id); assert.equal(l.exercise, undefined, l.id);
+    assert.doesNotMatch(text, /advanced/i, l.id + ': no Advanced label');
+  });
+  assert.deepEqual(two.map((l) => [l.title, l.minutes]), [['How lines move (open → close)', 2], ['Reading a line move', 3]]);
+  assert.deepEqual(two.map((l) => l.rule), ['Check the number and the price. Either one can move.', 'A line move tells you the price changed, not who is right.']);
+  const l14 = JSON.stringify(two[1]);
+  assert.match(l14, /can't tell you who bet, why for sure, or who will win/, 'a move does not say who wins');
+  assert.match(l14, /often unverified/, 'public % often unverifiable');
+  assert.match(l14, /not who is right/, 'moved line is a price, not a tip');
+  // No named sportsbook as a data source.
+  two.forEach((l) => assert.doesNotMatch(JSON.stringify(l), /betmgm|draftkings|fanduel|caesars|pointsbet|bet365|espn bet|fanatics/i, l.id));
 });
 
 test('quiz text: no banned promise words, no real NFL team names, no "you should bet" advice', () => {

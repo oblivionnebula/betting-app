@@ -1,6 +1,7 @@
 // E9 acceptance checks in a real browser: Betting 101 lessons 11 (Closing line value) and 12 (Regression to the mean).
 // List rows, Next lesson chain 10 → 11 → 12, glossary sheets, quiz + Done saved in bl.learn.v1 (other keys kept),
 // storage blocked, no outside requests, 390 px fit, footer. Numbers are recomputed in quiz-content.test.js.
+// E12 added lessons 13–14 after these (line-movement-lessons.test.js), so lesson 12 now leads on to 13.
 // Run: node --test
 'use strict';
 const test = require('node:test');
@@ -15,7 +16,7 @@ try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 const KEY = 'bl.learn.v1';
 const ALLOWED_HOSTS = ['api.open-meteo.com', 'site.api.espn.com']; // the existing allow-list (browser.test.js, T24)
-const NEW = LESSONS.slice(10);
+const NEW = LESSONS.slice(10, 12);
 
 let server;
 test.before(async () => { server = await startServer(); });
@@ -42,12 +43,12 @@ async function open(browser, url, init, arg) {
 async function hideTip(page) { await page.mouse.move(0, 0); if (await page.locator('#tooltip').isVisible()) await page.keyboard.press('Escape'); await page.locator('#tooltip').waitFor({ state: 'hidden' }); }
 const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= 390);
 
-test('browser: 12 rows; 1–10 unchanged with 9 video chips; 11–12 plain rows with no chip or new heading', { skip }, async () => {
+test('browser: 14 rows; 1–10 unchanged with 9 video chips; 11–12 plain rows with no chip or new heading', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors, outside } = await open(browser, FILE_URL);
     const rows = page.locator('.lesson-row[data-lesson-open]');
-    assert.equal(await rows.count(), 12);
+    assert.equal(await rows.count(), 14);
     const ids = await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-open')));
     assert.deepEqual(ids, LESSONS.map((l) => l.id));
     for (const l of LESSONS) {
@@ -67,13 +68,13 @@ test('browser: 12 rows; 1–10 unchanged with 9 video chips; 11–12 plain rows 
   } finally { await browser.close(); }
 });
 
-test('browser: Next lesson goes 10 → 11 → 12; lesson 12 has no Next; underlined words open their glossary sheets', { skip }, async () => {
+test('browser: Next lesson goes 10 → 11 → 12 → 13 (E12); underlined words open their glossary sheets', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors, outside } = await open(browser, FILE_URL);
     await page.click('[data-lesson-open="expected-value"]');
     await page.click('[data-lesson-next="closing-line-value"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 11 of 12/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 11 of 14/);
     assert.match(await page.textContent('#main'), /Closing line value \(CLV\)/);
     const terms = { 'closing-line-value': ['clv', 'break-even', 'juice'], 'regression-to-mean': ['variance', 'line', 'hit-rate'] };
     for (const k of terms['closing-line-value']) {
@@ -85,17 +86,16 @@ test('browser: Next lesson goes 10 → 11 → 12; lesson 12 has no Next; underli
     assert.equal(await page.locator('.lesson-video').count(), 0, 'no video');
     assert.ok(await fits(page), 'lesson 11 fits 390 wide');
     await page.click('[data-lesson-next="regression-to-mean"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 12 of 12/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 12 of 14/);
     for (const k of terms['regression-to-mean']) {
       await page.click('.lesson-explain .term[data-term="' + k + '"]');
       assert.match(await page.locator('#sheet').innerText(), new RegExp(glossary.TERMS[k].term), k);
       await page.click('#sheet-close');
       await hideTip(page);
     }
-    assert.equal(await page.locator('[data-lesson-next]').count(), 0, 'last lesson: no Next lesson');
+    assert.equal(await page.locator('[data-lesson-next="line-movement"]').count(), 1, 'E12: lesson 12 leads on to lesson 13');
     await page.click('[data-lesson-done]');
-    assert.equal(await page.locator('#lesson-end [data-lesson-next]').count(), 0);
-    assert.match(await page.textContent('#lesson-end'), /every lesson/, 'end-of-course note now on lesson 12');
+    assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E12: end-of-course note moved to lesson 14');
     assert.ok(await fits(page), 'lesson 12 fits 390 wide');
     assert.match(await page.locator('.rg-footer').innerText(), /1-800-GAMBLER/);
     assert.deepEqual(outside.filter((h) => !ALLOWED_HOSTS.includes(h)), [], 'no new outside hosts');
@@ -129,7 +129,7 @@ test('browser (served on 127.0.0.1): quiz 2 of 3 + Done saved for 11 and 12 and 
     assert.deepEqual(saved.lessons.props, before.lessons.props);
     assert.deepEqual(saved.myths, before.myths);
     for (const l of NEW) assert.equal(await page.locator('[data-lesson-open="' + l.id + '"] .lesson-status').innerText(), 'Done · quiz 2/3', l.id);
-    assert.match(await page.textContent('.course-head'), /Done so far: 3 of 12/);
+    assert.match(await page.textContent('.course-head'), /Done so far: 3 of 14/);
     assert.deepEqual(outside.filter((h) => !ALLOWED_HOSTS.includes(h)), [], 'no new outside hosts');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }

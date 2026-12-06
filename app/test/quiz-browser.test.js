@@ -88,7 +88,7 @@ test('browser: Mark as done without the quiz, quiz after Done keeps Done; video 
     assert.match(await page.textContent('#lesson-end'), /^Done\./, 'still Done after a 0/3 quiz');
     await page.click('#lesson-end [data-lesson-back]');
     assert.equal(await page.locator('[data-lesson-open="parlays"] .lesson-status').innerText(), 'Done · quiz 0/3');
-    assert.match(await page.textContent('.course-head'), /Done so far: 1 of 12/);
+    assert.match(await page.textContent('.course-head'), /Done so far: 1 of 14/);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });

@@ -550,6 +550,88 @@
           answer: 0,
           why: 'Each game stands alone; the normal level only shows through over many games.' }
       ]
+    },
+    {
+      // Lesson 13 (E12). All teams and prices made up.
+      // Math: −110 BE 110÷210 = 52.38% → 52.4%. −130 BE 130÷230 = 56.52% → 56.5%. Gap 56.52 − 52.38 = 4.14 → 4.1 points.
+      //   −2.5 → must win by 3+; −4.5 → must win by 5+. Margin 3 or 4: −2.5 wins, −4.5 loses (4 > 2.5, 4 < 4.5).
+      //   Over 49.5 → 50+ points; Over 51.5 → 52+ points.
+      id: 'line-movement',
+      title: 'How lines move (open → close)',
+      minutes: 2,
+      explain: [
+        'The [[opening-line|opening line]] is the first number a book posts. The [[closing-line|closing line]] is the last one before kickoff.',
+        'In between, lines move as news comes out (an injury, a QB change, weather) and as bets come in.',
+        'Two things can move: the [[line|line]] (the number, like −2.5 → −4.5) or the [[odds|price]] (like −110 → −130). Sometimes both.',
+        'Line move = a different bet: what has to happen changes. Price move = same bet, new cost: the [[break-even|break-even]] % changes.',
+        'Always read both. "Team A −4.5" without the price is only half the story.'
+      ],
+      example: {
+        title: 'Made-up game: Team A opens −2.5 −110 and closes −4.5 −110. Plus a made-up total.',
+        lines: [
+          'Open: Team A −2.5 −110. Must win by 3+. Break-even 110 ÷ 210 = 52.4%.',
+          'Close: Team A −4.5 −110. Must win by 5+. Break-even still 52.4%: the line moved, the price didn\'t.',
+          'Team A wins by 3 or 4: −2.5 wins, −4.5 loses. By 5+: both win. By less than 3, or a Team A loss: both lose.',
+          'Price move: Over 49.5 at −110 → Over 49.5 at −130. Still needs 50+ points, but break-even goes 52.4% → 130 ÷ 230 = 56.5%, about 4.1 points more.'
+        ]
+      },
+      rule: 'Check the number and the price. Either one can move.',
+      video: null,
+      quiz: [
+        { q: 'Made-up: an Over moves from 49.5 −110 to 51.5 −110. What changed?',
+          choices: ['The price: break-even went up', 'The line: the Over now needs 52+ points, not 50+', 'Nothing: the price is the same'],
+          answer: 1,
+          why: 'Same −110, so break-even stays 52.4%; the number moved, so the bet needs 52+ points now.' },
+        { q: 'Made-up: an Over moves from 49.5 −110 to 49.5 −130. What is the new break-even?',
+          choices: ['56.5%', '52.4%', '50%'],
+          answer: 0,
+          why: '130 ÷ 230 = 56.5%. The line stayed at 49.5; only the price moved.' },
+        { q: 'Made-up: you took Team A −2.5. It closed −4.5. Team A wins by 4. Your bet?',
+          choices: ['Loses, because it closed −4.5', 'Pushes', 'Wins: 4 is more than 2.5'],
+          answer: 2,
+          why: 'Your bet keeps the line you took; the close only matters for people who bet later.' }
+      ]
+    },
+    {
+      // Lesson 14 (E12). Same made-up game as lesson 13.
+      // Math: −2.5 → −4.5 = 2 points toward Team A (A must win by 5+, not 3+). Price −110 at both: BE 52.4% at both.
+      //   "70% of bets on Team B" is a made-up website number. Most bets on B + line moves to make B more
+      //   attractive (A costs more) = reverse line movement by definition.
+      id: 'reading-line-moves',
+      title: 'Reading a line move',
+      minutes: 3,
+      explain: [
+        'Why lines move: news, lots of money on one side, or big bets the book takes seriously. From the outside you usually can\'t tell which.',
+        '[[steam|Steam]] = a fast move at many books at once. [[reverse-line-movement|Reverse line movement]] = the line moves against the side most bets are on.',
+        '[[public-betting|Public %]] (share of bets on each side) shown online is often unverified: which books, bets or dollars, counted how?',
+        'Limits = the most a book lets you bet. Early limits are often lower, so the opening number can move on smaller bets.',
+        'A move tells you the price changed. It can\'t tell you who bet, why for sure, or who will win.'
+      ],
+      example: {
+        title: 'Same made-up game: Team A −2.5 −110 at the open, −4.5 −110 at the close',
+        lines: [
+          'A made-up website says 70% of bets were on Team B.',
+          'Most bets on B, yet the line moved toward A: that\'s reverse line movement, if the 70% is even right.',
+          'You can conclude: Team A got 2 points more expensive. It must now win by 5+, not 3+, at the same 52.4% break-even. The market now expects Team A to win by more.',
+          'You can\'t conclude: why it moved, who bet it, whether the 70% is true, or that Team A will cover.'
+        ]
+      },
+      rule: 'A line move tells you the price changed, not who is right.',
+      video: null,
+      quiz: [
+        { q: 'Made-up: 70% of bets are on Team B, yet the line moves from Team A −2.5 to −4.5. What is this called?',
+          choices: ['Steam on Team B', 'A push', 'Reverse line movement'],
+          answer: 2,
+          why: 'The line moved against the side most bets were on.' },
+        { q: 'Team A moved from −2.5 to −4.5. What can you say for sure?',
+          choices: ['Team A will cover', 'Team A now has to win by 5+ to cover', 'Big bettors are on Team A'],
+          answer: 1,
+          why: 'The move changes the bet; it doesn\'t tell you who bet it or who wins.' },
+        { q: 'A website says "80% of bets are on Team B." How much should you trust it?',
+          choices: ['With care: you often can\'t check who counted or how', 'Fully: it\'s a number', 'It means Team A will win'],
+          answer: 0,
+          why: 'Public % numbers rarely show their source, so treat them as a rough hint at best.' }
+      ]
     }
   ];
 

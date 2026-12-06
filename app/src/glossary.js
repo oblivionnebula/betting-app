@@ -335,7 +335,33 @@
       short: 'When the price was copied from the sportsbook.',
       story: 'Like the date on a flyer: prices can change after it was printed.',
       screen: 'Prices older than 12 hours, or captured after kickoff, become a Pass.',
-      rule: 'Old price, no verdict.' }
+      rule: 'Old price, no verdict.' },
+    // ---- Added in spec E12 (lessons 13–14, line movement). Made-up examples only; no statistics. ----
+    // "the open" / "public side" etc. are aliases; bare "open" and "public" are left out on purpose.
+    'opening-line': { term: 'Opening line', aliases: ['opener', 'opening number', 'opening price', 'the open'],
+      short: 'The first line and price a sportsbook posts for a game.',
+      story: 'Like the first price tag on a new sneaker drop: it can go up or down once people start buying.',
+      screen: 'The app doesn\'t show opening lines or line moves. Lessons 13–14 use made-up ones.',
+      rule: 'The open is a first guess, not the final word.',
+      related: ['closing-line', 'line', 'steam'] },
+    'closing-line': { term: 'Closing line', aliases: ['the close', 'closing number', 'closing price'],
+      short: 'The last line and price before the game starts.',
+      story: 'Like the last bid at an auction: everyone has seen the item and had their say.',
+      screen: 'Lesson 11 (CLV) compares your price with it. This app doesn\'t record closing lines for your bets.',
+      rule: 'The close is the market\'s last word, not the final score.',
+      related: ['opening-line', 'clv', 'line'] },
+    'reverse-line-movement': { term: 'Reverse line movement (RLM)', aliases: ['reverse line movement', 'reverse line move', 'rlm'],
+      short: 'When a line moves against the side most bets are on.',
+      story: 'A shop gets lots of orders for red shirts but cuts the price of red shirts anyway. Something besides the number of orders made it change.',
+      screen: 'The app has no betting-% data, so it can\'t spot this. Lesson 14 shows a made-up example.',
+      rule: 'RLM says the line moved oddly, not who will win.',
+      related: ['steam', 'public-betting', 'opening-line'] },
+    'public-betting': { term: 'Public betting %', aliases: ['public betting', 'public betting percentage', 'betting percentages', 'bet percentages', 'public money', 'public side'],
+      short: 'The share of bets (or money) said to be on each side of a game.',
+      story: 'Like a party poll: "70% picked pizza." Who asked, and how many people? Without that, the number is hard to trust.',
+      screen: 'The app doesn\'t show public %. Numbers online often don\'t say which books, whether they count bets or dollars, or how they were collected.',
+      rule: 'Check where a % comes from before it changes your mind.',
+      related: ['reverse-line-movement', 'handle', 'steam'] }
   };
 
   function normalize(s) {
