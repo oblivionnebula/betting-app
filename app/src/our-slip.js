@@ -5,9 +5,9 @@
 // Nothing here places, sends or links a bet. Typed text goes through esc().
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
-    module.exports = factory(require('./odds.js'), require('./parlay.js'), require('./slip.js'), require('./render.js'));
-  } else { root.BL = root.BL || {}; root.BL.ourSlip = factory(root.BL.odds, root.BL.parlay, root.BL.slip, root.BL.render); }
-})(this, function (odds, parlay, slip, render) {
+    module.exports = factory(require('./odds.js'), require('./parlay.js'), require('./slip.js'), require('./render.js'), require('./teams.js'));
+  } else { root.BL = root.BL || {}; root.BL.ourSlip = factory(root.BL.odds, root.BL.parlay, root.BL.slip, root.BL.render, root.BL.teams); }
+})(this, function (odds, parlay, slip, render, teams) {
   'use strict';
   var esc = render.esc, term = render.term, money = parlay.formatMoney, MINUS = '−';
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -30,7 +30,8 @@
     saved: 'Saved. It\'s in Our Slip under this week.',
     practice: 'Practice — not a real bet. Not BetMGM prices.',
     everyLeg: 'Every leg must win. One miss and the whole ticket loses.',
-    rule: 'How we pick it: the 3 strongest who-wins practice picks with the highest market chance, one per game, skipping any game with a QB warning. Logged before kickoff.',
+    rule: 'How we pick it: ',
+    notMeasured: 'Market\'s chance not measured (counted as 50%)',
     noTeam: 'No team parlay yet this week.',
     priceHidden: 'Price hidden on this version',
     pricesHidden: 'Prices hidden on this version'
@@ -62,8 +63,33 @@
   function chip(status, words) { return '<span class="chip st-' + status + '">' + words[status] + '</span>'; }
 
   // ---- Card B: team practice parlay (pure) ----
+  // Leg markets in data/slips: "moneyline" | "spread" | "total" (old files say "who_wins" = moneyline).
+  var KIND = { moneyline: 'Moneyline', spread: 'Spread', total: 'Total' };
+  var UNMEASURED = 0.5; // a leg with market_chance null counts as 50% in the all-legs chance (shown as approximate)
   function homeCode(gameId) { var p = String(gameId || '').split('_'); return p[p.length - 1] || ''; }
   function sideOf(leg) { return leg.side === homeCode(leg.game_id) ? 'HOME' : 'AWAY'; }
+  function hasLine(leg) { return typeof leg.line === 'number' && isFinite(leg.line); }
+  // 'moneyline' | 'spread' | 'total', or null (unknown market, or a spread/total without a line: graded from the file only).
+  function marketOf(leg) {
+    var m = leg.market === 'who_wins' ? 'moneyline' : leg.market;
+    if (m === 'moneyline') return m;
+    if ((m === 'spread' || m === 'total') && hasLine(leg)) return m;
+    return null;
+  }
+  function nickname(code) { var n = teams.get(code).name; return n.split(' ').pop() || code; }
+  // "Jaguars +3.5", "Over 51.5"; '' for a moneyline.
+  function lineText(leg) {
+    var m = marketOf(leg);
+    if (m === 'spread') return nickname(leg.side) + ' ' + slip.fmtLine(leg.line);
+    if (m === 'total') { var s = String(leg.side || ''); return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() + ' ' + leg.line; }
+    return '';
+  }
+  function lowerFirst(s) { return /^[A-Z][a-z]/.test(s) ? s.charAt(0).toLowerCase() + s.slice(1) : s; } // "One leg" -> "one leg", "QB" stays
+  // The file's rule split into its first sentence and the rest.
+  function splitRule(rule) {
+    var s = String(rule || '').trim(), m = /^(.+?[.!?])\s+(?=[A-Z(])/.exec(s);
+    return m ? { first: m[1], rest: s.slice(m[0].length) } : { first: s, rest: '' };
+  }
   function priced(file) { return !!file && Array.isArray(file.legs) && file.legs.length > 0 && file.legs.every(function (l) { return odds.isValidAmericanOdds(l.price); }); }
   function byWeek(a, b) { return (a.season - b.season) || (a.week - b.week); }
   // "This week" = highest (season, week); the rest are the record.
@@ -75,7 +101,9 @@
   // A file as a ticket shape, so slip.gradeTicket and slip.tally do the grading.
   function toTicket(f) {
     var legs = f.legs.map(function (l) {
-      return { label: String(l.label || ''), market: 'moneyline', odds: l.price, line: null, team: l.side || null, side: sideOf(l),
+      var m = marketOf(l);
+      return { label: String(l.label || ''), market: m || 'other', odds: l.price, line: m && m !== 'moneyline' ? l.line : null,
+        team: m === 'total' ? null : l.side || null, side: m === 'total' ? String(l.side).toUpperCase() : sideOf(l),
         gameId: l.game_id || null, game: null, kickoff: l.kickoff || null, result: RESULTS[l.result] ? l.result : 'pending' };
     });
     var n = priced(f) ? teamNumbers(f) : null;
@@ -103,13 +131,17 @@
       : results.indexOf('won') >= 0 ? 'won' : 'push';
     return { status: status, results: results, returned: null, net: null };
   }
+  function measured(l) { return typeof l.market_chance === 'number' && isFinite(l.market_chance); }
   // The numbers in spec section 4. Null when any price is missing (public build without prices).
+  // A leg with no measured market chance counts as 50%: allHit and avg100 are then approximate (approx: true, notes: the files' notes).
   function teamNumbers(f) {
     if (!priced(f)) return null;
     var decimal = f.legs.reduce(function (a, l) { return a * parlay.toDecimal(l.price); }, 1);
-    var allHit = f.legs.reduce(function (a, l) { return a * (typeof l.market_chance === 'number' ? l.market_chance : NaN); }, 1);
+    var allHit = f.legs.reduce(function (a, l) { return a * (measured(l) ? l.market_chance : UNMEASURED); }, 1);
+    var open = f.legs.filter(function (l) { return !measured(l); });
     return { decimal: decimal, american: parlay.toAmerican(decimal), profit100: 100 * (decimal - 1), breakEven: 1 / decimal,
-      allHit: allHit, avg100: allHit * 100 * decimal - 100 };
+      allHit: allHit, avg100: allHit * 100 * decimal - 100, approx: open.length > 0, unmeasured: open.length,
+      notes: open.map(function (l) { return String(l.market_chance_note || '').trim(); }).filter(Boolean) };
   }
   // Practice record over every priced file (past + current).
   function teamRecord(files, finalFor) {
@@ -289,6 +321,11 @@
   }
 
   // ---- HTML: Card B ----
+  function allHitText(n) { return (n.approx ? 'about ' : '') + odds.formatPct(n.allHit); }
+  function approxText(n) {
+    return 'Approximate: ' + (n.unmeasured === 1 ? 'one leg has no measured market chance, so it counts as 50%.' : n.unmeasured + ' legs have no measured market chance, so each counts as 50%.') +
+      (n.notes.length ? ' ' + n.notes.join(' ') : '');
+  }
   function teamHtml(files, finalFor) {
     var h = '<section class="card os-card" aria-labelledby="os-team-title"><div class="os-title-row"><h2 id="os-team-title">Team practice parlay</h2><span class="chip chip-wait">Practice</span></div>';
     h += '<p class="small">' + esc(TEXT.practice) + '</p>';
@@ -298,9 +335,12 @@
     h += '<div class="os-status-row"><span>Week ' + esc(f.week) + ' · ' + esc(f.season) + '</span>' + chip(g.status, TEAM_STATUS) + '</div>';
     h += '<ol class="os-legs">' + f.legs.map(function (l, i) {
       var r = g.results[i];
+      var m = marketOf(l), line = lineText(l);
       return '<li><div class="os-leg-top"><span class="os-leg-label">' + esc(l.label) + '</span>' + chip(r, TEAM_STATUS) + '</div>' +
+        (m ? '<p class="small os-kind">' + term(m, KIND[m]) + (line ? ' · <span class="num">' + esc(line) + '</span>' : '') + '</p>' : '') +
         '<p class="small">' + (odds.isValidAmericanOdds(l.price) ? priceHtml(l.price) : TEXT.priceHidden) + '</p>' +
-        (typeof l.market_chance === 'number' ? '<p class="small">' + term('implied-probability', 'Market\'s chance') + ' <span class="num">' + esc(odds.formatPct(l.market_chance)) + '</span></p>' : '') +
+        (measured(l) ? '<p class="small">' + term('implied-probability', 'Market\'s chance') + ' <span class="num">' + esc(odds.formatPct(l.market_chance)) + '</span></p>'
+          : '<p class="small muted">' + esc(TEXT.notMeasured) + '</p>') +
         (l.kickoff ? '<p class="small">' + esc(slip.whenText(l.kickoff)) + '</p>' : '') + '</li>';
     }).join('') + '</ol>';
     if (n) {
@@ -308,15 +348,21 @@
         '<div><dt>' + term('combined-odds', 'Combined odds') + '</dt><dd class="num">' + esc(comboOdds(n.american)) + '</dd></div>' +
         '<div><dt>' + esc(wholeMoney(f.stake)) + ' wins</dt><dd class="num">' + esc(money(f.stake * (n.decimal - 1))) + '</dd></div>' +
         '<div><dt>Needs to win ' + render.helpQ('break-even') + '</dt><dd class="num be">' + esc(odds.formatPct(n.breakEven)) + '</dd></div>' +
-        '<div><dt>Market\'s chance all ' + f.legs.length + ' hit</dt><dd class="num">' + esc(odds.formatPct(n.allHit)) + '</dd></div></dl>';
+        '<div><dt>Market\'s chance all ' + f.legs.length + ' hit' + (n.approx ? ' (approximate)' : '') + '</dt><dd class="num">' + esc(allHitText(n)) + '</dd></div></dl>';
+      if (n.approx) h += '<p class="small os-approx">' + esc(approxText(n)) + '</p>';
     } else h += '<p class="small">' + TEXT.pricesHidden + '</p>';
     h += '<div class="warn-box" role="note"><p>' + esc(TEXT.everyLeg) + '</p></div>';
-    h += '<p class="small">' + esc(TEXT.rule) + '</p>';
-    if (n && isFinite(n.allHit)) {
+    var rule = splitRule(f.rule);
+    if (rule.first) {
+      h += '<p class="small os-rule">' + esc(TEXT.rule + lowerFirst(rule.first)) + '</p>';
+      if (rule.rest) h += render.moreHtml(render.moreId('os-rule-' + f.season + '-' + f.week), '<p class="small">' + esc(rule.rest) + '</p>');
+    }
+    if (n) {
       var below = n.allHit < n.breakEven;
-      var body = '<p>' + esc('The market\'s chance (' + odds.formatPct(n.allHit) + ') is ' + (below ? 'below' : 'above') + ' what this ticket needs (' +
+      var body = '<p>' + esc('The market\'s chance (' + allHitText(n) + (n.approx ? ', approximate' : '') + ') is ' + (below ? 'below' : 'above') + ' what this ticket needs (' +
         odds.formatPct(n.breakEven) + '). If the market is right, a $100 ticket like this ' + (below ? 'loses' : 'makes') + ' about ' +
-        money(Math.abs(Math.round(n.avg100 * 100) / 100)) + ' on average.' + (below ? ' That gap is the house edge stacking up on every leg.' : '')) + '</p>';
+        money(Math.abs(Math.round(n.avg100 * 100) / 100)) + ' on average' + (n.approx ? ' (approximate, using the 50% stand-in)' : '') + '.' +
+        (below ? ' That gap is the house edge stacking up on every leg.' : '')) + '</p>';
       h += render.moreHtml(render.moreId('os-team-' + f.season + '-' + f.week), render.learnBox(body, 'What this means'));
     }
     h += '<h3>Practice record</h3>';
@@ -438,7 +484,7 @@
 
   return {
     TEXT: TEXT, weekOf: weekOf, weekRange: weekRange, weekShort: weekShort, signedMoney: signedMoney, comboOdds: comboOdds,
-    homeCode: homeCode, splitWeeks: splitWeeks, toTicket: toTicket, gradeTeam: gradeTeam, teamNumbers: teamNumbers, teamRecord: teamRecord,
+    homeCode: homeCode, marketOf: marketOf, lineText: lineText, splitRule: splitRule, splitWeeks: splitWeeks, toTicket: toTicket, gradeTeam: gradeTeam, teamNumbers: teamNumbers, teamRecord: teamRecord,
     checkStake: checkStake, checkPayout: checkPayout, weeklySummary: weeklySummary, makeWeekly: makeWeekly, pastWeeks: pastWeeks,
     weekRowText: weekRowText, season: season, mineHtml: mineHtml, teamHtml: teamHtml, start: start
   };

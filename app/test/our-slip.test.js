@@ -1,6 +1,8 @@
 // S1 — "Our Slip" tab (docs/specs/s1-our-slip.md): every number in spec section 4, storage edge cases,
 // the build step, and browser checks at 320, 390 and 1000px.
-// Uses a frozen copy of the week 13 team parlay (fixtures/slips/, same as data/slips/ on 2026-12-06).
+// Uses frozen copies of the week 13 team parlay: fixtures/slips/team-2026-w13.json = data/slips/ on 2026-12-06
+// (moneyline + spread + total, Nebula 2026-12-06), and the earlier 3-moneyline version in fixtures/slips/replaced/
+// (same layout as data/slips/replaced/, which the build must not read).
 // Run: node --test
 'use strict';
 const test = require('node:test');
@@ -18,6 +20,7 @@ const { buildHtml, readSlips, slipsWithoutPrices } = require('../build.js');
 const SLIPS_DIR = path.join(__dirname, 'fixtures', 'slips');
 const DATA_FILE = path.join(__dirname, 'fixtures', 'app-data.json');
 const W13 = JSON.parse(fs.readFileSync(path.join(SLIPS_DIR, 'team-2026-w13.json'), 'utf8'));
+const OLD = JSON.parse(fs.readFileSync(path.join(SLIPS_DIR, 'replaced', 'team-2026-w13-moneylines.json'), 'utf8'));
 const copy = (x) => JSON.parse(JSON.stringify(x));
 const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ');
 const pct = (p) => (p * 100).toFixed(1) + '%';
@@ -26,10 +29,10 @@ const SUN = new Date(2026, 11, 6, 12, 0, 0); // Sun Dec 6, 2026 (local): week of
 const finals = (map) => (id) => map[id] || null;
 const PROMISE = /\block\b|guarantee|sure thing|free money/i;
 
-// ---- Team practice parlay: spec section 4 ----
+// ---- Team practice parlay, earlier 3-moneyline version (market "who_wins" = moneyline): spec section 4 ----
 test('team parlay: per-leg decimal, break-even and market chance (spec table)', () => {
   const want = [['DEN', -1140, 1.087719, '91.9%', 0.894], ['CIN', -397, 1.251889, '79.9%', 0.753], ['GB', -280, 1.357143, '73.7%', 0.738]];
-  W13.legs.forEach((l, i) => {
+  OLD.legs.forEach((l, i) => {
     assert.equal(l.side, want[i][0]); assert.equal(l.price, want[i][1]);
     near(1 + 100 / -l.price, want[i][2], 1e-6);
     assert.equal(pct(odds.breakEven(l.price)), want[i][3]);
@@ -39,7 +42,7 @@ test('team parlay: per-leg decimal, break-even and market chance (spec table)', 
 });
 
 test('team parlay: combined 1.848027, $100 wins $84.80 (pays $184.80), needs 54.1%, all hit 49.7%, about −$8.19 per $100', () => {
-  const n = O.teamNumbers(W13);
+  const n = O.teamNumbers(OLD);
   near(n.decimal, 1.848027, 1e-6);
   near(n.profit100, 84.80, 0.005);
   assert.equal((100 * n.decimal).toFixed(2), '184.80');
@@ -56,7 +59,7 @@ test('team parlay: combined 1.848027, $100 wins $84.80 (pays $184.80), needs 54.
 
 test('team parlay: toTicket shape and sides (home = last part of game_id)', () => {
   assert.equal(O.homeCode('2026_13_MIA_DEN'), 'DEN');
-  const t = O.toTicket(W13);
+  const t = O.toTicket(OLD);
   assert.equal(t.type, 'parlay'); assert.equal(t.stake, 100);
   assert.deepEqual(t.legs.map((l) => [l.odds, l.market, l.side, l.gameId, l.result]), [
     [-1140, 'moneyline', 'HOME', '2026_13_MIA_DEN', 'pending'], [-397, 'moneyline', 'AWAY', '2026_13_CIN_CLE', 'pending'],
@@ -65,19 +68,21 @@ test('team parlay: toTicket shape and sides (home = last part of game_id)', () =
 });
 
 test('team parlay: today all legs pending → Open; record 0–0–0, 1 open, $0.00', () => {
-  const g = O.gradeTeam(W13, () => null);
+  const g = O.gradeTeam(OLD, () => null);
   assert.equal(g.status, 'pending');
-  const r = O.teamRecord([W13], () => null);
+  const r = O.teamRecord([OLD], () => null);
   assert.deepEqual([r.won, r.lost, r.push, r.open, r.net], [0, 0, 0, 1, 0]);
-  const html = O.teamHtml([W13], () => null), t = text(html);
+  const html = O.teamHtml([OLD], () => null), t = text(html);
   assert.match(t, /Team practice parlay Practice Practice — not a real bet\. Not BetMGM prices\./);
   assert.match(t, /Week 13 · 2026 Open/);
-  assert.match(t, /Broncos to win \(vs Dolphins\) Open −1140 91\.9% Market's chance 89\.4% Sun, Dec 6, 2026, 1:05 PM PST/);
-  assert.match(t, /Bengals to win \(at Browns\) Open −397 79\.9% Market's chance 75\.3%/);
-  assert.match(t, /Packers to win \(at Saints\) Open −280 73\.7% Market's chance 73\.8%/);
+  assert.match(t, /Broncos to win \(vs Dolphins\) Open Moneyline −1140 91\.9% Market's chance 89\.4% Sun, Dec 6, 2026, 1:05 PM PST/);
+  assert.match(t, /Bengals to win \(at Browns\) Open Moneyline −397 79\.9% Market's chance 75\.3%/);
+  assert.match(t, /Packers to win \(at Saints\) Open Moneyline −280 73\.7% Market's chance 73\.8%/);
   assert.match(t, /Combined odds −118 \$100 wins \$84\.80 Needs to win \? 54\.1% Market's chance all 3 hit 49\.7%/);
   assert.match(t, /Every leg must win\. One miss and the whole ticket loses\./);
-  assert.match(t, /How we pick it: the 3 strongest who-wins practice picks with the highest market chance, one per game, skipping any game with a QB warning\. Logged before kickoff\./);
+  assert.match(t, /How we pick it: 3 legs = the three Strong who-wins practice picks .* at the logged prices\. Show me more/);
+  assert.match(t, /Moneyline −1140 91\.9%/);
+  assert.doesNotMatch(t, /approximate|about 49/i, 'every chance measured: exact');
   assert.match(t, /The market's chance \(49\.7%\) is below what this ticket needs \(54\.1%\)\. If the market is right, a \$100 ticket like this loses about \$8\.19 on average\. That gap is the house edge stacking up on every leg\./);
   assert.match(t, /Practice record 0–0–0 · Net per \$100 ticket: \$0\.00 · 1 open/);
   assert.match(html, /class="warn-box" role="note"/);
@@ -91,44 +96,44 @@ test('team parlay: today all legs pending → Open; record 0–0–0, 1 open, $0
 
 test('team parlay: fake finals — DEN 24–MIA 10 won; CLE 20–CIN 17 lost → ticket Lost, $0 back, −$100.00', () => {
   const ff = finals({ '2026_13_MIA_DEN': { away: 10, home: 24 }, '2026_13_CIN_CLE': { away: 17, home: 20 } });
-  const g = O.gradeTeam(W13, ff);
+  const g = O.gradeTeam(OLD, ff);
   assert.deepEqual(g.results, ['won', 'lost', 'pending']);
   assert.equal(g.status, 'lost'); assert.equal(g.returned, 0); assert.equal(g.net, -100);
-  const r = O.teamRecord([W13], ff);
+  const r = O.teamRecord([OLD], ff);
   assert.deepEqual([r.won, r.lost, r.open, r.net], [0, 1, 0, -100]);
-  const html = O.teamHtml([W13], ff), t = text(html);
+  const html = O.teamHtml([OLD], ff), t = text(html);
   assert.match(t, /Week 13 · 2026 Lost/);
   assert.match(t, /Broncos to win \(vs Dolphins\) Won/);
   assert.match(t, /Bengals to win \(at Browns\) Lost/);
   assert.match(t, /0–1–0 · Net per \$100 ticket: −\$100\.00/);
   assert.match(html, /class="num miss">−\$100\.00/);
   // Only DEN in: partly graded still reads Open.
-  assert.match(text(O.teamHtml([W13], finals({ '2026_13_MIA_DEN': { away: 10, home: 24 } }))), /Week 13 · 2026 Open/);
+  assert.match(text(O.teamHtml([OLD], finals({ '2026_13_MIA_DEN': { away: 10, home: 24 } }))), /Week 13 · 2026 Open/);
 });
 
 test('team parlay: all three win → Won +$84.80; a file result beats the score; non-NFL legs use only the file result', () => {
   const all = finals({ '2026_13_MIA_DEN': { away: 10, home: 24 }, '2026_13_CIN_CLE': { away: 27, home: 20 }, '2026_13_GB_NO': { away: 30, home: 3 } });
-  const g = O.gradeTeam(W13, all);
+  const g = O.gradeTeam(OLD, all);
   assert.equal(g.status, 'won'); near(g.net, 84.80, 0.005);
-  assert.match(text(O.teamHtml([W13], all)), /1–0–0 · Net per \$100 ticket: \+\$84\.80/);
-  const f = copy(W13); f.legs[1].result = 'push';
+  assert.match(text(O.teamHtml([OLD], all)), /1–0–0 · Net per \$100 ticket: \+\$84\.80/);
+  const f = copy(OLD); f.legs[1].result = 'push';
   assert.deepEqual(O.gradeTeam(f, all).results, ['won', 'push', 'won'], 'file result wins over the score');
-  const u = copy(W13); u.legs[2].sport = 'UFC';
+  const u = copy(OLD); u.legs[2].sport = 'UFC';
   assert.equal(O.gradeTeam(u, all).results[2], 'pending', 'non-NFL ignores scores');
   u.legs[2].result = 'won';
   assert.equal(O.gradeTeam(u, all).results[2], 'won');
 });
 
 test('team parlay: this week = highest (season, week); older weeks are the record, newest first; empty state', () => {
-  const w12 = Object.assign(copy(W13), { week: 12, legs: copy(W13.legs).map((l) => Object.assign(l, { game_id: l.game_id.replace('_13_', '_12_') })) });
+  const w12 = Object.assign(copy(OLD), { week: 12, legs: copy(OLD.legs).map((l) => Object.assign(l, { game_id: l.game_id.replace('_13_', '_12_') })) });
   w12.legs[0].result = 'lost';
-  const w11 = Object.assign(copy(W13), { week: 11 });
+  const w11 = Object.assign(copy(OLD), { week: 11 });
   w11.legs.forEach((l) => { l.game_id = l.game_id.replace('_13_', '_11_'); l.result = 'won'; });
-  const old = Object.assign(copy(W13), { season: 2025, week: 18 });
-  const wk = O.splitWeeks([w12, W13, old, w11]);
+  const old = Object.assign(copy(OLD), { season: 2025, week: 18 });
+  const wk = O.splitWeeks([w12, OLD, old, w11]);
   assert.equal(wk.current.week, 13);
   assert.deepEqual(wk.past.map((f) => f.season + '-' + f.week), ['2025-18', '2026-11', '2026-12']);
-  const t = text(O.teamHtml([w12, W13, w11], () => null));
+  const t = text(O.teamHtml([w12, OLD, w11], () => null));
   assert.match(t, /Week 13 · 2026 Open/);
   assert.match(t, /1–1–0 · Net per \$100 ticket: −\$15\.20 · 1 open Week 12 · 3 legs · Lost −\$100\.00 Week 11 · 3 legs · Won \+\$84\.80/);
   assert.match(text(O.teamHtml([], () => null)), /No team parlay yet this week\./);
@@ -136,15 +141,148 @@ test('team parlay: this week = highest (season, week); older weeks are the recor
 });
 
 test('team parlay: public build without prices — rows and summary say prices are hidden', () => {
-  const pub = slipsWithoutPrices([W13]);
+  const pub = slipsWithoutPrices([OLD]);
   assert.equal('price' in pub[0].legs[0], false);
-  assert.equal(W13.legs[0].price, -1140, 'original untouched');
+  assert.equal(OLD.legs[0].price, -1140, 'original untouched');
   const html = O.teamHtml(pub, () => null), t = text(html);
   assert.equal((t.match(/Price hidden on this version/g) || []).length, 3);
   assert.equal((t.match(/Prices hidden on this version/g) || []).length, 2, 'summary + record');
   assert.doesNotMatch(t, /−1140|84\.80|54\.1%/);
   assert.match(t, /Week 13 · 2026 Open/);
   assert.equal(O.gradeTeam(pub[0], finals({ '2026_13_CIN_CLE': { away: 17, home: 20 } })).status, 'lost');
+});
+
+// ---- Team practice parlay, week 13 as replaced 2026-12-06: moneyline + spread + total (Nebula) ----
+const JAX_CHI = '2026_13_JAX_CHI', DET_ATL = '2026_13_DET_ATL', MIA_DEN = '2026_13_MIA_DEN';
+
+test('team w13: legs are a moneyline, a spread and a total; per-leg decimal, break-even and market chance', () => {
+  const want = [['moneyline', 'DEN', null, -1140, 1.087719, '91.9%', 0.894], ['spread', 'JAX', 3.5, -112, 1.892857, '52.8%', 0.505],
+    ['total', 'Over', 51.5, -108, 1.925926, '51.9%', null]];
+  W13.legs.forEach((l, i) => {
+    assert.deepEqual([l.market, l.side, l.line, l.price], want[i].slice(0, 4));
+    near(1 + 100 / -l.price, want[i][4], 1e-6);
+    assert.equal(pct(odds.breakEven(l.price)), want[i][5]);
+    assert.equal(l.market_chance, want[i][6]);
+  });
+  assert.match(W13.legs[2].market_chance_note, /Line moved to 52\.5/);
+});
+
+test('team w13: combined 3.965284 → +297, $100 wins $296.53, needs 25.2%, all hit about 22.6% (50% for the total), about −$10.49 per $100', () => {
+  const n = O.teamNumbers(W13);
+  near(n.decimal, 1.087719 * 1.892857 * 1.925926, 1e-5);
+  near(n.decimal, 3.965284, 1e-6);
+  assert.equal(O.comboOdds(n.american), '+297');
+  assert.equal(n.profit100.toFixed(2), '296.53');
+  assert.equal(pct(n.breakEven), '25.2%');
+  near(n.allHit, 0.894 * 0.505 * 0.5, 1e-12);
+  near(n.allHit, 0.2257, 0.0001);
+  assert.equal(pct(n.allHit), '22.6%');
+  assert.deepEqual([n.approx, n.unmeasured, n.notes], [true, 1, [W13.legs[2].market_chance_note]]);
+  assert.equal(n.avg100.toFixed(2), '-10.49');
+  assert.ok(n.allHit < n.breakEven);
+});
+
+test('team w13: null market chance — 50% stand-in per unmeasured leg; no note still approximate; all measured is exact', () => {
+  const two = copy(W13); two.legs[1].market_chance = null; delete two.legs[1].market_chance_note;
+  const n2 = O.teamNumbers(two);
+  near(n2.allHit, 0.894 * 0.5 * 0.5, 1e-12);
+  assert.deepEqual([n2.approx, n2.unmeasured, n2.notes.length], [true, 2, 1]);
+  assert.match(text(O.teamHtml([two], () => null)), /Approximate: 2 legs have no measured market chance, so each counts as 50%\. Line moved/);
+  const missing = copy(W13); delete missing.legs[2].market_chance; delete missing.legs[2].market_chance_note;
+  const nm = O.teamNumbers(missing);
+  assert.deepEqual([nm.approx, nm.notes], [true, []]);
+  assert.match(text(O.teamHtml([missing], () => null)), /Approximate: one leg has no measured market chance, so it counts as 50%\. Every leg/);
+  const all = copy(W13); all.legs[2].market_chance = 0.48;
+  const na = O.teamNumbers(all);
+  assert.equal(na.approx, false); near(na.allHit, 0.894 * 0.505 * 0.48, 1e-12);
+  const t = text(O.teamHtml([all], () => null));
+  assert.match(t, /Market's chance all 3 hit 21\.7%/);
+  assert.doesNotMatch(t, /approximate|about 21|not measured/i);
+});
+
+test('team w13: toTicket maps markets, sides and lines for the grader; old "who_wins" = moneyline; lineText', () => {
+  const t = O.toTicket(W13);
+  assert.deepEqual(t.legs.map((l) => [l.market, l.side, l.line, l.gameId]), [
+    ['moneyline', 'HOME', null, MIA_DEN], ['spread', 'AWAY', 3.5, JAX_CHI], ['total', 'OVER', 51.5, DET_ATL]]);
+  assert.ok(S.isTicket(t));
+  near(t.payout, 396.5284, 1e-4);
+  assert.equal(O.marketOf({ market: 'who_wins' }), 'moneyline');
+  assert.equal(O.marketOf({ market: 'spread', line: null }), null, 'a spread without a line is not auto-graded');
+  assert.equal(O.marketOf({ market: 'prop', line: 1.5 }), null);
+  assert.deepEqual(W13.legs.map(O.lineText), ['', 'Jaguars +3.5', 'Over 51.5']);
+  assert.equal(O.lineText({ market: 'spread', side: 'SF', line: -3.5 }), '49ers −3.5');
+  assert.equal(O.lineText({ market: 'total', side: 'Under', line: 44 }), 'Under 44');
+  assert.equal(O.toTicket({ legs: [{ market: 'total', side: 'Under', line: 44, price: -110 }] }).legs[0].side, 'UNDER');
+});
+
+test('team w13: spread and total legs grade from final scores (win / loss / push) with slip.gradeLeg rules', () => {
+  const g = (map, f) => O.gradeTeam(f || W13, finals(map)).results;
+  // JAX +3.5 at CHI (JAX is away).
+  assert.equal(g({ [JAX_CHI]: { away: 21, home: 24 } })[1], 'won', 'lose by 3, +3.5 covers');
+  assert.equal(g({ [JAX_CHI]: { away: 20, home: 24 } })[1], 'lost', 'lose by 4');
+  assert.equal(g({ [JAX_CHI]: { away: 27, home: 24 } })[1], 'won', 'win outright');
+  const three = copy(W13); three.legs[1].line = 3;
+  assert.equal(g({ [JAX_CHI]: { away: 21, home: 24 } }, three)[1], 'push', 'lose by exactly 3 on +3');
+  // Over 51.5, DET at ATL.
+  assert.equal(g({ [DET_ATL]: { away: 30, home: 22 } })[2], 'won', '52 points');
+  assert.equal(g({ [DET_ATL]: { away: 30, home: 21 } })[2], 'lost', '51 points');
+  const at52 = copy(W13); at52.legs[2].line = 52;
+  assert.equal(g({ [DET_ATL]: { away: 30, home: 22 } }, at52)[2], 'push', 'exactly 52 on 52');
+  const under = copy(W13); under.legs[2].side = 'Under';
+  assert.equal(g({ [DET_ATL]: { away: 30, home: 21 } }, under)[2], 'won', 'Under 51.5 with 51');
+  // Moneyline still grades.
+  assert.equal(g({ [MIA_DEN]: { away: 10, home: 24 } })[0], 'won');
+});
+
+test('team w13: whole ticket — all win +$296.53; a pushed leg drops out (parlay push rule); a miss loses $100', () => {
+  const win = { [MIA_DEN]: { away: 10, home: 24 }, [JAX_CHI]: { away: 21, home: 24 }, [DET_ATL]: { away: 30, home: 22 } };
+  const w = O.gradeTeam(W13, finals(win));
+  assert.equal(w.status, 'won'); assert.equal(w.net.toFixed(2), '296.53');
+  assert.match(text(O.teamHtml([W13], finals(win))), /Week 13 · 2026 Won .* 1–0–0 · Net per \$100 ticket: \+\$296\.53/);
+  const p = copy(W13); p.legs[1].line = 3;
+  const pg = O.gradeTeam(p, finals(win));
+  assert.deepEqual(pg.results, ['won', 'push', 'won']);
+  assert.equal(pg.status, 'won');
+  near(pg.net, 100 * (1 + 100 / 1140) * (1 + 100 / 108) - 100, 1e-9);
+  assert.equal(pg.net.toFixed(2), '109.49');
+  const lost = Object.assign({}, win, { [DET_ATL]: { away: 30, home: 21 } });
+  const lg = O.gradeTeam(W13, finals(lost));
+  assert.deepEqual([lg.status, lg.returned, lg.net], ['lost', 0, -100]);
+  const allPush = copy(W13); allPush.legs.forEach((l) => { l.result = 'push'; });
+  const ap = O.gradeTeam(allPush, finals(win));
+  assert.deepEqual([ap.status, ap.returned, ap.net], ['push', 100, 0], 'file results win over scores; all push = stake back');
+  // Partly graded still reads Open.
+  assert.match(text(O.teamHtml([W13], finals({ [JAX_CHI]: win[JAX_CHI] }))), /Week 13 · 2026 Open/);
+});
+
+test('team w13 screen: kind + line per leg, price + break-even, about 22.6% approximate with the note, rule first sentence + Show me more', () => {
+  const html = O.teamHtml([W13], () => null), t = text(html);
+  assert.match(t, /Broncos to win \(vs Dolphins\) Open Moneyline −1140 91\.9% Market's chance 89\.4%/);
+  assert.match(t, /Jaguars \+3\.5 \(at Bears\) Open Spread · Jaguars \+3\.5 −112 52\.8% Market's chance 50\.5%/);
+  assert.match(t, /Lions at Falcons: Over 51\.5 total points Open Total · Over 51\.5 −108 51\.9% Market's chance not measured \(counted as 50%\)/);
+  ['moneyline', 'spread', 'total', 'combined-odds', 'implied-probability', 'break-even'].forEach((k) => assert.ok(html.includes('data-term="' + k + '"'), k));
+  assert.match(t, /Combined odds \+297 \$100 wins \$296\.53 Needs to win \? 25\.2% Market's chance all 3 hit \(approximate\) about 22\.6%/);
+  assert.match(t, /Approximate: one leg has no measured market chance, so it counts as 50%\. Line moved to 52\.5 by Dec 1, so not measured; totals are priced near 50%\./);
+  assert.match(t, /Every leg must win\. One miss and the whole ticket loses\./);
+  assert.match(t, /How we pick it: one leg of each kind from this week's practice log .* the total = the strongest total pick \(Strong, else Lean\)\. Show me more ▾ Logged before the first kickoff at the logged prices\./);
+  assert.match(html, /id="more-os-rule-2026-13" hidden><p class="small">Logged before the first kickoff/);
+  assert.match(t, /The market's chance \(about 22\.6%, approximate\) is below what this ticket needs \(25\.2%\)\. If the market is right, a \$100 ticket like this loses about \$10\.49 on average \(approximate, using the 50% stand-in\)\. That gap is the house edge stacking up on every leg\./);
+  assert.match(t, /Practice record 0–0–0 · Net per \$100 ticket: \$0\.00 · 1 open/);
+  assert.equal((html.match(/class="more-btn"/g) || []).length, 2);
+  assert.equal(t.match(/BetMGM/g).length, 1);
+  assert.equal(plain.bannedIn(t), null);
+  assert.doesNotMatch(t, PROMISE);
+  assert.doesNotMatch(html, /<a\b|https?:/);
+  assert.deepEqual(O.splitRule('One. Two. Three.'), { first: 'One.', rest: 'Two. Three.' });
+  assert.deepEqual(O.splitRule('Just one'), { first: 'Just one', rest: '' });
+  assert.doesNotMatch(text(O.teamHtml([Object.assign(copy(W13), { rule: '' })], () => null)), /How we pick it/);
+});
+
+test('team w13: public build without prices hides prices and the approximate numbers; kinds and lines stay', () => {
+  const t = text(O.teamHtml(slipsWithoutPrices([W13]), () => null));
+  assert.equal((t.match(/Price hidden on this version/g) || []).length, 3);
+  assert.match(t, /Spread · Jaguars \+3\.5 Price hidden/);
+  assert.doesNotMatch(t, /\+297|296\.53|25\.2%|22\.6%|approximate/i);
 });
 
 // ---- Nebula's weekly parlay ----
@@ -326,7 +464,9 @@ test('storage: blocked or broken storage never throws', () => {
 // ---- Build ----
 test('build: inlines BL_SLIPS from data/slips; public without prices drops price; broken JSON fails loudly; script order', () => {
   const slips = readSlips(SLIPS_DIR);
-  assert.equal(slips.length, 1); assert.equal(slips[0].week, 13);
+  assert.ok(fs.existsSync(path.join(SLIPS_DIR, 'replaced', 'team-2026-w13-moneylines.json')), 'fixture has a replaced/ subfolder');
+  assert.equal(slips.length, 1, 'replaced/ is not read'); assert.equal(slips[0].week, 13);
+  assert.deepEqual(slips[0].legs.map((l) => l.market), ['moneyline', 'spread', 'total']);
   const grab = (html) => JSON.parse(/window\.BL_SLIPS = (.*);\n/.exec(html)[1].replace(/\\u003c/g, '<'));
   assert.equal(grab(buildHtml({ dataFile: DATA_FILE, slipsDir: SLIPS_DIR }))[0].legs[0].price, -1140);
   assert.equal(grab(buildHtml({ public: true, prices: true, dataFile: DATA_FILE, slipsDir: SLIPS_DIR }))[0].legs[0].price, -1140);
@@ -340,9 +480,26 @@ test('build: inlines BL_SLIPS from data/slips; public without prices drops price
     fs.writeFileSync(path.join(dir, 'a.json'), JSON.stringify({ schema: 'other' }));
     fs.writeFileSync(path.join(dir, 'b.json'), JSON.stringify(W13));
     assert.equal(readSlips(dir).length, 1, 'other schemas skipped');
+    fs.mkdirSync(path.join(dir, 'replaced'));
+    fs.writeFileSync(path.join(dir, 'replaced', 'old.json'), JSON.stringify(OLD));
+    fs.writeFileSync(path.join(dir, 'replaced', 'broken.json'), '{ broken');
+    assert.equal(readSlips(dir).length, 1, 'subfolders are never read (not even broken files in them)');
+    assert.equal(readSlips(dir)[0].legs[1].market, 'spread');
     fs.writeFileSync(path.join(dir, 'c.json'), '{ broken');
     assert.throws(() => buildHtml({ dataFile: DATA_FILE, slipsDir: dir }), /c\.json is not valid JSON/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('build: the real data/slips folder — only top-level files are read, never data/slips/replaced/', () => {
+  const real = path.join(__dirname, '..', '..', 'data', 'slips');
+  const top = fs.readdirSync(real).filter((f) => f.endsWith('.json') && fs.statSync(path.join(real, f)).isFile());
+  const got = readSlips(real);
+  assert.equal(got.length, top.length);
+  const sub = path.join(real, 'replaced');
+  if (fs.existsSync(sub)) {
+    const replaced = fs.readdirSync(sub).filter((f) => f.endsWith('.json')).map((f) => fs.readFileSync(path.join(sub, f), 'utf8'));
+    replaced.forEach((raw) => assert.ok(!got.some((s) => JSON.stringify(s) === JSON.stringify(JSON.parse(raw))), 'a replaced file was read'));
+  }
 });
 
 // ---- Browser ----
@@ -422,11 +579,14 @@ test('browser: Our Slip at 320 and 390px — keyboard, log a parlay, grade, dele
     const team = await page.locator('#ourslip-team').innerText();
     assert.match(team, /Practice — not a real bet\. Not BetMGM prices\./);
     assert.match(team, /−1140 91\.9%/); assert.match(team, /Market's chance 89\.4%/);
-    assert.match(team, /−118/); assert.match(team, /\$84\.80/); assert.match(team, /54\.1%/); assert.match(team, /49\.7%/);
+    assert.match(team, /Spread · Jaguars \+3\.5/); assert.match(team, /Total · Over 51\.5/);
+    assert.match(team, /\+297/); assert.match(team, /\$296\.53/); assert.match(team, /25\.2%/); assert.match(team, /about 22\.6%/);
     assert.match(team, /Every leg must win\. One miss and the whole ticket loses\./);
     assert.match(team, /0–0–0 · Net per \$100 ticket: \$0\.00 · 1 open/);
-    await page.locator('#ourslip-team .more-btn').click();
-    assert.match(await page.locator('#ourslip-team .learn').innerText(), /loses about \$8\.19 on average/);
+    await page.locator('#ourslip-team .more-btn').first().click();
+    assert.match(await page.locator('#ourslip-team .more').first().innerText(), /Logged before the first kickoff/);
+    await page.locator('#ourslip-team .more-btn').last().click();
+    assert.match(await page.locator('#ourslip-team .learn').innerText(), /loses about \$10\.49 on average \(approximate/);
 
     // Log a parlay by hand with the keyboard.
     const mine = page.locator('#ourslip-mine');
