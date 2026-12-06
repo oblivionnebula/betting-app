@@ -149,20 +149,24 @@ test('the stored bullets are exactly what scripts/pick_reasons.py makes today (d
   data.upcoming.forEach((g) => assert.deepEqual(fresh[g.id] || undefined, g.why || undefined, g.id));
 });
 
-test('card: Most likely face is unchanged; all Why bullets, the note once and last-5 scores lead "Why? Show me more"; Watch out is marked', () => {
+test('card: Most likely face shows no Why; all Why bullets and the note once lead "Why? Show me more"; last 5 moved to the face (G1); Watch out is marked', () => {
   const g = withWhy.find((x) => x.why.likely && x.why.likely.bullets.some((b) => /^Watch out:/.test(b)));
   assert.ok(g, 'a sample game with a Watch out');
   const html = picks.likelyCardHtml({ g, side: g.why.likely.side, bucket: data.mostLikely.buckets[0] });
   const [card, more] = html.split('class="more-btn"');
-  assert.doesNotMatch(card, /why-|<li/, 'nothing from Why on the card face');
+  const panel = /<div class="form-panel">[\s\S]*$/.exec(card);
+  assert.ok(panel, 'G1: "How they\'re doing" is on the card face');
+  assert.doesNotMatch(card.replace(panel[0], ''), /why-|<li/, 'nothing from Why on the card face');
   assert.match(more, /^ aria-expanded="false" aria-controls="more-ml-[^"]+" data-more="Why\? Show me more ▾">Why\? Show me more ▾<\/button><div class="more" id="more-ml-[^"]+" hidden><p class="why-label">Why<\/p><ul class="why why-list">/, 'Why leads the expand');
   assert.equal((more.match(/<li/g) || []).length, g.why.likely.bullets.length);
   assert.equal((html.match(/why-note/g) || []).length, 1, 'note once per card');
   assert.match(more, /<li class="why-watch"><b>Watch out:<\/b> /);
-  assert.match(more, /last 5 \(newest first\): [WLT] \d+–\d+ (vs|at) /);
+  assert.doesNotMatch(more, /why-last5|last 5 \(newest first\)/, 'G1: last 5 left Show me more (it is on the face now)');
+  assert.match(panel[0], /<span class="form-chip is-[WLT] num">[WLT] \d+–\d+ (vs|at) /);
   // No Why data (older files): the card is unchanged, no empty list.
   const bare = Object.assign({}, g); delete bare.why;
-  assert.doesNotMatch(picks.likelyCardHtml({ g: bare, side: 'HOME', bucket: data.mostLikely.buckets[0] }), /why-|more-btn/);
+  delete bare.form;
+  assert.doesNotMatch(picks.likelyCardHtml({ g: bare, side: 'HOME', bucket: data.mostLikely.buckets[0] }), /why-|more-btn|form-panel/);
   assert.deepEqual(picks.whyFor(g, 'likely', g.why.likely.side === 'HOME' ? 'AWAY' : 'HOME'), [], 'other side: no bullets');
   assert.equal(picks.whyHtml([]), '');
   assert.equal(picks.WHY_NOTE, 'Reasons explain the pick — they don\'t guarantee it.');
@@ -205,7 +209,8 @@ test('browser 390px on the real sample data: Why on every Our Picks card; model 
       assert.ok(await shown.first().isVisible(), 'the expand opens and shows the bullets');
       assert.match(await shown.first().innerText(), /^The betting market favors the \w+: about \d+% after removing the sportsbook's cut\.$/);
       assert.equal((await c.locator('.more .why-note').innerText()).trim(), 'Reasons explain the pick — they don\'t guarantee it.');
-      assert.equal(await c.locator('.more .why-last5').count(), 2);
+      assert.equal(await c.locator('.more .why-last5, .more .form-panel').count(), 0, 'G1: last 5 is not in Show me more');
+      assert.equal(await c.locator(':scope > .form-panel').count(), 1, 'G1: the panel is on the card face');
       assert.equal((await btn.innerText()).trim(), 'Show less ▴');
       await btn.click();
       assert.equal((await btn.innerText()).trim(), 'Why? Show me more ▾', 'label comes back when closed');

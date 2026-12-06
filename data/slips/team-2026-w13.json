@@ -4,7 +4,7 @@
  "week": 13,
  "season": 2026,
  "logged_at": "2026-12-06T11:54:31Z",
- "rule": "How we pick it: one moneyline, one spread and one total from this week's practice picks, each from a different game, skipping games where the starting QB is in doubt. The moneyline is the Strong pick the market rates most likely; the spread is the Strong pick with the strongest football read (ties go to the higher market chance); the total is the strongest total pick. Locked before the first kickoff at the logged prices. (Nebula asked for a spread, a total and a moneyline on 2026-12-06; the pick order is a Manager default she can change.)",
+ "rule": "One moneyline, one spread and one total from this week's practice picks, each from a different game, skipping games where the starting QB is in doubt. The moneyline is the Strong pick the market rates most likely; the spread is the Strong pick with the strongest football read (ties go to the higher market chance); the total is the strongest total pick. Locked before the first kickoff at the logged prices. (Nebula asked for a spread, a total and a moneyline on 2026-12-06; the pick order is a Manager default she can change.)",
  "price_source": "Prices and lines as logged in data/paper/football-picks.json on 2026-11-30 (consensus, nflverse). Not BetMGM. Market chance = no-vig price from data/nflverse/games.csv (refreshed 2026-12-01) when the line there matches the logged line; otherwise null (line moved, not measured).",
  "stake": 100,
  "legs": [

@@ -169,13 +169,100 @@
     return teams.edgeHtml(g.away, g.home) + '<h2 class="game-title">' + teams.badgeHtml(g.away) + esc(nick(g.awayName)) + ' <span class="muted">@</span> ' + teams.badgeHtml(g.home) + esc(nick(g.homeName)) + ' <span class="game-when">· ' + esc(render.kickoffText(g.kickoff)) + '</span></h2>';
   }
 
-  function gameCard(g) {
+  // ---- "How they're doing" (G1, Nebula 2026-12-06): season numbers and last meetings, computed by scripts/pick_reasons.py ----
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  // "2026-11-30" -> "Mon Nov 30" (withYear: "Nov 30, 2026"). Calendar dates, so no time zone shift.
+  function dateWords(d, withYear) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(d || ''));
+    if (!m) return '';
+    var t = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    return withYear ? MONTHS[t.getUTCMonth()] + ' ' + t.getUTCDate() + ', ' + m[1] : DAYS[t.getUTCDay()] + ' ' + MONTHS[t.getUTCMonth()] + ' ' + t.getUTCDate();
+  }
+  function ordinal(n) { var s = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'; return n + s; }
+  function rec(w, l, t) { return w + '–' + l + (t ? '–' + t : ''); }
+  // A game of this team in data.upcoming that kicked off, isn't in the records yet and isn't this card's game.
+  function missedGame(g, code, data, now) {
+    if (!data || !data.recordsThrough) return null;
+    return (data.upcoming || []).filter(function (x) {
+      return x.id !== g.id && (x.away === code || x.home === code) && !x.final && x.date > data.recordsThrough && Date.parse(x.kickoff) < now;
+    }).sort(function (a, b) { return a.date < b.date ? -1 : 1; })[0] || null;
+  }
+  // "Sep 24, 2023 · Lions 20, Falcons 6 · in Detroit" (winner first).
+  function meetingText(m, nameOf) {
+    var a = { n: nameOf(m.away), s: m.awayScore }, h = { n: nameOf(m.home), s: m.homeScore };
+    var first = a.s > h.s ? a : h, second = first === a ? h : a;
+    var t = dateWords(m.date, true) + ' · ' + first.n + ' ' + first.s + ', ' + second.n + ' ' + second.s + (a.s === h.s ? ' (tie)' : '');
+    t += m.neutral ? ' · at ' + (m.stadium || 'a neutral site') + ' (neutral site)' : m.city ? ' · in ' + m.city : '';
+    return t + (m.playoff ? ' · Playoffs' : '');
+  }
+  // "Lions won 2 of the last 3." / "Split 1–1." / "The last meeting was a tie."
+  function meetingSummary(list, codeA, nameA, nameB) {
+    var a = 0, b = 0, t = 0, n = list.length;
+    list.forEach(function (m) {
+      var as = m.away === codeA ? m.awayScore : m.homeScore, bs = m.away === codeA ? m.homeScore : m.awayScore;
+      if (as > bs) a++; else if (bs > as) b++; else t++;
+    });
+    var ties = t ? ' with ' + t + (t === 1 ? ' tie' : ' ties') : '';
+    if (a === b) return a ? 'Split ' + a + '–' + b + ties + '.' : n === 1 ? 'The last meeting was a tie.' : 'All ' + n + ' ended in a tie.';
+    var lead = a > b ? nameA : nameB, k = Math.max(a, b);
+    return n === 1 ? lead + ' won the only meeting in our data.' : lead + ' won ' + k + ' of the last ' + n + (t ? ' (' + t + (t === 1 ? ' tie' : ' ties') + ')' : '') + '.';
+  }
+  function chip(x) {
+    var where = x.where === 'at' ? 'at' : 'vs';
+    return '<span class="form-chip is-' + esc(x.res) + ' num">' + esc(x.res + ' ' + x.pf + '–' + x.pa + ' ' + where + ' ' + x.oppName + (x.where === 'neutral' ? ' (neutral site)' : '')) + '</span>';
+  }
+  // The panel on the card face (Games, Our Picks). '' when the data has no form (older files).
+  function formHtml(g, data, now) {
+    var f = g && g.form;
+    if (!f) return '';
+    if (typeof now !== 'number') now = Date.now();
+    var side = [{ code: g.away, n: nick(g.awayName), T: f.away }, { code: g.home, n: nick(g.homeName), T: f.home }];
+    var thru = data && data.recordsThrough ? 'Records through ' + dateWords(data.recordsThrough) + ' · ' : '';
+    var h = '<div class="form-panel"><h3 class="eyebrow">How they\'re doing</h3>' +
+      '<p class="small muted form-date">' + esc(thru) + 'from free NFL results (nflverse), regular season only.</p>';
+    side.forEach(function (s) {
+      var x = missedGame(g, s.code, data, now);
+      if (x) h += '<p class="small miss form-stale">' + esc(s.n + ': Doesn\'t include their game on ' + dateWords(x.date) + ' yet.') + '</p>';
+    });
+    function cells(fn) { return side.map(function (s) { return '<td>' + (s.T ? fn(s.T) : '<span class="small muted">—</span>') + '</td>'; }).join(''); }
+    h += '<table class="form-table"><caption class="visually-hidden">' + esc('Season numbers for the ' + side[0].n + ' and the ' + side[1].n) + '</caption>' +
+      '<thead><tr><td></td>' + side.map(function (s) { return '<th scope="col">' + teams.badgeHtml(s.code) + esc(s.n) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    h += '<tr><th scope="row">' + term('record', 'Record') + '</th>' + side.map(function (s) {
+      var T = s.T;
+      if (!T) return '<td><span class="small muted">No games yet this season.</span></td>';
+      return '<td><span class="form-rec num">' + esc(T.record) + '</span><span class="small num form-split">' + esc('Home ' + T.homeRec + ' · Away ' + T.awayRec + (T.neutralRec ? ' · Neutral site ' + T.neutralRec : '')) + '</span></td>';
+    }).join('') + '</tr>';
+    h += '<tr><th scope="row">' + term('division-place', 'Division place') + '</th>' + cells(function (T) {
+      return T.div ? '<span class="num">' + esc(ordinal(T.div.place) + ' of ' + T.div.of + (T.div.tied ? ', tied' : '')) + '</span><span class="small form-split">' + esc(T.div.name) + '</span>' : '<span class="small muted">—</span>';
+    }) + '</tr>';
+    h += '<tr><th scope="row">' + term('points-per-game', 'Points a game') + '</th>' + cells(function (T) {
+      return '<span class="num">' + esc(Number(T.pf).toFixed(1)) + ' scored</span><span class="num form-split">' + esc(Number(T.pa).toFixed(1)) + ' allowed</span>';
+    }) + '</tr></tbody></table>';
+    h += '<div class="form-more"><div class="form-l5"><h4>' + term('last-5', 'Last 5 games') + ' <span class="small">· newest first</span></h4>' +
+      side.map(function (s) {
+        return '<p class="form-l5-row"><span class="form-l5-team">' + esc(s.n) + '</span> ' +
+          (s.T && s.T.last5 && s.T.last5.length ? s.T.last5.map(chip).join(' ') : '<span class="small muted">No games yet this season.</span>') + '</p>';
+      }).join('') + '</div>';
+    var nameOf = function (c) { return c === g.away ? side[0].n : c === g.home ? side[1].n : c; };
+    var ms = f.meetings || [];
+    h += '<div class="form-h2h"><h4>' + term('head-to-head', 'Last meetings') + '</h4>';
+    if (!ms.length) h += '<p class="small muted">No meetings in our data (since 1999).</p>';
+    else {
+      h += '<ul class="form-meetings">' + ms.slice(0, 3).map(function (m) { return '<li class="num">' + esc(meetingText(m, nameOf)) + '</li>'; }).join('') + '</ul>' +
+        '<p class="small form-h2h-sum">' + esc(meetingSummary(ms.slice(0, 3), g.away, side[0].n, side[1].n)) + '</p>' +
+        '<p class="small muted">Old games had different players, so they say little about this one.</p>';
+    }
+    return h + '</div></div></div>';
+  }
+
+  function gameCard(g, data, now) {
     var h = '<article class="card game-card" data-game="' + esc(g.id) + '">' + gameHead(g);
     if (g.final) {
       h += '<p class="final num">Final: ' + teams.badgeHtml(g.away) + esc(g.awayName) + ' ' + g.final.away + ', ' + teams.badgeHtml(g.home) + esc(g.homeName) + ' ' + g.final.home + '</p>';
     }
     h += '<p class="wx-short" data-wx-short="' + esc(g.id) + '" hidden></p>';
     h += plainRows(g);
+    h += formHtml(g, data, now);
     // Everything the card showed before, unchanged, behind "Show me more".
     var d = render.learnBox('<p class="book-legend">' + term('minus-odds', '−', 'num') + ' means favorite: risk more to win $100. ' +
       term('plus-odds', '+', 'num') + ' means underdog: $100 wins this much.</p>' + tenLine(g), 'What this means', 'learn-line');
@@ -201,7 +288,7 @@
     data.upcoming.forEach(function (g) {
       var d = render.kickoffDay(g.kickoff);
       if (d !== day) { day = d; h += '<h2 class="day-head">' + esc(d) + '</h2>'; }
-      h += gameCard(g);
+      h += gameCard(g, data);
     });
     h += '<h2 class="day-head">Last week\'s finals</h2>';
     h += '<ul class="finals">' + data.lastweek.slice().reverse().map(function (g) {
@@ -275,5 +362,5 @@
   }
 
   // lean/grade/TESTED are shared with Our Picks (picks.js) so both screens mark the same picks the same way.
-  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, describeWeather: describeWeather, weatherFlags: weatherFlags, plainRows: plainRows, questionRow: questionRow, gameHead: gameHead, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
+  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, formHtml: formHtml, meetingText: meetingText, meetingSummary: meetingSummary, dateWords: dateWords, describeWeather: describeWeather, weatherFlags: weatherFlags, plainRows: plainRows, questionRow: questionRow, gameHead: gameHead, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });
