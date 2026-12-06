@@ -8,6 +8,7 @@
 'use strict';
 const fs = require('fs');
 const path = require('path');
+const ufc = require('./src/ufc.js');
 
 const SRC = path.join(__dirname, 'src');
 const OUT = path.join(__dirname, 'index.html');
@@ -15,9 +16,10 @@ const DEMO = path.join(__dirname, 'samples', 'demo-snapshot.json');
 const DATA = path.join(__dirname, 'samples', 'app-data.json');
 const PUBLIC_OUT = path.join(__dirname, '..', 'dist', 'public', 'index.html');
 const VIDEOS = path.join(__dirname, 'videos');
+const UFC_DIR = path.join(__dirname, '..', 'data', 'ufc');
 
 // Order matters: each module may use the ones before it via window.BL.
-const SCRIPTS = ['odds.js', 'teams.js', 'plain.js', 'grading.js', 'sportsbook.js', 'freshness.js', 'schema.js', 'glossary.js', 'cards.js', 'render.js', 'props-real.js', 'parlay.js', 'parlay-view.js', 'slip.js', 'ui.js', 'practice.js', 'games.js', 'live.js', 'news.js', 'picks.js', 'lessons.js', 'ev.js', 'compare.js', 'lesson-view.js', 'results.js', 'slip-ui.js', 'screens.js'];
+const SCRIPTS = ['odds.js', 'teams.js', 'plain.js', 'grading.js', 'sportsbook.js', 'freshness.js', 'schema.js', 'glossary.js', 'cards.js', 'render.js', 'props-real.js', 'parlay.js', 'parlay-view.js', 'slip.js', 'ui.js', 'practice.js', 'games.js', 'live.js', 'news.js', 'picks.js', 'lessons.js', 'ev.js', 'compare.js', 'lesson-view.js', 'results.js', 'slip-ui.js', 'ufc.js', 'screens.js'];
 
 function read(file) { return fs.readFileSync(file, 'utf8'); }
 
@@ -48,15 +50,40 @@ function withoutPrices(data) {
   return out;
 }
 
+// UFC cards (U1): every data/ufc/*.json in filename order, schema ufc-card-v1 only. Broken JSON fails the build loudly.
+function readUfc(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => {
+    try { return JSON.parse(read(path.join(dir, f))); } catch (e) { throw new Error(path.join(dir, f) + ' is not valid JSON: ' + e.message); }
+  }).filter((c) => c && c.schema === 'ufc-card-v1').map(sourceDomains);
+}
+// The screen shows sources as plain domains, so only the domain goes into the page (no web addresses in the app file).
+function sourceDomains(card) {
+  const out = JSON.parse(JSON.stringify(card));
+  if (out.odds && out.odds.source) out.odds.source = ufc.domainOf(out.odds.source);
+  if (Array.isArray(out.results_sources)) out.results_sources = out.results_sources.map(ufc.domainOf);
+  return out;
+}
+// Public version without prices: drop the fighters' prices (tiles say "No prices yet", the record says "No record yet").
+function ufcWithoutPrices(cards) {
+  const out = JSON.parse(JSON.stringify(cards));
+  out.forEach((c) => (c.fights || []).forEach((f) => { delete f.a_odds; delete f.b_odds; }));
+  return out;
+}
+
 // opts: { public: true } for the public site; { public: true, prices: true } keeps the prices.
 // opts.dataFile: use another app-data JSON (tests use a frozen copy so a data refresh doesn't break them).
+// opts.ufcDir: read UFC cards from another folder (tests).
 function buildHtml(opts) {
   opts = opts || {};
   const demo = JSON.parse(read(DEMO)); // fails loudly if the sample is broken JSON
   let data = JSON.parse(read(opts.dataFile || DATA)); // real games/results/backtests (scripts/build_app_data.py)
   if (opts.public && !opts.prices) data = withoutPrices(data);
+  let ufc = readUfc(opts.ufcDir || UFC_DIR);
+  if (opts.public && !opts.prices) ufc = ufcWithoutPrices(ufc);
   const parts = ['// Demo snapshot (from app/samples/demo-snapshot.json)\nwindow.BL_DEMO = ' + safeInline(JSON.stringify(demo)) + ';',
-    '// Real data (from app/samples/app-data.json)\nwindow.BL_DATA = ' + safeInline(JSON.stringify(data)) + ';'];
+    '// Real data (from app/samples/app-data.json)\nwindow.BL_DATA = ' + safeInline(JSON.stringify(data)) + ';',
+    '// UFC cards (from data/ufc/*.json)\nwindow.BL_UFC = ' + safeInline(JSON.stringify(ufc)) + ';'];
   if (opts.public) parts.push('// Public version\nwindow.BL_PUBLIC = ' + JSON.stringify({ prices: !!opts.prices }) + ';');
   SCRIPTS.forEach((name) => {
     const code = read(path.join(SRC, name));
@@ -79,4 +106,4 @@ if (require.main === module) {
   console.log('Built ' + path.relative(process.cwd(), out) + (isPublic ? (args.includes('--with-prices') ? ' (public, with prices)' : ' (public, without prices)') : ''));
 }
 
-module.exports = { buildHtml, withoutPrices, OUT, PUBLIC_OUT, VIDEOS };
+module.exports = { buildHtml, withoutPrices, readUfc, ufcWithoutPrices, UFC_DIR, OUT, PUBLIC_OUT, VIDEOS };

@@ -56,7 +56,7 @@
 
   // ---------- Tabs: 4 groups, some with sub-tabs (segments) ----------
   // Old screen names (games, props, practice, results, backtest) still work as targets.
-  var GROUPS = { learn: ['start', 'picks', 'games', 'props', 'news'], calculators: null, glossary: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
+  var GROUPS = { learn: ['start', 'picks', 'games', 'props', 'news'], calculators: null, glossary: null, ufc: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
   var lastSeg = { learn: 'games', progress: 'results' };
   function groupOf(name) {
     if (GROUPS.hasOwnProperty(name)) return name;
@@ -92,7 +92,8 @@
   var MENU = [
     { title: 'Learn', items: [
       { area: 'start', label: 'Learning Center', sub: 'Understand the odds + Betting 101', main: true, icon: '<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c3.5 2.5 8.5 2.5 12 0v-4.5"/><path d="M22 9.5v5"/>' },
-      { area: 'glossary', label: 'Glossary', icon: '<path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11"/>' }] },
+      { area: 'glossary', label: 'Glossary', icon: '<path d="M5 4.5h11a3 3 0 0 1 3 3v12H8a3 3 0 0 1-3-3z"/><path d="M5 16.5a3 3 0 0 1 3-3h11"/>' },
+      { area: 'ufc', label: 'UFC', sub: 'Fight cards \u00b7 market favorites', icon: '<path d="M7.5 13V8a4 4 0 0 1 4-4h2.5a4 4 0 0 1 4 4v5a3.5 3.5 0 0 1-3.5 3.5h-3.5A3.5 3.5 0 0 1 7.5 13z"/><path d="M7.5 11.5H6a2 2 0 0 1 0-4h1.5"/><path d="M11 9.5h4"/><path d="M9.5 16.5V20h7v-3.5"/>' }] },
     { title: 'Practice', items: [
       // Bet Slip opens the practice slip sheet (slip-ui.js); the badge is its number of legs (Nebula, 2026-11-28).
       { area: 'slip', label: 'Bet Slip', sub: 'Your picks · pretend money', count: true, icon: '<path d="M6 3.5h12v17l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 8.5h6M9 12h6M9 15.5h3"/>' },

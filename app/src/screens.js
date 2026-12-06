@@ -1,4 +1,4 @@
-// Fills the Games, Results and Backtest tabs from window.BL_DATA, starts automatic weather,
+// Fills the Games, Results, Backtest and UFC tabs from window.BL_DATA, starts automatic weather,
 // and shows the 21+ check on first visit.
 (function () {
   'use strict';
@@ -19,6 +19,7 @@
     }
     if (window.BL.lessonView) window.BL.lessonView.start(document); // Learn > Start here (Betting 101), works without data
     if (window.BL.compare) window.BL.compare.start(document); // Calculators > Compare two prices (practice only)
+    if (window.BL.ufc) window.BL.ufc.start(window.BL_UFC || [], document); // UFC tab (market favorites, read-only)
     // The Lab tab is just for Nebula: it appears only after opening the app with #lab at the end of the link.
     // (Hidden, not secret: this is a plain file, so don't put anything private in it.)
     function labOn() { $('tab-lab').hidden = false; }

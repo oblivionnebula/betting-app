@@ -32,8 +32,9 @@ test('every page (Learn, Calculators, Glossary, Progress, Lab) has one intro rig
     assert.match(s[p], /<\/h2>\s*<aside class="page-intro" data-intro="/, p + ': intro should come right after the page title');
     assert.ok(s[p].includes('data-intro="' + p + '"'), p + ': data-intro name');
   });
-  // Every screen that is a page in the app has an intro (Practice parlay sits under Calculators' intro).
-  Object.keys(s).filter((k) => k !== 'practice').forEach((k) => assert.ok(PAGES.includes(k), 'new page without an intro: ' + k));
+  // Every screen that is a page in the app has an intro (Practice parlay sits under Calculators' intro;
+  // UFC's one-line intro is its group-head lede, per docs/specs/u1-ufc-tab.md).
+  Object.keys(s).filter((k) => k !== 'practice' && k !== 'ufc').forEach((k) => assert.ok(PAGES.includes(k), 'new page without an intro: ' + k));
 });
 
 test('intro text: same title, 2-3 short bullets in everyday words, no hype', () => {

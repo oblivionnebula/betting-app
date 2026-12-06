@@ -137,7 +137,8 @@ test('public build: no prices by default, prices with --with-prices; normal buil
   assert.match(pub, /window\.BL_PUBLIC = \{"prices":false\}/);
   assert.match(priced, /window\.BL_PUBLIC = \{"prices":true\}/);
   assert.doesNotMatch(normal, /window\.BL_PUBLIC = /);
-  assert.doesNotMatch(pub, /"odds":/);
+  assert.doesNotMatch(pub, /"odds":-?\d/); // no prices (UFC cards keep an "odds" source note, U1)
+  assert.doesNotMatch(pub, /"[ab]_odds":/); // UFC fighter prices stripped too
   assert.match(priced, /"odds":-111/);
 });
 
