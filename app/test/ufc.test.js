@@ -251,6 +251,64 @@ test('U2: the Favorite tag is muted (no lime), so it never reads as our pick', (
   assert.match(css, /\.pick-tag\.fav-tag\s*\{[^}]*color:\s*var\(--text-secondary\)[^}]*background:\s*transparent/);
 });
 
+// ---- U2 Tester edge cases ----
+test('U2 test: odd or missing prices never make a favorite or crash the screen', () => {
+  [['+100', '-100'], ['100', -100], ['EVEN', 100], [-100, undefined], [undefined, undefined], [0, 0], [0, -150], ['abc', 100], [NaN, 100], [-150, '+130'], [-100.5, 100], [-150, null]].forEach(([a, b]) => {
+    const f = fight({ a_odds: a, b_odds: b });
+    assert.equal(U.favorite(f), null, String(a) + '/' + String(b));
+    const t = text(U.screenHtml([upcoming([f])], '2026-12-06'));
+    assert.match(t, /No prices yet/, String(a) + '/' + String(b));
+    assert.doesNotMatch(t, /Even fight|Market's chance|undefined|NaN/, String(a) + '/' + String(b));
+  });
+  assert.equal(U.favorite(fight({ a_odds: 150, b_odds: -150 })).name, 'B Fighter', 'favorite on the b side');
+});
+
+test('U2 test: a record where every fight is a no contest or draw says "No record yet"', () => {
+  const card = { schema: 'ufc-card-v1', status: 'final', date: '2026-12-01', event: 'Old', location: 'X', odds: {},
+    fights: [fight({ winner: null, method: 'NC' }), fight({ winner: 'A Fighter', method: 'No-contest (overturned)' }), fight({ method: 'Draw (split)' })] };
+  const r = U.record([card]);
+  assert.deepEqual([r.won, r.lost, r.excluded, r.staked, r.net, r.fights], [0, 0, 3, 0, 0, 0]);
+  const t = text(U.screenHtml([card], '2026-12-06'));
+  assert.match(t, /No record yet\./);
+  assert.doesNotMatch(t, /\$0|0–0|NaN/);
+});
+
+test('U2 test: empty cards (no fights, no date, no event) render without undefined/null/NaN', () => {
+  [{ status: 'upcoming' }, { status: 'final' }, { status: 'final', fights: [] }, { status: 'upcoming', date: 'bad', event: null, location: null, odds: { type: null, source: null, captured: 'nope' } },
+    { status: 'upcoming', date: '2099-01-01', event: NaN, location: NaN, odds: { type: NaN } }, { status: 'final', date: '2026-01-01', location: '  ', event: 'X', odds: { type: '  ', source: '', captured: '' } }].forEach((c, i) => {
+    const html = U.screenHtml([c], '2026-12-06');
+    assert.doesNotMatch(text(html), /undefined|null|NaN/, 'case ' + i);
+    (html.match(/<p class="ufc-when">[^<]*<\/p>/g) || []).forEach((p) => assert.doesNotMatch(p, />\s*·|·\s*</, 'case ' + i + ': ' + p));
+  });
+  assert.match(text(U.screenHtml([], '2026-12-06')), /No upcoming card yet\.[\s\S]*No finished cards yet\.[\s\S]*No record yet\./);
+});
+
+test('U2 test: real Riyadh card record matches the hand count (9–5, +$82.44 on $1,400)', () => {
+  const real = JSON.parse(fs.readFileSync(path.join(__dirname, '..', '..', 'data', 'ufc', '2026-12-05-riyadh.json'), 'utf8'));
+  let w = 0, l = 0, net = 0;
+  real.fights.forEach((f) => { const fav = f.a_odds < f.b_odds ? 'a' : 'b', p = f[fav + '_odds'];
+    if (f.winner === f[fav]) { w++; net += p < 0 ? 10000 / -p : p; } else { l++; net -= 100; } });
+  const r = U.record([real]);
+  assert.deepEqual([r.won, r.lost, r.excluded, r.staked], [w, l, 0, 1400]);
+  assert.deepEqual([w, l], [9, 5]);
+  assert.equal(U.signedMoney(r.net), '+$82.44');
+  assert.equal(Math.round(net * 100), Math.round(r.net * 100));
+});
+
+// Known gaps found by Tester (2026-12-06) — marked todo so they show in the run without failing it. Remove { todo } once fixed.
+test('U2 test: "No–contest" with a unicode dash (en/em/hyphen chars) grades as NC', { todo: 'grade() only accepts ASCII hyphen/space' }, () => {
+  ['No–contest', 'No—contest', 'No‐contest'].forEach((m) => assert.equal(U.grade(fight({ winner: 'A Fighter', method: m })), 'nc', m));
+});
+test('U2 test: draw written as "Majority Draw" / "Split Draw" grades as draw', { todo: 'grade() only matches methods starting with "draw"' }, () => {
+  ['Majority Draw', 'Split draw', 'Technical Draw'].forEach((m) => assert.equal(U.grade(fight({ winner: 'A Fighter', method: m })), 'draw', m));
+});
+test('U2 test: fight tile head and result row never print "undefined" when weight/rounds/method/round are missing', { todo: 'fightHtml/resultHtml print raw fields' }, () => {
+  const up = text(U.screenHtml([upcoming([{ a: 'A Fighter', b: 'B Fighter', a_odds: -150, b_odds: 130 }])], '2026-12-06'));
+  assert.doesNotMatch(up, /undefined/);
+  const fin = { status: 'final', date: '2026-12-01', event: 'Old', fights: [{ a: 'A Fighter', b: 'B Fighter', a_odds: -150, b_odds: 130, winner: 'A Fighter' }] };
+  assert.doesNotMatch(text(U.screenHtml([fin], '2026-12-06')), /undefined/);
+});
+
 // ---- Browser (spec section 6) ----
 let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
