@@ -404,7 +404,8 @@ test('browser: E11 acceptance 2–5 — keyboard, Win/Loss cells, Over push, sam
       await page.fill('#ln-b', '-3.5');
       assert.equal(await page.getAttribute('#ln-b', 'aria-invalid'), null);
 
-      const small = await page.$$eval('#lines-card input, #lines-card select, #lines-card button', (els) =>
+      // Words in the bullets are text height since T27; their 44×44 tap area is checked in t27-term-spacing.test.js.
+      const small = await page.$$eval('#lines-card input, #lines-card select, #lines-card button:not(.learn .term)', (els) =>
         els.map((e) => { const r = e.getBoundingClientRect(); return { id: e.id || e.textContent, h: r.height }; }).filter((r) => r.h < 44));
       assert.deepEqual(small, [], '44px targets at ' + width);
       assert.ok(await page.evaluate((w) => document.documentElement.scrollWidth <= w, width), 'fits ' + width);

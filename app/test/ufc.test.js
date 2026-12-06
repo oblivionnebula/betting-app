@@ -394,8 +394,8 @@ test('browser: UFC tab at 320 and 390px — fits, keyboard, 44px targets, no out
       assert.equal(await page.locator('#ufc-body a, #ufc-body .slip-add, #ufc-body .side-plus').count(), 0);
       assert.equal(await page.locator('#ufc-body button:not(.term)').count(), 0);
 
-      // 44px: tab, terms, result rows.
-      const small = await page.$$eval('.tab[data-tab="ufc"], #ufc-body .term, #ufc-body .ufc-result', (els) =>
+      // 44px: tab and result rows (their boxes).
+      const small = await page.$$eval('.tab[data-tab="ufc"], #ufc-body .ufc-result', (els) =>
         els.map((e) => { const r = e.getBoundingClientRect(); return { k: e.className + ' ' + e.textContent.slice(0, 20), h: r.height, w: r.width }; }).filter((r) => r.h < 44));
       assert.deepEqual(small, [], '44px targets at ' + width);
       assert.equal(await page.locator('#ufc-body .ufc-result').count(), 14);
@@ -418,6 +418,28 @@ test('browser: UFC tab at 320 and 390px — fits, keyboard, 44px targets, no out
       await page.keyboard.press('Enter');
       assert.equal(await page.locator('#sheet-backdrop').isVisible(), true, 'juice opens the glossary');
       await page.keyboard.press('Escape');
+
+      // T27: words stay text height; their invisible tap area is 44×44 (tapping ±21px from the centre still hits the word).
+      if (await page.locator('#tooltip').isVisible()) await page.keyboard.press('Escape'); // no tooltip left on top of the words
+      const missed = await page.$$eval('#ufc-body .term', (els) => {
+        const out = [];
+        els.forEach((e, i) => {
+          e.scrollIntoView({ block: 'center' });
+          const r = e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+          const dx = Math.max(21, r.width / 2 - 1), dy = Math.max(21, r.height / 2 - 1);
+          [[0, 0], [0, -dy], [0, dy], [-dx, 0], [dx, 0]].forEach(([x, y]) => {
+            const px = cx + x, py = cy + y;
+            if (px < 0 || py < 0 || px >= innerWidth || py >= innerHeight) return;
+            const hit = document.elementFromPoint(px, py);
+            // A neighbour word's own text on the next line may win the overlap; anything else is a miss.
+            const other = hit && hit.closest('.term');
+            if (other && other !== e) { const o = other.getBoundingClientRect(); if (px >= o.left && px <= o.right && py >= o.top && py <= o.bottom) return; }
+            if (!hit || !e.contains(hit)) out.push(i + ' ' + e.textContent + ' @' + x + ',' + y + ' -> ' + (hit ? hit.className || hit.tagName : 'none'));
+          });
+        });
+        return out;
+      });
+      assert.deepEqual(missed, [], '44×44 tap area on every UFC word at ' + width);
 
       // Footer and corner ? / % still there.
       assert.ok(await page.locator('.rg-footer').isVisible());

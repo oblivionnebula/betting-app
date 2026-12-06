@@ -106,6 +106,10 @@ li::marker { color: var(--accent-primary); }
 .term.num { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .term.be, .term.odds { color: inherit; }
 .term.on-tag, .term.on-chip { color: inherit; border-bottom-color: currentColor; }
+/* T27: 44px tap area for every word without changing the line height (an invisible box centred on the word). */
+.term, .vocab-term { position: relative; margin-bottom: -2.5px; }
+.term::after, .vocab-term::after { content: ""; position: absolute; left: 50%; top: 50%;
+  width: max(100%, 44px); height: max(100%, 44px); transform: translate(-50%, -50%); }
 .q { width: 44px; height: 44px; flex: 0 0 44px; border-radius: 50%; border: 1px solid var(--border-subtle); background: var(--bg-elevated);
   font: 700 15px var(--font-mono); color: var(--accent-link); cursor: pointer; margin-left: 6px; vertical-align: middle; padding: 0; }
 
@@ -564,6 +568,7 @@ body.sheet-open .slip-dock { visibility: hidden; }
 .learn .term:hover { color: var(--learn-text); border-bottom-color: var(--learn-text); }
 .learn .rule { border-left-color: var(--learn-accent); margin: 10px 0 0; }
 .learn li::marker { color: var(--learn-accent); }
+.learn li { line-height: 1.6; } /* T27: 24px rows so neighbouring words' tap areas don't cover each other */
 .learn .btn-secondary { margin-top: 4px; }
 .prop-real .card-top { flex-wrap: wrap; gap: 6px 8px; }
 .prop-real .chip { white-space: normal; }
@@ -747,9 +752,6 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 .lines-table tr.ln-differ th[scope="row"] { box-shadow: inset 3px 0 0 var(--accent-primary); padding-left: 8px; }
 #lines-card .learn { margin: 12px 0 8px; }
 #lines-card .learn ul { margin: 0; padding-left: 20px; }
-/* 44px tap target for the words in the bullets; underline moves to the text so it stays under the word. */
-#lines-card .learn .term { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; border-bottom: 0;
-  text-decoration: underline dotted 1.5px; text-underline-offset: 3px; }
 
 /* Learn > Start here: "Understand the odds" (Nebula 2026-11-28 brand v1 mockup). Three cards on desktop, stacked on phones.
    On wide screens the block is wider than the 560px column so three cards fit. */
@@ -787,12 +789,10 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 .ufc-head p { margin: 0 0 4px; }
 .ufc-wait { font-weight: 600; }
 .ufc-fight-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
-.ufc-chance { margin: 8px 0 0; font-size: 15px; }
+.ufc-chance { margin: 8px 0 0; font-size: 15px; line-height: 1.6; } /* T27: two words on this line; 24px rows keep their tap areas apart */
 .ufc-results { list-style: none; padding: 0; margin: 8px 0; }
 .ufc-result { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 8px 0; border-top: 1px solid var(--border-subtle); }
 .ufc-result-text { min-width: 0; overflow-wrap: anywhere; }
 .ufc-result-text p { margin: 0 0 2px; }
 .ufc-big { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 0 0 4px; }
 .ufc-record p { margin: 0 0 4px; }
-#ufc-body .term { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; border-bottom: 0;
-  text-decoration: underline dotted 1.5px; text-underline-offset: 3px; }
