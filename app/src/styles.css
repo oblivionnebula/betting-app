@@ -191,10 +191,13 @@ input:focus, textarea:focus { border-color: var(--accent-primary); outline: none
 .tab svg { width: 22px; height: 22px; }
 .tab span { max-width: 100%; overflow: hidden; white-space: nowrap; }
 .tab .tab-short { display: none; }
-@media (max-width: 420px) { .tabbar { padding: 0 2px; } .tab { font-size: 10.5px; letter-spacing: 0; padding: 0 2px; } }
-@media (max-width: 359px) { .tab .tab-full { display: none; } .tab .tab-short { display: inline; } }
-/* With Nebula's hidden Lab tab on (7 tabs), "Calculators" can't fit on phones either. */
-@media (max-width: 420px) { .tabbar:has(#tab-lab:not([hidden])) .tab-full { display: none; } .tabbar:has(#tab-lab:not([hidden])) .tab-short { display: inline; } }
+/* Label widths were measured at every width 320-1280px (see our-slip.test.js sweep). 6 tabs: small font up to 500px, "Calc" up to 389px. */
+@media (max-width: 500px) { .tabbar { padding: 0 2px; } .tab { font-size: 10.5px; letter-spacing: 0; padding: 0 2px; } }
+@media (max-width: 389px) { .tab .tab-full { display: none; } .tab .tab-short { display: inline; } }
+/* With Nebula's hidden Lab tab on (7 tabs): small font up to 580px, "Calc" up to 450px, and tighter still under 360px so "Glossary"/"Progress" fit. */
+@media (max-width: 580px) { .tabbar:has(#tab-lab:not([hidden])) { padding: 0 2px; } .tabbar:has(#tab-lab:not([hidden])) .tab { font-size: 10.5px; letter-spacing: 0; padding: 0 2px; } }
+@media (max-width: 450px) { .tabbar:has(#tab-lab:not([hidden])) .tab-full { display: none; } .tabbar:has(#tab-lab:not([hidden])) .tab-short { display: inline; } }
+@media (max-width: 359px) { .tabbar:has(#tab-lab:not([hidden])) { padding: 0; } .tabbar:has(#tab-lab:not([hidden])) .tab { font-size: 10px; padding: 0; } }
 .tab[aria-current="page"] { color: var(--text-primary); }
 .tab[aria-current="page"]::before { content: ''; position: absolute; top: -1px; left: 26%; right: 26%; height: 3px; border-radius: 2px; background: var(--accent-primary); }
 

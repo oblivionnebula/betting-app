@@ -56,7 +56,7 @@
   function weekShort(w) { var a = parseYmd(w); return a ? dayText(a) : ''; }
   function signedMoney(n) { var r = Math.round(n * 100) / 100; return (r > 0 ? '+' : r < 0 ? MINUS : '') + money(Math.abs(r)); }
   function wholeMoney(n) { return Number.isInteger(n) ? '$' + n.toLocaleString('en-US') : money(n); }
-  function comboOdds(american) { return odds.formatOdds(Math.round(american)); } // shown whole: +84.80 -> "+85"
+  function comboOdds(american) { return odds.formatOdds(Math.round(american)); } // shown whole: −117.92 -> "−118"
   function priceHtml(o) { return '<span class="num">' + esc(odds.formatOdds(o)) + '</span> <span class="num be">' + esc(odds.formatPct(odds.breakEven(o))) + '</span>'; }
   function netClass(n) { return n > 0.004 ? 'hit' : n < -0.004 ? 'miss' : ''; }
   function chip(status, words) { return '<span class="chip st-' + status + '">' + words[status] + '</span>'; }

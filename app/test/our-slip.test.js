@@ -373,29 +373,35 @@ async function open(width, init) {
   return { page, context, hosts, errors };
 }
 async function tabFit(page) {
-  return page.$$eval('.tabbar .tab:not([hidden]) > span', (els) => els.map((e) => ({ t: e.innerText, fits: e.scrollWidth <= e.clientWidth })));
+  // A visible label fits when its text is no wider than its own (clipping) box and the tab's content box.
+  return page.$$eval('.tabbar .tab:not([hidden]) > span', (els) => els.filter((e) => getComputedStyle(e).display !== 'none').map((e) => {
+    const tab = e.parentElement; const cs = getComputedStyle(tab);
+    const box = tab.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    return { t: e.innerText, w: e.scrollWidth, fits: e.scrollWidth <= e.clientWidth && e.scrollWidth <= box };
+  }));
 }
 
-test('browser: tab bar fits at 320 and 390px (6 tabs, and 7 with Lab at 390); "Calc" only under 360px', { skip }, async () => {
-  for (const width of [320, 390]) {
-    const { page, context, errors } = await open(width);
-    const tabs = await tabFit(page);
-    assert.deepEqual(tabs.map((x) => x.t), ['Learn', width < 360 ? 'Calc' : 'Calculators', 'Glossary', 'Progress', 'UFC', 'Our Slip'], 'labels at ' + width);
-    assert.deepEqual(tabs.filter((x) => !x.fits), [], 'clipped tab label at ' + width);
-    assert.equal(await page.getAttribute('.tab[data-tab="calculators"]', 'aria-label'), 'Calculators', 'screen readers hear Calculators');
-    assert.equal(await page.getByRole('button', { name: 'Calculators', exact: true }).count(), 1);
-    const sizes = await page.$$eval('.tabbar .tab:not([hidden])', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.width, r.height, e.querySelector('svg').getBoundingClientRect().width]; }));
-    sizes.forEach(([w, h, icon]) => { assert.ok(h >= 44 && w >= 44, 'tab ' + w + 'x' + h); assert.equal(Math.round(icon), 22); });
-    assert.ok(await page.evaluate((w) => document.documentElement.scrollWidth <= w, width));
+// Sweep 320-600px every 10px plus common phone/tablet widths, with and without Nebula's Lab tab.
+const TAB_WIDTHS = [...new Set([...Array.from({ length: 29 }, (_, i) => 320 + i * 10), 360, 375, 390, 414, 440, 768])].sort((a, b) => a - b);
+test('browser: every tab label fits at 320-600px (every 10px) + 375/414/768, with and without Lab; "Calc" only when narrow', { skip }, async () => {
+  for (const lab of [false, true]) {
+    const { page, context, errors } = await open(320, lab ? { fn: () => { try { localStorage.setItem('bl-lab', 'yes'); } catch (e) { /* none */ } } } : null);
+    for (const width of TAB_WIDTHS) {
+      await page.setViewportSize({ width, height: 800 });
+      const tabs = await tabFit(page);
+      const where = ' at ' + width + (lab ? ' with Lab' : '');
+      const calc = width <= (lab ? 450 : 389) ? 'Calc' : 'Calculators';
+      assert.deepEqual(tabs.map((x) => x.t), ['Learn', calc, 'Glossary', 'Progress', 'UFC', 'Our Slip'].concat(lab ? ['Lab'] : []), 'labels' + where);
+      assert.deepEqual(tabs.filter((x) => !x.fits), [], 'clipped tab label' + where);
+      assert.equal(await page.getAttribute('.tab[data-tab="calculators"]', 'aria-label'), 'Calculators', 'screen readers hear Calculators' + where);
+      assert.equal(await page.getByRole('button', { name: 'Calculators', exact: true }).count(), 1);
+      const sizes = await page.$$eval('.tabbar .tab:not([hidden])', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.width, r.height, e.querySelector('svg').getBoundingClientRect().width]; }));
+      sizes.forEach(([w, h, icon]) => { assert.ok(h >= 44 && w >= 44, 'tab ' + w + 'x' + h + where); assert.equal(Math.round(icon), 22); });
+      assert.ok(await page.evaluate((w) => document.documentElement.scrollWidth <= w, width), 'no sideways scroll' + where);
+    }
     assert.deepEqual(errors, []);
     await context.close();
   }
-  const { page, context } = await open(390, { fn: () => { try { localStorage.setItem('bl-lab', 'yes'); } catch (e) { /* none */ } } });
-  const tabs = await tabFit(page);
-  assert.equal(tabs.length, 7); assert.equal(tabs[6].t, 'Lab');
-  assert.equal(tabs[1].t, 'Calc', 'with Lab on, 7 tabs only fit with the short label');
-  assert.deepEqual(tabs.filter((x) => !x.fits), [], 'clipped with Lab on');
-  await context.close();
 });
 
 test('browser: Our Slip at 320 and 390px — keyboard, log a parlay, grade, delete, 44px, no outside links, wording', { skip }, async () => {

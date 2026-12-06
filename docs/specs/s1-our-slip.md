@@ -55,7 +55,7 @@ Weekly records are tickets in `fts.tickets.v1`, built with `slip.makeTicket(legs
 2. `p.small` "Practice — not a real bet. Not BetMGM prices." (the only "BetMGM" on the tab)
 3. "Week 13 · 2026" + status chip (Open / Won / Lost / Push)
 4. One row per leg: label ("Broncos to win (vs Dolphins)") · price + break-even (`−1140 91.9%`, % lime) · "Market's chance 89.4%" (`term('implied-probability',"Market's chance")`) · kickoff (Pacific, `slip.whenText`) · result chip (Open / Won / Lost / Push).
-5. Summary `dl`: Combined odds "+85" · "$100 wins $84.80" · Needs to win "54.1%" · "Market's chance all 3 hit: 49.7%"
+5. Summary `dl`: Combined odds "−118" (corrected: an earlier draft said "+85", which was wrong — decimals under 2.0 give minus American odds) · "$100 wins $84.80" · Needs to win "54.1%" · "Market's chance all 3 hit: 49.7%"
 6. Rose `warn-box`: "Every leg must win. One miss and the whole ticket loses."
 7. `p.small` "How we pick it: the 3 strongest who-wins practice picks with the highest market chance, one per game, skipping any game with a QB warning. Logged before kickoff."
 8. `render.moreHtml` "Show me more" → learnBox: "The market's chance (49.7%) is below what this ticket needs (54.1%). If the market is right, a $100 ticket like this loses about $8.19 on average. That gap is the house edge stacking up on every leg."
@@ -77,7 +77,7 @@ Empty (no files): "No team parlay yet this week." Fresh file / pending legs: no 
 | GB | −280 | 1.357143 | 280/380 = 73.7% | 0.738 |
 
 - Combined decimal: 1.087719 × 1.251889 = 1.361704; × 1.357143 = **1.848027**
-- American: (1.848027 − 1) × 100 = **+84.80** → shown "+85"
+- American (decimal under 2.0): −100 / (1.848027 − 1) = **−117.92** → shown "−118" (corrected: the earlier "+84.80 → +85" was wrong)
 - $100 → profit **$84.80**, payout **$184.80**
 - Break-even: 1 / 1.848027 = **54.11%** → "54.1%"
 - All hit: 0.894 × 0.753 = 0.673182; × 0.738 = **0.496808 → 49.7%**
