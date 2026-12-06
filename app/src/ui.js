@@ -56,7 +56,7 @@
 
   // ---------- Tabs: 4 groups, some with sub-tabs (segments) ----------
   // Old screen names (games, props, practice, results, backtest) still work as targets.
-  var GROUPS = { learn: ['start', 'picks', 'games', 'props', 'news'], calculators: null, glossary: null, ufc: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
+  var GROUPS = { learn: ['start', 'picks', 'games', 'props', 'news'], calculators: null, glossary: null, ufc: null, ourslip: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
   var lastSeg = { learn: 'games', progress: 'results' };
   function groupOf(name) {
     if (GROUPS.hasOwnProperty(name)) return name;
@@ -80,6 +80,7 @@
     });
     // The demo-data banner belongs to the Props screen only; everything else uses real data.
     $('#status').hidden = seg !== 'props';
+    document.body.classList.toggle('is-wide', group === 'ourslip'); // Our Slip's two cards sit side by side on wide screens
     currentArea = seg || (group === 'calculators' ? 'calc' : group);
     window.scrollTo(0, 0);
   }
@@ -105,6 +106,7 @@
       { area: 'parlay', label: 'Parlay Builder', icon: '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><path d="m7.8 7 8.4 4M16.2 13l-8.4 4"/>' },
       { area: 'calc', label: 'Odds Calculator', icon: '<path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>' }] },
     { title: 'Track', items: [
+      { area: 'ourslip', label: 'Our Slip', sub: 'Nebula\u2019s parlay \u00b7 team practice parlay', icon: '<path d="M3.5 6.5h17v3.5a2 2 0 0 0 0 4v3.5h-17V14a2 2 0 0 0 0-4z"/><path d="m8.5 12 2.2 2.2 4.8-4.7"/>' },
       { area: 'results', label: 'Results', icon: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>' },
       { area: 'backtest', label: 'Backtest', icon: '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4h4"/><path d="M12 8v4l3 2"/>' },
       { area: 'lab', label: 'Lab', showIf: '#tab-lab', icon: '<path d="M9 3h6M10 3v6l-5.5 9.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/><path d="M7.5 15h9"/>' }] }

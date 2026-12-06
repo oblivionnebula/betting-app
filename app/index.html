@@ -204,6 +204,12 @@ input:focus, textarea:focus { border-color: var(--accent-primary); outline: none
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
   font: 600 11.5px var(--font-body); letter-spacing: 0.01em; cursor: pointer; position: relative; }
 .tab svg { width: 22px; height: 22px; }
+.tab span { max-width: 100%; overflow: hidden; white-space: nowrap; }
+.tab .tab-short { display: none; }
+@media (max-width: 420px) { .tabbar { padding: 0 2px; } .tab { font-size: 10.5px; letter-spacing: 0; padding: 0 2px; } }
+@media (max-width: 359px) { .tab .tab-full { display: none; } .tab .tab-short { display: inline; } }
+/* With Nebula's hidden Lab tab on (7 tabs), "Calculators" can't fit on phones either. */
+@media (max-width: 420px) { .tabbar:has(#tab-lab:not([hidden])) .tab-full { display: none; } .tabbar:has(#tab-lab:not([hidden])) .tab-short { display: inline; } }
 .tab[aria-current="page"] { color: var(--text-primary); }
 .tab[aria-current="page"]::before { content: ''; position: absolute; top: -1px; left: 26%; right: 26%; height: 3px; border-radius: 2px; background: var(--accent-primary); }
 
@@ -810,6 +816,45 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 .ufc-record p { margin: 0 0 4px; }
 #ufc-body .term { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; border-bottom: 0;
   text-decoration: underline dotted 1.5px; text-underline-offset: 3px; }
+
+/* Our Slip (S1): Nebula's weekly parlay + the team practice parlay. Side by side at 900px+, stacked (hers first) below. */
+.ourslip-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+.ourslip-grid > div { min-width: 0; }
+@media (min-width: 900px) {
+  body.is-wide main { max-width: 1072px; }
+  .ourslip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+}
+.os-card h2 { font-size: 20px; margin: 0 0 6px; }
+.os-card h3 { font-size: 17px; margin: 16px 0 6px; }
+.os-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.os-title-row h2 { margin: 0; }
+.os-status-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 12px 0 4px; font-weight: 600; }
+.os-legs { list-style: none; padding: 0; margin: 8px 0; }
+.os-legs > li { padding: 10px 0; border-top: 1px solid var(--border-subtle); }
+.os-leg-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.os-leg-label { font-weight: 600; overflow-wrap: anywhere; min-width: 0; }
+.os-legs p { margin: 2px 0 0; }
+.os-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
+.os-sum div { background: var(--bg-elevated); border-radius: var(--radius-sm); padding: 10px 12px; min-width: 0; }
+.os-sum dt { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; flex-wrap: wrap; }
+.os-sum dd { margin: 4px 0 0; font: 800 18px var(--font-mono); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.os-sum dd.be { color: var(--accent-primary); }
+.os-big { font-size: 32px; font-weight: 800; font-variant-numeric: tabular-nums; margin: 0 0 4px; }
+.os-weeks { list-style: none; padding: 0; margin: 8px 0; }
+.os-weeks li { padding: 8px 0; border-top: 1px solid var(--border-subtle); font-size: 14px; overflow-wrap: anywhere; }
+.os-form { border-top: 1px solid var(--border-subtle); margin-top: 12px; padding-top: 4px; }
+.os-form h3:focus { outline: none; }
+.os-form h3:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+.os-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }
+.os-odds-row { display: flex; align-items: center; gap: 10px; }
+.os-odds-row input { max-width: 9em; font-family: var(--font-mono); }
+#os-stake, #os-payout, #os-hand-odds { font-family: var(--font-mono); }
+#ourslip-mine .term, #ourslip-team .term { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; vertical-align: middle; border-bottom: 0;
+  text-decoration: underline dotted 1.5px; text-underline-offset: 3px; }
+#ourslip-mine .os-sum .term, #ourslip-team .os-sum .term { min-height: 44px; }
+.os-msg { font-size: 14px; color: var(--text-secondary); }
+.os-msg:empty { display: none; }
+.os-msg.error { color: #FDA4AF; background: var(--status-loss-soft); padding: 10px 12px; border-radius: var(--radius-sm); }
 </style>
 </head>
 <body>
@@ -838,6 +883,7 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
   <div class="group-head" data-group="calculators" hidden><h1>Calculators</h1><p class="lede">What a bet costs and pays. Practice only.</p></div>
   <div class="group-head" data-group="glossary" hidden><h1>Glossary</h1><p class="lede">Every betting word, in plain English.</p></div>
   <div class="group-head" data-group="ufc" hidden><h1>UFC</h1><p class="lede">Who the betting market favors in each fight, and how the favorites did.</p></div>
+  <div class="group-head" data-group="ourslip" hidden><h1>Our Slip</h1><p class="lede">Nebula's weekly parlay and the team's practice parlay, side by side.</p></div>
   <div class="group-head" data-group="lab" hidden><h1>Lab</h1><p class="lede">Every backtest, by season.</p></div>
   <div class="group-head" data-group="progress" hidden><h1>Progress</h1><p class="lede">Our honest record: wins and losses.</p>
     <div class="seg-row" role="group" aria-label="Progress"><button type="button" class="seg" data-tab="results">Results</button><button type="button" class="seg" data-tab="backtest">Backtest</button><button type="button" class="seg" data-tab="tickets">Tickets</button></div></div>
@@ -977,6 +1023,7 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
     </aside>
     <p class="small">Pretend money only. Nothing here is a real bet.</p><div id="tickets-body"></div></section>
   <section class="screen" id="screen-ufc" data-group="ufc" aria-labelledby="ufc-title" hidden><h2 class="screen-title visually-hidden" id="ufc-title">UFC</h2><div id="ufc-body"></div></section>
+  <section class="screen" id="screen-ourslip" data-group="ourslip" aria-labelledby="ourslip-title" hidden><h2 class="screen-title visually-hidden" id="ourslip-title">Our Slip</h2><div class="ourslip-grid"><div id="ourslip-mine"></div><div id="ourslip-team"></div></div></section>
   <section class="screen" id="screen-lab" data-group="lab" aria-labelledby="lab-title" hidden><h2 class="screen-title visually-hidden" id="lab-title">Backtest lab</h2>
     <aside class="page-intro" data-intro="lab" aria-labelledby="intro-lab-t">
       <div class="page-intro-head"><p class="page-intro-title" id="intro-lab-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-lab-list">Hide</button></div>
@@ -1007,10 +1054,11 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 
 <nav class="tabbar" aria-label="Main">
   <button type="button" class="tab" data-tab="learn" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg><span>Learn</span></button>
-  <button type="button" class="tab" data-tab="calculators"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h.01M15.5 18.5h.01" stroke-width="2.4"/></svg><span>Calculators</span></button>
+  <button type="button" class="tab" data-tab="calculators" aria-label="Calculators"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8.5 7.5h7"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01M8.5 15h.01M12 15h.01M15.5 15h.01M8.5 18.5h.01M12 18.5h.01M15.5 18.5h.01" stroke-width="2.4"/></svg><span><span class="tab-full">Calculators</span><span class="tab-short">Calc</span></span></button>
   <button type="button" class="tab" data-tab="glossary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 18.5 8 5.5h1l4.5 13M5.2 14h6.6"/><circle cx="17.75" cy="15.25" r="3.25"/><path d="M21 12v6.5"/></svg><span>Glossary</span></button>
   <button type="button" class="tab" data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20h17"/><path d="m5 16 4.5-5 3.5 3 6-7.5"/><path d="M15 6.5h4v4"/></svg><span>Progress</span></button>
   <button type="button" class="tab" data-tab="ufc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 13V8a4 4 0 0 1 4-4h2.5a4 4 0 0 1 4 4v5a3.5 3.5 0 0 1-3.5 3.5h-3.5A3.5 3.5 0 0 1 7.5 13z"/><path d="M7.5 11.5H6a2 2 0 0 1 0-4h1.5"/><path d="M11 9.5h4"/><path d="M9.5 16.5V20h7v-3.5"/></svg><span>UFC</span></button>
+  <button type="button" class="tab" data-tab="ourslip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5h17v3.5a2 2 0 0 0 0 4v3.5h-17V14a2 2 0 0 0 0-4z"/><path d="m8.5 12 2.2 2.2 4.8-4.7"/></svg><span>Our Slip</span></button>
   <button type="button" class="tab" data-tab="lab" id="tab-lab" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/><path d="M7.5 15h9"/></svg><span>Lab</span></button>
 </nav>
 
@@ -1035,6 +1083,9 @@ window.BL_DATA = {"asof":"2026-12-01","source":"nflverse (free, open data). Cons
 
 // UFC cards (from data/ufc/*.json)
 window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. Kopylov (UFC Saudi Arabia)","date":"2026-12-05","location":"ANB Arena, Riyadh, Saudi Arabia","status":"final","notes":"Roman Kopylov replaced Shara Magomedov (withdrew, illness) on about three days' notice.","odds":{"type":"pre-fight snapshot, not closing","sportsbook":"not named by source","source":"mmaindex.com","captured":"2026-12-05","captured_note":"Source page shows no capture time; read by Claude on 2026-12-05."},"results_sources":["sherdog.com","heavy.com"],"fights":[{"order":1,"card":"main","weight":"Middleweight","rounds":5,"a":"Israel Adesanya","a_odds":-172,"b":"Roman Kopylov","b_odds":145,"winner":"Roman Kopylov","method":"Decision (unanimous)","round":5,"time":null},{"order":2,"card":"main","weight":"Welterweight","rounds":5,"a":"Ian Machado Garry","a_odds":-154,"b":"Yaroslav Amosov","b_odds":123,"winner":"Ian Machado Garry","method":"TKO (punches)","round":4,"time":"3:48"},{"order":3,"card":"main","weight":"Featherweight","rounds":3,"a":"Luke Riley","a_odds":-125,"b":"Gabriel Santos","b_odds":105,"winner":"Luke Riley","method":"Decision (unanimous)","round":3,"time":null},{"order":4,"card":"main","weight":"Welterweight","rounds":3,"a":"Islam Dulatov","a_odds":-162,"b":"Levan Chokheli","b_odds":135,"winner":"Levan Chokheli","method":"Decision (split)","round":3,"time":null},{"order":5,"card":"main","weight":"Lightweight","rounds":3,"a":"Akbar Abdullaev","a_odds":-310,"b":"Mairon Santos","b_odds":250,"winner":"Mairon Santos","method":"KO (head kick)","round":2,"time":"0:44"},{"order":6,"card":"main","weight":"Light Heavyweight","rounds":3,"a":"Magomed Tuchalov","a_odds":-185,"b":"Ion Cutelaba","b_odds":154,"winner":"Magomed Tuchalov","method":"Decision (split)","round":3,"time":null},{"order":7,"card":"prelims","weight":"Light Heavyweight","rounds":3,"a":"Uran Satybaldiev","a_odds":-150,"b":"Ivan Gnizditskiy","b_odds":125,"winner":"Uran Satybaldiev","method":"TKO (punches)","round":2,"time":"4:03"},{"order":8,"card":"prelims","weight":"Bantamweight","rounds":3,"a":"Abdul Hussein","a_odds":-200,"b":"Hecher Sosa","b_odds":170,"winner":"Abdul Hussein","method":"Decision (unanimous)","round":3,"time":null},{"order":9,"card":"prelims","weight":"Lightweight","rounds":3,"a":"Mateusz Rebecki","a_odds":-141,"b":"Elves Brener","b_odds":119,"winner":"Elves Brener","method":"TKO (punches)","round":2,"time":"4:01"},{"order":10,"card":"prelims","weight":"Middleweight","rounds":3,"a":"Matthieu Letho Duclos","a_odds":-123,"b":"Modestino Rodrigues","b_odds":101,"winner":"Matthieu Letho Duclos","method":"Decision (unanimous)","round":3,"time":null},{"order":11,"card":"prelims","weight":"Flyweight","rounds":3,"a":"Jafel Filho","a_odds":-135,"b":"Bruno Silva","b_odds":114,"winner":"Jafel Filho","method":"Submission (triangle choke)","round":1,"time":"3:23"},{"order":12,"card":"prelims","weight":"Bantamweight","rounds":3,"a":"Pavel Andrusca","a_odds":-130,"b":"Mahammadali Osmanli","b_odds":110,"winner":"Pavel Andrusca","method":"Decision (split)","round":3,"time":null},{"order":13,"card":"prelims","weight":"Middleweight","rounds":3,"a":"Marco Tulio","a_odds":-192,"b":"JunYong Park","b_odds":160,"winner":"JunYong Park","method":"Decision (split)","round":3,"time":null},{"order":14,"card":"prelims","weight":"Middleweight","rounds":3,"a":"Anvarbek Daniyalbekov","a_odds":-290,"b":"Robert Bryczek","b_odds":235,"winner":"Anvarbek Daniyalbekov","method":"Decision (unanimous)","round":3,"time":null}]},{"schema":"ufc-card-v1","event":"UFC 335: Oliveira vs. Lopes","date":"2026-12-12","location":"T-Mobile Arena, Las Vegas","status":"upcoming","start_times_note":"Main card 9:00pm ET / 6:00pm PT per source; confirm closer to fight night.","notes":"Card order and main-card/prelim split not confirmed by source. Pinas vs. Ewert has no prices yet.","odds":{"type":"best price across several books (decimal, converted to American), not one sportsbook","sportsbook":"mixed (best available per fighter); NOT BetMGM","source":"diaryofaprogambler.com","captured":"2026-12-06","captured_note":"Source page shows no capture time; read by Claude on 2026-12-06 (00:32 UTC copy). Odds will move before fight night."},"fights":[{"order":1,"card":"main","weight":"Lightweight","rounds":5,"a":"Charles Oliveira","a_odds":-137,"b":"Diego Lopes","b_odds":130,"winner":null},{"order":2,"card":"main","weight":"Heavyweight","rounds":5,"a":"Sergei Pavlovich","a_odds":-189,"b":"Alex Pereira","b_odds":184,"winner":null},{"order":3,"card":null,"weight":"Flyweight","rounds":3,"a":"Brandon Moreno","a_odds":-200,"b":"Charles Johnson","b_odds":180,"winner":null},{"order":4,"card":null,"weight":"Light Heavyweight","rounds":3,"a":"Damian Pinas","a_odds":null,"b":"Chris Ewert","b_odds":null,"winner":null},{"order":5,"card":null,"weight":"Bantamweight","rounds":3,"a":"Ethyn Ewing","a_odds":-263,"b":"Kyler Phillips","b_odds":235,"winner":null},{"order":6,"card":null,"weight":"Lightweight","rounds":3,"a":"Chris Padilla","a_odds":-222,"b":"Chase Hooper","b_odds":205,"winner":null},{"order":7,"card":null,"weight":"Bantamweight","rounds":3,"a":"Cody Haddon","a_odds":-313,"b":"Chris Gutierrez","b_odds":275,"winner":null},{"order":8,"card":null,"weight":"Light Heavyweight","rounds":3,"a":"Quentin Pasley","a_odds":-345,"b":"Junior Tafa","b_odds":295,"winner":null},{"order":9,"card":null,"weight":"Women's Bantamweight","rounds":3,"a":"Michelle Montague","a_odds":-139,"b":"Jacqueline Cavalcanti","b_odds":122,"winner":null},{"order":10,"card":null,"weight":"Flyweight","rounds":3,"a":"Roque Conceicao","a_odds":-233,"b":"Nilson Rojas","b_odds":205,"winner":null}]}];
+
+// Team practice parlays (from data/slips/*.json)
+window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"season":2026,"logged_at":"2026-12-06T11:21:28Z","rule":"3 legs = the three Strong who-wins practice picks with the highest market chance in the week's log (data/paper/football-picks.json), one per game, skipping games with a QB warning; logged before the first of those kickoffs at the logged prices. (Manager default, Nebula 2026-12-06 — pending her confirmation.)","price_source":"Prices as logged in data/paper/football-picks.json on 2026-11-30 (consensus, nflverse). Not BetMGM. Market chance = no-vig moneyline from data/nflverse/games.csv (refreshed 2026-12-01).","stake":100,"legs":[{"game_id":"2026_13_MIA_DEN","sport":"NFL","market":"who_wins","side":"DEN","label":"Broncos to win (vs Dolphins)","price":-1140,"market_chance":0.894,"kickoff":"2026-12-06T21:05:00Z","result":null},{"game_id":"2026_13_CIN_CLE","sport":"NFL","market":"who_wins","side":"CIN","label":"Bengals to win (at Browns)","price":-397,"market_chance":0.753,"kickoff":"2026-12-06T18:00:00Z","result":null},{"game_id":"2026_13_GB_NO","sport":"NFL","market":"who_wins","side":"GB","label":"Packers to win (at Saints)","price":-280,"market_chance":0.738,"kickoff":"2026-12-06T18:00:00Z","result":null}],"status":"open"}];
 
 // ---- odds.js ----
 // American odds math: break-even, payouts, and display formatting.
@@ -3012,6 +3063,8 @@ window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. 
       if (!won.length) { out.status = 'push'; out.returned = t.stake; out.american = null; return out; }
       var dec = won.reduce(function (a, l) { return a * parlay.toDecimal(l.odds); }, 1);
       out.status = 'won'; out.returned = t.stake * dec; out.american = won.length > 1 ? parlay.toAmerican(dec) : won[0].odds;
+      // Our Slip: a real ticket's own payout (typed by the user) wins over our math when every leg won.
+      if (isWeekly(t) && won.length === t.legs.length && typeof t.bookPayout === 'number' && isFinite(t.bookPayout)) out.returned = t.bookPayout;
       return out;
     }
     if (results.indexOf('pending') >= 0) { out.status = anyGraded ? 'partial' : 'pending'; return out; }
@@ -3097,6 +3150,11 @@ window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. 
   function saveTickets(storage, list) {
     try { if (!storage) return false; storage.setItem(STORE_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
   }
+  // Our Slip (S1): Nebula's weekly parlay is saved as a ticket with kind 'weekly' in the same key.
+  // Old tickets have no kind and stay practice tickets.
+  function isWeekly(t) { return !!t && t.kind === 'weekly'; }
+  function practiceOnly(list) { return (list || []).filter(function (t) { return !isWeekly(t); }); }
+  function weeklyOnly(list) { return (list || []).filter(isWeekly); }
   function newestFirst(list) {
     return list.slice().sort(function (a, b) { return Date.parse(b.createdAt) - Date.parse(a.createdAt); });
   }
@@ -3109,7 +3167,8 @@ window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. 
     parseSlipStake: parseSlipStake, slipResult: slipResult, ticketNumber: ticketNumber, makeTicket: makeTicket, ticketStake: ticketStake,
     gradeLeg: gradeLeg, legResult: legResult, gradeTicket: gradeTicket, weekStart: weekStart, tally: tally,
     whenText: whenText, typeText: typeText, stakeText: stakeText, needsText: needsText, legOddsText: legOddsText, ticketText: ticketText,
-    isTicket: isTicket, loadTickets: loadTickets, saveTickets: saveTickets, newestFirst: newestFirst
+    isTicket: isTicket, loadTickets: loadTickets, saveTickets: saveTickets, newestFirst: newestFirst,
+    isWeekly: isWeekly, practiceOnly: practiceOnly, weeklyOnly: weeklyOnly
   };
 });
 
@@ -3172,7 +3231,7 @@ window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. 
 
   // ---------- Tabs: 4 groups, some with sub-tabs (segments) ----------
   // Old screen names (games, props, practice, results, backtest) still work as targets.
-  var GROUPS = { learn: ['start', 'picks', 'games', 'props', 'news'], calculators: null, glossary: null, ufc: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
+  var GROUPS = { learn: ['start', 'picks', 'games', 'props', 'news'], calculators: null, glossary: null, ufc: null, ourslip: null, lab: null, progress: ['results', 'backtest', 'tickets'] };
   var lastSeg = { learn: 'games', progress: 'results' };
   function groupOf(name) {
     if (GROUPS.hasOwnProperty(name)) return name;
@@ -3196,6 +3255,7 @@ window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. 
     });
     // The demo-data banner belongs to the Props screen only; everything else uses real data.
     $('#status').hidden = seg !== 'props';
+    document.body.classList.toggle('is-wide', group === 'ourslip'); // Our Slip's two cards sit side by side on wide screens
     currentArea = seg || (group === 'calculators' ? 'calc' : group);
     window.scrollTo(0, 0);
   }
@@ -3221,6 +3281,7 @@ window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. 
       { area: 'parlay', label: 'Parlay Builder', icon: '<circle cx="6" cy="6" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="6" cy="18" r="2"/><path d="m7.8 7 8.4 4M16.2 13l-8.4 4"/>' },
       { area: 'calc', label: 'Odds Calculator', icon: '<path d="M18.5 5.5 5.5 18.5"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/>' }] },
     { title: 'Track', items: [
+      { area: 'ourslip', label: 'Our Slip', sub: 'Nebula\u2019s parlay \u00b7 team practice parlay', icon: '<path d="M3.5 6.5h17v3.5a2 2 0 0 0 0 4v3.5h-17V14a2 2 0 0 0 0-4z"/><path d="m8.5 12 2.2 2.2 4.8-4.7"/>' },
       { area: 'results', label: 'Results', icon: '<circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/>' },
       { area: 'backtest', label: 'Backtest', icon: '<path d="M3.5 12a8.5 8.5 0 1 0 2.5-6"/><path d="M3.5 4v4h4"/><path d="M12 8v4l3 2"/>' },
       { area: 'lab', label: 'Lab', showIf: '#tab-lab', icon: '<path d="M9 3h6M10 3v6l-5.5 9.5A1.6 1.6 0 0 0 5.9 21h12.2a1.6 1.6 0 0 0 1.4-2.5L14 9V3"/><path d="M7.5 15h9"/>' }] }
@@ -6430,7 +6491,12 @@ window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. 
   try { storage = window.localStorage; } catch (e) { storage = null; }
   var loaded = S.loadTickets(storage);
   var tickets = loaded.tickets, stored = loaded.ok, confirming = null;
-  function persist() { stored = S.saveTickets(storage, tickets); }
+  var listeners = [];
+  // Every change to the saved list also tells Our Slip (our-slip.js), which shares this same array.
+  function persist() {
+    stored = S.saveTickets(storage, tickets);
+    listeners.slice().forEach(function (fn) { try { fn(); } catch (e) { /* keep going */ } });
+  }
   function findTicket(no) { for (var i = 0; i < tickets.length; i++) if (tickets[i].no === no) return tickets[i]; return null; }
 
   // ---- Games and final scores ----
@@ -6783,12 +6849,30 @@ window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. 
     var box = $('#tickets-body');
     if (!box) return;
     regrade();
-    var h = tallyHtml(S.tally(tickets, finalFor, new Date()));
+    var practice = S.practiceOnly(tickets); // Our Slip's weekly records are real bets, not pretend money: they stay off this screen
+    var h = tallyHtml(S.tally(practice, finalFor, new Date()));
     if (!stored) h += '<p class="small">This browser won\'t let the app save, so tickets last until you close this page.</p>';
-    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My Practice Bets".</p>';
-    h += S.newestFirst(tickets).map(ticketItemHtml).join('');
+    if (!practice.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My Practice Bets".</p>';
+    h += S.newestFirst(practice).map(ticketItemHtml).join('');
     box.innerHTML = h;
   }
+  // Shared with Our Slip (our-slip.js) so both screens use one list and one save (no double writes).
+  BL.slipTickets = {
+    list: function () { return tickets; },
+    add: function (t) { tickets.push(t); persist(); renderTickets(); },
+    remove: function (no) { tickets = tickets.filter(function (x) { return x.no !== no; }); persist(); renderTickets(); },
+    // Taps Won / Lost / Push on a typed leg; tapping the same one again sets it back to pending.
+    setResult: function (no, i, res) {
+      var tk = findTicket(no), leg = tk && tk.legs[i];
+      if (!leg) return;
+      leg.result = leg.result === res ? 'pending' : res;
+      persist(); renderTickets();
+    },
+    onChange: function (fn) { listeners.push(fn); },
+    saved: function () { return stored; },
+    finalFor: finalFor
+  };
+
   function focusIn(sel) { var el = $(sel); if (el) el.focus(); }
 
   // ---- Events ----
@@ -6853,6 +6937,453 @@ window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. 
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();
+
+// ---- our-slip.js ----
+// Our Slip tab (S1, Nebula 2026-12-06; spec docs/specs/s1-our-slip.md).
+// Card A: Nebula's weekly parlay. She places it herself at her sportsbook; the app only keeps the record
+//   (saved as a ticket with kind 'weekly' in fts.tickets.v1, shared with slip-ui.js through BL.slipTickets).
+// Card B: the team's practice parlay from data/slips/*.json (window.BL_SLIPS, inlined by build.js). Not BetMGM prices.
+// Nothing here places, sends or links a bet. Typed text goes through esc().
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory(require('./odds.js'), require('./parlay.js'), require('./slip.js'), require('./render.js'));
+  } else { root.BL = root.BL || {}; root.BL.ourSlip = factory(root.BL.odds, root.BL.parlay, root.BL.slip, root.BL.render); }
+})(this, function (odds, parlay, slip, render) {
+  'use strict';
+  var esc = render.esc, term = render.term, money = parlay.formatMoney, MINUS = '−';
+  var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var RESULTS = { won: true, lost: true, push: true };
+  var STATUS = { pending: 'Pending', partial: 'Partly graded', won: 'Won', lost: 'Lost', push: 'Push' };
+  var TEAM_STATUS = { pending: 'Open', partial: 'Open', won: 'Won', lost: 'Lost', push: 'Push' };
+  var BUDGET = slip.WEEK_BUDGET;
+
+  var TEXT = {
+    record: 'You place this bet yourself. The app only keeps the record.',
+    savedHere: ' Saved on this device only.',
+    noSave: 'This browser won\'t let the app save, so this record lasts until you close the page.',
+    none: 'No parlay logged for this week yet.',
+    needTwo: 'A parlay needs at least 2 legs.',
+    stakeError: 'Enter an amount from $1 to $1,000.',
+    overPlan: 'That\'s more than your $50–$100 weekly plan.',
+    payoutError: 'The payout should be more than what you bet.',
+    noLabel: 'Type what you picked.',
+    saved: 'Saved. It\'s in Our Slip under this week.',
+    practice: 'Practice — not a real bet. Not BetMGM prices.',
+    everyLeg: 'Every leg must win. One miss and the whole ticket loses.',
+    rule: 'How we pick it: the 3 strongest who-wins practice picks with the highest market chance, one per game, skipping any game with a QB warning. Logged before kickoff.',
+    noTeam: 'No team parlay yet this week.',
+    priceHidden: 'Price hidden on this version',
+    pricesHidden: 'Prices hidden on this version'
+  };
+
+  // ---- Small helpers ----
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  // 'YYYY-MM-DD' as a local date (Date.parse would read it as UTC and shift it a day in the US).
+  function parseYmd(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s || ''));
+    return m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : null;
+  }
+  function weekOf(now) { return ymd(slip.weekStart(now || new Date())); }
+  function dayText(d) { return MONTHS[d.getMonth()] + ' ' + d.getDate(); }
+  // "Mon Nov 30 – Sun Dec 6"
+  function weekRange(w) {
+    var a = parseYmd(w);
+    if (!a) return '';
+    var b = new Date(a.getFullYear(), a.getMonth(), a.getDate() + 6);
+    return DAYS[a.getDay()] + ' ' + dayText(a) + ' – ' + DAYS[b.getDay()] + ' ' + dayText(b);
+  }
+  function weekShort(w) { var a = parseYmd(w); return a ? dayText(a) : ''; }
+  function signedMoney(n) { var r = Math.round(n * 100) / 100; return (r > 0 ? '+' : r < 0 ? MINUS : '') + money(Math.abs(r)); }
+  function wholeMoney(n) { return Number.isInteger(n) ? '$' + n.toLocaleString('en-US') : money(n); }
+  function comboOdds(american) { return odds.formatOdds(Math.round(american)); } // shown whole: +84.80 -> "+85"
+  function priceHtml(o) { return '<span class="num">' + esc(odds.formatOdds(o)) + '</span> <span class="num be">' + esc(odds.formatPct(odds.breakEven(o))) + '</span>'; }
+  function netClass(n) { return n > 0.004 ? 'hit' : n < -0.004 ? 'miss' : ''; }
+  function chip(status, words) { return '<span class="chip st-' + status + '">' + words[status] + '</span>'; }
+
+  // ---- Card B: team practice parlay (pure) ----
+  function homeCode(gameId) { var p = String(gameId || '').split('_'); return p[p.length - 1] || ''; }
+  function sideOf(leg) { return leg.side === homeCode(leg.game_id) ? 'HOME' : 'AWAY'; }
+  function priced(file) { return !!file && Array.isArray(file.legs) && file.legs.length > 0 && file.legs.every(function (l) { return odds.isValidAmericanOdds(l.price); }); }
+  function byWeek(a, b) { return (a.season - b.season) || (a.week - b.week); }
+  // "This week" = highest (season, week); the rest are the record.
+  function splitWeeks(files) {
+    var list = (Array.isArray(files) ? files : []).filter(function (f) { return f && f.schema === 'team-parlay-v1'; }).slice().sort(byWeek);
+    return { current: list[list.length - 1] || null, past: list.slice(0, -1) };
+  }
+
+  // A file as a ticket shape, so slip.gradeTicket and slip.tally do the grading.
+  function toTicket(f) {
+    var legs = f.legs.map(function (l) {
+      return { label: String(l.label || ''), market: 'moneyline', odds: l.price, line: null, team: l.side || null, side: sideOf(l),
+        gameId: l.game_id || null, game: null, kickoff: l.kickoff || null, result: RESULTS[l.result] ? l.result : 'pending' };
+    });
+    var n = priced(f) ? teamNumbers(f) : null;
+    return { v: 1, no: 'team-' + f.season + '-' + f.week, createdAt: f.logged_at || '', type: 'parlay', stake: f.stake,
+      american: n ? n.american : null, breakEven: n ? n.breakEven : null, payout: n ? f.stake * n.decimal : null, legs: legs };
+  }
+  // A leg's own result in the file wins over the score; non-NFL legs use only the file's result.
+  function teamFinalFor(files, finalFor) {
+    var skip = {};
+    (files || []).forEach(function (f) {
+      (f.legs || []).forEach(function (l) { if (RESULTS[l.result] || (l.sport && l.sport !== 'NFL')) skip[l.game_id] = true; });
+    });
+    return function (id) { return skip[id] || !finalFor ? null : finalFor(id); };
+  }
+  // { status, results, returned, net } for one file. Works without prices too (status only).
+  function gradeTeam(f, finalFor) {
+    var ff = teamFinalFor([f], finalFor), t = toTicket(f);
+    if (priced(f)) {
+      var g = slip.gradeTicket(t, ff);
+      return { status: g.status, results: g.results, returned: g.returned, net: g.returned === null ? null : g.returned - g.staked };
+    }
+    var results = t.legs.map(function (l) { return slip.legResult(l, ff); });
+    var status = results.indexOf('lost') >= 0 ? 'lost'
+      : results.indexOf('pending') >= 0 ? (results.some(function (r) { return r !== 'pending'; }) ? 'partial' : 'pending')
+      : results.indexOf('won') >= 0 ? 'won' : 'push';
+    return { status: status, results: results, returned: null, net: null };
+  }
+  // The numbers in spec section 4. Null when any price is missing (public build without prices).
+  function teamNumbers(f) {
+    if (!priced(f)) return null;
+    var decimal = f.legs.reduce(function (a, l) { return a * parlay.toDecimal(l.price); }, 1);
+    var allHit = f.legs.reduce(function (a, l) { return a * (typeof l.market_chance === 'number' ? l.market_chance : NaN); }, 1);
+    return { decimal: decimal, american: parlay.toAmerican(decimal), profit100: 100 * (decimal - 1), breakEven: 1 / decimal,
+      allHit: allHit, avg100: allHit * 100 * decimal - 100 };
+  }
+  // Practice record over every priced file (past + current).
+  function teamRecord(files, finalFor) {
+    var list = (files || []).filter(priced);
+    return slip.tally(list.map(toTicket), teamFinalFor(list, finalFor));
+  }
+
+  // ---- Card A: Nebula's weekly parlay (pure) ----
+  function checkStake(text) {
+    var s = String(text === undefined || text === null ? '' : text).trim();
+    var n = s === '' ? null : odds.parseStake(s);
+    if (n === null || n < 1 || n > 1000) return { ok: false, error: TEXT.stakeError };
+    return { ok: true, stake: n, overPlan: n > BUDGET.high };
+  }
+  // Optional: '' -> null. Otherwise must be a number above the stake.
+  function checkPayout(text, stake) {
+    var s = String(text === undefined || text === null ? '' : text).trim();
+    if (s === '') return { ok: true, value: null };
+    var n = odds.parseStake(s);
+    if (n === null || !(n > stake)) return { ok: false, error: TEXT.payoutError };
+    return { ok: true, value: n };
+  }
+  function cleanBook(text) { var s = String(text || '').trim().slice(0, 40); return s || null; }
+
+  // Live summary for the form. Pays/Profit are null until the stake is valid; a typed payout replaces our math.
+  function weeklySummary(legs, stakeText, payoutText) {
+    if (!legs || legs.length < parlay.MIN_LEGS) return { ok: false, error: TEXT.needTwo };
+    if (!legs.every(function (l) { return odds.isValidAmericanOdds(l.odds); })) return { ok: false, error: odds.ODDS_ERROR };
+    var dec = legs.reduce(function (a, l) { return a * parlay.toDecimal(l.odds); }, 1);
+    var out = { ok: true, decimal: dec, american: parlay.toAmerican(dec), breakEven: 1 / dec, payout: null, profit: null, overPlan: false, bookPayout: null };
+    var st = checkStake(stakeText);
+    if (!st.ok) return out;
+    var bp = checkPayout(payoutText, st.stake);
+    out.overPlan = st.overPlan;
+    out.bookPayout = bp.ok ? bp.value : null;
+    out.payout = out.bookPayout !== null ? out.bookPayout : st.stake * dec;
+    out.profit = out.payout - st.stake;
+    return out;
+  }
+
+  // A weekly record: slip.makeTicket(legs, 'parlay', stake, …) plus kind, book, weekOf, bookPayout.
+  function makeWeekly(legs, form, now, rand, taken) {
+    form = form || {};
+    if (!legs || legs.length < parlay.MIN_LEGS) return { ok: false, error: TEXT.needTwo };
+    for (var i = 0; i < legs.length; i++) if (!odds.isValidAmericanOdds(legs[i].odds)) return { ok: false, error: 'Leg ' + (i + 1) + ': ' + odds.ODDS_ERROR };
+    var st = checkStake(form.stake);
+    if (!st.ok) return st;
+    var bp = checkPayout(form.payout, st.stake);
+    if (!bp.ok) return bp;
+    now = now || new Date();
+    var r = slip.makeTicket(legs, 'parlay', String(st.stake), now, rand, taken);
+    if (!r.ok) return r;
+    r.ticket.kind = 'weekly';
+    r.ticket.book = cleanBook(form.book);
+    r.ticket.weekOf = weekOf(now);
+    r.ticket.bookPayout = bp.value;
+    return r;
+  }
+
+  function weeklyFor(list, w) { return slip.weeklyOnly(list).filter(function (t) { return t.weekOf === w; })[0] || null; }
+  function isOpen(status) { return status === 'pending' || status === 'partial'; }
+  // Past weeks (before `w`), newest first, with their grade.
+  function pastWeeks(list, finalFor, w) {
+    return slip.weeklyOnly(list).filter(function (t) { return typeof t.weekOf === 'string' && t.weekOf < w; })
+      .sort(function (a, b) { return a.weekOf < b.weekOf ? 1 : a.weekOf > b.weekOf ? -1 : Date.parse(b.createdAt) - Date.parse(a.createdAt); })
+      .map(function (t) { return { ticket: t, grade: slip.gradeTicket(t, finalFor) }; });
+  }
+  // "Week of Nov 23 · 3 legs · $50.00 · Lost −$50.00"
+  function weekRowText(t, g) {
+    var end = isOpen(g.status) ? STATUS[g.status] : STATUS[g.status] + ' ' + signedMoney(g.returned - g.staked);
+    return 'Week of ' + weekShort(t.weekOf) + ' · ' + t.legs.length + ' legs · ' + money(t.stake) + ' · ' + end;
+  }
+  function season(list, finalFor) { return slip.tally(slip.weeklyOnly(list), finalFor); }
+
+  // ---- HTML: Card A ----
+  function summaryHtml(s) {
+    if (!s.ok) return '<p class="small">' + esc(s.error) + '</p>';
+    return '<dl class="os-sum">' +
+      '<div><dt>' + term('combined-odds', 'Combined odds') + '</dt><dd class="num">' + esc(comboOdds(s.american)) + '</dd></div>' +
+      '<div><dt>Needs to win ' + render.helpQ('break-even') + '</dt><dd class="num be">' + esc(odds.formatPct(s.breakEven)) + '</dd></div>' +
+      '<div><dt>' + term('payout', 'Pays if all win') + '</dt><dd class="num">' + (s.payout === null ? '—' : esc(money(s.payout))) + '</dd></div>' +
+      '<div><dt>Profit</dt><dd class="num">' + (s.profit === null ? '—' : esc(money(s.profit))) + '</dd></div></dl>';
+  }
+  function stakeNoteHtml(text) {
+    if (String(text || '').trim() === '') return '';
+    var st = checkStake(text);
+    if (!st.ok) return '<p class="os-msg error">' + esc(st.error) + '</p>';
+    return st.overPlan ? '<p class="warn">' + esc(TEXT.overPlan) + '</p>' : '';
+  }
+  function legPctHtml(text) {
+    var o = odds.parseAmericanOdds(text);
+    return o === null ? '<span class="muted">—</span>' : priceHtml(o);
+  }
+  function formHtml(form, slipCount) {
+    var h = '<div class="os-form" id="os-form"><h3 id="os-form-title" tabindex="-1">Log your parlay</h3>';
+    h += '<p class="eyebrow">' + term('leg', 'Legs') + '</p>';
+    h += '<div class="os-row"><button type="button" class="btn btn-secondary" id="os-use-slip"' + (slipCount ? '' : ' disabled') + '>Use the legs in my slip (' + slipCount + ')</button></div>';
+    if (!slipCount) h += '<p class="small">Your slip is empty. Tap + on any game to add a pick.</p>';
+    if (form.legs.length) {
+      h += '<ol class="os-legs">' + form.legs.map(function (l, i) {
+        return '<li><p class="os-leg-label">' + esc(l.label) + '</p>' + (l.game ? '<p class="small">' + esc(l.game) + '</p>' : '') +
+          '<div class="field"><label for="os-leg-odds-' + i + '">Odds on your ticket</label><div class="os-odds-row">' +
+          '<input id="os-leg-odds-' + i + '" type="text" inputmode="text" autocomplete="off" data-os-leg="' + i + '" value="' + esc(l.oddsText) + '">' +
+          '<span id="os-leg-pct-' + i + '">' + legPctHtml(l.oddsText) + '</span></div></div>' +
+          '<button type="button" class="btn btn-ghost os-leg-remove" data-os-leg="' + i + '" aria-label="Remove ' + esc(l.label) + '">Remove</button></li>';
+      }).join('') + '</ol>';
+    }
+    h += '<p class="eyebrow">Add a leg by hand</p>' +
+      '<div class="field"><label for="os-hand-label">What you picked</label><input id="os-hand-label" type="text" autocomplete="off" placeholder="e.g. Packers to win" value="' + esc(form.handLabel) + '"></div>' +
+      '<div class="field"><label for="os-hand-odds">Odds</label><input id="os-hand-odds" type="text" inputmode="text" autocomplete="off" placeholder="e.g. −150" value="' + esc(form.handOdds) + '"></div>' +
+      '<div class="os-row"><button type="button" class="btn btn-secondary" id="os-hand-add">Add leg</button></div>' +
+      '<p id="os-leg-msg" class="os-msg' + (form.legErr ? ' error' : '') + '" role="status" aria-live="polite">' + esc(form.legMsg || '') + '</p>';
+    h += '<div class="field"><label for="os-stake">' + term('stake', 'How much you bet') + ' ($)</label>' +
+      '<input id="os-stake" type="text" inputmode="decimal" autocomplete="off" placeholder="50" value="' + esc(form.stake) + '">' +
+      '<p class="small">Your plan: $50–$100 a week.</p><div id="os-stake-note" aria-live="polite">' + stakeNoteHtml(form.stake) + '</div></div>';
+    h += '<div class="field"><label for="os-book">Sportsbook (optional)</label>' +
+      '<input id="os-book" type="text" maxlength="40" autocomplete="off" placeholder="Where you placed it" value="' + esc(form.book) + '"></div>';
+    h += '<div class="field"><label for="os-payout">Payout on your ticket (optional)</label>' +
+      '<p class="small">Sportsbooks round a little differently. If your ticket shows a payout, type it here and we\'ll use it.</p>' +
+      '<input id="os-payout" type="text" inputmode="decimal" autocomplete="off" value="' + esc(form.payout) + '"></div>';
+    h += '<div id="os-summary" aria-live="polite">' + summaryHtml(weeklySummary(form.legs, form.stake, form.payout)) + '</div>';
+    h += '<div class="os-row"><button type="button" class="btn btn-primary" id="os-save">Save to Our Slip</button>' +
+      '<button type="button" class="btn btn-secondary" id="os-cancel">Cancel</button></div>' +
+      '<p id="os-form-msg" class="os-msg error" role="status" aria-live="polite">' + esc(form.msg || '') + '</p>';
+    return h + '</div>';
+  }
+  function loggedHtml(t, finalFor, confirming) {
+    var g = slip.gradeTicket(t, finalFor), no = esc(t.no);
+    var h = '<article class="os-logged" data-os-ticket="' + no + '">' +
+      '<div class="os-status-row"><span>Week of ' + esc(weekShort(t.weekOf)) + '</span>' + chip(g.status, STATUS) + '</div>' +
+      '<p class="small">Sportsbook: ' + (t.book ? esc(t.book) : 'not noted') + '</p>';
+    h += '<ol class="os-legs">' + t.legs.map(function (l, i) {
+      var r = g.results[i], manual = !l.gameId || l.market === 'prop';
+      var li = '<li><div class="os-leg-top"><span class="os-leg-label">' + esc(l.label) + '</span>' + chip(r, STATUS) + '</div>' +
+        '<p class="small">' + (l.game ? esc(l.game) + ' · ' : '') + priceHtml(l.odds) + '</p>';
+      if (manual) {
+        li += '<div class="tk-grade-row" role="group" aria-label="Result for ' + esc(l.label) + '">' + ['won', 'lost', 'push'].map(function (x) {
+          return '<button type="button" class="btn btn-secondary tk-grade os-grade" data-os-ticket="' + no + '" data-os-leg="' + i + '" data-result="' + x + '" aria-pressed="' + (l.result === x) + '">' + STATUS[x] + '</button>';
+        }).join('') + '</div>';
+      } else if (r === 'pending') li += '<p class="small muted">Grades itself when the final score is in.</p>';
+      return li + '</li>';
+    }).join('') + '</ol>';
+    var pays = typeof t.bookPayout === 'number' ? t.bookPayout : t.payout;
+    h += '<dl class="os-sum"><div><dt>' + term('stake', 'Stake') + '</dt><dd class="num">' + esc(money(t.stake)) + '</dd></div>' +
+      (g.returned === null
+        ? '<div><dt>' + term('payout', 'Pays if all win') + '</dt><dd class="num">' + esc(money(pays)) + '</dd></div>'
+        : '<div><dt>Returned</dt><dd class="num">' + esc(money(g.returned)) + '</dd></div>' +
+          '<div><dt>Net</dt><dd class="num ' + netClass(g.returned - g.staked) + '">' + esc(signedMoney(g.returned - g.staked)) + '</dd></div>') + '</dl>';
+    h += confirming === t.no
+      ? '<div class="tk-confirm" role="group" aria-label="Delete this week\'s record?"><p>Delete this week\'s record for good?</p>' +
+        '<button type="button" class="btn btn-secondary os-del-yes" data-os-ticket="' + no + '">Yes, delete</button>' +
+        '<button type="button" class="btn btn-ghost os-del-no" data-os-ticket="' + no + '">Keep it</button></div>'
+      : '<button type="button" class="btn btn-ghost os-del" data-os-ticket="' + no + '">Delete</button>';
+    return h + '</article>';
+  }
+  // m: { list, finalFor, now, saved, isPublic, form (null = closed), slipCount, confirming, msg }
+  function mineHtml(m) {
+    var w = weekOf(m.now), list = m.list || [], ff = m.finalFor || null;
+    var h = '<section class="card os-card" aria-labelledby="os-mine-title"><h2 id="os-mine-title" tabindex="-1">' + (m.isPublic ? 'Your weekly parlay' : 'Nebula\'s weekly parlay') + '</h2>';
+    h += '<p class="small">' + esc(TEXT.record + (m.saved === false ? ' ' + TEXT.noSave : TEXT.savedHere)) + '</p>';
+    h += '<p class="eyebrow">This week · ' + esc(weekRange(w)) + '</p>';
+    var cur = weeklyFor(list, w);
+    if (cur) h += loggedHtml(cur, ff, m.confirming);
+    else if (m.form) h += formHtml(m.form, m.slipCount || 0);
+    else h += '<p class="empty">' + TEXT.none + '</p><div class="os-row"><button type="button" class="btn btn-primary" id="os-log">Log this week\'s parlay</button></div>';
+    h += '<p id="os-saved" class="os-msg" role="status" aria-live="polite">' + esc(m.msg || '') + '</p>';
+    var past = pastWeeks(list, ff, w), open = past.filter(function (p) { return isOpen(p.grade.status); });
+    if (open.length) h += '<h3>Still open</h3>' + open.map(function (p) { return loggedHtml(p.ticket, ff, m.confirming); }).join('');
+    var s = season(list, ff);
+    h += '<h3>Season so far</h3>';
+    if (!slip.weeklyOnly(list).length) return h + '<p class="empty">No weeks logged yet.</p></section>';
+    h += '<p class="os-big num ' + netClass(s.net) + '">' + esc(signedMoney(s.net)) + '</p>' +
+      '<p>Record <span class="num">' + s.won + '–' + s.lost + '–' + s.push + '</span> (won–lost–push) · <span class="num">' + esc(money(s.staked)) + '</span> bet</p>';
+    if (s.open) h += '<p class="small">' + s.open + ' still open.</p>';
+    if (past.length) h += '<ul class="os-weeks">' + past.map(function (p) { return '<li>' + esc(weekRowText(p.ticket, p.grade)) + '</li>'; }).join('') + '</ul>';
+    return h + '</section>';
+  }
+
+  // ---- HTML: Card B ----
+  function teamHtml(files, finalFor) {
+    var h = '<section class="card os-card" aria-labelledby="os-team-title"><div class="os-title-row"><h2 id="os-team-title">Team practice parlay</h2><span class="chip chip-wait">Practice</span></div>';
+    h += '<p class="small">' + esc(TEXT.practice) + '</p>';
+    var wk = splitWeeks(files), f = wk.current;
+    if (!f) return h + '<p class="empty">' + TEXT.noTeam + '</p></section>';
+    var g = gradeTeam(f, finalFor), n = teamNumbers(f);
+    h += '<div class="os-status-row"><span>Week ' + esc(f.week) + ' · ' + esc(f.season) + '</span>' + chip(g.status, TEAM_STATUS) + '</div>';
+    h += '<ol class="os-legs">' + f.legs.map(function (l, i) {
+      var r = g.results[i];
+      return '<li><div class="os-leg-top"><span class="os-leg-label">' + esc(l.label) + '</span>' + chip(r, TEAM_STATUS) + '</div>' +
+        '<p class="small">' + (odds.isValidAmericanOdds(l.price) ? priceHtml(l.price) : TEXT.priceHidden) + '</p>' +
+        (typeof l.market_chance === 'number' ? '<p class="small">' + term('implied-probability', 'Market\'s chance') + ' <span class="num">' + esc(odds.formatPct(l.market_chance)) + '</span></p>' : '') +
+        (l.kickoff ? '<p class="small">' + esc(slip.whenText(l.kickoff)) + '</p>' : '') + '</li>';
+    }).join('') + '</ol>';
+    if (n) {
+      h += '<dl class="os-sum">' +
+        '<div><dt>' + term('combined-odds', 'Combined odds') + '</dt><dd class="num">' + esc(comboOdds(n.american)) + '</dd></div>' +
+        '<div><dt>' + esc(wholeMoney(f.stake)) + ' wins</dt><dd class="num">' + esc(money(f.stake * (n.decimal - 1))) + '</dd></div>' +
+        '<div><dt>Needs to win ' + render.helpQ('break-even') + '</dt><dd class="num be">' + esc(odds.formatPct(n.breakEven)) + '</dd></div>' +
+        '<div><dt>Market\'s chance all ' + f.legs.length + ' hit</dt><dd class="num">' + esc(odds.formatPct(n.allHit)) + '</dd></div></dl>';
+    } else h += '<p class="small">' + TEXT.pricesHidden + '</p>';
+    h += '<div class="warn-box" role="note"><p>' + esc(TEXT.everyLeg) + '</p></div>';
+    h += '<p class="small">' + esc(TEXT.rule) + '</p>';
+    if (n && isFinite(n.allHit)) {
+      var below = n.allHit < n.breakEven;
+      var body = '<p>' + esc('The market\'s chance (' + odds.formatPct(n.allHit) + ') is ' + (below ? 'below' : 'above') + ' what this ticket needs (' +
+        odds.formatPct(n.breakEven) + '). If the market is right, a $100 ticket like this ' + (below ? 'loses' : 'makes') + ' about ' +
+        money(Math.abs(Math.round(n.avg100 * 100) / 100)) + ' on average.' + (below ? ' That gap is the house edge stacking up on every leg.' : '')) + '</p>';
+      h += render.moreHtml(render.moreId('os-team-' + f.season + '-' + f.week), render.learnBox(body, 'What this means'));
+    }
+    h += '<h3>Practice record</h3>';
+    if (!n) return h + '<p class="small">' + TEXT.pricesHidden + '</p></section>';
+    var r = teamRecord(wk.past.concat([f]), finalFor);
+    h += '<p><span class="num">' + r.won + '–' + r.lost + '–' + r.push + '</span> · Net per $100 ticket: <span class="num ' + netClass(r.net) + '">' +
+      esc(signedMoney(r.net)) + '</span>' + (r.open ? ' · ' + r.open + ' open' : '') + '</p>';
+    var past = wk.past.slice().reverse();
+    if (past.length) {
+      h += '<ul class="os-weeks">' + past.map(function (p) {
+        var pg = gradeTeam(p, finalFor);
+        var end = isOpen(pg.status) || pg.net === null ? TEAM_STATUS[pg.status] : TEAM_STATUS[pg.status] + ' ' + signedMoney(pg.net);
+        return '<li>' + esc('Week ' + p.week + ' · ' + p.legs.length + ' legs · ' + end) + '</li>';
+      }).join('') + '</ul>';
+    }
+    return h + '</section>';
+  }
+
+  // ---- Browser wiring ----
+  function start(doc) {
+    var BL = window.BL, mine = doc.getElementById('ourslip-mine'), team = doc.getElementById('ourslip-team');
+    if (!mine || !team) return;
+    var memory = [];
+    var api = BL.slipTickets || { list: function () { return memory; }, add: function (t) { memory.push(t); }, remove: function (no) { memory = memory.filter(function (x) { return x.no !== no; }); },
+      setResult: function () {}, onChange: function () {}, saved: function () { return false; }, finalFor: function () { return null; } };
+    var store = BL.slipStore, files = window.BL_SLIPS || [];
+    var ui = { form: null, confirming: null, msg: '' };
+    function newForm() { return { legs: [], stake: '', book: '', payout: '', handLabel: '', handOdds: '', legMsg: '', legErr: false, msg: '' }; }
+
+    function draw() {
+      var active = doc.activeElement, id = active && mine.contains(active) ? active.id : null;
+      mine.innerHTML = mineHtml({ list: api.list(), finalFor: api.finalFor, now: new Date(), saved: api.saved(), isPublic: !!window.BL_PUBLIC,
+        form: ui.form, slipCount: store ? store.legs.length : 0, confirming: ui.confirming, msg: ui.msg });
+      team.innerHTML = teamHtml(files, api.finalFor);
+      if (id) focus('#' + id);
+    }
+    function focus(sel) { var el = mine.querySelector(sel); if (el) el.focus(); }
+    function legMsg(text, isErr) { ui.form.legMsg = text || ''; ui.form.legErr = !!isErr; }
+    function addFormLeg(leg) {
+      var err = slip.checkAdd(ui.form.legs, leg);
+      if (err) return err;
+      leg.oddsText = odds.formatOdds(leg.odds);
+      ui.form.legs.push(leg);
+      return null;
+    }
+    function copyLeg(l) {
+      var c = {}; Object.keys(l).forEach(function (k) { c[k] = l[k]; });
+      return c;
+    }
+    function refreshSummary() {
+      var box = doc.getElementById('os-summary');
+      if (box) box.innerHTML = summaryHtml(weeklySummary(ui.form.legs, ui.form.stake, ui.form.payout));
+    }
+
+    function onClick(e) {
+      var b = e.target.closest('button');
+      if (!b || !mine.contains(b)) return;
+      var no = b.getAttribute('data-os-ticket'), i = Number(b.getAttribute('data-os-leg'));
+      if (b.id === 'os-log') { ui.form = newForm(); ui.msg = ''; draw(); return focus('#os-form-title'); }
+      if (b.id === 'os-cancel') { ui.form = null; draw(); return focus('#os-log'); }
+      if (b.id === 'os-use-slip') {
+        var err = null;
+        (store ? store.legs : []).forEach(function (l) { var x = addFormLeg(copyLeg(l)); if (x && x !== slip.DUPLICATE) err = err || x; }); // the slip itself is unchanged
+        legMsg(err, !!err); draw(); return focus('#os-use-slip');
+      }
+      if (b.id === 'os-hand-add') {
+        var label = ui.form.handLabel.trim(), o = odds.parseAmericanOdds(ui.form.handOdds);
+        if (!label) { legMsg(TEXT.noLabel, true); draw(); return focus('#os-hand-label'); }
+        if (o === null) { legMsg(odds.ODDS_ERROR, true); draw(); return focus('#os-hand-odds'); }
+        var e2 = addFormLeg(slip.propLeg({ label: label, odds: o, key: 'hand|' + label.toLowerCase() }));
+        if (e2) { legMsg(e2, true); draw(); return focus('#os-hand-label'); }
+        ui.form.handLabel = ''; ui.form.handOdds = ''; legMsg('Added ' + label + '.', false);
+        draw(); return focus('#os-hand-label');
+      }
+      if (b.matches('.os-leg-remove')) {
+        ui.form.legs.splice(i, 1); legMsg('Leg removed.', false); draw();
+        return focus(ui.form.legs.length ? '.os-leg-remove[data-os-leg="' + Math.min(i, ui.form.legs.length - 1) + '"]' : '#os-use-slip:not([disabled]), #os-hand-label');
+      }
+      if (b.id === 'os-save') {
+        var r = makeWeekly(ui.form.legs, ui.form, new Date(), null, api.list().map(function (t) { return t.no; }));
+        if (!r.ok) { ui.form.msg = r.error; draw(); return focus('#os-save'); }
+        ui.form = null; ui.msg = TEXT.saved;
+        api.add(r.ticket); draw(); return focus('#os-mine-title');
+      }
+      if (b.matches('.os-grade')) {
+        var res = b.getAttribute('data-result');
+        api.setResult(no, i, res); draw();
+        return focus('.os-grade[data-os-ticket="' + CSS.escape(no) + '"][data-os-leg="' + i + '"][data-result="' + res + '"]');
+      }
+      if (b.matches('.os-del')) { ui.confirming = no; draw(); return focus('.os-del-no'); }
+      if (b.matches('.os-del-no')) { ui.confirming = null; draw(); return focus('.os-del[data-os-ticket="' + CSS.escape(no) + '"]'); }
+      if (b.matches('.os-del-yes')) { ui.confirming = null; ui.msg = ''; api.remove(no); draw(); return focus(mine.querySelector('#os-log') ? '#os-log' : '#os-mine-title'); }
+    }
+    function onInput(e) {
+      var t = e.target;
+      if (!ui.form || !mine.contains(t)) return;
+      if (t.hasAttribute('data-os-leg')) {
+        var i = Number(t.getAttribute('data-os-leg')), leg = ui.form.legs[i], o = odds.parseAmericanOdds(t.value);
+        if (!leg) return;
+        leg.oddsText = t.value;
+        leg.odds = o === null ? NaN : o; // invalid odds block Save until fixed
+        doc.getElementById('os-leg-pct-' + i).innerHTML = legPctHtml(t.value);
+        return refreshSummary();
+      }
+      if (t.id === 'os-stake') { ui.form.stake = t.value; doc.getElementById('os-stake-note').innerHTML = stakeNoteHtml(t.value); return refreshSummary(); }
+      if (t.id === 'os-payout') { ui.form.payout = t.value; return refreshSummary(); }
+      if (t.id === 'os-book') ui.form.book = t.value;
+      if (t.id === 'os-hand-label') ui.form.handLabel = t.value;
+      if (t.id === 'os-hand-odds') ui.form.handOdds = t.value;
+    }
+
+    doc.addEventListener('click', onClick);
+    doc.addEventListener('input', onInput);
+    doc.addEventListener('bl-finals', draw);
+    api.onChange(draw);
+    if (store) store.onChange(function () { if (ui.form) draw(); });
+    draw();
+  }
+
+  return {
+    TEXT: TEXT, weekOf: weekOf, weekRange: weekRange, weekShort: weekShort, signedMoney: signedMoney, comboOdds: comboOdds,
+    homeCode: homeCode, splitWeeks: splitWeeks, toTicket: toTicket, gradeTeam: gradeTeam, teamNumbers: teamNumbers, teamRecord: teamRecord,
+    checkStake: checkStake, checkPayout: checkPayout, weeklySummary: weeklySummary, makeWeekly: makeWeekly, pastWeeks: pastWeeks,
+    weekRowText: weekRowText, season: season, mineHtml: mineHtml, teamHtml: teamHtml, start: start
+  };
+});
 
 // ---- ufc.js ----
 // UFC tab v1 (Nebula, 2026-12-06; spec docs/specs/u1-ufc-tab.md). Read-only: no model, no slip, no "+".
@@ -7025,7 +7556,7 @@ window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. 
 });
 
 // ---- screens.js ----
-// Fills the Games, Results, Backtest and UFC tabs from window.BL_DATA, starts automatic weather,
+// Fills the Games, Results, Backtest, UFC and Our Slip tabs from window.BL_DATA, starts automatic weather,
 // and shows the 21+ check on first visit.
 (function () {
   'use strict';
@@ -7047,6 +7578,7 @@ window.BL_UFC = [{"schema":"ufc-card-v1","event":"UFC Fight Night: Adesanya vs. 
     if (window.BL.lessonView) window.BL.lessonView.start(document); // Learn > Start here (Betting 101), works without data
     if (window.BL.compare) window.BL.compare.start(document); // Calculators > Compare two prices (practice only)
     if (window.BL.ufc) window.BL.ufc.start(window.BL_UFC || [], document); // UFC tab (market favorites, read-only)
+    try { if (window.BL.ourSlip) window.BL.ourSlip.start(document); } catch (e) { /* Our Slip must never break the app */ }
     // The Lab tab is just for Nebula: it appears only after opening the app with #lab at the end of the link.
     // (Hidden, not secret: this is a plain file, so don't put anything private in it.)
     function labOn() { $('tab-lab').hidden = false; }

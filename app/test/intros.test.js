@@ -33,8 +33,8 @@ test('every page (Learn, Calculators, Glossary, Progress, Lab) has one intro rig
     assert.ok(s[p].includes('data-intro="' + p + '"'), p + ': data-intro name');
   });
   // Every screen that is a page in the app has an intro (Practice parlay sits under Calculators' intro;
-  // UFC's one-line intro is its group-head lede, per docs/specs/u1-ufc-tab.md).
-  Object.keys(s).filter((k) => k !== 'practice' && k !== 'ufc').forEach((k) => assert.ok(PAGES.includes(k), 'new page without an intro: ' + k));
+  // UFC's and Our Slip's one-line intro is their group-head lede, per docs/specs/u1-ufc-tab.md and s1-our-slip.md).
+  Object.keys(s).filter((k) => k !== 'practice' && k !== 'ufc' && k !== 'ourslip').forEach((k) => assert.ok(PAGES.includes(k), 'new page without an intro: ' + k));
 });
 
 test('intro text: same title, 2-3 short bullets in everyday words, no hype', () => {

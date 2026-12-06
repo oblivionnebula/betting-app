@@ -196,6 +196,8 @@
       if (!won.length) { out.status = 'push'; out.returned = t.stake; out.american = null; return out; }
       var dec = won.reduce(function (a, l) { return a * parlay.toDecimal(l.odds); }, 1);
       out.status = 'won'; out.returned = t.stake * dec; out.american = won.length > 1 ? parlay.toAmerican(dec) : won[0].odds;
+      // Our Slip: a real ticket's own payout (typed by the user) wins over our math when every leg won.
+      if (isWeekly(t) && won.length === t.legs.length && typeof t.bookPayout === 'number' && isFinite(t.bookPayout)) out.returned = t.bookPayout;
       return out;
     }
     if (results.indexOf('pending') >= 0) { out.status = anyGraded ? 'partial' : 'pending'; return out; }
@@ -281,6 +283,11 @@
   function saveTickets(storage, list) {
     try { if (!storage) return false; storage.setItem(STORE_KEY, JSON.stringify(list)); return true; } catch (e) { return false; }
   }
+  // Our Slip (S1): Nebula's weekly parlay is saved as a ticket with kind 'weekly' in the same key.
+  // Old tickets have no kind and stay practice tickets.
+  function isWeekly(t) { return !!t && t.kind === 'weekly'; }
+  function practiceOnly(list) { return (list || []).filter(function (t) { return !isWeekly(t); }); }
+  function weeklyOnly(list) { return (list || []).filter(isWeekly); }
   function newestFirst(list) {
     return list.slice().sort(function (a, b) { return Date.parse(b.createdAt) - Date.parse(a.createdAt); });
   }
@@ -293,6 +300,7 @@
     parseSlipStake: parseSlipStake, slipResult: slipResult, ticketNumber: ticketNumber, makeTicket: makeTicket, ticketStake: ticketStake,
     gradeLeg: gradeLeg, legResult: legResult, gradeTicket: gradeTicket, weekStart: weekStart, tally: tally,
     whenText: whenText, typeText: typeText, stakeText: stakeText, needsText: needsText, legOddsText: legOddsText, ticketText: ticketText,
-    isTicket: isTicket, loadTickets: loadTickets, saveTickets: saveTickets, newestFirst: newestFirst
+    isTicket: isTicket, loadTickets: loadTickets, saveTickets: saveTickets, newestFirst: newestFirst,
+    isWeekly: isWeekly, practiceOnly: practiceOnly, weeklyOnly: weeklyOnly
   };
 });

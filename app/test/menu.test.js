@@ -151,7 +151,7 @@ test('menu: each item reaches its view, marks it current and closes the menu', {
   assert.ok(await page.locator('#screen-glossary').isVisible());
 
   // The bottom tab bar (plus UFC, U1) still moves the menu's "current" mark.
-  assert.deepEqual(await page.$$eval('.tabbar .tab:not([hidden]) span', (els) => els.map((e) => e.textContent)), ['Learn', 'Calculators', 'Glossary', 'Progress', 'UFC']);
+  assert.deepEqual(await page.$$eval('.tabbar .tab:not([hidden]) > span', (els) => els.map((e) => e.innerText)), ['Learn', 'Calculators', 'Glossary', 'Progress', 'UFC', 'Our Slip']);
   await page.click('.tab[data-tab="progress"]');
   await page.click('.seg[data-tab="backtest"]');
   assert.deepEqual(await current(), ['backtest']);

@@ -17,9 +17,10 @@ const DATA = path.join(__dirname, 'samples', 'app-data.json');
 const PUBLIC_OUT = path.join(__dirname, '..', 'dist', 'public', 'index.html');
 const VIDEOS = path.join(__dirname, 'videos');
 const UFC_DIR = path.join(__dirname, '..', 'data', 'ufc');
+const SLIPS_DIR = path.join(__dirname, '..', 'data', 'slips');
 
 // Order matters: each module may use the ones before it via window.BL.
-const SCRIPTS = ['odds.js', 'teams.js', 'plain.js', 'grading.js', 'sportsbook.js', 'freshness.js', 'schema.js', 'glossary.js', 'cards.js', 'render.js', 'props-real.js', 'parlay.js', 'parlay-view.js', 'slip.js', 'ui.js', 'practice.js', 'games.js', 'live.js', 'news.js', 'picks.js', 'lessons.js', 'ev.js', 'compare.js', 'lesson-view.js', 'results.js', 'slip-ui.js', 'ufc.js', 'screens.js'];
+const SCRIPTS = ['odds.js', 'teams.js', 'plain.js', 'grading.js', 'sportsbook.js', 'freshness.js', 'schema.js', 'glossary.js', 'cards.js', 'render.js', 'props-real.js', 'parlay.js', 'parlay-view.js', 'slip.js', 'ui.js', 'practice.js', 'games.js', 'live.js', 'news.js', 'picks.js', 'lessons.js', 'ev.js', 'compare.js', 'lesson-view.js', 'results.js', 'slip-ui.js', 'our-slip.js', 'ufc.js', 'screens.js'];
 
 function read(file) { return fs.readFileSync(file, 'utf8'); }
 
@@ -71,9 +72,23 @@ function ufcWithoutPrices(cards) {
   return out;
 }
 
+// Team practice parlays (S1, Our Slip): every data/slips/*.json in filename order, schema team-parlay-v1 only. Broken JSON fails the build.
+function readSlips(dir) {
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort().map((f) => {
+    try { return JSON.parse(read(path.join(dir, f))); } catch (e) { throw new Error(path.join(dir, f) + ' is not valid JSON: ' + e.message); }
+  }).filter((s) => s && s.schema === 'team-parlay-v1');
+}
+// Public version without prices: drop each leg's price (the tab says "Price hidden on this version").
+function slipsWithoutPrices(slips) {
+  const out = JSON.parse(JSON.stringify(slips));
+  out.forEach((s) => (s.legs || []).forEach((l) => { delete l.price; }));
+  return out;
+}
+
 // opts: { public: true } for the public site; { public: true, prices: true } keeps the prices.
 // opts.dataFile: use another app-data JSON (tests use a frozen copy so a data refresh doesn't break them).
-// opts.ufcDir: read UFC cards from another folder (tests).
+// opts.ufcDir: read UFC cards from another folder (tests). opts.slipsDir: same for team parlays.
 function buildHtml(opts) {
   opts = opts || {};
   const demo = JSON.parse(read(DEMO)); // fails loudly if the sample is broken JSON
@@ -81,9 +96,12 @@ function buildHtml(opts) {
   if (opts.public && !opts.prices) data = withoutPrices(data);
   let ufc = readUfc(opts.ufcDir || UFC_DIR);
   if (opts.public && !opts.prices) ufc = ufcWithoutPrices(ufc);
+  let slips = readSlips(opts.slipsDir || SLIPS_DIR);
+  if (opts.public && !opts.prices) slips = slipsWithoutPrices(slips);
   const parts = ['// Demo snapshot (from app/samples/demo-snapshot.json)\nwindow.BL_DEMO = ' + safeInline(JSON.stringify(demo)) + ';',
     '// Real data (from app/samples/app-data.json)\nwindow.BL_DATA = ' + safeInline(JSON.stringify(data)) + ';',
-    '// UFC cards (from data/ufc/*.json)\nwindow.BL_UFC = ' + safeInline(JSON.stringify(ufc)) + ';'];
+    '// UFC cards (from data/ufc/*.json)\nwindow.BL_UFC = ' + safeInline(JSON.stringify(ufc)) + ';',
+    '// Team practice parlays (from data/slips/*.json)\nwindow.BL_SLIPS = ' + safeInline(JSON.stringify(slips)) + ';'];
   if (opts.public) parts.push('// Public version\nwindow.BL_PUBLIC = ' + JSON.stringify({ prices: !!opts.prices }) + ';');
   SCRIPTS.forEach((name) => {
     const code = read(path.join(SRC, name));
@@ -106,4 +124,4 @@ if (require.main === module) {
   console.log('Built ' + path.relative(process.cwd(), out) + (isPublic ? (args.includes('--with-prices') ? ' (public, with prices)' : ' (public, without prices)') : ''));
 }
 
-module.exports = { buildHtml, withoutPrices, readUfc, ufcWithoutPrices, UFC_DIR, OUT, PUBLIC_OUT, VIDEOS };
+module.exports = { buildHtml, withoutPrices, readUfc, ufcWithoutPrices, UFC_DIR, readSlips, slipsWithoutPrices, SLIPS_DIR, OUT, PUBLIC_OUT, VIDEOS };
