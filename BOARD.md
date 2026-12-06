@@ -9,10 +9,11 @@ Priority order, top first. Source: `BRIEF.md` (For the Streets – Betting Lab b
 - [ ] **E19 — Learning dashboard** (blueprint #12): lessons done, quiz scores, mastered/needs practice, next lesson, learning-only badges. Needs Q1 + Q3.
 - [ ] **E20 — Homepage/navigation refresh**: what first-time visitors see. Needs Q1.
 - [ ] **E21 — Daily IQ challenge** and **E22 — Profiles/progress**: needs Q7 (per-device vs accounts).
-- [ ] **E23 — MMA/UFC prop module**: later; needs Q6.
+- [ ] **E23 — MMA/UFC prop module**: later (UFC tab v1 = U1 is Ready; Nebula 2026-12-06).
 - [ ] **AI tutor** = T13 below: needs Nebula's OK (cost per question; must run on a server, no key in the app).
 
 ## Ready
+U1. [ ] **(TOP — Nebula live 2026-12-06) UFC tab v1** — spec `docs/specs/u1-ufc-tab.md`. New bottom tab "UFC": next card (market favorite + no-vig chance per fight, price source/date), last card results (favorite won/lost, method), running favorites record. Data `data/ufc/*.json` (hand-entered, cited). No model, no promise words, no real-money actions.
 W2. **(TOP — Nebula 2026-11-29) Football-first picks** — spec `docs/specs/w2-football-picks.md`. Picks come from a football read (QB, offense vs defense, turnovers, red zone, form, injuries, rest/travel, weather), market price shown beside it.
   - W2a. [x] **In review (PR #16, night 2026-11-30).** Pre-registered (commit 87a73a5) then backtested 2016–2025: all 6 tests FAIL, all lose money (`backtests/w2_report.md`). Stays Practice.
   - W2b. [x] **In review (PR #16).** `scripts/football_read.py` → `data/football_read/2026-week13.json` (14 games), sourced QB/injury notes `research/2026-week13-notes.json` (text only, no votes), `qb_warning` on NE/LAC/ARI/SF.
