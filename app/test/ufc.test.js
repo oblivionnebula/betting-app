@@ -419,14 +419,14 @@ test('browser: UFC tab at 320 and 390px — fits, keyboard, 44px targets, no out
       assert.equal(await page.locator('#sheet-backdrop').isVisible(), true, 'juice opens the glossary');
       await page.keyboard.press('Escape');
 
-      // T27: words stay text height; their invisible tap area is 44×44 (tapping ±21px from the centre still hits the word).
+      // T27: words stay one line tall; on touch their invisible tap area is ≥44px wide and one line tall (never over the next line).
       if (await page.locator('#tooltip').isVisible()) await page.keyboard.press('Escape'); // no tooltip left on top of the words
       const missed = await page.$$eval('#ufc-body .term', (els) => {
         const out = [];
         els.forEach((e, i) => {
           e.scrollIntoView({ block: 'center' });
           const r = e.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
-          const dx = Math.max(21, r.width / 2 - 1), dy = Math.max(21, r.height / 2 - 1);
+          const dx = Math.max(21, r.width / 2 - 1), dy = Math.max(parseFloat(getComputedStyle(e).lineHeight), r.height) / 2 - 1;
           [[0, 0], [0, -dy], [0, dy], [-dx, 0], [dx, 0]].forEach(([x, y]) => {
             const px = cx + x, py = cy + y;
             if (px < 0 || py < 0 || px >= innerWidth || py >= innerHeight) return;
@@ -439,7 +439,7 @@ test('browser: UFC tab at 320 and 390px — fits, keyboard, 44px targets, no out
         });
         return out;
       });
-      assert.deepEqual(missed, [], '44×44 tap area on every UFC word at ' + width);
+      assert.deepEqual(missed, [], 'tap area ≥44px wide and one line tall on every UFC word at ' + width);
 
       // Footer and corner ? / % still there.
       assert.ok(await page.locator('.rg-footer').isVisible());
