@@ -55,8 +55,7 @@ test('E12 tester: each quiz marked answer is right and the other two are really 
   // Lesson 13
   const q = L13.quiz;
   assert.equal(q[0].choices[q[0].answer], 'The line: the Over now needs 52+ points, not 50+');
-  assert.equal(r1(be(-110)), r1(be(-110)), 'price unchanged -> "The price: break-even went up" is wrong');
-  assert.notEqual(49.5, 51.5, '"Nothing" is wrong: the number moved');
+  assert.equal(r1(be(-110)), '52.4', 'price unchanged at −110 (52.4%) -> "The price: break-even went up" is wrong');
   assert.equal(q[1].choices[q[1].answer], r1(be(-130)) + '%');
   q[1].choices.filter((c, i) => i !== q[1].answer).forEach((c) => assert.notEqual(c, r1(be(-130)) + '%'));
   assert.ok(covers(4, 2.5) && 4 !== 2.5, 'wins by 4 on −2.5: win, not push, not loss');

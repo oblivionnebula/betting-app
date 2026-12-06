@@ -80,6 +80,7 @@ test('E12 glossary: Ask box finds the new words without hijacking CLV or "public
   assert.equal(glossary.findTerm('what is closing line value?'), 'clv');
   assert.equal(glossary.findTerm('closing line'), 'closing-line');
   assert.equal(glossary.findTerm('what is rlm'), 'reverse-line-movement');
+  assert.equal(glossary.findTerm('what are reverse line moves?'), 'reverse-line-movement');
   assert.equal(glossary.findTerm('public betting'), 'public-betting');
   assert.notEqual(glossary.findTerm('is this the public site?'), 'public-betting');
   assert.equal(glossary.findTerm('what is the opener?'), 'opening-line');
