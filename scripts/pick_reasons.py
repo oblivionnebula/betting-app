@@ -2,9 +2,11 @@
 Every bullet is computed from this season's final scores (2026 regular season to date) or from the
 game-line model v1's own inputs (backtests/game_lines_v1.py). Nothing is invented: no injuries, no news.
 Each bullet is 14 words or fewer. A bullet that points against the pick starts with "Watch out:".
-Used by scripts/build_app_data.py: why(game, ...) -> {likely, spread, total, ml, last5} on each upcoming game."""
+Used by scripts/build_app_data.py: why(game, ...) -> {likely, spread, total, ml, last5} on each upcoming game,
+and form(game, ...) -> the "How they're doing" panel (G1: record, division place, points, last 5, last meetings)."""
 import csv, statistics as st
 from decimal import Decimal, ROUND_HALF_UP
+from fractions import Fraction
 
 SEASON = 2026
 WATCH = 'Watch out: '
@@ -40,13 +42,15 @@ def load(path='data/nflverse/games.csv'):
 
 # ---- This season's results, per team ----
 def team_games(rows, season=SEASON):
-    """{team: [dict(opp, home, pf, pa, date)]} for completed regular-season games, oldest first."""
+    """{team: [dict(opp, home, neutral, pf, pa, date, week)]} for completed regular-season games, oldest first.
+    neutral = played at a neutral site (London etc.): then 'home' only says which side nflverse listed first."""
     out = {}
     played = [r for r in rows if r['season'] == str(season) and r['game_type'] == 'REG' and r['result'] != '']
     for r in sorted(played, key=lambda r: (r['gameday'], r['game_id'])):
         hs, as_ = int(num(r['home_score'])), int(num(r['away_score']))
-        out.setdefault(r['home_team'], []).append(dict(opp=r['away_team'], home=True, pf=hs, pa=as_, date=r['gameday']))
-        out.setdefault(r['away_team'], []).append(dict(opp=r['home_team'], home=False, pf=as_, pa=hs, date=r['gameday']))
+        nt, wk = r.get('location') == 'Neutral', int(num(r.get('week')) or 0)
+        out.setdefault(r['home_team'], []).append(dict(opp=r['away_team'], home=True, neutral=nt, pf=hs, pa=as_, date=r['gameday'], week=wk))
+        out.setdefault(r['away_team'], []).append(dict(opp=r['home_team'], home=False, neutral=nt, pf=as_, pa=hs, date=r['gameday'], week=wk))
     return out
 
 
@@ -70,7 +74,8 @@ def win_pct(gs):
 
 
 def stats(gs):
-    """Season numbers for one team: record, last 5, points per game, streak."""
+    """Season numbers for one team: record, last 5, points per game, streak.
+    home / away leave out neutral-site games (those are in 'neutral'), so "1–4 at home" means real home games."""
     n = len(gs)
     last5 = gs[-5:]
     streak = 0
@@ -80,12 +85,88 @@ def stats(gs):
     return dict(games=n, record=rec_text(gs), pct=win_pct(gs), last5wins=sum(res(x) == 'W' for x in last5), last5n=len(last5),
                 pf=sum(x['pf'] for x in gs) / n if n else 0.0, pa=sum(x['pa'] for x in gs) / n if n else 0.0,
                 streak=streak, streakRes=res(gs[-1]) if gs else None,
-                home=[x for x in gs if x['home']], away=[x for x in gs if not x['home']])
+                home=[x for x in gs if x['home'] and not x.get('neutral')], away=[x for x in gs if not x['home'] and not x.get('neutral')],
+                neutral=[x for x in gs if x.get('neutral')])
 
 
 def last5_text(gs, names):
-    """Newest first: 'W 27–20 vs Bengals'."""
-    return ['%s %d–%d %s %s' % (res(x), x['pf'], x['pa'], 'vs' if x['home'] else 'at', nick(names.get(x['opp'], x['opp']))) for x in reversed(gs[-5:])]
+    """Newest first: 'W 27–20 vs Bengals', 'W 35–10 vs Patriots (neutral site)'."""
+    return ['%s %d–%d %s %s%s' % (res(x), x['pf'], x['pa'], 'vs' if x['home'] or x.get('neutral') else 'at', nick(names.get(x['opp'], x['opp'])),
+                                  ' (neutral site)' if x.get('neutral') else '') for x in reversed(gs[-5:])]
+
+
+# ---- "How they're doing" panel (G1, Nebula 2026-12-06) ----
+# League structure (not stats): 8 divisions of 4 teams, current team codes.
+DIVISIONS = {
+    'AFC East': ['BUF', 'MIA', 'NE', 'NYJ'], 'AFC North': ['BAL', 'CIN', 'CLE', 'PIT'],
+    'AFC South': ['HOU', 'IND', 'JAX', 'TEN'], 'AFC West': ['DEN', 'KC', 'LAC', 'LV'],
+    'NFC East': ['DAL', 'NYG', 'PHI', 'WAS'], 'NFC North': ['CHI', 'DET', 'GB', 'MIN'],
+    'NFC South': ['ATL', 'CAR', 'NO', 'TB'], 'NFC West': ['ARI', 'LA', 'SEA', 'SF']}
+# Old codes in games.csv for teams that moved: same team, today's code.
+ALIASES = {'OAK': 'LV', 'SD': 'LAC', 'STL': 'LA'}
+# The place in each team's name, by the code used that day ("in Oakland" for a 2015 Raiders home game).
+CITY = {'ARI': 'Arizona', 'ATL': 'Atlanta', 'BAL': 'Baltimore', 'BUF': 'Buffalo', 'CAR': 'Carolina', 'CHI': 'Chicago',
+        'CIN': 'Cincinnati', 'CLE': 'Cleveland', 'DAL': 'Dallas', 'DEN': 'Denver', 'DET': 'Detroit', 'GB': 'Green Bay',
+        'HOU': 'Houston', 'IND': 'Indianapolis', 'JAX': 'Jacksonville', 'KC': 'Kansas City', 'LV': 'Las Vegas',
+        'LAC': 'Los Angeles', 'LA': 'Los Angeles', 'MIA': 'Miami', 'MIN': 'Minnesota', 'NE': 'New England',
+        'NO': 'New Orleans', 'NYG': 'New York', 'NYJ': 'New York', 'PHI': 'Philadelphia', 'PIT': 'Pittsburgh',
+        'SF': 'San Francisco', 'SEA': 'Seattle', 'TB': 'Tampa Bay', 'TEN': 'Tennessee', 'WAS': 'Washington',
+        'OAK': 'Oakland', 'SD': 'San Diego', 'STL': 'St. Louis'}
+
+
+def code(c):
+    return ALIASES.get(c, c)
+
+
+def exact_pct(gs):
+    """Win % as an exact fraction (wins + ½ ties) ÷ games, so equal records compare equal."""
+    w, l, t = record(gs)
+    return Fraction(2 * w + t, 2 * len(gs)) if gs else Fraction(0)
+
+
+def division_place(team, TG):
+    """{name, place, tied, of}: place by win % only; equal win % = same place, marked tied (1, 2, 2, 4)."""
+    name = next((d for d, ts in DIVISIONS.items() if team in ts), None)
+    if not name: return None
+    pct = {t: exact_pct(TG.get(t, [])) for t in DIVISIONS[name]}
+    mine = pct[team]
+    return dict(name=name, place=1 + sum(p > mine for p in pct.values()), tied=sum(p == mine for p in pct.values()) > 1, of=len(pct))
+
+
+def team_form(team, TG, S, names):
+    """One team's column (T), or None with no final games yet this season."""
+    gs = TG.get(team) or []
+    if not gs: return None
+    w, l, t = record(gs)
+    s = S.get(team) or stats(gs)
+    return dict(record=rec_text(gs), w=w, l=l, t=t, games=len(gs),
+                homeRec=rec_text(s['home']), awayRec=rec_text(s['away']), neutralRec=rec_text(s['neutral']) if s['neutral'] else None,
+                div=division_place(team, TG), pf=rnd(s['pf'], 1), pa=rnd(s['pa'], 1),
+                last5=[dict(res=res(x), pf=x['pf'], pa=x['pa'], opp=x['opp'], oppName=nick(names.get(x['opp'], x['opp'])),
+                            where='neutral' if x.get('neutral') else 'vs' if x['home'] else 'at', date=x['date']) for x in reversed(gs[-5:])])
+
+
+def meetings(a, h, rows, n=3):
+    """The last n final games between the two teams (any season in games.csv, regular season and playoffs), newest first.
+    Old codes (OAK, SD, STL) count as today's team; 'city' is the home team's place that day."""
+    pair = {code(a), code(h)}
+    done = [r for r in rows if r['result'] != '' and {code(r['home_team']), code(r['away_team'])} == pair and len(pair) == 2]
+    done.sort(key=lambda r: (r['gameday'], r['game_id']), reverse=True)
+    return [dict(date=r['gameday'], season=int(r['season']), week=int(num(r['week']) or 0), playoff=r['game_type'] != 'REG',
+                 away=code(r['away_team']), home=code(r['home_team']), awayScore=int(num(r['away_score'])), homeScore=int(num(r['home_score'])),
+                 neutral=r.get('location') == 'Neutral', stadium=r.get('stadium') or None, city=CITY.get(r['home_team'], r['home_team']))
+            for r in done[:n]]
+
+
+def form(g, TG, S, rows, names):
+    """The "How they're doing" panel for one upcoming game: both teams' season numbers and their last meetings."""
+    return dict(away=team_form(g['away'], TG, S, names), home=team_form(g['home'], TG, S, names), meetings=meetings(g['away'], g['home'], rows))
+
+
+def records_through(rows, asof, season=SEASON):
+    """Latest gameday of a final regular-season game on or before asof (the "Records through …" date). None if none."""
+    days = [r['gameday'] for r in rows if r['season'] == str(season) and r['game_type'] == 'REG' and r['result'] != '' and r['gameday'] <= asof]
+    return max(days) if days else None
 
 
 # ---- Game-line model v1 inputs (same formulas as backtests/game_lines_v1.py; checked against its proj_margin) ----
@@ -264,7 +345,7 @@ def why(r, g, S, TG, rating, qbs, names, gl=None):
 
 
 def add_reasons(upcoming, names, path='data/nflverse/games.csv', gl_rows=None):
-    """Adds g['why'] to every upcoming game that has enough data. Returns the list."""
+    """Adds g['why'] to every upcoming game that has enough data, and g['form'] to every upcoming game. Returns the list."""
     rows = load(path)
     TG = team_games(rows)
     S = {t: stats(gs) for t, gs in TG.items()}
@@ -273,4 +354,5 @@ def add_reasons(upcoming, names, path='data/nflverse/games.csv', gl_rows=None):
     for g in upcoming:
         w = why(byid[g['id']], g, S, TG, rating, qbs, names, (gl_rows or {}).get(g['id']))
         if w and set(w) - {'last5'}: g['why'] = w
+        g['form'] = form(g, TG, S, rows, names)
     return upcoming

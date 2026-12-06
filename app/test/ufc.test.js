@@ -361,9 +361,9 @@ test('browser: UFC tab at 320 and 390px — fits, keyboard, 44px targets, no out
       page.on('pageerror', (e) => errors.push(String(e)));
       await page.goto(pathToFileURL(FILE).href);
 
-      // 5 tabs, labels don't overlap.
-      const labels = await page.$$eval('.tabbar .tab:not([hidden]) span', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return { t: e.textContent, l: r.left, r: r.right }; }));
-      assert.deepEqual(labels.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress', 'UFC']);
+      // 6 tabs (Our Slip added in S1; "Calc" under 360px), labels don't overlap.
+      const labels = await page.$$eval('.tabbar .tab:not([hidden]) > span', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return { t: e.innerText, l: r.left, r: r.right }; }));
+      assert.deepEqual(labels.map((x) => x.t), ['Learn', width < 360 ? 'Calc' : 'Calculators', 'Glossary', 'Progress', 'UFC', 'Our Slip']);
       for (let i = 1; i < labels.length; i++) assert.ok(labels[i].l >= labels[i - 1].r, 'tab labels overlap at ' + width + ': ' + labels[i - 1].t + '/' + labels[i].t);
 
       // Keyboard: Tab reaches the UFC tab; Enter opens it.

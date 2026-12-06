@@ -443,8 +443,8 @@ test('Games, Results and Backtest tabs show real data (weather blocked offline i
 
 test('Design v3: 4 tabs with icons and labels; segments switch Games/Props and Results/Backtest', { skip }, async () => {
   const { page, context, errors } = await openPage({ stayHome: true });
-  const tabs = await page.$$eval('.tab:not([hidden])', (els) => els.map((e) => ({ t: e.textContent.trim(), svg: !!e.querySelector('svg'), h: e.getBoundingClientRect().height })));
-  assert.deepEqual(tabs.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress', 'UFC']); // UFC added in U1
+  const tabs = await page.$$eval('.tab:not([hidden])', (els) => els.map((e) => ({ t: e.innerText.trim(), svg: !!e.querySelector('svg'), h: e.getBoundingClientRect().height })));
+  assert.deepEqual(tabs.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress', 'UFC', 'Our Slip']); // UFC added in U1, Our Slip in S1
   assert.ok(tabs.every((x) => x.svg && x.h >= 44));
   assert.ok(await page.locator('#screen-picks').isVisible(), 'opens on Learn > Our Picks when there are picks');
   assert.deepEqual(await page.$$eval('.seg-row[aria-label="Learn"] .seg:not([hidden])', (els) => els.map((e) => e.textContent)).then((x) => x.slice(0, 4)), ['Start here', 'Our Picks', 'Games', 'Props']);

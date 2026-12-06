@@ -98,23 +98,15 @@
   function whyHtml(list) {
     return list.length ? '<p class="why-label">Why</p>' + whyListHtml(list) + '<p class="small muted why-note">' + esc(WHY_NOTE) + '</p>' : '';
   }
-  // "Raiders last 5 (newest first): L 24–38 at Broncos · W 38–33 at Jets …" for both teams.
-  function last5Html(g) {
-    var l = g.why && g.why.last5;
-    if (!l) return '';
-    return [['away', g.awayName], ['home', g.homeName]].map(function (x) {
-      return l[x[0]] && l[x[0]].length ? '<p class="small why-last5">' + esc(nickname(x[1]) + ' last ' + l[x[0]].length + ' (newest first): ' + l[x[0]].join(' · ')) + '</p>' : '';
-    }).join('');
-  }
-
-  // Card face as before (Nebula, 2026-11-29); the whole Why list, the note and both teams' last 5 scores lead "Why? Show me more".
-  function likelyCardHtml(m) {
+  // Card face as before (Nebula, 2026-11-29); the whole Why list and the note lead "Why? Show me more".
+  // G1 (2026-12-06): "How they're doing" (record, division place, points, last 5, last meetings) on the face, before Show me more.
+  function likelyCardHtml(m, data, now) {
     var why = whyFor(m.g, 'likely', m.side);
     var h = '<article class="card ml-card" data-ml-game="' + esc(m.g.id) + '">' + games.gameHead(m.g) + games.questionRow(m.g, 'ml', m.side) +
       '<p class="ml-hit"><span class="small muted">In past games at this price</span><b>' + esc(hitText(m.bucket)) + '</b></p>' +
-      '<p class="small ml-money">' + esc(moneyText(m.bucket)) + '</p>';
+      '<p class="small ml-money">' + esc(moneyText(m.bucket)) + '</p>' + games.formHtml(m.g, data, now);
     if (why.length) {
-      h += render.moreHtml(render.moreId('ml-' + m.g.id), whyHtml(why) + last5Html(m.g), WHY_MORE);
+      h += render.moreHtml(render.moreId('ml-' + m.g.id), whyHtml(why), WHY_MORE);
     }
     return h + '</article>';
   }
@@ -192,6 +184,7 @@
     }
     h += games.questionRow(g, p.market);
     h += '<p class="small pick-grade">' + term('model-lean', 'Grade ' + p.grade) + '</p>';
+    h += games.formHtml(g, data, now);
     // Details only: the game, the pick and its grade are already on the card above.
     // The Why list leads Show me more; old data without it falls back to the one-line reason.
     var whyList = whyFor(g, p.market, p.side);
@@ -205,7 +198,6 @@
     if (c) d += '<p class="small pick-chance-more">' + esc(plain.chanceDetail(c, p.market)) + '</p>';
     var tested = testedText(p.market, data.backtests);
     if (tested) d += '<p class="tested">' + esc(tested) + ' Not proven yet, so practice only.</p>';
-    d += last5Html(g);
     d += '<div class="pick-news"><p class="news-label">News for this game</p><div class="pick-news-list" data-away="' + esc(g.away) + '" data-home="' + esc(g.home) + '"></div></div>';
     h += render.moreHtml(render.moreId('pk-' + g.id + '-' + p.market), d);
     return h + '</article>';
@@ -230,7 +222,7 @@
     var h = '<p class="learn learn-line picks-honest" role="note">\uD83E\uDDE0 ' + esc(HONEST) + '</p>';
     if (likely.length) {
       h += '<h2 class="day-head picks-section" id="ml-head">Most likely</h2>';
-      likely.forEach(function (m) { h += likelyCardHtml(m); });
+      likely.forEach(function (m) { h += likelyCardHtml(m, data, now); });
       h += '<h2 class="day-head picks-section" id="model-head">Our model\'s picks (still testing)</h2>';
     }
     h += render.moreHtml(render.moreId('picks-head'), '<p class="small">Strongest ' + term('model-lean', 'model lean') + ' first. Each pick shows how that kind of pick did in testing.</p>');
@@ -261,5 +253,5 @@
   }
 
   return { start: start, topPicks: topPicks, mostLikely: mostLikely, bucketFor: bucketFor, hitText: hitText, moneyText: moneyText, allPicks: allPicks, currentWeek: currentWeek, weekOf: weekOf, isOver: isOver, pickText: pickText, bookText: bookText, nickname: nickname,
-    marketText: marketText, chanceOf: chanceOf, pickReason: pickReason, whyFor: whyFor, whyHtml: whyHtml, last5Html: last5Html, likelyCardHtml: likelyCardHtml, WHY_NOTE: WHY_NOTE, WHY_MORE: WHY_MORE, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
+    marketText: marketText, chanceOf: chanceOf, pickReason: pickReason, whyFor: whyFor, whyHtml: whyHtml, likelyCardHtml: likelyCardHtml, WHY_NOTE: WHY_NOTE, WHY_MORE: WHY_MORE, HONEST: HONEST, resultOf: resultOf, testedText: testedText, MAX: MAX };
 });

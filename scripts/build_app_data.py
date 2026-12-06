@@ -49,8 +49,10 @@ def add_leans(g):
     return g
 upcoming = [add_leans(game(r)) for r in rows if asof <= r['gameday'] <= end and r['result'] == '']
 # "Why this pick" bullets in football words (Nebula, 2026-11-29), from this season's scores and model v1's own inputs.
-from pick_reasons import add_reasons
+from pick_reasons import add_reasons, records_through, load as load_games
 add_reasons(upcoming, TEAMS, gl_rows=GL)
+# G1: the "How they're doing" panel's date line: the last day with a final 2026 regular-season game, up to asof.
+records_thru = records_through(load_games(), asof)
 lastweek = sorted([game(r) for r in rows if r['result'] != ''], key=lambda g: g['kickoff'])[-17:]
 
 graded = json.load(open('data/snapshots/2026_12_DEN_PIT-graded-receiving.json'))
@@ -113,7 +115,7 @@ lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has ne
                  'Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.',
                  'Forward test: 8 Broncos–Steelers receiving picks locked before kickoff today. Graded after the game.',
                  'Keep logging v3 picks every week until it reaches 200 bets.'])
-out = dict(asof=asof, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek,
+out = dict(asof=asof, recordsThrough=records_thru, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek,
            results=dict(forward=forward, lookback=lookback, gamelines_lastweek=gamelines_week(rows, list(GL.values()))),
            backtests=backtests, lab=lab, realProps=real_props)
 # "Most likely" picks (Nebula, 2026-11-29): how often the moneyline favorite won, by its price (scripts/most_likely.py).
