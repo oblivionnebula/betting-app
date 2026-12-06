@@ -78,7 +78,7 @@ test('screen text: tiles, chance line, no-prices fight, card order, source line,
   assert.match(t, /Diego Lopes \+130 43\.5% \$100 wins \$130/);
   assert.match(t, /Market's chance : Charles Oliveira 57\.1% \( juice removed\)/);
   assert.match(t, /Damian Pinas No prices yet Chris Ewert No prices yet/);
-  assert.match(html, /<span class="side-add is-off is-fav"><span class="pick-tag">Favorite<\/span><span class="side-name">Charles Oliveira/);
+  assert.match(html, /<span class="side-add is-off is-fav"><span class="pick-tag fav-tag">Favorite<\/span><span class="side-name">Charles Oliveira/);
   assert.equal((html.match(/is-fav/g) || []).length, 9, 'one favorite per priced fight');
   assert.ok(t.indexOf('Charles Oliveira') < t.indexOf('Sergei Pavlovich') && t.indexOf('Michelle Montague') < t.indexOf('Roque Conceicao'), 'card order');
   assert.match(t, /Lightweight · 5 rounds Main card/);
@@ -170,6 +170,85 @@ test('build: inlines BL_UFC from data/ufc; public without prices strips them; br
     fs.writeFileSync(path.join(dir, 'c.json'), '{ broken');
     assert.throws(() => buildHtml({ dataFile: DATA_FILE, ufcDir: dir }), /c\.json is not valid JSON/);
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+});
+
+// ---- U2 polish ----
+const fight = (o) => Object.assign({ a: 'A Fighter', a_odds: -150, b: 'B Fighter', b_odds: 130, winner: null, method: null, round: null, time: null, weight: 'Lightweight', rounds: 3 }, o);
+const upcoming = (fights, extra) => Object.assign({ schema: 'ufc-card-v1', status: 'upcoming', date: '2026-12-20', event: 'Test card', location: 'Somewhere',
+  odds: { type: 'sample prices', source: 'https://example.com/x', captured: '2026-12-06' }, fights }, extra);
+
+test('U2: an even no-vig split (−100/+100, +100/+100, −110/−110) is an even fight, not a favorite', () => {
+  [[-100, 100], [100, -100], [100, 100], [-100, -100], [-110, -110], [120, 120]].forEach(([a, b]) => {
+    const f = fight({ a_odds: a, b_odds: b });
+    assert.equal(U.favorite(f), null, a + '/' + b);
+    const html = U.screenHtml([upcoming([f])], '2026-12-06');
+    assert.doesNotMatch(html, /is-fav|fav-tag/, a + '/' + b);
+    assert.match(text(html), /Even fight: the market has no favorite\./, a + '/' + b);
+    assert.doesNotMatch(text(html), /Market's chance/);
+  });
+  assert.equal(U.favorite(fight({ a_odds: -101, b_odds: 100 })).name, 'A Fighter', 'a hair off even still has a favorite');
+  // A finished −100/+100 fight is not graded either way.
+  const fin = { schema: 'ufc-card-v1', status: 'final', date: '2026-12-01', event: 'Old', location: 'X', odds: {}, fights: [fight({ a_odds: -100, b_odds: 100, winner: 'A Fighter', method: 'KO', round: 1 })] };
+  assert.equal(U.grade(fin.fights[0]), 'none');
+  assert.equal(U.record([fin]).fights, 0);
+  assert.match(text(U.screenHtml([fin], '2026-12-06')), /No favorite/);
+});
+
+test('U2: no contest and draw are graded in any spelling or case', () => {
+  ['No-contest', 'No contest', 'NO CONTEST', 'no-contest (accidental foul)', 'No Contest', 'NC', 'nc', 'Nc (overturned)', ' No-Contest '].forEach((m) =>
+    assert.equal(U.grade(fight({ winner: null, method: m })), 'nc', m));
+  ['Draw', 'draw', 'DRAW', 'Draw (majority)', 'draw (split)'].forEach((m) => assert.equal(U.grade(fight({ winner: null, method: m })), 'draw', m));
+  ['Decision (unanimous)', 'KO', 'Nocturnal choke'].forEach((m) => assert.notEqual(U.grade(fight({ winner: 'A Fighter', method: m })), 'nc', m));
+  const card = { schema: 'ufc-card-v1', status: 'final', date: '2026-12-01', event: 'Old', location: 'X', odds: {},
+    fights: [fight({ winner: 'A Fighter', method: 'KO' }), fight({ method: 'No-contest' }), fight({ method: 'draw' })] };
+  const r = U.record([card]);
+  assert.deepEqual([r.won, r.lost, r.excluded, r.staked], [1, 0, 2, 100]);
+  assert.match(text(U.screenHtml([card], '2026-12-06')), /No contest — bet refunded/);
+});
+
+test('U2: a card header with missing location or price info never prints undefined/null/NaN', () => {
+  const bad = /undefined|null|NaN|· ·|· \.|^ ·|· $/;
+  const cases = [
+    { location: undefined }, { location: null }, { location: '' }, { odds: undefined }, { odds: null }, { odds: {} },
+    { odds: { source: 'https://example.com/a' } }, { odds: { type: 'sample prices' } }, { odds: { captured: 'not a date' } },
+    { location: undefined, odds: undefined, date: undefined, notes: null, start_times_note: null }];
+  cases.forEach((extra, i) => {
+    const html = U.screenHtml([upcoming([fight({})], extra), Object.assign(upcoming([fight({ winner: 'A Fighter', method: 'KO', round: 1 })], extra), { status: 'final', date: 'date' in extra ? extra.date : '2026-12-01' })], '2026-12-06');
+    const t = text(html);
+    assert.doesNotMatch(t, /undefined|null|NaN/, 'case ' + i);
+    (html.match(/<p class="ufc-when">([^<]*)<\/p>/g) || []).forEach((p) => assert.doesNotMatch(p.replace(/<[^>]+>/g, ''), bad, 'case ' + i + ': ' + p));
+    (html.match(/<p class="small muted ufc-source">([^<]*)<\/p>/g) || []).forEach((p) => assert.match(p, /Not BetMGM prices\.<\/p>$/));
+  });
+  // No location: just the date, no dangling " · ".
+  assert.match(U.screenHtml([upcoming([fight({})], { location: undefined })], '2026-12-06'), /<p class="ufc-when">Sun, Dec 20, 2026<\/p>/);
+  // No price info at all: no source line.
+  assert.doesNotMatch(U.screenHtml([upcoming([fight({})], { odds: undefined })], '2026-12-06'), /ufc-source|BetMGM/);
+  assert.equal(U.sourceText({ source: 'https://www.example.com/a' }), 'Source: example.com. Not BetMGM prices.');
+  assert.equal(U.sourceText({ type: 'sample prices', captured: '2026-12-06' }), 'Prices: sample prices. Captured Dec 6, 2026. Not BetMGM prices.');
+  assert.equal(U.sourceText(undefined), '');
+});
+
+test('U2: public build without prices hides the "Prices: … Not BetMGM prices." line; with prices keeps it', () => {
+  const grab = (html) => JSON.parse(/window\.BL_UFC = (.*);\n/.exec(html)[1].replace(/\\u003c/g, '<'));
+  const pub = grab(buildHtml({ public: true, dataFile: DATA_FILE, ufcDir: UFC_DIR }));
+  pub.forEach((c) => assert.equal('odds' in c, false));
+  const html = U.screenHtml(pub, '2026-12-06'), t = text(html);
+  assert.doesNotMatch(t, /Prices:|BetMGM|Source:|Captured/);
+  assert.doesNotMatch(html, /ufc-source|is-fav/);
+  assert.match(t, /Sat, Dec 12, 2026 · T-Mobile Arena, Las Vegas/, 'rest of the header stays');
+  assert.match(t, /Winner: Roman Kopylov/, 'results stay');
+  const withPrices = text(U.screenHtml(grab(buildHtml({ public: true, prices: true, dataFile: DATA_FILE, ufcDir: UFC_DIR })), '2026-12-06'));
+  assert.equal((withPrices.match(/Not BetMGM prices\./g) || []).length, 2);
+  const priv = text(U.screenHtml(grab(buildHtml({ dataFile: DATA_FILE, ufcDir: UFC_DIR })), '2026-12-06'));
+  assert.equal((priv.match(/Not BetMGM prices\./g) || []).length, 2);
+});
+
+test('U2: the Favorite tag is muted (no lime), so it never reads as our pick', () => {
+  const css = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'utf8');
+  const rules = css.split('}').filter((r) => /\.is-fav|\.fav-tag/.test(r.split('{')[0]));
+  assert.ok(rules.length >= 2, 'is-fav and fav-tag rules exist');
+  rules.forEach((r) => assert.doesNotMatch(r, /accent-primary|accent-on|#A3FF12/i, r.trim()));
+  assert.match(css, /\.pick-tag\.fav-tag\s*\{[^}]*color:\s*var\(--text-secondary\)[^}]*background:\s*transparent/);
 });
 
 // ---- Browser (spec section 6) ----

@@ -19,10 +19,11 @@
     var a = odds.breakEven(aOdds), b = odds.breakEven(bOdds);
     return { a: a / (a + b), b: b / (a + b) };
   }
-  // The lower price is the favorite (−172 < +145). Null when prices are equal or one is missing.
+  // The lower price is the favorite (−172 < +145). Null when one is missing, or when the market splits it evenly
+  // (−110/−110, +100/+100, and −100/+100, which are the same price written two ways).
   function favorite(f) {
     var nv = f ? noVig(f.a_odds, f.b_odds) : null;
-    if (!nv || f.a_odds === f.b_odds) return null;
+    if (!nv || Math.abs(nv.a - nv.b) < 1e-9) return null;
     var side = f.a_odds < f.b_odds ? 'a' : 'b';
     return { side: side, name: f[side], price: f[side + '_odds'], chance: nv[side] };
   }
@@ -30,7 +31,7 @@
   function grade(f) {
     var m = String((f && f.method) || '').trim();
     if (/^draw/i.test(m)) return 'draw';
-    if (/^(no contest|nc)\b/i.test(m)) return 'nc';
+    if (/^(no[\s-]*contest|nc)\b/i.test(m)) return 'nc'; // "No contest", "No-contest", "NC", any case
     var fav = favorite(f);
     if (!fav || !f.winner) return 'none';
     if (f.winner === fav.name) return 'won';
@@ -92,17 +93,30 @@
     '<li>The ' + term('minus-odds', 'favorite') + ' has minus odds (' + MINUS + '200: risk $200 to win $100). The ' + term('plus-odds', 'underdog') + ' has plus odds (+170: risk $100 to win $170).</li>' +
     '<li>The % next to each price is its ' + term('break-even', 'break-even') + ': how often that fighter must win for the bet to pay off over time.</li></ul>';
 
+  // A text field, or '' when it's missing/empty/not text (so "undefined", "null" or "NaN" never reach the screen).
+  function str(v) { return (typeof v === 'string' || (typeof v === 'number' && isFinite(v))) ? String(v).trim() : ''; }
+  // "Prices: …. Source: …. Captured …. Not BetMGM prices." with missing parts left out; '' when there's no price info
+  // at all (e.g. the public build without prices, where build.js drops card.odds).
+  function sourceText(o) {
+    o = o || {};
+    var bits = [], type = str(o.type), dom = domainOf(o.source), cap = shortDate(o.captured);
+    if (type) bits.push('Prices: ' + type + '.');
+    if (dom) bits.push('Source: ' + dom + '.');
+    if (cap) bits.push('Captured ' + cap + '.');
+    return bits.length ? bits.join(' ') + ' Not BetMGM prices.' : '';
+  }
   function headerHtml(c, withStart) {
-    var o = c.odds || {}, h = '<h3 class="ufc-event">' + esc(c.event) + '</h3>' +
-      '<p class="ufc-when">' + esc(dateText(c.date) + ' · ' + c.location) + '</p>';
-    if (withStart) h += '<p class="small">' + esc('Start time: ' + (c.start_times_note || 'not posted yet.')) + '</p>';
-    if (c.notes) h += '<p class="small muted">' + esc('Heads up: ' + c.notes) + '</p>';
-    h += '<p class="small muted ufc-source">' + esc('Prices: ' + o.type + '. Source: ' + domainOf(o.source) + '. Captured ' + shortDate(o.captured) + '. Not BetMGM prices.') + '</p>';
+    var when = [dateText(c.date), str(c.location)].filter(Boolean).join(' · '), src = sourceText(c.odds);
+    var h = (str(c.event) ? '<h3 class="ufc-event">' + esc(str(c.event)) + '</h3>' : '') +
+      (when ? '<p class="ufc-when">' + esc(when) + '</p>' : '');
+    if (withStart) h += '<p class="small">' + esc('Start time: ' + (str(c.start_times_note) || 'not posted yet.')) + '</p>';
+    if (str(c.notes)) h += '<p class="small muted">' + esc('Heads up: ' + str(c.notes)) + '</p>';
+    if (src) h += '<p class="small muted ufc-source">' + esc(src) + '</p>';
     return h;
   }
   function sideHtml(f, s, fav, priced) {
     var o = f[s + '_odds'], isFav = fav && fav.side === s;
-    return '<span class="side-add is-off' + (isFav ? ' is-fav' : '') + '">' + (isFav ? '<span class="pick-tag">Favorite</span>' : '') +
+    return '<span class="side-add is-off' + (isFav ? ' is-fav' : '') + '">' + (isFav ? '<span class="pick-tag fav-tag">Favorite</span>' : '') +
       '<span class="side-name">' + esc(f[s]) + '</span>' +
       (priced ? '<span class="side-book num">' + priceHtml(o) + '</span><span class="side-win">$100 wins <b class="num">' + esc(plain.winOn(o)) + '</b></span>'
         : '<span class="side-win muted">No prices yet</span>') + '</span>';
@@ -164,5 +178,5 @@
   }
 
   return { noVig: noVig, favorite: favorite, grade: grade, record: record, nextCard: nextCard, lastCard: lastCard, domainOf: domainOf,
-    dateText: dateText, shortDate: shortDate, todayStr: todayStr, signedMoney: signedMoney, screenHtml: screenHtml, start: start };
+    dateText: dateText, shortDate: shortDate, sourceText: sourceText, todayStr: todayStr, signedMoney: signedMoney, screenHtml: screenHtml, start: start };
 });

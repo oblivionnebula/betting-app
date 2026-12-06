@@ -64,10 +64,11 @@ function sourceDomains(card) {
   if (Array.isArray(out.results_sources)) out.results_sources = out.results_sources.map(ufc.domainOf);
   return out;
 }
-// Public version without prices: drop the fighters' prices (tiles say "No prices yet", the record says "No record yet").
+// Public version without prices: drop the fighters' prices (tiles say "No prices yet", the record says "No record yet")
+// and the card's price-source info, so the "Prices: … Not BetMGM prices." line is hidden too.
 function ufcWithoutPrices(cards) {
   const out = JSON.parse(JSON.stringify(cards));
-  out.forEach((c) => (c.fights || []).forEach((f) => { delete f.a_odds; delete f.b_odds; }));
+  out.forEach((c) => { delete c.odds; (c.fights || []).forEach((f) => { delete f.a_odds; delete f.b_odds; }); });
   return out;
 }
 
