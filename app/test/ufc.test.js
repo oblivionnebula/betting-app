@@ -295,18 +295,49 @@ test('U2 test: real Riyadh card record matches the hand count (9–5, +$82.44 on
   assert.equal(Math.round(net * 100), Math.round(r.net * 100));
 });
 
-// Known gaps found by Tester (2026-12-06) — marked todo so they show in the run without failing it. Remove { todo } once fixed.
-test('U2 test: "No–contest" with a unicode dash (en/em/hyphen chars) grades as NC', { todo: 'grade() only accepts ASCII hyphen/space' }, () => {
-  ['No–contest', 'No—contest', 'No‐contest'].forEach((m) => assert.equal(U.grade(fight({ winner: 'A Fighter', method: m })), 'nc', m));
+// Gaps found by Tester (2026-12-06), fixed in U2 fix.
+test('U2 test: "No–contest" with a unicode dash (en/em/hyphen chars) grades as NC', () => {
+  ['No–contest', 'No—contest', 'No‐contest', 'No‑contest', 'No−contest', 'No \u00a0 contest', '  NC  '].forEach((m) => assert.equal(U.grade(fight({ winner: 'A Fighter', method: m })), 'nc', m));
+  assert.equal(U.grade({ a: 'A', b: 'B', a_odds: -150, b_odds: 130, winner: 'A', method: 'No–contest' }), 'nc');
 });
-test('U2 test: draw written as "Majority Draw" / "Split Draw" grades as draw', { todo: 'grade() only matches methods starting with "draw"' }, () => {
-  ['Majority Draw', 'Split draw', 'Technical Draw'].forEach((m) => assert.equal(U.grade(fight({ winner: 'A Fighter', method: m })), 'draw', m));
+test('U2 test: draw written as "Majority Draw" / "Split Draw" grades as draw', () => {
+  ['Majority Draw', 'Split draw', 'Technical Draw', 'Draw (majority)', 'DRAW'].forEach((m) => assert.equal(U.grade(fight({ winner: 'A Fighter', method: m })), 'draw', m));
+  ['Withdrawn', 'KO/TKO'].forEach((m) => assert.equal(U.grade(fight({ winner: 'A Fighter', method: m })), 'won', m));
 });
-test('U2 test: fight tile head and result row never print "undefined" when weight/rounds/method/round are missing', { todo: 'fightHtml/resultHtml print raw fields' }, () => {
+test('U2 fix: draw/NC with no winner shows the refunded wording, not "No result yet"', () => {
+  [['Majority Draw', 'Draw — bet refunded'], ['No—contest', 'No contest — bet refunded']].forEach(([m, want]) => {
+    const t = text(U.screenHtml([{ status: 'final', date: '2026-12-01', event: 'Old', fights: [fight({ winner: null, method: m })] }], '2026-12-06'));
+    assert.ok(t.includes(want), m);
+    assert.doesNotMatch(t, /No result yet/);
+  });
+});
+test('U2 test: fight tile head and result row never print "undefined" when weight/rounds/method/round are missing', () => {
   const up = text(U.screenHtml([upcoming([{ a: 'A Fighter', b: 'B Fighter', a_odds: -150, b_odds: 130 }])], '2026-12-06'));
   assert.doesNotMatch(up, /undefined/);
   const fin = { status: 'final', date: '2026-12-01', event: 'Old', fights: [{ a: 'A Fighter', b: 'B Fighter', a_odds: -150, b_odds: 130, winner: 'A Fighter' }] };
   assert.doesNotMatch(text(U.screenHtml([fin], '2026-12-06')), /undefined/);
+});
+test('U2 fix: fight tile head leaves out missing weight/rounds cleanly', () => {
+  const head = (o) => { const m = /ufc-fight-head">(.*?)<\/p>/.exec(U.screenHtml([upcoming([fight(o)])], '2026-12-06')); return m ? text(m[1]).trim() : null; };
+  assert.equal(head({}), 'Lightweight · 3 rounds');
+  assert.equal(head({ rounds: undefined }), 'Lightweight');
+  assert.equal(head({ weight: undefined }), '3 rounds');
+  assert.equal(head({ weight: null, rounds: NaN }), null);
+  assert.equal(head({ weight: '', rounds: null, card: 'main' }), 'Main card');
+  assert.equal(head({ weight: undefined, card: 'prelims' }), '3 rounds Prelims');
+});
+test('U2 fix: result row leaves out missing method/round/time cleanly', () => {
+  const row = (o) => { const m = /Winner: [^<]*/.exec(U.screenHtml([{ status: 'final', date: '2026-12-01', event: 'Old', fights: [fight(o)] }], '2026-12-06')); return m && m[0]; };
+  assert.equal(row({ winner: 'A Fighter', method: 'KO/TKO', round: 2, time: '4:12' }), 'Winner: A Fighter · KO/TKO, R2, 4:12');
+  assert.equal(row({ winner: 'A Fighter' }), 'Winner: A Fighter');
+  assert.equal(row({ winner: 'A Fighter', method: 'KO/TKO' }), 'Winner: A Fighter · KO/TKO');
+  assert.equal(row({ winner: 'A Fighter', round: 3 }), 'Winner: A Fighter · R3');
+  assert.equal(row({ winner: 'A Fighter', method: 'Decision', round: NaN, time: undefined }), 'Winner: A Fighter · Decision');
+});
+test('U2 fix: UFC tab never prints undefined/null/NaN with sparse fights', () => {
+  const sparse = [{ a: 'A Fighter', b: 'B Fighter' }, { a: 'A Fighter', b: 'B Fighter', a_odds: -150, b_odds: 130, weight: null, rounds: NaN, winner: 'A Fighter', method: null, round: null, time: null }, {}];
+  const t = text(U.screenHtml([upcoming(sparse), { status: 'final', date: '2026-12-01', event: 'Old', fights: sparse }], '2026-12-06'));
+  assert.doesNotMatch(t, /undefined|null|NaN|Rundefined/);
 });
 
 // ---- Browser (spec section 6) ----

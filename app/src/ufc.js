@@ -28,10 +28,14 @@
     return { side: side, name: f[side], price: f[side + '_odds'], chance: nv[side] };
   }
   // 'won' | 'lost' | 'draw' | 'nc' | 'none' for the favorite.
+  // Method text with every kind of dash (‐ ‑ ‒ – — ― −) turned into "-" and any run of spaces into one space.
+  function methodText(f) {
+    return String((f && f.method) || '').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, ' ').trim();
+  }
   function grade(f) {
-    var m = String((f && f.method) || '').trim();
-    if (/^draw/i.test(m)) return 'draw';
-    if (/^(no[\s-]*contest|nc)\b/i.test(m)) return 'nc'; // "No contest", "No-contest", "NC", any case
+    var m = methodText(f);
+    if (/\bdraws?\b/i.test(m)) return 'draw'; // "Draw", "Majority Draw", "Split draw", "Draw (majority)": refund even if a winner is set
+    if (/^nc\b|\bno ?-? ?contest\b/i.test(m)) return 'nc'; // "No contest", "No-contest", "No–contest", "NC", any case
     var fav = favorite(f);
     if (!fav || !f.winner) return 'none';
     if (f.winner === fav.name) return 'won';
@@ -117,28 +121,32 @@
   function sideHtml(f, s, fav, priced) {
     var o = f[s + '_odds'], isFav = fav && fav.side === s;
     return '<span class="side-add is-off' + (isFav ? ' is-fav' : '') + '">' + (isFav ? '<span class="pick-tag fav-tag">Favorite</span>' : '') +
-      '<span class="side-name">' + esc(f[s]) + '</span>' +
+      '<span class="side-name">' + esc(str(f[s])) + '</span>' +
       (priced ? '<span class="side-book num">' + priceHtml(o) + '</span><span class="side-win">$100 wins <b class="num">' + esc(plain.winOn(o)) + '</b></span>'
         : '<span class="side-win muted">No prices yet</span>') + '</span>';
   }
   function fightHtml(f) {
     var priced = valid(f.a_odds) && valid(f.b_odds), fav = favorite(f);
     var tag = f.card === 'main' ? 'Main card' : f.card === 'prelims' ? 'Prelims' : '';
-    var h = '<article class="card ufc-fight"><p class="small muted ufc-fight-head">' + esc(f.weight + ' · ' + f.rounds + ' rounds') +
-      (tag ? ' <span class="chip chip-wait">' + tag + '</span>' : '') + '</p>' +
+    var head = [str(f.weight), str(f.rounds) ? str(f.rounds) + ' rounds' : ''].filter(Boolean).join(' · ');
+    var h = '<article class="card ufc-fight">' + (head || tag ? '<p class="small muted ufc-fight-head">' + esc(head) +
+      (tag ? (head ? ' ' : '') + '<span class="chip chip-wait">' + tag + '</span>' : '') + '</p>' : '') +
       '<div class="q-sides">' + sideHtml(f, 'a', fav, priced) + sideHtml(f, 'b', fav, priced) + '</div>';
-    if (fav) h += '<p class="ufc-chance">' + term('implied-probability', 'Market\'s chance') + ': ' + esc(fav.name) + ' <b class="num">' + esc(pct(fav.chance)) + '</b> (' + term('juice', 'juice') + ' removed)</p>';
+    if (fav) h += '<p class="ufc-chance">' + term('implied-probability', 'Market\'s chance') + ': ' + esc(str(fav.name)) + ' <b class="num">' + esc(pct(fav.chance)) + '</b> (' + term('juice', 'juice') + ' removed)</p>';
     else if (priced) h += '<p class="ufc-chance">Even fight: the market has no favorite.</p>';
     return h + '</article>';
   }
   function resultHtml(f) {
     var g = grade(f), fav = favorite(f), chip = CHIP[g];
-    var noneText = !f.winner ? 'No result yet' : !fav && valid(f.a_odds) && valid(f.b_odds) ? 'No favorite' : 'No prices yet';
+    var noneText = !str(f.winner) ? 'No result yet' : !fav && valid(f.a_odds) && valid(f.b_odds) ? 'No favorite' : 'No prices yet';
     var h = '<li class="ufc-result">' + (chip ? '<span class="chip ' + chip[0] + '">' + chip[1] + '</span>' : '<span class="chip chip-wait">' + noneText + '</span>') + '<div class="ufc-result-text">';
-    if (fav) h += '<p>Favorite: ' + esc(fav.name) + ' <span class="num">' + priceHtml(fav.price) + '</span></p>';
+    if (fav) h += '<p>Favorite: ' + esc(str(fav.name)) + ' <span class="num">' + priceHtml(fav.price) + '</span></p>';
     if (g === 'draw') h += '<p class="small">Draw — bet refunded</p>';
     else if (g === 'nc') h += '<p class="small">No contest — bet refunded</p>';
-    else if (f.winner) h += '<p class="small">' + esc('Winner: ' + f.winner + ' · ' + f.method + ', R' + f.round + (f.time ? ', ' + f.time : '')) + '</p>';
+    else if (str(f.winner)) {
+      var how = [str(f.method), str(f.round) ? 'R' + str(f.round) : '', str(f.time)].filter(Boolean).join(', ');
+      h += '<p class="small">' + esc('Winner: ' + str(f.winner) + (how ? ' · ' + how : '')) + '</p>';
+    }
     return h + '</div></li>';
   }
   var NO_RECORD = '<div class="card ufc-record"><p class="muted">No record yet.</p></div>';
