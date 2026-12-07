@@ -7718,7 +7718,7 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
     if (/\bdraws?\b/i.test(m)) return 'draw'; // "Draw", "Majority Draw", "Split draw", "Draw (majority)": refund even if a winner is set
     // "No contest", "No-contest", "No–contest", "NC", any case; but not a no contest "overturned to (a) win".
     if (/^nc\b|\bno ?-? ?contest\b/i.test(m) && !/\boverturned to (a )?win\b/i.test(m)) return 'nc';
-    var fav = favorite(f), w = nameKey(f.winner);
+    var fav = favorite(f), w = nameKey(f && f.winner);
     if (!fav || !w) return 'none';
     if (w === nameKey(fav.name)) return 'won';
     if (w === nameKey(f[fav.side === 'a' ? 'b' : 'a'])) return 'lost';
