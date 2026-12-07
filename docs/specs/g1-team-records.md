@@ -22,7 +22,7 @@ Changes in `pick_reasons.py`:
 - New `form(g, TG, S, rows, names)` → the object below. `add_reasons` attaches it to **every** upcoming game (even with no `why`).
 
 New BL_DATA fields:
-- top level: `recordsThrough: "2026-11-30"` = latest `gameday` of a final 2026 REG game with gameday ≤ asof.
+- top level: `recordsThrough: "2026-11-30"` = latest `gameday` of a final 2026 REG game with gameday < asof (games on the as-of day are upcoming, so they aren't counted). Same rule as the season numbers (`team_games(rows, as_of=asof)`), so the date names exactly the newest game counted.
 - per upcoming game `g.form`:
 ```
 { away: T, home: T, meetings: [M, ...] }   // meetings newest first, max 3

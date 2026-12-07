@@ -41,12 +41,19 @@ def load(path='data/nflverse/games.csv'):
 
 
 # ---- This season's results, per team ----
+def as_of_day(as_of):
+    """'YYYY-MM-DD' for an as-of date given as a string, date or datetime ('2026-11-29T18:00' -> '2026-11-29'); None for None or ''."""
+    if as_of is None or as_of == '': return None
+    return (as_of.isoformat() if hasattr(as_of, 'isoformat') else str(as_of))[:10]
+
+
 def team_games(rows, season=SEASON, as_of=None):
     """{team: [dict(opp, home, neutral, pf, pa, date, week)]} for completed regular-season games, oldest first.
     neutral = played at a neutral site (London etc.): then 'home' only says which side nflverse listed first.
     as_of = 'YYYY-MM-DD': only games played before that day (gameday < as_of). A game on the as-of day is one
     we're picking (build_app_data.py lists it as upcoming), so it can't count yet, even if games.csv has its score
-    by the time the data is rebuilt. None = every final game in the file (the old behaviour)."""
+    by the time the data is rebuilt. None or '' = every final game in the file (the old behaviour)."""
+    as_of = as_of_day(as_of)
     out = {}
     played = [r for r in rows if r['season'] == str(season) and r['game_type'] == 'REG' and r['result'] != ''
               and (as_of is None or r['gameday'] < as_of)]
@@ -168,8 +175,11 @@ def form(g, TG, S, rows, names):
 
 
 def records_through(rows, asof, season=SEASON):
-    """Latest gameday of a final regular-season game on or before asof (the "Records through …" date). None if none."""
-    days = [r['gameday'] for r in rows if r['season'] == str(season) and r['game_type'] == 'REG' and r['result'] != '' and r['gameday'] <= asof]
+    """The "Records through …" date: the newest gameday team_games(rows, as_of=asof) counts, i.e. the latest final
+    regular-season game played before asof (same < rule, so the date describes exactly the games counted). None if none."""
+    asof = as_of_day(asof)
+    days = [r['gameday'] for r in rows if r['season'] == str(season) and r['game_type'] == 'REG' and r['result'] != ''
+            and (asof is None or r['gameday'] < asof)]
     return max(days) if days else None
 
 

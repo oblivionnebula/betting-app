@@ -86,8 +86,10 @@ class RealGames(unittest.TestCase):
         self.assertIn('Watch out: Falcons are only 1–4 at home this season.', texts)
 
     def test_records_through(self):
+        # Games before the as-of day only (same rule as team_games): Nov 29's own games aren't counted on Nov 29.
         self.assertEqual(P.records_through(ROWS, '2026-12-01'), '2026-11-30')
-        self.assertEqual(P.records_through(ROWS, '2026-11-29'), '2026-11-29')
+        self.assertEqual(P.records_through(ROWS, '2026-11-30'), '2026-11-29', 'Monday night game on the as-of day left out')
+        self.assertEqual(P.records_through(ROWS, '2026-11-29'), '2026-11-27')
         self.assertIsNone(P.records_through(ROWS, '2026-01-01'))
 
 
@@ -151,6 +153,22 @@ class AsOf(unittest.TestCase):
         names = {t: t for t in now}
         for t in then:
             self.assertEqual(P.team_form(t, now, {}, names), P.team_form(t, then, {}, names), t)
+
+
+    def test_records_through_is_the_newest_game_counted(self):
+        today = P.load(os.path.join(ROOT, 'data', 'nflverse', 'games.csv'))
+        for day in ('2026-11-29', '2026-11-30', '2026-12-01', '2026-12-07'):
+            counted = [x['date'] for gs in P.team_games(today, as_of=day).values() for x in gs]
+            self.assertEqual(P.records_through(today, day), max(counted), day)
+
+    def test_empty_as_of_is_none_and_dates_are_cut_to_the_day(self):
+        import datetime
+        self.assertEqual(P.team_games(ROWS, as_of=''), TG)
+        self.assertEqual(P.records_through(ROWS, ''), P.records_through(ROWS, None))
+        want = P.team_games(ROWS, as_of='2026-11-29')
+        for d in (datetime.date(2026, 11, 29), datetime.datetime(2026, 11, 29, 23, 59), '2026-11-29T18:00:00Z', '2026-11-29 23:59'):
+            self.assertEqual(P.team_games(ROWS, as_of=d), want, repr(d))
+            self.assertEqual(P.records_through(ROWS, d), '2026-11-27', repr(d))
 
 
 class AppData(unittest.TestCase):
