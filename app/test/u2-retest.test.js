@@ -61,13 +61,40 @@ test('U2 retest: Riyadh record is still 9–5, +$82.44 on $1,400', () => {
 });
 
 // Hand-entered results with stray spaces: " Ann " won as the favorite. Expected: counts as a win, never says "No prices yet".
-// KNOWN GAP (sent back): todo until the Builder fixes it; remove { todo } then.
-test('U2 retest: a winner name with leading/trailing spaces still grades and never says "No prices yet"', { todo: 'padded winner grades none and shows "No prices yet"' }, () => {
+// Fixed in U2b (names trimmed/normalized before comparing).
+test('U2 retest: a winner name with leading/trailing spaces still grades and never says "No prices yet"', () => {
   assert.equal(U.grade(F({ winner: ' Ann ' })), 'won');
   assert.equal(U.grade(F({ winner: 'Bea\n' })), 'lost');
   const t = text(U.screenHtml([final([F({ winner: ' Ann ' })])], '2026-06-01'));
   assert.doesNotMatch(t, /No prices yet/);
   assert.match(t, /1–0/);
+});
+
+test('U2b: winner names compare after trimming, space-collapsing, any case and any hyphen', () => {
+  assert.equal(U.grade(F({ winner: '  Ann  ' })), 'won', 'leading/trailing spaces');
+  assert.equal(U.grade(F({ winner: '\tBea ' })), 'lost', 'padded underdog');
+  assert.equal(U.grade(F({ a: 'Ann Lee', winner: 'Ann  Lee' })), 'won', 'double internal space');
+  assert.equal(U.grade(F({ a: 'Ann  Lee', winner: 'Ann Lee' })), 'won', 'double space in the fighter name');
+  assert.equal(U.grade(F({ winner: 'ANN' })), 'won', 'upper case');
+  assert.equal(U.grade(F({ winner: 'bea' })), 'lost', 'lower case');
+  assert.equal(U.grade(F({ a: 'Ann Lee-Park', winner: 'Ann Lee\uFE63Park' })), 'won', 'U+FE63 small hyphen-minus');
+  assert.equal(U.grade(F({ a: 'Ann Lee-Park', winner: 'Ann Lee\uFF0DPark' })), 'won', 'U+FF0D fullwidth hyphen-minus');
+  assert.equal(U.grade(F({ b: 'Bea\u2013Day', winner: 'bea-day ' })), 'lost', 'en dash in the fighter name');
+  assert.equal(U.grade(F({ winner: '   ' })), 'none', 'blank winner');
+  assert.equal(U.grade(F({ winner: 'Cy' })), 'none', 'someone else');
+  const r = U.record([final([F({ winner: ' Ann ' }), F({ winner: 'BEA' }), F({ winner: 'ann' })])]);
+  assert.deepEqual([r.won, r.lost, r.staked], [2, 1, 300]);
+});
+
+test('U2b: U+FE63/U+FF0D hyphens in the method still read as no contest', () => {
+  ['No\uFE63contest', 'No\uFF0Dcontest'].forEach((m) => assert.equal(U.grade(F({ method: m })), 'nc', JSON.stringify(m)));
+});
+
+test('U2b: a no contest overturned to a win grades the winner, not NC', () => {
+  assert.equal(U.grade(F({ method: 'KO (no contest overturned to win)' })), 'won');
+  assert.equal(U.grade(F({ method: 'KO (No Contest overturned to a win)', winner: 'Bea' })), 'lost');
+  assert.equal(U.grade(F({ method: 'Overturned to No Contest' })), 'nc');
+  assert.equal(U.grade(F({ method: 'NC (overturned)' })), 'nc');
 });
 
 let playwright = null;

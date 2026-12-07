@@ -7708,18 +7708,22 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
     return { side: side, name: f[side], price: f[side + '_odds'], chance: nv[side] };
   }
   // 'won' | 'lost' | 'draw' | 'nc' | 'none' for the favorite.
-  // Method text with every kind of dash (‐ ‑ ‒ – — ― −) turned into "-" and any run of spaces into one space.
-  function methodText(f) {
-    return String((f && f.method) || '').replace(/[\u2010-\u2015\u2212]/g, '-').replace(/\s+/g, ' ').trim();
+  // Text with every kind of dash (‐ ‑ ‒ – — ― − ﹘ ﹣ －) turned into "-" and any run of spaces into one space.
+  function clean(v) {
+    return String(v || '').replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, '-').replace(/\s+/g, ' ').trim();
   }
+  function methodText(f) { return clean(f && f.method); }
+  // A fighter name for comparing: cleaned and lower-case, so " Ann " and "ann" match "Ann".
+  function nameKey(v) { return typeof v === 'string' ? clean(v).toLowerCase() : ''; }
   function grade(f) {
     var m = methodText(f);
     if (/\bdraws?\b/i.test(m)) return 'draw'; // "Draw", "Majority Draw", "Split draw", "Draw (majority)": refund even if a winner is set
-    if (/^nc\b|\bno ?-? ?contest\b/i.test(m)) return 'nc'; // "No contest", "No-contest", "No–contest", "NC", any case
-    var fav = favorite(f);
-    if (!fav || !f.winner) return 'none';
-    if (f.winner === fav.name) return 'won';
-    if (f.winner === f[fav.side === 'a' ? 'b' : 'a']) return 'lost';
+    // "No contest", "No-contest", "No–contest", "NC", any case; but not a no contest "overturned to (a) win".
+    if (/^nc\b|\bno ?-? ?contest\b/i.test(m) && !/\boverturned to (a )?win\b/i.test(m)) return 'nc';
+    var fav = favorite(f), w = nameKey(f.winner);
+    if (!fav || !w) return 'none';
+    if (w === nameKey(fav.name)) return 'won';
+    if (w === nameKey(f[fav.side === 'a' ? 'b' : 'a'])) return 'lost';
     return 'none';
   }
   // $100 on every favorite over all final cards. Summed unrounded; round once when shown.
