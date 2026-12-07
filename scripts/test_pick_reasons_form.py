@@ -125,6 +125,34 @@ class MadeUp(unittest.TestCase):
         self.assertEqual({x['home'] for x in m} | {x['away'] for x in m}, {'LV', 'KC'})
 
 
+class AsOf(unittest.TestCase):
+    """team_games(as_of=...) counts only games played before the as-of day (Reviewer follow-up 2026-12-06)."""
+    def test_no_as_of_keeps_every_final_game(self):
+        self.assertEqual(P.team_games(ROWS, as_of=None), TG)
+
+    def test_game_on_or_after_as_of_day_left_out(self):
+        rows = [row('1', '2026-09-10', 'AAA', '10', 'BBB', '20'), row('2', '2026-09-17', 'AAA', '30', 'BBB', '20'),
+                row('3', '2026-09-24', 'AAA', '30', 'BBB', '20')]
+        self.assertEqual(len(P.team_games(rows)['AAA']), 3)
+        tg = P.team_games(rows, as_of='2026-09-17')
+        self.assertEqual([x['date'] for x in tg['AAA']], ['2026-09-10'], 'the as-of day itself is not counted yet')
+        self.assertEqual(P.stats(tg['BBB'])['record'], '1–0')
+        self.assertEqual(P.team_games(rows, as_of='2026-09-10'), {}, 'nothing played before the first game day')
+
+    def test_rebuilding_nov_29_today_matches_the_frozen_nov_29_file(self):
+        # fixtures/reasons-2026-11-29/games.csv is games.csv as it was on Nov 29 (that day's games not yet final).
+        # Today's games.csv has more scores in it; capped at Nov 29 it must give the very same season numbers.
+        frozen = P.load(os.path.join(ROOT, 'app', 'test', 'fixtures', 'reasons-2026-11-29', 'games.csv'))
+        today = P.load(os.path.join(ROOT, 'data', 'nflverse', 'games.csv'))
+        then = P.team_games(frozen)
+        self.assertNotEqual(P.team_games(today), then, 'today has games the Nov 29 file did not')
+        now = P.team_games(today, as_of='2026-11-29')
+        self.assertEqual(now, then)
+        names = {t: t for t in now}
+        for t in then:
+            self.assertEqual(P.team_form(t, now, {}, names), P.team_form(t, then, {}, names), t)
+
+
 class AppData(unittest.TestCase):
     def test_every_upcoming_game_has_form_and_the_date_line(self):
         self.assertEqual(TEAMS['recordsThrough'], P.records_through(P.load(os.path.join(ROOT, 'data', 'nflverse', 'games.csv')), TEAMS['asof']))

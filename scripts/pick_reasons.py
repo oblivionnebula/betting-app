@@ -41,11 +41,15 @@ def load(path='data/nflverse/games.csv'):
 
 
 # ---- This season's results, per team ----
-def team_games(rows, season=SEASON):
+def team_games(rows, season=SEASON, as_of=None):
     """{team: [dict(opp, home, neutral, pf, pa, date, week)]} for completed regular-season games, oldest first.
-    neutral = played at a neutral site (London etc.): then 'home' only says which side nflverse listed first."""
+    neutral = played at a neutral site (London etc.): then 'home' only says which side nflverse listed first.
+    as_of = 'YYYY-MM-DD': only games played before that day (gameday < as_of). A game on the as-of day is one
+    we're picking (build_app_data.py lists it as upcoming), so it can't count yet, even if games.csv has its score
+    by the time the data is rebuilt. None = every final game in the file (the old behaviour)."""
     out = {}
-    played = [r for r in rows if r['season'] == str(season) and r['game_type'] == 'REG' and r['result'] != '']
+    played = [r for r in rows if r['season'] == str(season) and r['game_type'] == 'REG' and r['result'] != ''
+              and (as_of is None or r['gameday'] < as_of)]
     for r in sorted(played, key=lambda r: (r['gameday'], r['game_id'])):
         hs, as_ = int(num(r['home_score'])), int(num(r['away_score']))
         nt, wk = r.get('location') == 'Neutral', int(num(r.get('week')) or 0)
@@ -344,10 +348,11 @@ def why(r, g, S, TG, rating, qbs, names, gl=None):
     return out
 
 
-def add_reasons(upcoming, names, path='data/nflverse/games.csv', gl_rows=None):
-    """Adds g['why'] to every upcoming game that has enough data, and g['form'] to every upcoming game. Returns the list."""
+def add_reasons(upcoming, names, path='data/nflverse/games.csv', gl_rows=None, as_of=None):
+    """Adds g['why'] to every upcoming game that has enough data, and g['form'] to every upcoming game. Returns the list.
+    as_of: season numbers count only games before that day (see team_games)."""
     rows = load(path)
-    TG = team_games(rows)
+    TG = team_games(rows, as_of=as_of)
     S = {t: stats(gs) for t, gs in TG.items()}
     rating, qbs = model_inputs(rows)
     byid = {r['game_id']: r for r in rows}

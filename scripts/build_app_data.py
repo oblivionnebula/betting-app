@@ -50,7 +50,7 @@ def add_leans(g):
 upcoming = [add_leans(game(r)) for r in rows if asof <= r['gameday'] <= end and r['result'] == '']
 # "Why this pick" bullets in football words (Nebula, 2026-11-29), from this season's scores and model v1's own inputs.
 from pick_reasons import add_reasons, records_through, load as load_games
-add_reasons(upcoming, TEAMS, gl_rows=GL)
+add_reasons(upcoming, TEAMS, gl_rows=GL, as_of=asof)
 # G1: the "How they're doing" panel's date line: the last day with a final 2026 regular-season game, up to asof.
 records_thru = records_through(load_games(), asof)
 lastweek = sorted([game(r) for r in rows if r['result'] != ''], key=lambda g: g['kickoff'])[-17:]
