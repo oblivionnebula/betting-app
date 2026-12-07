@@ -236,6 +236,7 @@ input:focus, textarea:focus { border-color: var(--accent-primary); outline: none
 .field { display: grid; gap: 6px; margin: 12px 0; }
 .field .term, .calc-results .term { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; border-bottom: 0;
   text-decoration: underline dotted var(--accent-link); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
+.os-sum dt .term { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .calc-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
 .calc-results div { background: var(--bg-elevated); border-radius: var(--radius-sm); padding: 12px; min-width: 0; }
 .calc-results dt { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; flex-wrap: wrap; }
@@ -840,9 +841,6 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 .os-odds-row { display: flex; align-items: center; gap: 10px; }
 .os-odds-row input { max-width: 9em; font-family: var(--font-mono); }
 #os-stake, #os-payout, #os-hand-odds { font-family: var(--font-mono); }
-#ourslip-mine .term, #ourslip-team .term { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; vertical-align: middle; border-bottom: 0;
-  text-decoration: underline dotted 1.5px; text-underline-offset: 3px; }
-#ourslip-mine .os-sum .term, #ourslip-team .os-sum .term { min-height: 44px; }
 .os-msg { font-size: 14px; color: var(--text-secondary); }
 .os-msg:empty { display: none; }
 .os-msg.error { color: #FDA4AF; background: var(--status-loss-soft); padding: 10px 12px; border-radius: var(--radius-sm); }
@@ -850,7 +848,7 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 /* G1 "How they're doing" (Nebula 2026-12-06): on the card face of Games and Our Picks cards. Tokens only. */
 .form-panel { margin-top: 12px; border-top: 1px solid var(--border-subtle); }
 .form-panel .eyebrow { margin-top: 14px; }
-.form-panel .term { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; text-align: left; }
+.form-panel .term { display: inline-flex; align-items: flex-start; min-height: 44px; min-width: 44px; vertical-align: top; text-align: left; }
 .form-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 .form-table th, .form-table td { padding: 4px 6px 4px 0; vertical-align: top; text-align: left; overflow-wrap: anywhere; font-weight: 400; }
 .form-table thead th { font-weight: 700; padding-bottom: 6px; }
