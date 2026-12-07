@@ -236,7 +236,7 @@ input:focus, textarea:focus { border-color: var(--accent-primary); outline: none
 .field { display: grid; gap: 6px; margin: 12px 0; }
 .field .term, .calc-results .term { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; border-bottom: 0;
   text-decoration: underline dotted var(--accent-link); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
-.os-sum dt .term { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
+.os-sum dt .term, .os-form > .eyebrow > .term { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .calc-results { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 12px 0; }
 .calc-results div { background: var(--bg-elevated); border-radius: var(--radius-sm); padding: 12px; min-width: 0; }
 .calc-results dt { font-size: 12px; color: var(--text-secondary); display: flex; align-items: center; flex-wrap: wrap; }

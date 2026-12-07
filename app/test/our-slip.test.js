@@ -618,10 +618,10 @@ test('browser: Our Slip at 320 and 390px — keyboard, log a parlay, grade, dele
     assert.equal(await page.textContent('#os-form-msg'), 'The payout should be more than what you bet.');
     await page.fill('#os-payout', '209.50');
     assert.match(await page.textContent('#os-summary'), /\$209\.50/);
-    // Every field has a label; every target is 44px. Underlined words in running text are one line tall with a
-    // ≥44px-wide tap area (T27/T27b, checked in t27b-term-spacing.test.js), so they are left out here.
+    // Every field has a label; every target is 44px. Underlined words in the leg lines (.os-kind, "Market's chance")
+    // are running text: one line tall with a ≥44px-wide tap area (T27/T27b, checked in t27b-term-spacing.test.js).
     assert.deepEqual(await page.$$eval('#ourslip-mine input', (els) => els.filter((e) => !e.labels || !e.labels.length).map((e) => e.id)), []);
-    const small = () => page.$$eval('#screen-ourslip button:not([hidden]):not(.term), #screen-ourslip input', (els) => els.filter((e) => e.offsetParent !== null)
+    const small = () => page.$$eval('#screen-ourslip button:not([hidden]):not(.os-legs .term), #screen-ourslip input', (els) => els.filter((e) => e.offsetParent !== null)
       .map((e) => { const r = e.getBoundingClientRect(); return { k: (e.id || e.className) + ' ' + e.textContent.slice(0, 20), h: r.height, w: r.width }; }).filter((r) => r.h < 44 || r.w < 44));
     assert.deepEqual(await small(), [], '44px targets (form) at ' + width);
     assert.ok(await page.evaluate((w) => document.documentElement.scrollWidth <= w, width), 'no sideways scroll (form) at ' + width);

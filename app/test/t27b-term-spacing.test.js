@@ -22,7 +22,7 @@ const CSS = fs.readFileSync(path.join(__dirname, '..', 'src', 'styles.css'), 'ut
 
 test('T27b CSS: no Our Slip-wide 44px word rule; .os-sum labels keep their own 44×44 rule; form words align to the top', () => {
   assert.doesNotMatch(CSS, /#ourslip-(mine|team)[^{]*\.term\s*[,{]/, 'no #ourslip-… .term rules left');
-  assert.match(CSS, /\n\.os-sum dt \.term \{ display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; \}\n/);
+  assert.match(CSS, /\n\.os-sum dt \.term, \.os-form > \.eyebrow > \.term \{ display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; \}\n/);
   assert.match(CSS, /\n\.form-panel \.term \{ display: inline-flex; align-items: flex-start; min-height: 44px; min-width: 44px; vertical-align: top; text-align: left; \}\n/);
   assert.match(CSS, /\.field \.term, \.calc-results \.term \{[^}]*min-height: 44px/, 'T27 standalone rule untouched');
 });
@@ -147,6 +147,8 @@ test('T27b browser: Our Slip leg lines even, tile labels 44×44, form words leve
       const sumLabels = await page.$$eval('#ourslip-mine .os-sum dt .term', (els) => els.map((e) => { const r = e.getBoundingClientRect(); return [e.textContent.trim(), r.width, r.height]; }));
       assert.ok(sumLabels.length >= 1, 'form summary labels found' + at);
       sumLabels.forEach(([t, bw, bh]) => assert.ok(bw >= 44 && bh >= 44, t + ' is ' + bw + '×' + bh + at));
+      const legs = await page.locator('#ourslip-mine .os-form > .eyebrow > .term').boundingBox();
+      assert.ok(legs.width >= 44 && legs.height >= 44, '"Legs" label is ' + legs.width + '×' + legs.height + at);
       assert.deepEqual((await page.evaluate(overlaps, '#ourslip-mine .os-sum .term, #ourslip-mine .os-sum .q, #ourslip-mine .os-sum button')).bad, [], 'form summary overlap' + at);
 
       // Check 3 and 7 on the first Games card (sample data, which has the panel, as in team-records.test.js): each row word's text top is level with the first line in both team cells.

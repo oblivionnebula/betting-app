@@ -79,7 +79,6 @@ test('T27b tester: all Our Slip words + every form panel, 320/390/1280', { skip 
       report.push(width + ' form: ' + a.n + ' words ' + JSON.stringify(a.info));
       assert.deepEqual(a.problems, [], 'Our Slip words (form open)' + at);
       assert.ok(a.sw <= a.iw, 'Our Slip no sideways scroll' + at);
-      // Legs eyebrow word: report size (no longer a 44px box)
       // Enter on each word in the team card + form opens its meaning; Escape closes.
       const n = await page.locator('#screen-ourslip .term:visible').count();
       for (let i = 0; i < n; i++) {
