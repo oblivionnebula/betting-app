@@ -732,6 +732,9 @@ button.lesson-row:hover { border-color: var(--border-strong); }
 .ev-verdict { margin: 0 0 8px; }
 .ev-sims { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
 .ev-sims .btn { flex: 1 1 auto; }
+/* Lesson 15 "Add a leg" card (E15b): reuses .ev-tool; the chance tile spans the row so +2,689.50 fits at 320 px. */
+.ladder-readout { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.ladder-readout > div:first-child { grid-column: 1 / -1; }
 .ev-sim-result .btn { margin: 10px 0 4px; }
 
 /* Calculators > Compare two prices (E5). Table reuses the cheat sheet's .be-table. */

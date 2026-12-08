@@ -40,7 +40,7 @@ const text = (l) => [l.title, l.rule].concat(l.explain, l.example.title, l.examp
 const right = (l, n) => l.quiz[n].choices[l.quiz[n].answer];
 
 // ---- Data ----
-test('E15: lessons 1–14 unchanged; 15–16 appended last with the same shape, no group, label, video, tool or exercise', () => {
+test('E15: lessons 1–14 unchanged; 15–16 appended last with the same shape, no group, label, video or exercise (tool only on 15: E15b)', () => {
   assert.equal(LESSONS.length, 16);
   assert.deepEqual(JSON.parse(JSON.stringify(LESSONS.slice(0, 14))), BEFORE);
   assert.deepEqual(LESSONS.slice(13).map((l) => l.id), ['reading-line-moves', 'parlay-chances', 'correlated-legs']);
@@ -52,8 +52,10 @@ test('E15: lessons 1–14 unchanged; 15–16 appended last with the same shape, 
   const terms = { 'parlay-chances': ['break-even', 'combined-odds', 'juice'], 'correlated-legs': ['correlation', 'parlay'] };
   NEW.forEach((l) => {
     assert.deepEqual(V.checkLesson(l), [], l.id);
-    assert.deepEqual(Object.keys(l).sort(), Object.keys(LESSONS[13]).sort(), l.id + ': same shape as lessons 13–14');
-    assert.equal(l.video, null); assert.equal(l.tool, undefined); assert.equal(l.exercise, undefined); assert.equal(l.group, undefined);
+    // E15b: lesson 15 also has the "Add a leg" card (tool: 'parlay-ladder'); otherwise the same shape as lessons 13–14.
+    const tool = l.id === 'parlay-chances' ? 'parlay-ladder' : undefined;
+    assert.deepEqual(Object.keys(l).filter((k) => k !== 'tool').sort(), Object.keys(LESSONS[13]).sort(), l.id + ': same shape as lessons 13–14');
+    assert.equal(l.video, null); assert.equal(l.tool, tool); assert.equal(l.exercise, undefined); assert.equal(l.group, undefined);
     assert.equal(l.explain.length, 5, l.id); assert.equal(l.example.lines.length, 4, l.id); assert.equal(l.quiz.length, 3, l.id);
     assert.deepEqual(V.termsIn(l).sort(), terms[l.id], l.id + ': underlined words');
     V.termsIn(l).forEach((k) => assert.ok(glossary.TERMS[k], l.id + ': glossary word exists: ' + k));
@@ -255,7 +257,8 @@ test('browser: Next lesson goes 14 → 15 → 16; lesson 16 is last with the end
     const m15 = await page.textContent('#main');
     ['22.25%', '$300.91', '24.9%', '2.7 points short', '$10.80'].forEach((s) => assert.ok(m15.includes(s), 'lesson 15 shows ' + s));
     assert.equal(await page.locator('.lesson-video').count(), 0, 'no video');
-    assert.equal(await page.locator('#ev-tool, .ev-tool').count(), 0, 'no tool yet (E15b)');
+    assert.equal(await page.locator('#ev-tool').count(), 0, 'no EV calculator');
+    assert.equal(await page.locator('#ladder-tool').count(), 1, 'the E15b "Add a leg" card');
     assert.ok(await fits(page), 'lesson 15 fits 390 wide');
     await page.click('[data-lesson-next="correlated-legs"]');
     assert.match(await page.textContent('.lesson-progress'), /Lesson 16 of 16/);

@@ -317,7 +317,10 @@ test('lesson screen: progress, explanation, example, rule, end buttons; video sl
   const clh = V.lessonHtml(LESSONS[15], { done: false });
   assert.match(clh, /Lesson <span class="num">16<\/span> of <span class="num">16<\/span>/);
   assert.doesNotMatch(clh, /data-lesson-next|Next lesson/, 'lesson 16 is the last');
-  [clvh, regh, lmh, rlh, pch, clh].forEach((x) => assert.doesNotMatch(x, /<video|lesson-video|ev-tool|Try it/i, 'no video, tool or exercise'));
+  [clvh, regh, lmh, rlh, clh].forEach((x) => assert.doesNotMatch(x, /<video|lesson-video|ev-tool|Try it/i, 'no video, tool or exercise'));
+  // E15b: lesson 15's only extra is the "Add a leg" card (no video, no EV calculator).
+  assert.doesNotMatch(pch, /<video|lesson-video|id="ev-tool"/i);
+  assert.match(pch, /id="ladder-tool"[^>]*>|class="card ev-tool" id="ladder-tool"/);
   assert.equal(LESSONS[LESSONS.length - 1].id, 'correlated-legs');
   const last = V.endHtml(LESSONS[LESSONS.length - 1], { done: true, saved: true });
   assert.doesNotMatch(last, /Next lesson|Mark as done/);

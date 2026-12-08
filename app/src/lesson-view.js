@@ -4,9 +4,9 @@
 // if the browser blocks storage, progress is kept in memory for this visit and nothing breaks.
 // Education only: progress is just Done / Not started per lesson (plus the optional quiz's best score), never bets, stakes or wins.
 (function (root, factory) {
-  if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'), require('./ev.js'));
-  else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons, root.BL.ev); }
-})(this, function (render, glossary, content, ev) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./render.js'), require('./glossary.js'), require('./lessons.js'), require('./ev.js'), require('./parlay.js'));
+  else { root.BL = root.BL || {}; root.BL.lessonView = factory(root.BL.render, root.BL.glossary, root.BL.lessons, root.BL.ev, root.BL.parlay); }
+})(this, function (render, glossary, content, ev, parlay) {
   'use strict';
   var esc = render.esc;
   var KEY = 'bl.learn.v1';
@@ -49,7 +49,7 @@
     if (!l.example || !l.example.title || !Array.isArray(l.example.lines) || !l.example.lines.length) e.push(l.id + ': example needs a title and lines');
     if (typeof l.rule !== 'string' || !l.rule) e.push(l.id + ': needs a one-line rule');
     if (l.video != null && !videoOf(l)) e.push(l.id + ': video needs a src (or null)');
-    if (l.tool != null && l.tool !== 'ev') e.push(l.id + ': unknown tool ' + l.tool);
+    if (l.tool != null && l.tool !== 'ev' && l.tool !== 'parlay-ladder') e.push(l.id + ': unknown tool ' + l.tool);
     if (l.quiz != null) {
       if (!Array.isArray(l.quiz) || l.quiz.length < 2 || l.quiz.length > 3) e.push(l.id + ': quiz needs 2 or 3 questions');
       else l.quiz.forEach(function (q, i) {
@@ -214,6 +214,7 @@
     h += '<div class="card lesson-example"><p class="eyebrow">Example — made-up prices</p><p class="lesson-ex-title"><b>' + esc(l.example.title) + '</b></p>' +
       '<ul class="lesson-lines">' + l.example.lines.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
     if (l.tool === 'ev') h += evToolHtml();
+    if (l.tool === 'parlay-ladder') h += ladderHtml(LADDER_START);
     h += '<div class="lesson-rule"><p class="eyebrow">Rule to remember</p><p class="lesson-rule-text">' + inline(l.rule) + '</p></div>';
     h += videoHtml(l);
     if (l.quiz && l.quiz.length) h += '<section class="lesson-quiz" id="lesson-quiz" aria-labelledby="quiz-h">' + quizHtml(l, newQuiz(), s && s.quizBest) + '</section>';
@@ -314,6 +315,31 @@
   }
   function oddsText(o) { return o < 0 ? '−' + Math.abs(o) : '+' + o; }
 
+  // ---- Lesson 15 "Add a leg" demo (spec E15b): fixed made-up legs, math in parlay.legLadder. No typing, nothing saved. ----
+  var LADDER_START = 3, LADDER_MAX = parlay.CLASSROOM_LEGS.length;
+  function ladderPct(p) { return (Math.round(p * 1000) / 10) + '%'; } // 0.89 -> 89%, 0.2225 -> 22.3%
+  function ladderPays(a) { return parlay.formatAmerican(a).replace(/\.(\d)$/, function (m, d) { return '.' + d + '0'; }); } // +2,689.5 -> +2,689.50
+  function ladderHtml(n) {
+    return '<div class="card ev-tool" id="ladder-tool"><p class="eyebrow">Try it: add a leg</p>' +
+      '<p class="small muted">Made-up legs from different games. Chances are made up.</p>' +
+      '<div id="ladder-out" aria-live="polite">' + ladderResultHtml(n) + '</div>' +
+      '<div class="ev-sims"><button type="button" class="btn btn-primary" data-ladder-add' + (n >= LADDER_MAX ? ' disabled' : '') + '>Add a leg</button>' +
+      '<button type="button" class="btn btn-secondary" data-ladder-remove' + (n <= 1 ? ' disabled' : '') + '>Remove a leg</button></div>' +
+      '<p class="small muted">Pretend tickets only. Nothing here places a bet.</p></div>';
+  }
+  // n = how many of the fixed legs are on the ticket (1..6).
+  function ladderResultHtml(n) {
+    var legs = parlay.CLASSROOM_LEGS.slice(0, n), st = parlay.legLadder(legs).steps[n - 1];
+    return '<ol class="lesson-lines">' + legs.map(function (l) {
+      return '<li>' + inline(l.label + ' · ' + oddsText(l.odds) + ' · chance ' + ladderPct(l.chance)) + '</li>';
+    }).join('') + '</ol>' +
+      (n === 1 ? '<p class="small">1 leg = a single bet</p>' : '') +
+      '<dl class="readout ev-readout ladder-readout"><div><dt>Chance all hit</dt><dd class="be">' + esc(ladderPct(st.chance)) + '</dd></div>' +
+      '<div><dt>Pays</dt><dd>' + esc(ladderPays(st.american)) + '</dd></div>' +
+      '<div><dt>Needs</dt><dd>' + esc(ladderPct(st.breakEven)) + '</dd></div></dl>' +
+      '<p class="ev-verdict">Average <b class="num">' + esc(ev.signedMoney(st.avgPer100)) + '</b> per ' + inline('$100') + '</p>';
+  }
+
   // ---- DOM ----
   function start(doc, getStorage) {
     var body = doc.getElementById('start-body');
@@ -331,6 +357,7 @@
       var l = lessonById(id);
       if (!l) return;
       var st = progress.get(id);
+      ladderN = LADDER_START;
       s = { id: id, done: !!(st && st.done), saved: true, quizBest: (st && st.quiz) || null, quiz: newQuiz(), quizSaved: true };
       body.innerHTML = lessonHtml(l, s);
       var t = doc.getElementById('lesson-title');
@@ -378,6 +405,20 @@
     }
     // EV calculator: recalculates as you type. Simulations use a new seed each run, so "Run again" shows a different outcome.
     var seed = (Date.now() >>> 0) || 1, lastSim = null;
+    // "Add a leg" demo: redraws the result only; the buttons stay, so keyboard focus stays (moves to the other one when disabled).
+    var ladderN = LADDER_START;
+    function ladderStep(d) {
+      var out = doc.getElementById('ladder-out'), tool = doc.getElementById('ladder-tool');
+      if (!out || !tool) return;
+      var n = Math.max(1, Math.min(LADDER_MAX, ladderN + d));
+      if (n === ladderN) return;
+      ladderN = n;
+      out.innerHTML = ladderResultHtml(n);
+      var add = tool.querySelector('[data-ladder-add]'), rem = tool.querySelector('[data-ladder-remove]');
+      add.disabled = n >= LADDER_MAX; rem.disabled = n <= 1;
+      if (add.disabled && doc.activeElement !== rem && (doc.activeElement === add || doc.activeElement === doc.body)) rem.focus();
+      if (rem.disabled && doc.activeElement !== add && (doc.activeElement === rem || doc.activeElement === doc.body)) add.focus();
+    }
     function evInputs() {
       var v = function (id) { var el = doc.getElementById(id); return el ? el.value : ''; };
       return { odds: v('ev-odds'), stake: v('ev-stake'), pct: v('ev-pct') };
@@ -408,12 +449,13 @@
       lastSim = null;
     });
     doc.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again], [data-quiz-pick], [data-quiz-next], [data-quiz-again]');
+      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again], [data-ladder-add], [data-ladder-remove], [data-quiz-pick], [data-quiz-next], [data-quiz-again]');
       if (!t || !body.contains(t)) return;
       // These buttons redraw in place, so the 2nd click of a double-click/double-tap would land on whatever is drawn
       // under the finger (e.g. answer the next question). Only the first click counts; keyboard clicks have detail 0.
       // Back to Betting 101 draws the list, so its 2nd click lands on a lesson row or lesson link (T23): ignore those too.
-      if (e.detail > 1 && t.matches('[data-quiz-pick], [data-quiz-next], [data-quiz-again], [data-lesson-done], [data-lesson-next], [data-lesson-back], [data-lesson-open], [data-lesson-link]')) return;
+      // Add a leg / Remove a leg (E15b): one tap = one leg, so a double tap doesn't jump two steps.
+      if (e.detail > 1 && t.matches('[data-quiz-pick], [data-quiz-next], [data-quiz-again], [data-lesson-done], [data-lesson-next], [data-lesson-back], [data-lesson-open], [data-lesson-link], [data-ladder-add], [data-ladder-remove]')) return;
       if (t.hasAttribute('data-lesson-open')) return open(t.getAttribute('data-lesson-open'));
       if (t.hasAttribute('data-lesson-link')) return open(t.getAttribute('data-lesson-link')); // the "Understand the odds" cards
       if (t.hasAttribute('data-lesson-back')) return showList(s && s.id);
@@ -421,6 +463,8 @@
       if (t.hasAttribute('data-quiz-pick') && s) return quizPick(Number(t.getAttribute('data-quiz-pick')));
       if (t.hasAttribute('data-quiz-next') && s) return quizNext();
       if (t.hasAttribute('data-quiz-again') && s) { s.quiz = newQuiz(); return drawQuiz('[data-quiz-pick]'); }
+      if (t.hasAttribute('data-ladder-add')) return ladderStep(1);
+      if (t.hasAttribute('data-ladder-remove')) return ladderStep(-1);
       if (t.hasAttribute('data-ev-sim') || t.hasAttribute('data-ev-again')) return runSim(Number(t.getAttribute('data-ev-sim') || t.getAttribute('data-ev-again')), t.hasAttribute('data-ev-again'));
       if (t.hasAttribute('data-lesson-done') && s) {
         markDone();
@@ -435,5 +479,5 @@
   }
 
   return { KEY: KEY, inline: inline, termsIn: termsIn, checkLesson: checkLesson, videoOf: videoOf, recordDone: recordDone, recordQuiz: recordQuiz,
-    quizScore: quizScore, statusText: statusText, createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, quizHtml: quizHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, start: start };
+    quizScore: quizScore, statusText: statusText, createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, quizHtml: quizHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, ladderHtml: ladderHtml, start: start };
 });

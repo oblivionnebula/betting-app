@@ -668,6 +668,7 @@
       },
       rule: 'Multiply the chances. If that\'s under the break-even, the payout is too small.',
       video: null,
+      tool: 'parlay-ladder', // E15b: "Try it: add a leg" card (lesson-view.js), fixed made-up legs from parlay.CLASSROOM_LEGS
       quiz: [
         { q: 'Made-up: two legs from different games, with fair chances of 80% and 50%. What is the chance both hit?',
           choices: ['65%', '40%', '130%'],
