@@ -1,31 +1,161 @@
 {
-  "schema": "ufc-card-v1",
-  "event": "UFC 335: Oliveira vs. Lopes",
-  "date": "2026-12-12",
-  "location": "T-Mobile Arena, Las Vegas",
-  "status": "upcoming",
-  "start_times_note": "Sat Dec 12: Early prelims 5:00pm ET / 2:00pm PT; Prelims 7:00pm ET / 4:00pm PT; Main card 9:00pm ET / 6:00pm PT. Per UFC.com event page (page modified 2026-12-07); SportsLine and ESPN show the same ET times. Times for single fights are not published; PT is converted from ET.",
-  "notes": "Card and order from UFC.com (official; page modified 2026-12-07 3:39pm ET). 13 fights. Main card = fights 1-5; prelims = 6-9; early prelims = 10-13 (stored as 'prelims' because the app only knows main/prelims). Added since the Dec 6 file: King Green vs. Jared Gordon (catchweight, main card), Malcolm Wellmaker vs. John Yannis (featherweight), Angela Hill vs. Shanelle Dyer (women's strawweight). Off the card (news, not new this week): Maycee Barber vs. Carli Judice, Bo Nickal vs. Joe Pyfer (moved to February), Nikolay Veretennikov vs. Ronald Humphrey (Veretennikov injured). Pinas vs. Ewert: UFC.com says light heavyweight; an older ESPN copy (Dec 6) said middleweight; UFC.com used. Rounds: main event is 5 rounds; no source states rounds for Pereira vs. Pavlovich, and no source calls it a title fight, so it is set to the standard 3 for a non-title, non-main-event bout (unconfirmed). Biggest gap between sources: Padilla vs. Hooper (DraftKings Padilla -185; FanDuel -200; BetMGM -210; UFC.com -225; opened -225).",
-  "odds": {
-    "type": "one sportsbook's current moneyline (American odds)",
-    "sportsbook": "DraftKings",
-    "source": "https://www.sportsline.com/ufc/event/31001753/odds/",
-    "captured": "2026-12-07",
-    "captured_note": "DraftKings column of SportsLine's UFC 335 odds table (which also shows FanDuel, BetMGM and Caesars). Page shows no update time; read by Claude on 2026-12-07 around 21:30 UTC. Odds will move before fight night."
+ "schema": "ufc-card-v1",
+ "event": "UFC 335: Oliveira vs. Lopes",
+ "date": "2026-12-12",
+ "location": "T-Mobile Arena, Las Vegas",
+ "status": "upcoming",
+ "start_times_note": "Sat Dec 12: Early prelims 5:00pm ET / 2:00pm PT; Prelims 7:00pm ET / 4:00pm PT; Main card 9:00pm ET / 6:00pm PT. Per UFC.com event page (page modified 2026-12-07); SportsLine and ESPN show the same ET times. Times for single fights are not published; PT is converted from ET.",
+ "notes": "Main card = fights 1–5; prelims 6–9; early prelims 10–13 (shown as Prelims). Pereira vs. Pavlovich rounds not confirmed (listed as 3). Sources disagree most on Padilla's price.",
+ "odds": {
+  "type": "one sportsbook's current moneyline (American odds)",
+  "sportsbook": "DraftKings",
+  "source": "https://www.sportsline.com/ufc/event/31001753/odds/",
+  "captured": "2026-12-07",
+  "captured_note": "DraftKings column of SportsLine's UFC 335 odds table (which also shows FanDuel, BetMGM and Caesars). Page shows no update time; read by Claude on 2026-12-07 around 21:30 UTC. Odds will move before fight night."
+ },
+ "fights": [
+  {
+   "order": 1,
+   "card": "main",
+   "weight": "Lightweight",
+   "rounds": 5,
+   "a": "Charles Oliveira",
+   "a_odds": -142,
+   "b": "Diego Lopes",
+   "b_odds": 120,
+   "winner": null
   },
-  "fights": [
-    {"order": 1, "card": "main", "weight": "Lightweight", "rounds": 5, "a": "Charles Oliveira", "a_odds": -142, "b": "Diego Lopes", "b_odds": 120, "winner": null},
-    {"order": 2, "card": "main", "weight": "Heavyweight", "rounds": 3, "a": "Alex Pereira", "a_odds": 180, "b": "Sergei Pavlovich", "b_odds": -218, "winner": null},
-    {"order": 3, "card": "main", "weight": "Flyweight", "rounds": 3, "a": "Brandon Moreno", "a_odds": -238, "b": "Charles Johnson", "b_odds": 195, "winner": null},
-    {"order": 4, "card": "main", "weight": "Catchweight", "rounds": 3, "a": "King Green", "a_odds": -245, "b": "Jared Gordon", "b_odds": 200, "winner": null},
-    {"order": 5, "card": "main", "weight": "Light Heavyweight", "rounds": 3, "a": "Damian Pinas", "a_odds": -800, "b": "Chris Ewert", "b_odds": 550, "winner": null},
-    {"order": 6, "card": "prelims", "weight": "Bantamweight", "rounds": 3, "a": "Kyler Phillips", "a_odds": 220, "b": "Ethyn Ewing", "b_odds": -270, "winner": null},
-    {"order": 7, "card": "prelims", "weight": "Lightweight", "rounds": 3, "a": "Chase Hooper", "a_odds": 154, "b": "Chris Padilla", "b_odds": -185, "winner": null},
-    {"order": 8, "card": "prelims", "weight": "Bantamweight", "rounds": 3, "a": "Chris Gutierrez", "a_odds": 270, "b": "Cody Haddon", "b_odds": -340, "winner": null},
-    {"order": 9, "card": "prelims", "weight": "Light Heavyweight", "rounds": 3, "a": "Quentin Pasley", "a_odds": -345, "b": "Junior Tafa", "b_odds": 275, "winner": null},
-    {"order": 10, "card": "prelims", "weight": "Women's Bantamweight", "rounds": 3, "a": "Jacqueline Cavalcanti", "a_odds": 136, "b": "Michelle Montague", "b_odds": -162, "winner": null},
-    {"order": 11, "card": "prelims", "weight": "Featherweight", "rounds": 3, "a": "Malcolm Wellmaker", "a_odds": -175, "b": "John Yannis", "b_odds": 145, "winner": null},
-    {"order": 12, "card": "prelims", "weight": "Women's Strawweight", "rounds": 3, "a": "Angela Hill", "a_odds": 200, "b": "Shanelle Dyer", "b_odds": -245, "winner": null},
-    {"order": 13, "card": "prelims", "weight": "Flyweight", "rounds": 3, "a": "Roque Conceicao", "a_odds": -230, "b": "Nilson Rojas", "b_odds": 190, "winner": null}
-  ]
+  {
+   "order": 2,
+   "card": "main",
+   "weight": "Heavyweight",
+   "rounds": 3,
+   "a": "Alex Pereira",
+   "a_odds": 180,
+   "b": "Sergei Pavlovich",
+   "b_odds": -218,
+   "winner": null
+  },
+  {
+   "order": 3,
+   "card": "main",
+   "weight": "Flyweight",
+   "rounds": 3,
+   "a": "Brandon Moreno",
+   "a_odds": -238,
+   "b": "Charles Johnson",
+   "b_odds": 195,
+   "winner": null
+  },
+  {
+   "order": 4,
+   "card": "main",
+   "weight": "Catchweight",
+   "rounds": 3,
+   "a": "King Green",
+   "a_odds": -245,
+   "b": "Jared Gordon",
+   "b_odds": 200,
+   "winner": null
+  },
+  {
+   "order": 5,
+   "card": "main",
+   "weight": "Light Heavyweight",
+   "rounds": 3,
+   "a": "Damian Pinas",
+   "a_odds": -800,
+   "b": "Chris Ewert",
+   "b_odds": 550,
+   "winner": null
+  },
+  {
+   "order": 6,
+   "card": "prelims",
+   "weight": "Bantamweight",
+   "rounds": 3,
+   "a": "Kyler Phillips",
+   "a_odds": 220,
+   "b": "Ethyn Ewing",
+   "b_odds": -270,
+   "winner": null
+  },
+  {
+   "order": 7,
+   "card": "prelims",
+   "weight": "Lightweight",
+   "rounds": 3,
+   "a": "Chase Hooper",
+   "a_odds": 154,
+   "b": "Chris Padilla",
+   "b_odds": -185,
+   "winner": null
+  },
+  {
+   "order": 8,
+   "card": "prelims",
+   "weight": "Bantamweight",
+   "rounds": 3,
+   "a": "Chris Gutierrez",
+   "a_odds": 270,
+   "b": "Cody Haddon",
+   "b_odds": -340,
+   "winner": null
+  },
+  {
+   "order": 9,
+   "card": "prelims",
+   "weight": "Light Heavyweight",
+   "rounds": 3,
+   "a": "Quentin Pasley",
+   "a_odds": -345,
+   "b": "Junior Tafa",
+   "b_odds": 275,
+   "winner": null
+  },
+  {
+   "order": 10,
+   "card": "prelims",
+   "weight": "Women's Bantamweight",
+   "rounds": 3,
+   "a": "Jacqueline Cavalcanti",
+   "a_odds": 136,
+   "b": "Michelle Montague",
+   "b_odds": -162,
+   "winner": null
+  },
+  {
+   "order": 11,
+   "card": "prelims",
+   "weight": "Featherweight",
+   "rounds": 3,
+   "a": "Malcolm Wellmaker",
+   "a_odds": -175,
+   "b": "John Yannis",
+   "b_odds": 145,
+   "winner": null
+  },
+  {
+   "order": 12,
+   "card": "prelims",
+   "weight": "Women's Strawweight",
+   "rounds": 3,
+   "a": "Angela Hill",
+   "a_odds": 200,
+   "b": "Shanelle Dyer",
+   "b_odds": -245,
+   "winner": null
+  },
+  {
+   "order": 13,
+   "card": "prelims",
+   "weight": "Flyweight",
+   "rounds": 3,
+   "a": "Roque Conceicao",
+   "a_odds": -230,
+   "b": "Nilson Rojas",
+   "b_odds": 190,
+   "winner": null
+  }
+ ]
 }
