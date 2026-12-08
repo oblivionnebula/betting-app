@@ -5,7 +5,7 @@
  "location": "T-Mobile Arena, Las Vegas",
  "status": "upcoming",
  "start_times_note": "Sat Dec 12: Early prelims 5:00pm ET / 2:00pm PT; Prelims 7:00pm ET / 4:00pm PT; Main card 9:00pm ET / 6:00pm PT. Per UFC.com event page (page modified 2026-12-07); SportsLine and ESPN show the same ET times. Times for single fights are not published; PT is converted from ET.",
- "notes": "Main card = fights 1–5; prelims 6–9; early prelims 10–13 (shown as Prelims). Pereira vs. Pavlovich rounds not confirmed (listed as 3). Sources disagree most on Padilla's price.",
+ "notes": "Main card = fights 1–5; prelims 6–9; early prelims 10–13 (shown as Prelims). Pereira vs. Pavlovich is 5 rounds per Sherdog (Dec 7) and Fightful (Oct 3), checked 2026-12-08; UFC.com not checked. Sources disagree most on Padilla's price.",
  "odds": {
   "type": "one sportsbook's current moneyline (American odds)",
   "sportsbook": "DraftKings",
@@ -29,7 +29,7 @@
    "order": 2,
    "card": "main",
    "weight": "Heavyweight",
-   "rounds": 3,
+   "rounds": 5,
    "a": "Alex Pereira",
    "a_odds": 180,
    "b": "Sergei Pavlovich",
