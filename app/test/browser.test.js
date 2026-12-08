@@ -11,6 +11,7 @@ try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 
 const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
+const FIXTURE_NOW = '2026-11-27T12:00:00Z'; // fixture data's day (Fri Nov 27), before DEN @ PIT kicks off (T28)
 const ALLOWED_HOSTS = ['api.open-meteo.com', 'site.api.espn.com']; // weather + public scoreboard (same list as slip-browser.test.js)
 const allBlocked = []; // every outside request from every test in this file, checked by the last test (T24)
 const DEMO_TEXT = fs.readFileSync(path.join(__dirname, '..', 'samples', 'demo-snapshot.json'), 'utf8');
@@ -29,6 +30,8 @@ async function openPage(opts) {
     allBlocked.push(u);
     return route.abort();
   });
+  // T28: freeze the clock when asked, so "opens on Our Picks" keeps working after the fixture's week is over.
+  if (opts && opts.now) await context.clock.setFixedTime(new Date(opts.now));
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -442,7 +445,7 @@ test('Games, Results and Backtest tabs show real data (weather blocked offline i
 });
 
 test('Design v3: 4 tabs with icons and labels; segments switch Games/Props and Results/Backtest', { skip }, async () => {
-  const { page, context, errors } = await openPage({ stayHome: true });
+  const { page, context, errors } = await openPage({ stayHome: true, now: FIXTURE_NOW });
   const tabs = await page.$$eval('.tab:not([hidden])', (els) => els.map((e) => ({ t: e.innerText.trim(), svg: !!e.querySelector('svg'), h: e.getBoundingClientRect().height })));
   assert.deepEqual(tabs.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress', 'UFC', 'Our Slip']); // UFC added in U1, Our Slip in S1
   assert.ok(tabs.every((x) => x.svg && x.h >= 44));
@@ -587,7 +590,7 @@ test('Games: our picks are outlined with a why box and an honest test record', {
 });
 
 test('Lab tab is hidden until opened with #lab, then shows the goal and seasons', { skip }, async () => {
-  const { page, context, errors } = await openPage({ stayHome: true });
+  const { page, context, errors } = await openPage({ stayHome: true, now: FIXTURE_NOW });
   assert.ok(await page.locator('#tab-lab').isHidden());
   await page.evaluate(() => { window.location.hash = 'lab'; });
   await page.waitForTimeout(100);

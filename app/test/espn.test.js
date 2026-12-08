@@ -224,6 +224,7 @@ test('browser (public site): no news.json → News stays hidden', { skip: playwr
   try {
     const context = await browser.newContext();
     await context.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
+    await context.clock.setFixedTime(new Date('2026-11-27T12:00:00Z')); // T28: the fixture's day, so the app still opens on Our Picks
     await context.addInitScript(() => { localStorage.setItem('bl-age-ok', 'yes'); });
     const page = await context.newPage();
     const errors = [];

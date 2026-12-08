@@ -13,6 +13,7 @@ from gamelines_week import gamelines_week  # noqa: E402
 
 GAMES = [r for r in csv.DictReader(open(os.path.join(ROOT, 'data', 'nflverse', 'games.csv'))) if r['season'] == '2026']
 GL = list({r['game']: r for r in json.load(open(os.path.join(ROOT, 'backtests', 'game_lines_v1_rows.json')))}.values())
+GL_BEFORE_WK13 = json.load(open(os.path.join(HERE, 'fixtures', 'game_lines_v1_rows_2026_wk12-13_before_wk13_grading.json')))
 WEEK12 = dict(season=2026, week=12, bets=25, pnl=74, spread='4–2', total='4–5', moneyline='6–4')
 
 
@@ -40,9 +41,12 @@ class RealData(unittest.TestCase):
 
     def test_all_final_week13_without_graded_picks_skipped(self):
         # games.csv says week 13 is all final, but model v1 rows for week 13 are not graded yet -> fall back to week 12.
-        self.assertFalse(any(x.get(k + '_result') for x in GL if x['season'] == 2026 and x['week'] == 13 for k in ('spread', 'total', 'ml')))
+        # Uses a frozen copy of the 2026 week 12-13 rows from before week 13 was graded (commit 130d69e, Dec 1),
+        # because the real file has week 13 graded since Dec 7 (T28).
+        self.assertFalse(any(x.get(k + '_result') for x in GL_BEFORE_WK13 if x['season'] == 2026 and x['week'] == 13 for k in ('spread', 'total', 'ml')))
+        self.assertTrue(any(x['week'] == 13 for x in GL_BEFORE_WK13), 'the frozen rows include week 13 (ungraded)')
         final13 = upto(12) + [dict(r, result='3') for r in GAMES if r['week'] == '13']
-        self.assertEqual(gamelines_week(final13, GL), WEEK12)
+        self.assertEqual(gamelines_week(final13, GL_BEFORE_WK13), WEEK12)
 
 
 class MadeUp(unittest.TestCase):

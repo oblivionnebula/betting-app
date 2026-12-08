@@ -128,6 +128,7 @@ test('browser 390px: Our Picks cards look like Games cards (one question row, OU
   const browser = await playwright.chromium.launch();
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await context.clock.setFixedTime(new Date('2026-11-27T12:00:00Z')); // T28: the fixture's day (Fri Nov 27), before DEN @ PIT kicks off
     await context.route('**/*', (r) => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));
     await context.addInitScript(() => {
       localStorage.setItem('bl-age-ok', 'yes');
