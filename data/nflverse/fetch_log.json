@@ -3,9 +3,18 @@
  "files": [
   {
    "file": "games.csv",
-   "fetched_utc": "2026-12-01T10:46:30Z",
-   "sha256": "a4d075d9f66f4a460b6672a9cb9122afa4fb485516875fc03301bbfbf5464c90",
-   "note": "Seeded by hand (W2g): the author time of commit 130d69e (W2e refresh), which fetched and committed this exact file, so the real download was at or shortly before this time. The next fetch replaces this entry."
+   "fetched_utc": "2026-12-08T06:31:24Z",
+   "sha256": "9cee6064c2288ddd958bf0e0e3361049add854f3a88064fbe66848576f44c557"
+  },
+  {
+   "file": "injuries_2026.csv",
+   "fetched_utc": "2026-12-08T06:31:25Z",
+   "sha256": "68f3db338d50ca754c9b0e0634dba04c1d15c97e4581ec71e13798ff8c9490a1"
+  },
+  {
+   "file": "stats_player_week_2026.csv.gz",
+   "fetched_utc": "2026-12-08T06:31:24Z",
+   "sha256": "8eddbb1b7dbd3eb195f943147a0f935f693bbad0f5aeb64b4dce553d2d239bef"
   }
  ]
 }

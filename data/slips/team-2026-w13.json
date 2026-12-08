@@ -18,7 +18,7 @@
    "price": -1140,
    "market_chance": 0.894,
    "kickoff": "2026-12-06T21:05:00Z",
-   "result": null
+   "result": "won"
   },
   {
    "game_id": "2026_13_JAX_CHI",
@@ -30,7 +30,7 @@
    "price": -112,
    "market_chance": 0.505,
    "kickoff": "2026-12-06T18:00:00Z",
-   "result": null
+   "result": "lost"
   },
   {
    "game_id": "2026_13_DET_ATL",
@@ -43,9 +43,31 @@
    "market_chance": null,
    "market_chance_note": "Line moved to 52.5 by Dec 1, so not measured; totals are priced near 50%.",
    "kickoff": "2026-12-06T18:00:00Z",
-   "result": null
+   "result": "lost"
   }
  ],
- "status": "open",
- "rule_source": "Picks from data/paper/football-picks.json (week 13, logged 2026-11-30)."
+ "status": "lost",
+ "rule_source": "Picks from data/paper/football-picks.json (week 13, logged 2026-11-30).",
+ "graded_at": "2026-12-08T06:31:36Z",
+ "scores": {
+  "2026_13_DET_ATL": {
+   "away": "DET",
+   "away_score": 20,
+   "home": "ATL",
+   "home_score": 12
+  },
+  "2026_13_JAX_CHI": {
+   "away": "JAX",
+   "away_score": 9,
+   "home": "CHI",
+   "home_score": 27
+  },
+  "2026_13_MIA_DEN": {
+   "away": "MIA",
+   "away_score": 10,
+   "home": "DEN",
+   "home_score": 41
+  }
+ },
+ "scores_source": "data/nflverse/games.csv (nflverse refresh of 2026-12-08)"
 }
