@@ -108,7 +108,7 @@ test('browser: lesson 15 "Add a leg" card at 390 and 320: 3 → 6 → 1 legs, do
       await page.click('[data-lesson-open="parlay-chances"]');
       const fits = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
       const out = () => page.locator('#ladder-out').innerText();
-      const legs = () => page.locator('#ladder-out li').count();
+      const legs = () => page.locator('#ladder-legs li').count();
       const add = page.locator('[data-ladder-add]'), rem = page.locator('[data-ladder-remove]');
 
       // Below the example, before the rule.
@@ -119,11 +119,25 @@ test('browser: lesson 15 "Add a leg" card at 390 and 320: 3 → 6 → 1 legs, do
       const card = await page.locator('#ladder-tool').innerText();
       assert.match(card, /Try it: add a leg/i); assert.match(card, /Made-up legs from different games\. Chances are made up\./);
       assert.equal(await page.getAttribute('#ladder-out', 'aria-live'), 'polite');
+      assert.equal(await page.locator('#ladder-tool [aria-live]').count(), 1, 'only the result is live');
+      assert.equal(await page.locator('#ladder-out li').count(), 0, 'leg list is not in the live box');
+      // Betting words use existing glossary keys; both buttons are secondary (the lesson's point is not to add legs).
+      assert.equal(await page.locator('#ladder-tool .term[data-term="leg"]').count(), 1);
+      assert.equal(await page.locator('#ladder-out dt .term[data-term="break-even"]').innerText(), 'Needs');
+      assert.equal(await page.locator('#ladder-tool .btn-primary').count(), 0);
+      assert.equal(await page.locator('#ladder-tool .btn-secondary').count(), 2);
 
-      // Starts at 3 legs, matching the example.
+      // Starts at 3 legs, matching the example. Each price shows its break-even % in blue (DESIGN.md).
       assert.equal(await legs(), 3);
+      const legsText = await page.locator('#ladder-legs').innerText();
+      ['Team A to win · −1000 needs 90.9% · chance 89%', 'Team C +3.5 · −110 needs 52.4% · chance 50%', 'Over 47.5 (Team E vs Team F) · −110 needs 52.4% · chance 50%']
+        .forEach((s) => assert.ok(legsText.includes(s), width + ': leg row ' + s + ' in ' + legsText));
+      assert.deepEqual(await page.locator('#ladder-legs .be').allInnerTexts(), ['90.9%', '52.4%', '52.4%']);
+      // "Chance all hit" is the big number.
+      const sizes = await page.locator('#ladder-out dd').evaluateAll((els) => els.map((e) => parseFloat(getComputedStyle(e).fontSize)));
+      assert.ok(sizes[0] >= 24 && sizes[0] > sizes[1], width + ': chance is big ' + sizes);
       let t = await out();
-      ['Team A to win', '−1000', 'chance 89%', 'Team C +3.5', 'chance 50%', '22.3%', '+300.91', '24.9%', '−$10.80'].forEach((s) => assert.ok(t.includes(s), width + ': 3 legs shows ' + s));
+      ['22.3%', '+300.91', '24.9%', '−$10.80'].forEach((s) => assert.ok(t.includes(s), width + ': 3 legs shows ' + s));
       assert.ok(await fits(), width + ': 3 legs fits');
 
       // Add a leg x3: 11.1%, 5.6%, 2.8%, average worse each time, then disabled.
@@ -136,9 +150,9 @@ test('browser: lesson 15 "Add a leg" card at 390 and 320: 3 → 6 → 1 legs, do
         assert.ok(await fits(), width + ': ' + n + ' legs fits');
       }
       assert.equal(await add.isDisabled(), true, 'Add a leg disabled at 6');
-      assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#ladder-tool *')]
+      assert.deepEqual(await page.evaluate(() => [...document.querySelectorAll('#ladder-tool *:not(.term)')]
         .filter((e) => e.clientWidth > 0 && e.scrollWidth > e.clientWidth + 1).map((e) => e.tagName + ' ' + e.textContent)), [], width + ': +2,689.50 fits its tile');
-      assert.ok((await out()).includes('Team K +6.5'));
+      assert.ok((await page.locator('#ladder-legs').innerText()).includes('Team K +6.5 · −110 needs 52.4% · chance 50%'));
 
       // A double tap removes one leg, not two.
       await rem.dblclick();

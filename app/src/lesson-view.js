@@ -321,22 +321,27 @@
   function ladderPays(a) { return parlay.formatAmerican(a).replace(/\.(\d)$/, function (m, d) { return '.' + d + '0'; }); } // +2,689.5 -> +2,689.50
   function ladderHtml(n) {
     return '<div class="card ev-tool" id="ladder-tool"><p class="eyebrow">Try it: add a leg</p>' +
-      '<p class="small muted">Made-up legs from different games. Chances are made up.</p>' +
+      '<p class="small muted">' + inline('Made-up [[leg|legs]] from different games. Chances are made up.') + '</p>' +
+      '<ol class="lesson-lines" id="ladder-legs">' + ladderLegsHtml(n) + '</ol>' +
       '<div id="ladder-out" aria-live="polite">' + ladderResultHtml(n) + '</div>' +
-      '<div class="ev-sims"><button type="button" class="btn btn-primary" data-ladder-add' + (n >= LADDER_MAX ? ' disabled' : '') + '>Add a leg</button>' +
+      '<div class="ev-sims"><button type="button" class="btn btn-secondary" data-ladder-add' + (n >= LADDER_MAX ? ' disabled' : '') + '>Add a leg</button>' +
       '<button type="button" class="btn btn-secondary" data-ladder-remove' + (n <= 1 ? ' disabled' : '') + '>Remove a leg</button></div>' +
       '<p class="small muted">Pretend tickets only. Nothing here places a bet.</p></div>';
   }
-  // n = how many of the fixed legs are on the ticket (1..6).
+  // n = how many of the fixed legs are on the ticket (1..6). Each price shows its break-even % (DESIGN.md: odds always come with their %).
+  function ladderLegsHtml(n) {
+    return parlay.CLASSROOM_LEGS.slice(0, n).map(function (l) {
+      return '<li>' + inline(l.label + ' · ' + oddsText(l.odds)) + ' needs <span class="be">' + esc(ladderPct(1 / parlay.toDecimal(l.odds))) + '</span>' +
+        ' · chance ' + inline(ladderPct(l.chance)) + '</li>';
+    }).join('');
+  }
+  // The live part (read out after each tap): the result tiles and the average, not the leg list.
   function ladderResultHtml(n) {
-    var legs = parlay.CLASSROOM_LEGS.slice(0, n), st = parlay.legLadder(legs).steps[n - 1];
-    return '<ol class="lesson-lines">' + legs.map(function (l) {
-      return '<li>' + inline(l.label + ' · ' + oddsText(l.odds) + ' · chance ' + ladderPct(l.chance)) + '</li>';
-    }).join('') + '</ol>' +
-      (n === 1 ? '<p class="small">1 leg = a single bet</p>' : '') +
+    var st = parlay.legLadder(parlay.CLASSROOM_LEGS.slice(0, n)).steps[n - 1];
+    return (n === 1 ? '<p class="small">1 leg = a single bet</p>' : '') +
       '<dl class="readout ev-readout ladder-readout"><div><dt>Chance all hit</dt><dd class="be">' + esc(ladderPct(st.chance)) + '</dd></div>' +
       '<div><dt>Pays</dt><dd>' + esc(ladderPays(st.american)) + '</dd></div>' +
-      '<div><dt>Needs</dt><dd>' + esc(ladderPct(st.breakEven)) + '</dd></div></dl>' +
+      '<div><dt>' + inline('[[break-even|Needs]]') + '</dt><dd>' + esc(ladderPct(st.breakEven)) + '</dd></div></dl>' +
       '<p class="ev-verdict">Average <b class="num">' + esc(ev.signedMoney(st.avgPer100)) + '</b> per ' + inline('$100') + '</p>';
   }
 
@@ -413,6 +418,7 @@
       var n = Math.max(1, Math.min(LADDER_MAX, ladderN + d));
       if (n === ladderN) return;
       ladderN = n;
+      doc.getElementById('ladder-legs').innerHTML = ladderLegsHtml(n);
       out.innerHTML = ladderResultHtml(n);
       var add = tool.querySelector('[data-ladder-add]'), rem = tool.querySelector('[data-ladder-remove]');
       add.disabled = n >= LADDER_MAX; rem.disabled = n <= 1;
