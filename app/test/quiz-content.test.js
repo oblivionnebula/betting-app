@@ -16,14 +16,14 @@ const profit100 = (o) => (o < 0 ? 100 * 100 / -o : o);
 const money = (x) => '$' + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const right = (id, n) => { const q = byId[id].quiz[n]; return q.choices[q.answer]; };
 
-test('quiz shape: 14 lessons x 3 questions, 3 distinct choices, answers not all in the same slot', () => {
-  assert.equal(LESSONS.length, 14);
+test('quiz shape: 16 lessons x 3 questions, 3 distinct choices, answers not all in the same slot', () => {
+  assert.equal(LESSONS.length, 16);
   const slots = [0, 0, 0];
   LESSONS.forEach((l) => {
     assert.equal(l.quiz.length, 3, l.id);
     l.quiz.forEach((q) => { assert.equal(new Set(q.choices.map((c) => c.toLowerCase())).size, 3); slots[q.answer]++; });
   });
-  assert.equal(slots.reduce((a, b) => a + b), 42);
+  assert.equal(slots.reduce((a, b) => a + b), 48);
   slots.forEach((s) => assert.ok(s >= 5, 'answers spread over positions ' + slots));
 });
 
@@ -211,7 +211,7 @@ test('lesson 14 reading-line-moves: same game, 2 points toward Team A, 5+ not 3+
 });
 
 test('lessons 13–14: no banned words even as substrings, plain titles, no video/tool/exercise, honesty points present', () => {
-  const two = LESSONS.slice(12);
+  const two = LESSONS.slice(12, 14);
   two.forEach((l) => {
     const text = JSON.stringify(l);
     assert.doesNotMatch(text, /lock|guarantee|free money|sure thing|can't lose/i, l.id);

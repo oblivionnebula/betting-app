@@ -5795,6 +5795,98 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
           answer: 0,
           why: 'Public % numbers rarely show their source, so treat them as a rough hint at best.' }
       ]
+    },
+    {
+      // Lesson 15 (E15). All teams, prices and chances made up; three different games.
+      // Math (decimal: minus = 1 + 100 ÷ |odds|):
+      //   Team A to win −1000 → 1 + 100 ÷ 1000 = 1.10, BE 1000 ÷ 1100 = 90.91%.
+      //   Team C +3.5 −110 and Over 47.5 −110 → 1 + 100 ÷ 110 = 1.90909 (21/11) each, BE 110 ÷ 210 = 52.38%.
+      //   Fair chances 89%, 50%, 50%: 0.89 × 0.5 × 0.5 = 0.2225 → 22.25%, about 22% (0.2225 × 9 = 2.0, about 2 tickets in 9).
+      //   Combined decimal 1.10 × 1.90909 × 1.90909 = 441/110 = 4.00909 → +300.91; $100 wins $300.91.
+      //   Break-even 1 ÷ 4.00909 = 24.94% → 24.9% (= 0.90909 × 0.52381 × 0.52381 = 0.24943).
+      //   Gap 24.94 − 22.25 = 2.69 → 2.7 points short.
+      //   Average per $100: 0.2225 × 4.00909 − 1 = −0.10798 → −$10.80 (= 0.2225 × 300.91 − 0.7775 × 100 = 66.95 − 77.75).
+      //   Cuts: 0.89 ÷ 0.90909 = 0.9790 (2.1%); 0.50 ÷ 0.52381 = 0.95455 (4.5% each); 0.9790 × 0.95455² = 0.8920 → about 10.8%.
+      //   Without leg 1: 25%, 1.90909² = 3.64463 → +264.46, BE 27.44%, average −$8.88. Adding the 89% leg: chance × 0.89,
+      //   payout × only 1.10 (0.89 × 1.10 = 0.979 < 1); $364.46 → $400.91 back; average −$8.88 → −$10.80.
+      //   Quiz: 0.80 × 0.50 = 0.40. 0.25 × 0.90 = 0.225 → 22.5%. 22% < 25%.
+      id: 'parlay-chances',
+      title: 'Why parlays are hard',
+      minutes: 3,
+      explain: [
+        'For legs from different games, the chance every leg hits = each leg\'s chance multiplied together.',
+        'Every leg is under 100%, so every leg you add shrinks that chance. Even a big favorite.',
+        'Pricing vs payout: turn the [[combined-odds|combined odds]] into a [[break-even|break-even]] %. Then compare it with your chance that all legs hit.',
+        'Below break-even = the payout is too small for the chance, however big it looks.',
+        'Each leg\'s cut ([[juice|the vig]]) multiplies into the next. The chances here are made up; real ones are estimates that can be wrong.'
+      ],
+      example: {
+        title: 'Made-up 3-leg ticket, $100, three different games: Team A to win −1000, Team C +3.5 −110, Over 47.5 −110. Say their fair chances are 89%, 50% and 50%.',
+        lines: [
+          'Chance all 3 hit: 89% × 50% × 50% = 22.25%, about 22%. Roughly 2 tickets in 9.',
+          'Payout: 1.10 × 1.909 × 1.909 = 4.009, about +301. $100 wins $300.91. Break-even: 1 ÷ 4.009 = 24.9%.',
+          'Needs 24.9%, has about 22.3%: 2.7 points short. Average: about −$10.80 per $100. The cuts (2.1%, 4.5%, 4.5%) stacked to about 10.8%.',
+          'The "safe" 89% leg: the two −110 legs alone were 25% at +264. Adding it cut the chance to 22.3% but raised what you get back only 10% ($364.46 → $400.91).'
+        ]
+      },
+      rule: 'Multiply the chances. If that\'s under the break-even, the payout is too small.',
+      video: null,
+      quiz: [
+        { q: 'Made-up: two legs from different games, with fair chances of 80% and 50%. What is the chance both hit?',
+          choices: ['65%', '40%', '130%'],
+          answer: 1,
+          why: '80% × 50% = 40%. Multiply; don\'t add or average.' },
+        { q: 'Made-up: a 2-leg ticket has a 25% chance. You add a leg with a 90% chance. Now what?',
+          choices: ['22.5%', 'Still 25%: a 90% leg barely counts', '115%'],
+          answer: 0,
+          why: '25% × 90% = 22.5%. Every leg under 100% shrinks the chance.' },
+        { q: 'Made-up: your chance all legs hit is 22%. The payout\'s break-even is 25%. What does that tell you?',
+          choices: ['It\'s a good ticket: the payout is big', 'Nothing: break-even doesn\'t apply to parlays', 'The payout is too small for the chance; on average you lose'],
+          answer: 2,
+          why: '22% is under the 25% it needs. A big payout can still be too small.' }
+      ]
+    },
+    {
+      // Lesson 16 (E15). Made-up game, logic only (no statistics).
+      // Math: Team A wins 60%, wins by 7+ 40%; ties ignored, so Team B wins 1 − 0.60 = 40%.
+      //   "A by 7+" and "A wins": multiply 0.40 × 0.60 = 0.24 = 24%; real = 40% (every 7+ win is a win,
+      //   so both hit exactly when leg 1 hits). "A by 7+" and "B wins": multiply 0.40 × 0.40 = 0.16 = 16%;
+      //   real = 0% (can't both happen). No statistic about real same-game parlays, real prices or cuts.
+      id: 'correlated-legs',
+      title: 'Same-game and correlated legs',
+      minutes: 3,
+      explain: [
+        'Two legs are [[correlation|correlated]] when one hitting changes the other\'s chance. Then simple multiplying is wrong.',
+        'Legs can pull together (one hitting makes the other more likely) or apart (less likely).',
+        'Same-game legs are often connected. Which way, and by how much, is hard to know without lots of data.',
+        'Books know this. They price a same-game [[parlay|parlay]] as one bet with their own math and cut, and some combos aren\'t offered at all.',
+        'Connected isn\'t a loophole. The app\'s parlay math assumes separate legs, so treat it as a rough guide for same-game tickets.'
+      ],
+      example: {
+        title: 'Made-up game, Team A vs Team B. Say Team A wins 60% of the time and wins by 7+ points 40% of the time.',
+        lines: [
+          'Pull together: "Team A wins by 7+" and "Team A wins". Simple math: 40% × 60% = 24%.',
+          'But every 7+ win is a win. Both hit whenever the first one does: the real chance is 40%, not 24%.',
+          'Pull apart: "Team A wins by 7+" and "Team B wins" (40%). Simple math: 40% × 40% = 16%. Real chance: 0%. They can\'t both happen.',
+          'Real same-game legs sit somewhere between these two extremes. You can conclude the simple math is off; you can\'t tell by how much, or whether the book\'s price is fair.'
+        ]
+      },
+      rule: 'Same-game legs aren\'t separate coin flips. Don\'t just multiply.',
+      video: null,
+      quiz: [
+        { q: 'Made-up: Team A wins 60% of the time and wins by 7+ 40% of the time. Chance a ticket with both legs hits?',
+          choices: ['24%', '40%: every 7+ win is also a win', '100%'],
+          answer: 1,
+          why: 'Both hit whenever the 7+ leg hits, so it\'s 40%, not 40% × 60%.' },
+        { q: 'Same made-up game: one leg is "Team A wins", the other is "Team B wins". Chance both hit?',
+          choices: ['25%', '50%', '0%: they can\'t both happen'],
+          answer: 2,
+          why: 'One team\'s win is the other\'s loss. Multiplying would be wrong.' },
+        { q: 'Your two same-game legs seem to help each other. What can you conclude?',
+          choices: ['The simple math is off, and the book prices the combo itself, so it isn\'t automatically a good deal', 'You found a loophole the book missed', 'The parlay is a great deal'],
+          answer: 0,
+          why: 'Books know legs connect and price same-game parlays as one bet.' }
+      ]
     }
   ];
 

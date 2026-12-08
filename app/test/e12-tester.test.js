@@ -161,7 +161,7 @@ test('E12 tester browser: double taps on lessons 13–14 answer once and never s
     // Double tap Next lesson on lesson 12 must open 13, not jump to 14.
     await page.click('[data-lesson-open="regression-to-mean"]');
     await dblAt(page, '[data-lesson-next="line-movement"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 13 of 14/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 13 of 16/);
     assert.equal(await page.locator('.quiz-choice:disabled').count(), 0, 'no answer given on 13 by the double tap');
     for (const l of NEW) {
       if (l !== L13) { await page.click('.lesson-back'); await page.click('[data-lesson-open="' + l.id + '"]'); }
@@ -176,9 +176,9 @@ test('E12 tester browser: double taps on lessons 13–14 answer once and never s
       await dblAt(page, '[data-quiz-next]'); // See my score
       assert.match(await page.textContent('#quiz-score'), /You got 3 of 3\./, l.id);
       await dblAt(page, '[data-lesson-done]');
-      assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + (LESSONS.indexOf(l) + 1) + ' of 14'), l.id + ': Done stayed');
+      assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + (LESSONS.indexOf(l) + 1) + ' of 16'), l.id + ': Done stayed');
     }
-    assert.match(await page.textContent('#lesson-end'), /That's every lesson/);
+    assert.doesNotMatch(await page.textContent('#lesson-end'), /That's every lesson/, 'E15: lesson 14 is no longer the last');
     assert.deepEqual(errors, []);
     await context.close();
   } finally { await browser.close(); }
@@ -204,7 +204,7 @@ test('E12 tester browser (127.0.0.1): Mark as done without the quiz on 13 and 14
     assert.deepEqual(saved.lessons.moneyline, { done: true });
     assert.deepEqual(saved.myths, { favorites: 'true' });
     for (const l of NEW) assert.equal(await page.locator('[data-lesson-open="' + l.id + '"] .lesson-status').innerText(), 'Done', l.id);
-    assert.match(await page.textContent('.course-head'), /Done so far: 3 of 14/);
+    assert.match(await page.textContent('.course-head'), /Done so far: 3 of 16/);
     assert.deepEqual(errors, []);
     await context.close();
   } finally { await browser.close(); }
