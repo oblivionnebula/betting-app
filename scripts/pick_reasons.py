@@ -188,12 +188,20 @@ def records_through(rows, asof, season=SEASON):
 
 
 # ---- Game-line model v1 inputs (same formulas as backtests/game_lines_v1.py; checked against its proj_margin) ----
-def model_inputs(rows, as_of=None):
+def game_key(r):
+    """The order model v1 replays games in (backtests/game_lines_v1.py): by day, then game id."""
+    return (r['gameday'], r['game_id'])
+
+
+def model_inputs(rows, as_of=None, before=None):
     """Team strength ratings for SEASON right now, and the QB-starter lists, replaying v1 exactly.
-    as_of: only games before that day count (same rule as team_games). None or '' = every final game in the file."""
+    as_of: only games before that day count (same rule as team_games). None or '' = every final game in the file.
+    before: a game_key(row); only final games v1 replays before that game count. That is v1's own cutoff for
+    the game, so the margin matches that game's model v1 row (add_reasons uses this)."""
     as_of = as_of_day(as_of)
-    G = [r for r in rows if r['game_type'] == 'REG' and int(r['season']) >= 2022 and (as_of is None or r['gameday'] < as_of)]
-    G.sort(key=lambda r: (r['gameday'], r['game_id']))
+    G = [r for r in rows if r['game_type'] == 'REG' and int(r['season']) >= 2022 and (as_of is None or r['gameday'] < as_of)
+         and (before is None or game_key(r) < tuple(before))]
+    G.sort(key=game_key)
     final_rating, hist, qbs = {}, {}, {}
     for r in G:
         if r['result'] == '': continue
@@ -366,14 +374,19 @@ def why(r, g, S, TG, rating, qbs, names, gl=None):
 
 def add_reasons(upcoming, names, path='data/nflverse/games.csv', gl_rows=None, as_of=None):
     """Adds g['why'] to every upcoming game that has enough data, and g['form'] to every upcoming game. Returns the list.
-    as_of: season numbers, last meetings and the model's inputs count only games before that day (see team_games)."""
+    as_of: season numbers and last meetings count only games before that day (see team_games).
+    The model's inputs (team strength, QB lists) use model v1's own cutoff for each game instead: every final game
+    replayed before it. The bullets explain the model v1 row's number and v1 builds that row from exactly those
+    games, so on a game-day refresh (some of the as-of day's games already final) later games still match their
+    rows. For a game on the as-of day itself this equals the as_of cap (a team plays once a day)."""
     rows = load(path)
     TG = team_games(rows, as_of=as_of)
     S = {t: stats(gs) for t, gs in TG.items()}
-    rating, qbs = model_inputs(rows, as_of=as_of)
     byid = {r['game_id']: r for r in rows}
     for g in upcoming:
-        w = why(byid[g['id']], g, S, TG, rating, qbs, names, (gl_rows or {}).get(g['id']))
+        r = byid[g['id']]
+        rating, qbs = model_inputs(rows, before=game_key(r))
+        w = why(r, g, S, TG, rating, qbs, names, (gl_rows or {}).get(g['id']))
         if w and set(w) - {'last5'}: g['why'] = w
         g['form'] = form(g, TG, S, rows, names, as_of=as_of)
     return upcoming

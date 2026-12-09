@@ -88,5 +88,63 @@ class ModelInputsAsOf(unittest.TestCase):
             self.assertTrue(all(m['date'] < '2026-11-29' for m in g['form']['meetings']), g['id'])
 
 
+class GameDayRefresh(unittest.TestCase):
+    """Tess 2026-12-09: a refresh on a game day, after that day's scores are in (docs/weekly-refresh.md, 'any night').
+    Scratch copy of games.csv with every score after day D blanked, model v1 rows rebuilt from it by
+    backtests/game_lines_v1.py, then add_reasons as of D for the games build_app_data.py lists as upcoming.
+    The margin check in why() must pass. Temp files only; committed data is not touched."""
+
+    def refresh(self, day):
+        import csv, shutil, subprocess, tempfile, datetime as dt
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        os.makedirs(os.path.join(tmp, 'backtests')); os.makedirs(os.path.join(tmp, 'data', 'nflverse'))
+        shutil.copy(os.path.join(ROOT, 'backtests', 'game_lines_v1.py'), os.path.join(tmp, 'backtests'))
+        rows = P.load(TODAY)
+        for r in rows:
+            if r['gameday'] > day:
+                for k in ('away_score', 'home_score', 'result', 'total', 'overtime'): r[k] = ''
+        path = os.path.join(tmp, 'data', 'nflverse', 'games.csv')
+        with open(path, 'w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        subprocess.run([sys.executable, 'game_lines_v1.py'], cwd=os.path.join(tmp, 'backtests'), check=True, capture_output=True)
+        gl = {x['game']: x for x in json.load(open(os.path.join(tmp, 'backtests', 'game_lines_v1_rows.json')))}
+        end = (dt.date.fromisoformat(day) + dt.timedelta(days=14)).isoformat()
+        # Same selection as build_app_data.py: unscored 2026 games from the as-of day through 14 days later.
+        up = [dict(id=r['game_id'], home=r['home_team'], away=r['away_team'], homeName=r['home_team'], awayName=r['away_team'],
+                   spread=gl[r['game_id']]['spread_line'], leans=dict(spread=dict(side='HOME')))
+              for r in rows if r['season'] == '2026' and day <= r['gameday'] <= end and r['result'] == '' and r['game_id'] in gl]
+        return rows, path, gl, up
+
+    def check(self, day):
+        rows, path, gl, up = self.refresh(day)
+        self.assertTrue(any(r['gameday'] == day and r['result'] != '' for r in rows))   # that day's scores are in
+        out = P.add_reasons(up, {}, path=path, gl_rows=gl, as_of=day)                     # raised ValueError before the fix
+        self.assertTrue(sum('spread' in g.get('why', {}) for g in out) >= 10)
+        # The cause: capping the model's inputs at the as-of day contradicts the rows v1 just built.
+        byid = {r['game_id']: r for r in rows}; capped = P.model_inputs(rows, as_of=day)
+        self.assertTrue(any(abs(P.margin_parts(byid[g['id']], *capped)['total'] - gl[g['id']]['proj_margin']) > 0.06 for g in up))
+
+    def test_sunday_evening_refresh(self):
+        self.check('2026-12-06')
+
+    def test_monday_after_the_night_game(self):
+        self.check('2026-12-07')
+
+
+class ModelInputsBefore(unittest.TestCase):
+    def test_before_counts_only_games_v1_replays_first(self):
+        _, q = P.model_inputs(ROWS, before=P.game_key(ROWS[2]))   # the Nov 29 game: Sep 10 and Oct 1 count
+        self.assertEqual(q[(2026, 'AAA')], ['QA1', 'QA1'])
+        _, q = P.model_inputs(ROWS, before=P.game_key(ROWS[3]))   # the Dec 6 game: Nov 29 counts too
+        self.assertEqual(q[(2026, 'AAA')], ['QA1', 'QA1', 'QA2'])
+
+    def test_before_an_unplayed_game_after_every_final_is_the_old_behaviour(self):
+        rows = P.load(TODAY)
+        nxt = min((r for r in rows if r['result'] == '' and r['game_type'] == 'REG'), key=P.game_key)
+        r0, q0 = P.model_inputs(rows); r1, q1 = P.model_inputs(rows, before=P.game_key(nxt))
+        self.assertEqual((q0, [r0(t) for t in P.CITY]), (q1, [r1(t) for t in P.CITY]))
+
+
 if __name__ == '__main__':
     unittest.main()
