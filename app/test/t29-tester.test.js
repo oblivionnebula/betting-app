@@ -199,3 +199,89 @@ test('T29 tester: a normal mouse move from a word down to its own "Tap for more"
   assert.equal(title, want, '"Tap for more" opens the word we started on');
   await ctx.close();
 });
+
+// Added after the T29 fix (cbb470f): box is hoverable again, hides on tab change, wheel scroll counts as movement.
+test('T29 tester: "Tap for more" reachable at several mouse speeds, and resting on the box keeps it open', { skip, timeout: 120000 }, async () => {
+  const { ctx, p } = await page({ viewport: { width: 1280, height: 800 } });
+  await openLesson(p);
+  const W = p.locator('.term:visible').nth(2); // "Minus odds"; "Plus odds" sits under its box
+  await W.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  const key = await W.getAttribute('data-term');
+  for (const [steps, pause] of [[2, 30], [10, 20], [10, 50], [25, 30]]) {
+    await p.mouse.move(0, 0);
+    await p.waitForTimeout(350);
+    const w = await mid(W);
+    await p.mouse.move(w.x, w.y);
+    const m = await mid(p.locator('#tooltip .tip-more'));
+    for (let i = 1; i <= steps; i++) { await p.mouse.move(w.x + (m.x - w.x) * i / steps, w.y + (m.y - w.y) * i / steps); await p.waitForTimeout(pause); }
+    assert.equal(await tipShown(p), key, steps + ' steps x ' + pause + 'ms: box still belongs to the starting word');
+  }
+  // Rest on the box text (not the button) well past the 250ms hide delay.
+  await p.mouse.move(0, 0);
+  await p.waitForTimeout(350);
+  await W.hover();
+  const tb = await p.locator('#tooltip b').evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.left + 4, y: r.top + r.height / 2 }; });
+  await p.mouse.move(tb.x, tb.y, { steps: 3 });
+  await p.waitForTimeout(700);
+  assert.equal(await tipShown(p), key, 'resting on the box keeps it open');
+  await p.mouse.click((await mid(p.locator('#tooltip .tip-more'))).x, (await mid(p.locator('#tooltip .tip-more'))).y);
+  assert.equal((await p.locator('#sheet-title').innerText()).trim(), await p.evaluate((k) => window.BL.glossary.TERMS[k].term, key), '"Tap for more" opens the starting word');
+  await p.keyboard.press('Escape');
+  assert.deepEqual(p.errors, []);
+  await ctx.close();
+});
+
+test('T29 tester: switching screens removes the box; hover works right after the switch', { skip, timeout: 180000 }, async () => {
+  const { ctx, p } = await page({ viewport: { width: 1280, height: 800 } });
+  const go = (t) => p.evaluate((t) => { window.BL.ui.selectTab(t === 'start' ? 'learn' : t); if (t === 'start') window.BL.ui.selectTab('start'); }, t);
+  const seq = ['start', 'calculators', 'ufc', 'ourslip', 'backtest', 'start'];
+  for (let i = 0; i < seq.length - 1; i++) {
+    await go(seq[i]);
+    await p.mouse.move(0, 0);
+    await p.waitForTimeout(300);
+    const W = p.locator('.term:visible').first();
+    await W.scrollIntoViewIfNeeded();
+    await W.hover();
+    assert.equal(await tipShown(p), await W.getAttribute('data-term'), seq[i] + ': box shown before switching');
+    await go(seq[i + 1]);
+    assert.equal(await tipShown(p), null, seq[i] + ' -> ' + seq[i + 1] + ': box gone on the new screen');
+    await p.waitForTimeout(350);
+    assert.equal(await tipShown(p), null, 'and it stays gone');
+    await p.mouse.move(0, 0);
+    await p.waitForTimeout(300);
+    const N = p.locator('.term:visible').first();
+    await N.scrollIntoViewIfNeeded();
+    await N.hover();
+    assert.equal(await tipShown(p), await N.getAttribute('data-term'), seq[i + 1] + ': hover works right after the switch');
+  }
+  // A real mouse click on a tab while a box is up.
+  await p.mouse.move(0, 0);
+  await p.waitForTimeout(300);
+  await p.locator('.term:visible').first().hover();
+  await p.click('.tab[data-tab="calculators"]');
+  await p.waitForTimeout(350);
+  assert.equal(await tipShown(p), null, 'clicking a tab leaves no box behind');
+  assert.deepEqual(p.errors, []);
+  await ctx.close();
+});
+
+test('T29 tester: after Escape, wheel-scrolling a word under a still mouse shows that word\'s box', { skip, timeout: 120000 }, async () => {
+  const { ctx, p } = await page({ viewport: { width: 1280, height: 800 } });
+  await openLesson(p);
+  const A = p.locator('.term:visible').first();
+  await A.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await p.mouse.move(0, 0);
+  const a = await mid(A);
+  await p.mouse.move(a.x, a.y);
+  await p.mouse.click(a.x, a.y);
+  await p.keyboard.press('Escape');
+  await p.waitForTimeout(300);
+  assert.equal(await tipShown(p), null, 'Escape: no box');
+  let shown = null;
+  for (let i = 0; i < 30 && !shown; i++) { await p.mouse.wheel(0, 20); await p.waitForTimeout(120); shown = await tipShown(p); }
+  const under = await p.evaluate(({ x, y }) => { const e = document.elementFromPoint(x, y); const t = e && e.closest('.term'); return t && t.getAttribute('data-term'); }, a);
+  assert.ok(shown, 'a box appears once scrolling brings a word under the pointer');
+  assert.equal(shown, under, 'the box is for the word now under the pointer');
+  assert.deepEqual(p.errors, []);
+  await ctx.close();
+});
