@@ -451,9 +451,13 @@
 
   function onKeydown(e) {
     if (e.key === 'Escape') {
+      // When the sheet goes away the browser re-sends "mouse over" for the word still under the pointer; keep the
+      // hover box shut until the mouse really moves (T29).
+      tip.mutedAt = tip.mouseAt;
       if (!$('#tooltip').hidden) { hideTip(); return; }
       if (menuOpen()) { closeMenu(); return; }
-      if (!$('#sheet-backdrop').hidden) closeSheet();
+      // Focus goes back to the word, which would re-show its tooltip; Escape means "close", so keep it hidden (T29).
+      if (!$('#sheet-backdrop').hidden) { closeSheet(); hideTip(); }
       return;
     }
     // Keep Tab focus inside the open menu or sheet.
@@ -471,7 +475,11 @@
     document.addEventListener('click', onClick);
     document.addEventListener('keydown', onKeydown);
     document.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType || 'mouse'; }, true);
-    document.addEventListener('mouseover', function (e) { var t = e.target.closest('.term'); if (t) showTip(t); else if (e.target.closest('#tooltip')) clearTimeout(tip.hideTimer); });
+    document.addEventListener('mousemove', function (e) { tip.mouseAt = e.clientX + ',' + e.clientY; }, true);
+    document.addEventListener('mouseover', function (e) {
+      if (tip.mutedAt) { if (tip.mutedAt === e.clientX + ',' + e.clientY) return; tip.mutedAt = null; }
+      var t = e.target.closest('.term'); if (t) showTip(t); else if (e.target.closest('#tooltip')) clearTimeout(tip.hideTimer);
+    });
     document.addEventListener('mouseout', function (e) { if (e.target.closest('.term, #tooltip')) hideTipSoon(); });
     document.addEventListener('focusin', function (e) {
       if (e.target.matches('.term') && lastPointer !== 'touch') showTip(e.target);
