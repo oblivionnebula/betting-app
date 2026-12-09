@@ -52,10 +52,19 @@ test('U2c: real Riyadh card record unchanged (9–5, +$82.44 on $1,400) and show
   assert.doesNotMatch(text(U.screenHtml([card], '2026-12-09')), /Winner not matched/);
 });
 
-test('U2c: current data/ufc cards also grade 9–5 with no unmatched winners', () => {
+// Live data changes as results are entered, so no fixed numbers here: only that the record adds up.
+test('U2c: current data/ufc cards have no unmatched winners and the record adds up', () => {
   const dir = path.join(__dirname, '..', '..', 'data', 'ufc');
   const cards = fs.readdirSync(dir).filter((n) => n.endsWith('.json')).sort().map((n) => JSON.parse(fs.readFileSync(path.join(dir, n), 'utf8')));
   const r = U.record(cards);
-  assert.deepEqual([r.won, r.lost, r.staked, U.signedMoney(r.net)], [9, 5, 1400, '+$82.44']);
+  let graded = 0;
+  cards.filter((c) => c && c.status === 'final').forEach((c) => (c.fights || []).forEach((f) => {
+    const g = U.grade(f);
+    assert.notEqual(g === 'none' && typeof f.winner === 'string' && f.winner.trim() && U.favorite(f), true, 'unmatched winner: ' + f.winner);
+    if (g === 'won' || g === 'lost') graded++;
+  }));
+  assert.equal(r.won + r.lost, graded);
+  assert.equal(r.fights, graded);
+  assert.equal(r.staked, 100 * graded);
   assert.doesNotMatch(text(U.screenHtml(cards, '2026-12-09')), /Winner not matched/);
 });
