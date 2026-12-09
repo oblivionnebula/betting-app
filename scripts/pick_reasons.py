@@ -157,11 +157,14 @@ def team_form(team, TG, S, names):
                             where='neutral' if x.get('neutral') else 'vs' if x['home'] else 'at', date=x['date']) for x in reversed(gs[-5:])])
 
 
-def meetings(a, h, rows, n=3):
+def meetings(a, h, rows, n=3, as_of=None):
     """The last n final games between the two teams (any season in games.csv, regular season and playoffs), newest first.
-    Old codes (OAK, SD, STL) count as today's team; 'city' is the home team's place that day."""
+    Old codes (OAK, SD, STL) count as today's team; 'city' is the home team's place that day.
+    as_of: only games before that day (same rule as team_games). None or '' = every final game in the file."""
+    as_of = as_of_day(as_of)
     pair = {code(a), code(h)}
-    done = [r for r in rows if r['result'] != '' and {code(r['home_team']), code(r['away_team'])} == pair and len(pair) == 2]
+    done = [r for r in rows if r['result'] != '' and {code(r['home_team']), code(r['away_team'])} == pair and len(pair) == 2
+            and (as_of is None or r['gameday'] < as_of)]
     done.sort(key=lambda r: (r['gameday'], r['game_id']), reverse=True)
     return [dict(date=r['gameday'], season=int(r['season']), week=int(num(r['week']) or 0), playoff=r['game_type'] != 'REG',
                  away=code(r['away_team']), home=code(r['home_team']), awayScore=int(num(r['away_score'])), homeScore=int(num(r['home_score'])),
@@ -169,9 +172,10 @@ def meetings(a, h, rows, n=3):
             for r in done[:n]]
 
 
-def form(g, TG, S, rows, names):
+def form(g, TG, S, rows, names, as_of=None):
     """The "How they're doing" panel for one upcoming game: both teams' season numbers and their last meetings."""
-    return dict(away=team_form(g['away'], TG, S, names), home=team_form(g['home'], TG, S, names), meetings=meetings(g['away'], g['home'], rows))
+    return dict(away=team_form(g['away'], TG, S, names), home=team_form(g['home'], TG, S, names),
+                meetings=meetings(g['away'], g['home'], rows, as_of=as_of))
 
 
 def records_through(rows, asof, season=SEASON):
@@ -184,9 +188,11 @@ def records_through(rows, asof, season=SEASON):
 
 
 # ---- Game-line model v1 inputs (same formulas as backtests/game_lines_v1.py; checked against its proj_margin) ----
-def model_inputs(rows):
-    """Team strength ratings for SEASON right now, and the QB-starter lists, replaying v1 exactly."""
-    G = [r for r in rows if r['game_type'] == 'REG' and int(r['season']) >= 2022]
+def model_inputs(rows, as_of=None):
+    """Team strength ratings for SEASON right now, and the QB-starter lists, replaying v1 exactly.
+    as_of: only games before that day count (same rule as team_games). None or '' = every final game in the file."""
+    as_of = as_of_day(as_of)
+    G = [r for r in rows if r['game_type'] == 'REG' and int(r['season']) >= 2022 and (as_of is None or r['gameday'] < as_of)]
     G.sort(key=lambda r: (r['gameday'], r['game_id']))
     final_rating, hist, qbs = {}, {}, {}
     for r in G:
@@ -360,14 +366,14 @@ def why(r, g, S, TG, rating, qbs, names, gl=None):
 
 def add_reasons(upcoming, names, path='data/nflverse/games.csv', gl_rows=None, as_of=None):
     """Adds g['why'] to every upcoming game that has enough data, and g['form'] to every upcoming game. Returns the list.
-    as_of: season numbers count only games before that day (see team_games)."""
+    as_of: season numbers, last meetings and the model's inputs count only games before that day (see team_games)."""
     rows = load(path)
     TG = team_games(rows, as_of=as_of)
     S = {t: stats(gs) for t, gs in TG.items()}
-    rating, qbs = model_inputs(rows)
+    rating, qbs = model_inputs(rows, as_of=as_of)
     byid = {r['game_id']: r for r in rows}
     for g in upcoming:
         w = why(byid[g['id']], g, S, TG, rating, qbs, names, (gl_rows or {}).get(g['id']))
         if w and set(w) - {'last5'}: g['why'] = w
-        g['form'] = form(g, TG, S, rows, names)
+        g['form'] = form(g, TG, S, rows, names, as_of=as_of)
     return upcoming
