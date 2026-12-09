@@ -176,9 +176,9 @@ test('T29 tester: hover still shows the box on every screen with words (1280)', 
 // FAILS on 3396030: with pointer-events:none on the box, the pointer travelling from a word to its own
 // "Tap for more" passes "through" the box onto the word underneath, which swaps the box to that word
 // (or, if slow, the 250ms hide timer closes it). Before T29 the box itself kept itself open.
-// Marked todo so the suite stays green; remove `todo` once fixed.
+// Fixed in the T29 fix (box is hoverable again).
 test('T29 tester: a normal mouse move from a word down to its own "Tap for more" keeps that word\'s box', {
-  skip, todo: 'T29 regression found by Tess: box swaps to the word underneath / closes on the way to "Tap for more"', timeout: 120000,
+  skip, timeout: 120000,
 }, async () => {
   const { ctx, p } = await page({ viewport: { width: 1280, height: 800 } });
   await openLesson(p);

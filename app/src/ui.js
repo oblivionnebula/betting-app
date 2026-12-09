@@ -64,6 +64,7 @@
     return sec ? sec.getAttribute('data-group') : 'learn';
   }
   function selectTab(name) {
+    hideTip(); // its word is leaving the screen; a stranded box would cover the new screen's words (T29)
     var group = groupOf(name);
     var segs = GROUPS[group];
     var seg = segs ? (segs.indexOf(name) >= 0 ? name : lastSeg[group]) : null;
@@ -476,6 +477,7 @@
     document.addEventListener('keydown', onKeydown);
     document.addEventListener('pointerdown', function (e) { lastPointer = e.pointerType || 'mouse'; }, true);
     document.addEventListener('mousemove', function (e) { tip.mouseAt = e.clientX + ',' + e.clientY; }, true);
+    document.addEventListener('wheel', function () { tip.mutedAt = null; }, { capture: true, passive: true }); // scrolling is real movement too
     document.addEventListener('mouseover', function (e) {
       if (tip.mutedAt) { if (tip.mutedAt === e.clientX + ',' + e.clientY) return; tip.mutedAt = null; }
       var t = e.target.closest('.term'); if (t) showTip(t); else if (e.target.closest('#tooltip')) clearTimeout(tip.hideTimer);

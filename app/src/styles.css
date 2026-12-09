@@ -210,8 +210,8 @@ input:focus, textarea:focus { border-color: var(--accent-primary); outline: none
 
 /* Tooltip (desktop hover) */
 .tooltip { position: absolute; z-index: 40; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
-  padding: 12px 14px; font-size: 14px; line-height: 1.45; pointer-events: none; } /* clicks pass through to the word below (T29) */
-.tip-more { pointer-events: auto; display: block; margin-top: 6px; background: none; border: 0; padding: 6px 0; min-height: 44px; color: var(--accent-link);
+  padding: 12px 14px; font-size: 14px; line-height: 1.45; }
+.tip-more { display: block; margin-top: 6px; background: none; border: 0; padding: 6px 0; min-height: 44px; color: var(--accent-link);
   font-weight: 600; cursor: pointer; }
 
 /* Bottom sheet */
