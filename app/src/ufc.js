@@ -142,7 +142,9 @@
   }
   function resultHtml(f) {
     var g = grade(f), fav = favorite(f), chip = CHIP[g];
-    var noneText = !str(f.winner) ? 'No result yet' : !fav && valid(f.a_odds) && valid(f.b_odds) ? 'No favorite' : 'No prices yet';
+    // "No prices yet" only when a price really is missing; a winner that matches neither fighter says so (U2c).
+    var noneText = !str(f.winner) ? 'No result yet' : !(valid(f.a_odds) && valid(f.b_odds)) ? 'No prices yet'
+      : !fav ? 'No favorite' : 'Winner not matched';
     var h = '<li class="ufc-result">' + (chip ? '<span class="chip ' + chip[0] + '">' + chip[1] + '</span>' : '<span class="chip chip-wait">' + noneText + '</span>') + '<div class="ufc-result-text">';
     if (fav) h += '<p>Favorite: ' + esc(str(fav.name)) + ' <span class="num">' + priceHtml(fav.price) + '</span></p>';
     if (g === 'draw') h += '<p class="small">Draw — bet refunded</p>';
