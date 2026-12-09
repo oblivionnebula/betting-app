@@ -99,5 +99,61 @@ class ModelInputsBoundaries(unittest.TestCase):
         self.assertNotEqual(q, q_all)
 
 
+class ModelInputsBeforePath(unittest.TestCase):
+    """S3b fix (2a45d1a): add_reasons uses model_inputs(rows, before=game_key(row)), model v1's own cutoff per game."""
+
+    def test_every_saved_2026_v1_row_matches_its_own_cutoff(self):
+        # Covers Thursday, Friday, Monday, London and same-day games and each team's first game with a row.
+        import json
+        gl = json.load(open(os.path.join(ROOT, 'backtests', 'game_lines_v1_rows.json')))
+        rows = P.load(TODAY); byid = {r['game_id']: r for r in rows}
+        days = set()
+        checked = 0
+        for x in gl:
+            if x['season'] != 2026: continue
+            r = byid[x['game']]
+            got = P.margin_parts(r, *P.model_inputs(rows, before=P.game_key(r)))['total']
+            self.assertAlmostEqual(got, x['proj_margin'], delta=0.06, msg=x['game'])
+            days.add(datetime.date.fromisoformat(r['gameday']).weekday()); checked += 1
+        self.assertGreater(checked, 150)
+        self.assertTrue({0, 3, 4, 6} <= days, days)   # Mon, Thu, Fri, Sun present (no Saturday v1 rows yet in 2026)
+
+    def test_same_day_games_count_in_v1_order_by_game_id(self):
+        rows = [row('2026_01_AAA_BBB', '2026-09-13', 'AAA', '10', 'BBB', '20', away_qb='QA1', home_qb='QB1'),
+                row('2026_01_CCC_DDD', '2026-09-13', 'CCC', '7', 'DDD', '14', away_qb='QC1', home_qb='QD1'),
+                row('2026_02_BBB_AAA', '2026-09-20', 'BBB', '', 'AAA', '', away_qb='QB1', home_qb='QA2')]
+        _, q = P.model_inputs(rows, before=P.game_key(rows[1]))
+        self.assertEqual(set(q), {(2026, 'AAA'), (2026, 'BBB')})   # earlier id the same day counts, itself does not
+        _, q = P.model_inputs(rows, before=P.game_key(rows[0]))
+        self.assertEqual(q, {})
+        _, q = P.model_inputs(rows, before=P.game_key(rows[2]))
+        self.assertEqual(len(q), 4)
+
+    def test_first_game_of_season_has_only_carryover(self):
+        rows = [ROWS[0], row('2026_01_AAA_BBB', '2026-09-10', 'AAA', '', 'BBB', '')]
+        rating, q = P.model_inputs(rows, before=P.game_key(rows[1]))
+        self.assertAlmostEqual(rating('AAA'), 0.5 * -1.5 / 4)
+        self.assertNotIn((2026, 'AAA'), q)
+
+    def test_list_and_tuple_before_agree_and_none_means_everything(self):
+        rows = P.load(TODAY)
+        r = next(x for x in rows if x['season'] == '2026' and x['gameday'] == '2026-11-29')
+        a, qa = P.model_inputs(rows, before=P.game_key(r)); b, qb = P.model_inputs(rows, before=list(P.game_key(r)))
+        self.assertEqual((qa, [a(t) for t in P.CITY]), (qb, [b(t) for t in P.CITY]))
+        n, qn = P.model_inputs(rows, before=None); m, qm = P.model_inputs(rows)
+        self.assertEqual((qn, [n(t) for t in P.CITY]), (qm, [m(t) for t in P.CITY]))
+
+    def test_blank_game_id_sorts_first_that_day_and_does_not_crash(self):
+        rows = [row('', '2026-09-13', 'AAA', '10', 'BBB', '20', away_qb='QA1', home_qb='QB1'),
+                row('2026_01_CCC_DDD', '2026-09-13', 'CCC', '7', 'DDD', '14', away_qb='QC1', home_qb='QD1')]
+        _, q = P.model_inputs(rows, before=P.game_key(rows[1]))
+        self.assertEqual(set(q), {(2026, 'AAA'), (2026, 'BBB')})
+
+    def test_relocated_team_codes_in_the_model_window_are_current(self):
+        # model_inputs keys teams by raw code; OAK/SD/STL must not appear in 2022+ rows or a team would split.
+        rows = P.load(TODAY)
+        self.assertFalse({r['home_team'] for r in rows if int(r['season']) >= 2022} & {'OAK', 'SD', 'STL'})
+
+
 if __name__ == '__main__':
     unittest.main()
