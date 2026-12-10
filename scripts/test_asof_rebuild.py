@@ -1,0 +1,168 @@
+"""S3c: a past as-of-date rebuild of app-data.json (scripts/asof_data.py + build_app_data.py), and the
+model_inputs(before=...) type check. Saved data only, temp folders only: committed files are never written.
+Run: python3 -m pytest scripts/test_asof_rebuild.py -q"""
+import csv, datetime, json, os, runpy, shutil, subprocess, sys, tempfile, unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import asof_data as A
+import pick_reasons as P
+
+GAMES = os.path.join(ROOT, 'data', 'nflverse', 'games.csv')
+FROZEN = os.path.join(ROOT, 'app', 'test', 'fixtures', 'reasons-2026-11-29', 'inputs.json')
+SAVED_GL = os.path.join(ROOT, 'backtests', 'game_lines_v1_rows.json')
+BUILD = os.path.join(ROOT, 'scripts', 'build_app_data.py')
+
+
+def tmpdir(test):
+    d = tempfile.mkdtemp(); test.addCleanup(shutil.rmtree, d); return d
+
+
+def link_repo(tmp, data=None, backtests=None):
+    """A scratch repo folder for build_app_data.py: data/ and backtests/ linked (or given), app/samples/ real."""
+    os.symlink(data or os.path.join(ROOT, 'data'), os.path.join(tmp, 'data'))
+    os.symlink(backtests or os.path.join(ROOT, 'backtests'), os.path.join(tmp, 'backtests'))
+    os.makedirs(os.path.join(tmp, 'app', 'samples'))
+
+
+def build(tmp, asof, past=None):
+    """Runs build_app_data.py in tmp. past=False forces the normal (today) refresh for a date that is already past."""
+    code = ('import runpy, sys; sys.path.insert(0, %r); import asof_data\n' % os.path.join(ROOT, 'scripts')
+            + ('asof_data.is_past = lambda *a: False\n' if past is False else '')
+            + 'sys.argv = ["build", %r]; runpy.run_path(%r, run_name="__main__")' % (asof, BUILD))
+    subprocess.run([sys.executable, '-c', code], cwd=tmp, check=True, capture_output=True)
+    return json.load(open(os.path.join(tmp, 'app', 'samples', 'app-data.json')))
+
+
+class IsPastAndCutScores(unittest.TestCase):
+    def test_only_dates_before_today_are_past(self):
+        today = datetime.date(2026, 12, 10)
+        self.assertTrue(A.is_past('2026-12-09', today))
+        self.assertFalse(A.is_past('2026-12-10', today))   # game-day refresh stays the normal one
+        self.assertFalse(A.is_past('2026-12-11', today))
+
+    def test_scores_from_the_as_of_day_on_are_blanked_and_input_is_untouched(self):
+        rows = [dict(gameday=d, away_score='7', home_score='10', result='3', total='17', overtime='0', spread_line='2.5')
+                for d in ('2026-11-28', '2026-11-29', '2026-11-30')]
+        out = A.cut_scores(rows, '2026-11-29')
+        self.assertEqual([r['result'] for r in out], ['3', '', ''])
+        self.assertEqual({r['total'] + r['away_score'] + r['home_score'] + r['overtime'] for r in out[1:]}, {''})
+        self.assertEqual([r['spread_line'] for r in out], ['2.5'] * 3)   # lines stay
+        self.assertEqual([r['result'] for r in rows], ['3', '3', '3'])
+
+
+class V1RowsAsOf(unittest.TestCase):
+    def test_nothing_cut_reproduces_the_saved_v1_rows(self):
+        # No final scores on/after Dec 8 in the saved games.csv: v1 rerun must equal the committed rows exactly.
+        rows = list(csv.DictReader(open(GAMES)))
+        day = '2026-12-08'
+        if any(r['gameday'] >= day and r['result'] != '' for r in rows): self.skipTest('games.csv has scores after %s' % day)
+        _, gl = A.rebuild_inputs(day, tmpdir(self), games=GAMES)
+        self.assertEqual(gl, json.load(open(SAVED_GL)))
+
+    def test_nov_29_rows_match_the_frozen_nov_29_rows_and_have_no_later_results(self):
+        path, gl = A.rebuild_inputs('2026-11-29', tmpdir(self), games=GAMES)
+        by = {x['game']: x for x in gl}
+        frozen = json.load(open(FROZEN))['gl']
+        self.assertEqual(len(frozen), 4)   # the four Nov 29 games saved that day
+        for gid, x in frozen.items():
+            self.assertEqual(by[gid]['proj_margin'], x['proj_margin'], gid)
+            # proj_total is not checked: nflverse fills roof/weather after kickoff (NYG@IND roof '' -> 'closed', +1 point).
+        later = [x for x in gl if x['date'] >= '2026-11-29']
+        self.assertTrue(later and not any('actual_margin' in x or 'spread_result' in x for x in later))
+        # Later games (Nov 30 to Dec 14): only games before Nov 29 count, as model_inputs(as_of=...) on the full file says.
+        full = P.load(GAMES); fid = {r['game_id']: r for r in full}
+        later_ids = [x['game'] for x in later if x['date'] > '2026-11-29']
+        self.assertTrue(len(later_ids) > 20)
+        for gid in later_ids:
+            want = P.margin_parts(fid[gid], *P.model_inputs(full, as_of='2026-11-29', before=P.game_key(fid[gid])))['total']
+            self.assertAlmostEqual(by[gid]['proj_margin'], want, delta=0.06, msg=gid)
+        saved = {x['game']: x for x in json.load(open(SAVED_GL))}
+        self.assertTrue(any(abs(saved[g]['proj_margin'] - by[g]['proj_margin']) > 0.06 for g in later_ids))   # the old leak
+        # And the per-game model inputs on the cut file agree with every 2026 row (the margin check in why()).
+        rows = P.load(path); byid = {r['game_id']: r for r in rows}
+        for x in gl:
+            if x['season'] != 2026: continue
+            r = byid[x['game']]
+            self.assertAlmostEqual(P.margin_parts(r, *P.model_inputs(rows, before=P.game_key(r)))['total'], x['proj_margin'], delta=0.06, msg=x['game'])
+
+
+class PastRebuild(unittest.TestCase):
+    """build_app_data.py 2026-11-29 (a Sunday, games that day already final in today's games.csv)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.mkdtemp(); link_repo(cls.tmp)
+        cls.out = build(cls.tmp, '2026-11-29')
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.tmp)
+
+    def test_that_days_games_are_upcoming_without_scores(self):
+        same_day = [r['game_id'] for r in P.load(GAMES) if r['season'] == '2026' and r['gameday'] == '2026-11-29']
+        self.assertTrue(same_day and all(r['result'] != '' for r in P.load(GAMES) if r['game_id'] in same_day))
+        ids = [g['id'] for g in self.out['upcoming']]
+        self.assertTrue(set(same_day) <= set(ids))
+        self.assertFalse(any('final' in g for g in self.out['upcoming']))
+
+    def test_model_numbers_are_the_ones_known_that_day(self):
+        frozen = json.load(open(FROZEN))['gl']
+        leans = {g['id']: g['leans'] for g in self.out['upcoming'] if 'leans' in g}
+        for gid, x in frozen.items():
+            if gid in leans: self.assertEqual(leans[gid]['projMargin'], x['proj_margin'], gid)
+        self.assertTrue(sum('spread' in g.get('why', {}) for g in self.out['upcoming']) >= 5)
+
+    def test_last_week_and_game_lines_card_use_only_earlier_games(self):
+        self.assertTrue(self.out['lastweek'] and all(g['date'] < '2026-11-29' for g in self.out['lastweek']))
+        self.assertEqual(self.out['recordsThrough'], max(g['date'] for g in self.out['lastweek']))
+        card = self.out['results']['gamelines_lastweek']
+        week_days = [r['gameday'] for r in P.load(GAMES) if r['season'] == '2026' and int(r['week']) == card['week']]
+        self.assertTrue(max(week_days) < '2026-11-29', card)
+
+    def test_lab_keeps_the_saved_backtest(self):
+        now = json.load(open(os.path.join(ROOT, 'app', 'samples', 'app-data.json')))
+        self.assertEqual(self.out['lab']['gamelines'], now['lab']['gamelines'])
+
+
+class GameDayRefreshStillBuilds(unittest.TestCase):
+    """docs/weekly-refresh.md on a game day (the S3b crash): games.csv with Dec 6 scores in, v1 rerun, normal build."""
+
+    def test_sunday_evening_normal_build(self):
+        tmp = tmpdir(self); data = os.path.join(tmp, 'data'); bt = os.path.join(tmp, 'backtests'); repo = os.path.join(tmp, 'repo')
+        os.makedirs(os.path.join(data, 'nflverse')); os.makedirs(bt)
+        for n in os.listdir(os.path.join(ROOT, 'data')):
+            if n != 'nflverse': os.symlink(os.path.join(ROOT, 'data', n), os.path.join(data, n))
+        for n in os.listdir(os.path.join(ROOT, 'data', 'nflverse')):
+            if n != 'games.csv': os.symlink(os.path.join(ROOT, 'data', 'nflverse', n), os.path.join(data, 'nflverse', n))
+        with open(GAMES, newline='') as f:
+            rd = csv.DictReader(f); fields = rd.fieldnames; rows = A.cut_scores(list(rd), '2026-12-07')   # scores through Sun Dec 6
+        with open(os.path.join(data, 'nflverse', 'games.csv'), 'w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+        shutil.copy(os.path.join(ROOT, 'backtests', 'game_lines_v1.py'), bt)
+        subprocess.run([sys.executable, 'game_lines_v1.py'], cwd=bt, check=True, capture_output=True)   # step 2 of the refresh
+        os.makedirs(repo); link_repo(repo, data=data, backtests=bt)
+        out = build(repo, '2026-12-06', past=False)                                                    # step 3: must not crash
+        dec6 = {r['game_id'] for r in rows if r['season'] == '2026' and r['gameday'] == '2026-12-06' and r['result'] != ''}
+        self.assertTrue(dec6)
+        self.assertFalse(dec6 & {g['id'] for g in out['upcoming']})   # finished games leave the list, as before
+        self.assertTrue(any(g['date'] == '2026-12-07' and 'spread' in g.get('why', {}) for g in out['upcoming']))
+
+
+class BeforeTypeCheck(unittest.TestCase):
+    ROWS = [dict(game_id='g1', season='2026', game_type='REG', gameday='2026-09-10', home_team='A', away_team='B',
+                 result='3', home_qb_id='', away_qb_id='')]
+
+    def test_bad_before_values_raise(self):
+        for bad in (('2026-11-29', None), '2026-11-29', ('2026-11-29',), ('2026-11-29', 'g', 'x'), (None, None), 5,
+                    datetime.date(2026, 11, 29)):
+            with self.assertRaises(TypeError, msg=repr(bad)):
+                P.model_inputs(self.ROWS, before=bad)
+
+    def test_good_before_values_work(self):
+        for ok in (None, ('2026-11-29', ''), ['2026-11-29', 'g1'], P.game_key(self.ROWS[0])):
+            P.model_inputs(self.ROWS, before=ok)
+
+
+if __name__ == '__main__':
+    unittest.main()

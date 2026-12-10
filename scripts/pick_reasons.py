@@ -197,7 +197,10 @@ def model_inputs(rows, as_of=None, before=None):
     """Team strength ratings for SEASON right now, and the QB-starter lists, replaying v1 exactly.
     as_of: only games before that day count (same rule as team_games). None or '' = every final game in the file.
     before: a game_key(row); only final games v1 replays before that game count. That is v1's own cutoff for
-    the game, so the margin matches that game's model v1 row (add_reasons uses this)."""
+    the game, so the margin matches that game's model v1 row (add_reasons uses this). Anything else (a bare date
+    string, a pair with None) raises TypeError instead of giving a wrong cutoff."""
+    if before is not None and not (isinstance(before, (tuple, list)) and len(before) == 2 and all(isinstance(x, str) for x in before)):
+        raise TypeError('model_inputs: before must be game_key(row), a (gameday, game_id) pair of strings, not %r' % (before,))
     as_of = as_of_day(as_of)
     G = [r for r in rows if r['game_type'] == 'REG' and int(r['season']) >= 2022 and (as_of is None or r['gameday'] < as_of)
          and (before is None or game_key(r) < tuple(before))]
