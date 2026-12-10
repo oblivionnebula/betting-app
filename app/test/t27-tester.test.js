@@ -79,19 +79,7 @@ async function reset(page) {
   }
 }
 
-// Mouse: a hover/focus tooltip left over from the last word can sit on top of the next point and swallow the click (T30),
-// so move the mouse away and wait for #tooltip to be hidden first. The click itself still lands on the exact point.
-async function clearTip(page) {
-  await page.mouse.move(0, 0);
-  if (await page.locator('#tooltip').isVisible()) await page.keyboard.press('Escape');
-  await page.locator('#tooltip').waitFor({ state: 'hidden' });
-}
-
-async function tapAt(page, touch, x, y) {
-  if (touch) { await page.touchscreen.tap(x, y); return; }
-  await clearTip(page);
-  await page.mouse.click(x, y);
-}
+async function tapAt(page, touch, x, y) { if (touch) await page.touchscreen.tap(x, y); else await page.mouse.click(x, y); }
 
 test('T27 tester: edges, neighbours, keyboard, colours, awkward words, no sideways scroll (320/390 touch, 1280 mouse)', { skip, timeout: 240000 }, async () => {
   const FILE = path.join(__dirname, '..', '.test-t27t-' + process.pid + '.html');

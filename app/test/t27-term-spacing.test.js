@@ -158,14 +158,7 @@ test('T27 browser: even lines, one-line touch tap areas, word-only mouse hit are
             const r = e.getBoundingClientRect();
             return { x: r.left + r.width / 2, y: r.top + r.height / 2, want: window.BL.glossary.TERMS[e.getAttribute('data-term')].term };
           });
-          if (touch) await page.touchscreen.tap(pt.x, pt.y);
-          else {
-            // A leftover hover/focus tooltip can cover the point and swallow the click (T30): move away, wait for it to hide.
-            await page.mouse.move(0, 0);
-            if (await page.locator('#tooltip').isVisible()) await page.keyboard.press('Escape');
-            await page.locator('#tooltip').waitFor({ state: 'hidden' });
-            await page.mouse.click(pt.x, pt.y);
-          }
+          if (touch) await page.touchscreen.tap(pt.x, pt.y); else await page.mouse.click(pt.x, pt.y);
           assert.equal(await page.locator('#sheet-backdrop').isVisible(), true, 'tap opens the glossary: ' + where);
           assert.equal((await page.locator('#sheet-title').innerText()).trim(), pt.want, 'tap opens that word: ' + where);
           await reset(page);

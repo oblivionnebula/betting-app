@@ -363,7 +363,7 @@
   }
 
   // ---------- Tooltip for underlined words ----------
-  var tip = { key: null, hideTimer: null };
+  var tip = { key: null, hideTimer: null, mutedAt: null, mouseAt: null };
   var lastPointer = 'mouse';
 
   function showTip(el) {
