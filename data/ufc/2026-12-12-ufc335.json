@@ -5,13 +5,13 @@
  "location": "T-Mobile Arena, Las Vegas",
  "status": "upcoming",
  "start_times_note": "Sat Dec 12: Early prelims 5:00pm ET / 2:00pm PT; Prelims 7:00pm ET / 4:00pm PT; Main card 9:00pm ET / 6:00pm PT. Per UFC.com event page (page modified 2026-12-07); SportsLine and ESPN show the same ET times. Times for single fights are not published; PT is converted from ET.",
- "notes": "Main card = fights 1–5; prelims 6–9; early prelims 10–13 (shown as Prelims). Pereira vs. Pavlovich is 5 rounds per Sherdog (Dec 7) and Fightful (Oct 3), checked 2026-12-08; UFC.com not checked. Sources disagree most on Padilla's price.",
+ "notes": "Main card = fights 1–5; prelims 6–9; early prelims 10–13 (shown as Prelims). Pereira vs. Pavlovich is 5 rounds per Sherdog (Dec 7) and Fightful (Oct 3), checked 2026-12-08; UFC.com not checked. Card re-checked 2026-12-11: ESPN, FanDuel, bet365 and Covers list the same 13 fights in this order; no bout changes found. Sources disagree most on Padilla's price.",
  "odds": {
   "type": "one sportsbook's current moneyline (American odds)",
   "sportsbook": "DraftKings",
-  "source": "https://www.sportsline.com/ufc/event/31001753/odds/",
-  "captured": "2026-12-07",
-  "captured_note": "DraftKings column of SportsLine's UFC 335 odds table (which also shows FanDuel, BetMGM and Caesars). Page shows no update time; read by Claude on 2026-12-07 around 21:30 UTC. Odds will move before fight night."
+  "source": "https://www.cbssports.com/ufc/news/ufc-335-fight-card-date-odds-news-location-charles-oliveira-diego-lopes/",
+  "captured": "2026-12-09",
+  "captured_note": "DraftKings prices as published by CBS Sports in its UFC 335 guide (\"Odds via DraftKings (current as of Dec. 9)\"; article posted Dec 10, 8:30pm ET); no time of day given. CBS lists 11 fights; Wellmaker vs. Yannis and Hill vs. Dyer are DraftKings prices from scoresandstats.com/blog/ufc-335-odds-predictions/ (DraftKings as listed by ESPN, read Dec 8, 15:14 UTC). Read by Claude on 2026-12-11 around 10:40 UTC (the CBS page copy was fetched 2026-12-11 03:20 UTC). SportsLine's odds table (the Dec 7 source) could not be reached this time. Odds will move before fight night."
  },
  "fights": [
   {
@@ -20,9 +20,9 @@
    "weight": "Lightweight",
    "rounds": 5,
    "a": "Charles Oliveira",
-   "a_odds": -142,
+   "a_odds": -155,
    "b": "Diego Lopes",
-   "b_odds": 120,
+   "b_odds": 130,
    "winner": null
   },
   {
@@ -31,9 +31,9 @@
    "weight": "Heavyweight",
    "rounds": 5,
    "a": "Alex Pereira",
-   "a_odds": 180,
+   "a_odds": 154,
    "b": "Sergei Pavlovich",
-   "b_odds": -218,
+   "b_odds": -185,
    "winner": null
   },
   {
@@ -53,9 +53,9 @@
    "weight": "Catchweight",
    "rounds": 3,
    "a": "King Green",
-   "a_odds": -245,
+   "a_odds": -230,
    "b": "Jared Gordon",
-   "b_odds": 200,
+   "b_odds": 190,
    "winner": null
   },
   {
@@ -64,9 +64,9 @@
    "weight": "Light Heavyweight",
    "rounds": 3,
    "a": "Damian Pinas",
-   "a_odds": -800,
+   "a_odds": -1000,
    "b": "Chris Ewert",
-   "b_odds": 550,
+   "b_odds": 650,
    "winner": null
   },
   {
@@ -75,9 +75,9 @@
    "weight": "Bantamweight",
    "rounds": 3,
    "a": "Kyler Phillips",
-   "a_odds": 220,
+   "a_odds": 230,
    "b": "Ethyn Ewing",
-   "b_odds": -270,
+   "b_odds": -285,
    "winner": null
   },
   {
@@ -97,9 +97,9 @@
    "weight": "Bantamweight",
    "rounds": 3,
    "a": "Chris Gutierrez",
-   "a_odds": 270,
+   "a_odds": 280,
    "b": "Cody Haddon",
-   "b_odds": -340,
+   "b_odds": -355,
    "winner": null
   },
   {
@@ -152,9 +152,9 @@
    "weight": "Flyweight",
    "rounds": 3,
    "a": "Roque Conceicao",
-   "a_odds": -230,
+   "a_odds": -218,
    "b": "Nilson Rojas",
-   "b_odds": 190,
+   "b_odds": 180,
    "winner": null
   }
  ]
