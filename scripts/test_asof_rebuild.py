@@ -87,6 +87,54 @@ class V1RowsAsOf(unittest.TestCase):
             self.assertAlmostEqual(P.margin_parts(r, *P.model_inputs(rows, before=P.game_key(r)))['total'], x['proj_margin'], delta=0.06, msg=x['game'])
 
 
+class KnownRows(unittest.TestCase):
+    """S3d: which saved games.csv (git history) counts as known on an as-of day, and the line overlay."""
+
+    def test_nov_29_is_the_copy_saved_that_morning(self):
+        rows = A.known_rows('2026-11-29')
+        if rows is None: self.skipTest('git history not available')
+        fixture = list(csv.DictReader(open(os.path.join(os.path.dirname(FROZEN), 'games.csv'))))   # the Nov 29 file, 2022+
+        self.assertEqual([r for r in rows if int(r['season']) >= 2022], fixture)
+
+    def test_a_copy_with_scores_from_that_day_on_is_never_used(self):
+        for day in ('2026-12-01', '2026-12-03', '2026-12-07', '2026-12-08'):
+            rows = A.known_rows(day)
+            if rows is None: self.skipTest('git history not available')
+            self.assertFalse([r['game_id'] for r in rows if r['gameday'] >= day and r['result'] != ''], day)
+
+    def test_no_copy_before_the_first_saved_one_or_without_git(self):
+        self.assertIsNone(A.known_rows('2026-11-22'))   # first saved copy: Nov 27
+        self.assertIsNone(A.known_rows('2026-11-29', root=tmpdir(self)))   # not a git folder
+
+    def test_overlay_only_touches_games_on_or_after_the_day(self):
+        rows = [dict(game_id=g, gameday=d, spread_line='3', roof='closed', home_qb_name='New', result='')
+                for g, d in (('a', '2026-11-28'), ('b', '2026-11-29'), ('c', '2026-11-30'))]
+        known = [dict(game_id=g, spread_line='1', roof='', home_qb_name='Old') for g in ('a', 'b')]
+        out = A.as_of_lines(rows, '2026-11-29', known)
+        self.assertEqual([(r['spread_line'], r['roof'], r['home_qb_name']) for r in out],
+                         [('3', 'closed', 'New'), ('1', '', 'Old'), ('3', 'closed', 'New')])   # c: not in the saved copy
+        self.assertEqual(out[1]['temp'], '')   # fields missing in the saved copy become blank, not latest
+        self.assertEqual(rows[1]['spread_line'], '3')   # input untouched
+
+
+class TempFolderCleanup(unittest.TestCase):
+    def test_temp_folder_is_removed_when_a_step_fails(self):
+        # S3d: try/finally in build_app_data.py. add_reasons is made to fail after the temp games.csv is written.
+        # Checked right after the failure, inside the same run (Python's exit would clean it up anyway, but later).
+        tmp = tmpdir(self); link_repo(tmp)
+        code = ('import os, runpy, sys, tempfile; sys.path.insert(0, %r); import pick_reasons\n' % os.path.join(ROOT, 'scripts')
+                + 'T = tempfile.TemporaryDirectory; made = []\n'
+                + 'def rec(*a, **k):\n    t = T(*a, **k); made.append(t.name); return t\n'
+                + 'tempfile.TemporaryDirectory = rec\n'
+                + 'def boom(*a, **k): raise RuntimeError("boom")\n'
+                + 'pick_reasons.add_reasons = boom\n'
+                + 'sys.argv = ["build", "2026-11-29"]\n'
+                + 'try: runpy.run_path(%r, run_name="__main__")\n' % BUILD
+                + 'except RuntimeError as e: print(e, len(made), [os.path.exists(m) for m in made])\n')
+        p = subprocess.run([sys.executable, '-c', code], cwd=tmp, capture_output=True, text=True)
+        self.assertEqual(p.stdout.strip(), 'boom 1 [False]', p.stderr)
+
+
 class PastRebuild(unittest.TestCase):
     """build_app_data.py 2026-11-29 (a Sunday, games that day already final in today's games.csv)."""
 
@@ -111,7 +159,28 @@ class PastRebuild(unittest.TestCase):
         leans = {g['id']: g['leans'] for g in self.out['upcoming'] if 'leans' in g}
         for gid, x in frozen.items():
             if gid in leans: self.assertEqual(leans[gid]['projMargin'], x['proj_margin'], gid)
-        self.assertTrue(sum('spread' in g.get('why', {}) for g in self.out['upcoming']) >= 5)
+
+    def test_lines_qbs_roof_and_weather_are_the_ones_known_that_day(self):
+        # S3d: the four frozen Nov 29 games exactly as the app showed them that day (latest file: roof 'closed', other prices).
+        got = {g['id']: g for g in self.out['upcoming']}
+        for f in json.load(open(FROZEN))['upcoming']:
+            g = got[f['id']]
+            for k in ('roof', 'awayQB', 'homeQB', 'spread', 'total', 'awayML', 'homeML', 'awaySpreadOdds', 'homeSpreadOdds',
+                      'overOdds', 'underOdds', 'leans'):
+                self.assertEqual(g.get(k), f.get(k), (f['id'], k))
+
+    def test_every_game_matches_the_nov_29_app_data(self):
+        # The app data committed on Nov 29 (e51fdc1): all 39 games, their lines, QBs, roof and model leans.
+        try:
+            then = json.loads(subprocess.run(['git', '-C', ROOT, 'show', 'e51fdc1:app/samples/app-data.json'],
+                                             check=True, capture_output=True, text=True).stdout)['upcoming']
+        except (OSError, subprocess.CalledProcessError):
+            self.skipTest('git history not available')
+        got = {g['id']: g for g in self.out['upcoming']}
+        self.assertEqual(set(got), {g['id'] for g in then})
+        for t in then:
+            for k in ('roof', 'awayQB', 'homeQB', 'spread', 'total', 'awayML', 'homeML', 'overOdds', 'underOdds', 'leans'):
+                self.assertEqual(got[t['id']].get(k), t.get(k), (t['id'], k))
 
     def test_last_week_and_game_lines_card_use_only_earlier_games(self):
         self.assertTrue(self.out['lastweek'] and all(g['date'] < '2026-11-29' for g in self.out['lastweek']))

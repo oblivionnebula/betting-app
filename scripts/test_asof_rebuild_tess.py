@@ -6,9 +6,9 @@ import datetime, json, os, re, shutil, subprocess, sys, tempfile, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import pick_reasons as P
+import asof_data as A
 
 FULL = P.load(os.path.join(ROOT, 'data', 'nflverse', 'games.csv'))
-BYID = {r['game_id']: r for r in FULL}
 DATES = ('2026-12-03', '2026-12-06', '2026-11-22')
 
 
@@ -49,6 +49,9 @@ class PastDatesAgainstOracle(unittest.TestCase):
         for asof in DATES:
             with self.subTest(asof=asof):
                 d = build(asof)
+                # S3d: games from the as-of day on carry the QBs listed that day (the saved copy), as the rebuild does.
+                known = A.known_rows(asof)
+                byid = {r['game_id']: r for r in (A.as_of_lines(FULL, asof, known) if known else FULL)}
                 end = (datetime.date.fromisoformat(asof) + datetime.timedelta(days=14)).isoformat()
                 want = {r['game_id'] for r in FULL if r['season'] == '2026' and asof <= r['gameday'] <= end}
                 self.assertEqual({g['id'] for g in d['upcoming']}, want)
@@ -61,7 +64,7 @@ class PastDatesAgainstOracle(unittest.TestCase):
                         self.assertEqual((f['w'], f['l'], f['t']), record_before(g[side], asof), (g['id'], side))
                     if 'leans' in g:
                         leans += 1
-                        r = BYID[g['id']]
+                        r = byid[g['id']]
                         oracle = P.margin_parts(r, *P.model_inputs(FULL, as_of=asof, before=P.game_key(r)))['total']
                         self.assertAlmostEqual(g['leans']['projMargin'], oracle, delta=0.06, msg=g['id'])
                 self.assertGreater(leans, 10)

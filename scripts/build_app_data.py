@@ -16,14 +16,10 @@ def intnum(x):
 
 # A past as-of date (S3c) is rebuilt from the data as it stood at the start of that day: scores from that day on are
 # cut and model v1 is rerun on that copy (scripts/asof_data.py). Today or later = the normal refresh, unchanged.
+# S3d: games on/after that day also get the lines, prices, listed QBs, roof and weather saved that day, where the
+# repo has a saved copy (asof_data.known_rows); otherwise those stay the latest ones and a note is printed.
 from asof_data import is_past
-GAMES, GL_ROWS, past = 'data/nflverse/games.csv', None, is_past(asof)
-if past:
-    import tempfile
-    from asof_data import rebuild_inputs
-    tmpdir = tempfile.TemporaryDirectory()
-    GAMES, GL_ROWS = rebuild_inputs(asof, tmpdir.name)
-rows = [r for r in csv.DictReader(open(GAMES)) if r['season'] == '2026']
+GAMES, GL_ROWS, past, tmpdir = 'data/nflverse/games.csv', None, is_past(asof), None
 
 def kickoff_utc(r):
     # nflverse gametime is US Eastern local time
@@ -48,7 +44,6 @@ def game(r):
 end = (datetime.date.fromisoformat(asof) + datetime.timedelta(days=14)).isoformat()
 # Practice picks from the pre-registered game-line model v1 (backtests/game_lines_v1.py, run first). Unproven: shown with its test record.
 SAVED_GL = {r['game']: r for r in json.load(open('backtests/game_lines_v1_rows.json'))}
-GL = {r['game']: r for r in GL_ROWS} if past else SAVED_GL
 def add_leans(g):
     r = GL.get(g['id'])
     if r:
@@ -58,12 +53,24 @@ def add_leans(g):
                           total=dict(side=r.get('total_pick'), score=r.get('total_score'), edge=r.get('total_edge')),
                           ml=dict(side=r.get('ml_pick'), score=r.get('ml_score')))
     return g
-upcoming = [add_leans(game(r)) for r in rows if asof <= r['gameday'] <= end and r['result'] == '']
-# "Why this pick" bullets in football words (Nebula, 2026-11-29), from this season's scores and model v1's own inputs.
-from pick_reasons import add_reasons, records_through, load as load_games
-add_reasons(upcoming, TEAMS, path=GAMES, gl_rows=GL, as_of=asof)
-# G1: the "How they're doing" panel's date line: the last day with a final 2026 regular-season game, up to asof.
-records_thru = records_through(load_games(GAMES), asof)
+try:   # the past-date temp folder is removed even if a step below fails
+    if past:
+        import tempfile
+        from asof_data import rebuild_inputs, known_rows
+        tmpdir = tempfile.TemporaryDirectory()
+        known = known_rows(asof)
+        if known is None: print('note: no saved games.csv known on', asof, '- lines, QBs, roof and weather are the latest ones')
+        GAMES, GL_ROWS = rebuild_inputs(asof, tmpdir.name, known=known)
+    rows = [r for r in csv.DictReader(open(GAMES)) if r['season'] == '2026']
+    GL = {r['game']: r for r in GL_ROWS} if past else SAVED_GL
+    upcoming = [add_leans(game(r)) for r in rows if asof <= r['gameday'] <= end and r['result'] == '']
+    # "Why this pick" bullets in football words (Nebula, 2026-11-29), from this season's scores and model v1's own inputs.
+    from pick_reasons import add_reasons, records_through, load as load_games
+    add_reasons(upcoming, TEAMS, path=GAMES, gl_rows=GL, as_of=asof)
+    # G1: the "How they're doing" panel's date line: the last day with a final 2026 regular-season game, up to asof.
+    records_thru = records_through(load_games(GAMES), asof)
+finally:
+    if tmpdir: tmpdir.cleanup()
 lastweek = sorted([game(r) for r in rows if r['result'] != ''], key=lambda g: g['kickoff'])[-17:]
 
 graded = json.load(open('data/snapshots/2026_12_DEN_PIT-graded-receiving.json'))
@@ -134,5 +141,4 @@ out = dict(asof=asof, recordsThrough=records_thru, source='nflverse (free, open 
 from most_likely import buckets as most_likely_buckets
 out['mostLikely'] = most_likely_buckets()
 json.dump(out, open('app/samples/app-data.json', 'w'), indent=1)
-if past: tmpdir.cleanup()
 print('upcoming', len(upcoming), '| last week', len(lastweek), '| forward picks', len(forward), '| real props', len(props_cards))
