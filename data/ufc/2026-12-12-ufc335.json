@@ -5,13 +5,13 @@
  "location": "T-Mobile Arena, Las Vegas",
  "status": "upcoming",
  "start_times_note": "Sat Dec 12: Early prelims 5:00pm ET / 2:00pm PT; Prelims 7:00pm ET / 4:00pm PT; Main card 9:00pm ET / 6:00pm PT. Per UFC.com event page (page modified 2026-12-07); SportsLine and ESPN show the same ET times. Times for single fights are not published; PT is converted from ET.",
- "notes": "Main card = fights 1–5; prelims 6–9; early prelims 10–13 (shown as Prelims). Pereira vs. Pavlovich is 5 rounds per Sherdog (Dec 7) and Fightful (Oct 3), checked 2026-12-08; UFC.com not checked. Card re-checked 2026-12-11: ESPN, FanDuel, bet365 and Covers list the same 13 fights in this order; no bout changes found. Sources disagree most on Padilla's price.",
+ "notes": "Main card = fights 1–5; prelims 6–9; early prelims 10–13 (shown as Prelims). Pereira vs. Pavlovich is 5 rounds per Sherdog (Dec 7) and Fightful (Oct 3), checked 2026-12-08; UFC.com not checked. Card re-checked 2026-12-11: ESPN, FanDuel, bet365 and Covers list the same 13 fights in this order; no bout changes found. Sources disagree most on Padilla's price. Fights 11–12 (Wellmaker–Yannis, Hill–Dyer): DraftKings via scoresandstats.com, Dec 8.",
  "odds": {
   "type": "one sportsbook's current moneyline (American odds)",
   "sportsbook": "DraftKings",
   "source": "https://www.cbssports.com/ufc/news/ufc-335-fight-card-date-odds-news-location-charles-oliveira-diego-lopes/",
   "captured": "2026-12-09",
-  "captured_note": "DraftKings prices as published by CBS Sports in its UFC 335 guide (\"Odds via DraftKings (current as of Dec. 9)\"; article posted Dec 10, 8:30pm ET); no time of day given. CBS lists 11 fights; Wellmaker vs. Yannis and Hill vs. Dyer are DraftKings prices from scoresandstats.com/blog/ufc-335-odds-predictions/ (DraftKings as listed by ESPN, read Dec 8, 15:14 UTC). Read by Claude on 2026-12-11 around 10:40 UTC (the CBS page copy was fetched 2026-12-11 03:20 UTC). SportsLine's odds table (the Dec 7 source) could not be reached this time. Odds will move before fight night."
+  "captured_note": "DraftKings prices as published by CBS Sports in its UFC 335 guide (\"Odds via DraftKings (current as of Dec. 9)\"; article posted Dec 10, 8:30pm ET); no time of day given. CBS lists 11 fights; Wellmaker vs. Yannis and Hill vs. Dyer are DraftKings prices from scoresandstats.com/blog/ufc-335-odds-predictions/ (page text: \"DraftKings as listed by ESPN, read 2026-12-08 15:14 UTC\"; re-checked 2026-12-11) — so the on-screen \"Captured Dec 9\" does not apply to those two; the notes line says so. Read by Claude on 2026-12-11 around 10:40 UTC (the CBS page copy was fetched 2026-12-11 03:20 UTC). SportsLine's odds table (the Dec 7 source) could not be reached this time. Odds will move before fight night."
  },
  "fights": [
   {

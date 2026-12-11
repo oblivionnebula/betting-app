@@ -54,12 +54,16 @@ test('R1: app/index.html matches a fresh build', () => {
   assert.ok(fs.readFileSync(OUT, 'utf8') === buildHtml(), 'app/index.html is stale: run node app/build.js');
 });
 
-// Documents (does not fix) the single-date display: fights 11-12 are Dec 8 scoresandstats prices,
-// but the screen shows only "Source: cbssports.com. Captured Dec 9." for the whole card.
-test('R1: screen shows one source/date for the whole card (fights 11-12 differ; reported to Manager)', () => {
+// R1 fix (Rae, 2026-12-11): the card-wide line says "Captured Dec 9" (CBS Sports), but fights 11-12 are
+// Dec 8 DraftKings prices via scoresandstats. The notes ("Heads up:") line says so on screen.
+const FIGHTS_11_12 = 'Fights 11–12 (Wellmaker–Yannis, Hill–Dyer): DraftKings via scoresandstats.com, Dec 8.';
+test('R1: screen says fights 11-12 have a different source/date than the card-wide line', () => {
+  assert.ok(card.notes.includes(FIGHTS_11_12), 'notes line in the data file');
   const html = U.screenHtml([card], '2026-12-11');
   assert.equal((html.match(/Captured Dec 9/g) || []).length, 1);
-  assert.doesNotMatch(html, /Dec 8|scoresandstats/);
+  assert.match(html, /Heads up: [^<]*Fights 11–12 \(Wellmaker–Yannis, Hill–Dyer\): DraftKings via scoresandstats\.com, Dec 8\./);
+  const pair = (o) => card.fights.find((f) => f.order === o);
+  assert.deepEqual([pair(11).a_odds, pair(11).b_odds, pair(12).a_odds, pair(12).b_odds], [-175, 145, 200, -245]);
 });
 
 let playwright = null;
@@ -88,6 +92,7 @@ test('R1 browser: UFC tab with the real card at 320 and 390px', { skip }, async 
       const body = await page.locator('#ufc-body').innerText();
       assert.match(body, /UFC 335/);
       assert.match(body, /Source: cbssports\.com\. Captured Dec 9, 2026\. Not BetMGM prices\./);
+      assert.ok(body.includes(FIGHTS_11_12), width + ' fights 11-12 source line on screen');
       for (const f of card.fights) {
         for (const s of ['a', 'b']) {
           assert.ok(body.includes(f[s]), width + ' ' + f[s]);
