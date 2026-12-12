@@ -20,7 +20,7 @@ const UFC_DIR = path.join(__dirname, '..', 'data', 'ufc');
 const SLIPS_DIR = path.join(__dirname, '..', 'data', 'slips');
 
 // Order matters: each module may use the ones before it via window.BL.
-const SCRIPTS = ['odds.js', 'teams.js', 'plain.js', 'grading.js', 'sportsbook.js', 'freshness.js', 'schema.js', 'glossary.js', 'cards.js', 'render.js', 'props-real.js', 'parlay.js', 'parlay-view.js', 'slip.js', 'ui.js', 'practice.js', 'games.js', 'live.js', 'news.js', 'picks.js', 'lessons.js', 'ev.js', 'compare.js', 'lesson-view.js', 'results.js', 'slip-ui.js', 'our-slip.js', 'ufc.js', 'screens.js'];
+const SCRIPTS = ['odds.js', 'teams.js', 'plain.js', 'grading.js', 'sportsbook.js', 'freshness.js', 'schema.js', 'glossary.js', 'cards.js', 'render.js', 'props-real.js', 'parlay.js', 'parlay-view.js', 'slip.js', 'ui.js', 'practice.js', 'games.js', 'live.js', 'news.js', 'picks.js', 'lessons.js', 'ev.js', 'compare.js', 'lesson-view.js', 'library-search.js', 'results.js', 'slip-ui.js', 'our-slip.js', 'ufc.js', 'screens.js'];
 
 function read(file) { return fs.readFileSync(file, 'utf8'); }
 

@@ -272,11 +272,13 @@ input[type="range"]:focus-visible { outline: 2px solid var(--focus-ring); outlin
 
 /* Glossary tab */
 .gloss-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
-.gloss-item { width: 100%; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+.gloss-item, .lib-item { width: 100%; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
   padding: 14px 16px; min-height: 44px; cursor: pointer; display: grid; gap: 2px; }
-.gloss-item:hover { border-color: var(--border-strong); }
-.gloss-item b { font: 700 17px var(--font-heading); letter-spacing: -0.01em; }
-.gloss-item span { color: var(--text-secondary); font-size: 14px; }
+.gloss-item:hover, .lib-item:hover { border-color: var(--border-strong); }
+.gloss-item b, .lib-item b { font: 700 17px var(--font-heading); letter-spacing: -0.01em; }
+.gloss-item span, .lib-item span { color: var(--text-secondary); font-size: 14px; }
+.lib-item { overflow-wrap: anywhere; }
+.lib-head { margin-top: 18px; }
 
 /* Practice: parlay calculator */
 .legs { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }

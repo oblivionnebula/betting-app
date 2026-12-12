@@ -153,12 +153,16 @@
     <h2 class="screen-title visually-hidden" id="gloss-title">All words</h2>
     <aside class="page-intro" data-intro="glossary" aria-labelledby="intro-glossary-t">
       <div class="page-intro-head"><p class="page-intro-title" id="intro-glossary-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-glossary-list">Hide</button></div>
-      <ul class="page-intro-list" id="intro-glossary-list"><li>Every betting word in this app, in plain English.</li><li>Search a word, then tap it for a short story and a rule.</li><li>Tip: tap any underlined word in the app to see its meaning.</li></ul>
+      <ul class="page-intro-list" id="intro-glossary-list"><li>Every betting word in this app, in plain English.</li><li>Search a word or topic. Matching lessons and words show up.</li><li>Tip: tap any underlined word in the app to see its meaning.</li></ul>
     </aside>
-    <label for="gloss-search" class="visually-hidden">Search words</label>
-    <input id="gloss-search" type="search" autocomplete="off" placeholder="Search: vig, push, spread…">
+    <label for="gloss-search" class="visually-hidden">Search lessons and words</label>
+    <input id="gloss-search" type="search" autocomplete="off" placeholder="Search: vig, push, parlay…">
+    <p class="visually-hidden" id="lib-status" aria-live="polite"></p>
+    <div id="lib-lessons-group" hidden><p class="eyebrow lib-head" id="lib-lessons-head">Lessons</p><ul class="gloss-list" id="lib-lessons" aria-labelledby="lib-lessons-head"></ul></div>
+    <p class="eyebrow lib-head" id="lib-words-head" hidden>Words</p>
     <ul class="gloss-list" id="gloss-list"></ul>
-    <p class="small" id="gloss-empty" hidden>No word matches that yet. Try the ? button to ask.</p>
+    <div id="lib-myths-group" hidden><p class="eyebrow lib-head" id="lib-myths-head">Myths</p><ul class="gloss-list" id="lib-myths" aria-labelledby="lib-myths-head"></ul></div>
+    <p class="small" id="gloss-empty" hidden>Nothing in the lessons or words matches that yet. Try a shorter word, or tap ? to ask.</p>
   </section>
   <section class="screen" id="screen-results" data-group="progress" aria-labelledby="results-title" hidden><h2 class="screen-title" id="results-title">Results</h2>
     <aside class="page-intro" data-intro="results" aria-labelledby="intro-results-t">

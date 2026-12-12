@@ -287,11 +287,13 @@ input[type="range"]:focus-visible { outline: 2px solid var(--focus-ring); outlin
 
 /* Glossary tab */
 .gloss-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
-.gloss-item { width: 100%; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+.gloss-item, .lib-item { width: 100%; text-align: left; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
   padding: 14px 16px; min-height: 44px; cursor: pointer; display: grid; gap: 2px; }
-.gloss-item:hover { border-color: var(--border-strong); }
-.gloss-item b { font: 700 17px var(--font-heading); letter-spacing: -0.01em; }
-.gloss-item span { color: var(--text-secondary); font-size: 14px; }
+.gloss-item:hover, .lib-item:hover { border-color: var(--border-strong); }
+.gloss-item b, .lib-item b { font: 700 17px var(--font-heading); letter-spacing: -0.01em; }
+.gloss-item span, .lib-item span { color: var(--text-secondary); font-size: 14px; }
+.lib-item { overflow-wrap: anywhere; }
+.lib-head { margin-top: 18px; }
 
 /* Practice: parlay calculator */
 .legs { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
@@ -1029,12 +1031,16 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
     <h2 class="screen-title visually-hidden" id="gloss-title">All words</h2>
     <aside class="page-intro" data-intro="glossary" aria-labelledby="intro-glossary-t">
       <div class="page-intro-head"><p class="page-intro-title" id="intro-glossary-t">What this page does</p><button type="button" class="intro-toggle" aria-expanded="true" aria-controls="intro-glossary-list">Hide</button></div>
-      <ul class="page-intro-list" id="intro-glossary-list"><li>Every betting word in this app, in plain English.</li><li>Search a word, then tap it for a short story and a rule.</li><li>Tip: tap any underlined word in the app to see its meaning.</li></ul>
+      <ul class="page-intro-list" id="intro-glossary-list"><li>Every betting word in this app, in plain English.</li><li>Search a word or topic. Matching lessons and words show up.</li><li>Tip: tap any underlined word in the app to see its meaning.</li></ul>
     </aside>
-    <label for="gloss-search" class="visually-hidden">Search words</label>
-    <input id="gloss-search" type="search" autocomplete="off" placeholder="Search: vig, push, spread…">
+    <label for="gloss-search" class="visually-hidden">Search lessons and words</label>
+    <input id="gloss-search" type="search" autocomplete="off" placeholder="Search: vig, push, parlay…">
+    <p class="visually-hidden" id="lib-status" aria-live="polite"></p>
+    <div id="lib-lessons-group" hidden><p class="eyebrow lib-head" id="lib-lessons-head">Lessons</p><ul class="gloss-list" id="lib-lessons" aria-labelledby="lib-lessons-head"></ul></div>
+    <p class="eyebrow lib-head" id="lib-words-head" hidden>Words</p>
     <ul class="gloss-list" id="gloss-list"></ul>
-    <p class="small" id="gloss-empty" hidden>No word matches that yet. Try the ? button to ask.</p>
+    <div id="lib-myths-group" hidden><p class="eyebrow lib-head" id="lib-myths-head">Myths</p><ul class="gloss-list" id="lib-myths" aria-labelledby="lib-myths-head"></ul></div>
+    <p class="small" id="gloss-empty" hidden>Nothing in the lessons or words matches that yet. Try a shorter word, or tap ? to ask.</p>
   </section>
   <section class="screen" id="screen-results" data-group="progress" aria-labelledby="results-title" hidden><h2 class="screen-title" id="results-title">Results</h2>
     <aside class="page-intro" data-intro="results" aria-labelledby="intro-results-t">
@@ -3505,20 +3511,37 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
     updateSliders();
   }
 
-  // ---------- Glossary tab ----------
+  // ---------- Glossary tab: one search for lessons and words (spec E13; myths plug in later) ----------
+  function plural(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
   function renderGlossary(query) {
-    var q = String(query || '').toLowerCase().trim();
-    var keys = Object.keys(BL.glossary.TERMS).sort(function (a, b) { return BL.glossary.TERMS[a].term.localeCompare(BL.glossary.TERMS[b].term); });
-    var shown = keys.filter(function (k) {
-      if (!q) return true;
-      var t = BL.glossary.TERMS[k];
-      return (t.term + ' ' + (t.aliases || []).join(' ') + ' ' + t.short).toLowerCase().indexOf(q) >= 0;
-    });
-    $('#gloss-list').innerHTML = shown.map(function (k) {
-      var t = BL.glossary.TERMS[k];
-      return '<li><button type="button" class="gloss-item" data-open-term="' + k + '"><b>' + BL.render.esc(t.term) + '</b><span>' + BL.render.esc(t.short) + '</span></button></li>';
+    var esc = BL.render.esc;
+    var q = String(query || '').trim();
+    // Looked up here, not at load: ui.js loads before lessons.js and library-search.js.
+    var r = BL.librarySearch.search(q, { terms: BL.glossary.TERMS, findTerm: BL.glossary.findTerm,
+      lessons: BL.lessons ? BL.lessons.LESSONS : [], myths: BL.myths || [] });
+    $('#lib-lessons').innerHTML = r.lessons.map(function (l) {
+      return '<li><button type="button" class="lib-item" data-lib-lesson="' + esc(l.id) + '"><b>Lesson ' + l.n + ' · ' + esc(l.title) + '</b><span>' + esc(l.snippet) + '</span></button></li>';
     }).join('');
-    $('#gloss-empty').hidden = shown.length > 0;
+    $('#gloss-list').innerHTML = r.words.map(function (k) {
+      var t = BL.glossary.TERMS[k];
+      return '<li><button type="button" class="gloss-item" data-open-term="' + k + '"><b>' + esc(t.term) + '</b><span>' + esc(t.short) + '</span></button></li>';
+    }).join('');
+    $('#lib-myths').innerHTML = r.myths.map(function (m) {
+      return '<li><button type="button" class="lib-item" data-lib-myth="' + esc(m.id) + '"><b>' + esc(m.title) + '</b><span>' + esc(m.snippet) + '</span></button></li>';
+    }).join('');
+    // Empty box = today's page: every word, no headings.
+    $('#lib-lessons-head').textContent = 'Lessons (' + r.lessons.length + ')';
+    $('#lib-words-head').textContent = 'Words (' + r.words.length + ')';
+    $('#lib-myths-head').textContent = 'Myths (' + r.myths.length + ')';
+    $('#lib-lessons-group').hidden = !q || !r.lessons.length;
+    $('#lib-words-head').hidden = !q || !r.words.length;
+    $('#lib-myths-group').hidden = !q || !r.myths.length;
+    $('#gloss-empty').hidden = r.total > 0;
+    var said = [];
+    if (r.lessons.length) said.push(plural(r.lessons.length, 'lesson'));
+    if (r.words.length) said.push(plural(r.words.length, 'word'));
+    if (r.myths.length) said.push(plural(r.myths.length, 'myth'));
+    $('#lib-status').textContent = !q ? '' : (said.length ? said.join(', ') : 'Nothing found');
   }
 
   // ---------- "What this page does" intros: Hide / Show intro, remembered per page ----------
@@ -3694,6 +3717,12 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
       hideTip();
       if ($('#sheet-backdrop').hidden) openSheet({ type: 'term', key: key }, t);
       else { sheet.history.push({ type: 'term', key: key }); renderSheet(); }
+      return;
+    }
+    if (t.matches('[data-lib-lesson]')) {
+      if (e.detail > 1) return; // 2nd tap of a double tap would land on the lesson screen
+      selectTab('start');
+      if (BL.learnNav) BL.learnNav.open(t.getAttribute('data-lib-lesson'));
       return;
     }
     if (t.matches('[data-open-term]')) {
@@ -6793,6 +6822,114 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
     quizScore: quizScore, statusText: statusText, createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, quizHtml: quizHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, ladderHtml: ladderHtml, start: start };
 });
 
+// ---- library-search.js ----
+// One search for the learning library (spec E13): Betting 101 lessons + glossary words (+ myths once Mythbusters exists).
+// Pure and offline: plain substring matching, no AI, no fuzzy, no network. ui.js draws the results.
+// Myths plug in later (E13b) as an optional array already shaped { id, title, text: [strings] }.
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./glossary.js'), require('./lesson-view.js'));
+  else { root.BL = root.BL || {}; root.BL.librarySearch = factory(root.BL.glossary, root.BL.lessonView); }
+})(this, function (glossary, lessonView) {
+  'use strict';
+  var MIN_LIBRARY = 2; // Lessons and Myths only from 2 characters (one letter matches nearly every lesson)
+  var SNIP = 100;
+
+  // Lowercase, every kind of minus/dash -> '-', collapse spaces. Keeps . + - $ so "-110", "49.5" and ".5" work.
+  function normalize(s) {
+    return String(s == null ? '' : s).toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, ' ').trim();
+  }
+  function words(q) { var n = normalize(q); return n ? n.split(' ') : []; }
+  function hasAll(text, ws) { var n = normalize(text); return ws.every(function (w) { return n.indexOf(w) >= 0; }); }
+  function hasAny(text, ws) { var n = normalize(text); return ws.some(function (w) { return n.indexOf(w) >= 0; }); }
+
+  // [[key|words]] -> words, [[key]] -> the word's name (same as lesson-view.js termName).
+  function plain(text, terms) {
+    return String(text).replace(/\[\[([a-z0-9-]+)(?:\|([^\]]+))?\]\]/g, function (m, key, shown) {
+      if (shown) return shown;
+      var t = terms && terms[key];
+      return t ? t.term.replace(/\s*\(.*\)$/, '') : key;
+    });
+  }
+  // Cut to 100 characters at a word boundary, with … when cut.
+  function cut(s) {
+    s = String(s).replace(/\s+/g, ' ').trim();
+    if (s.length <= SNIP) return s;
+    var c = s.slice(0, SNIP), sp = c.lastIndexOf(' ');
+    return (sp > 40 ? c.slice(0, sp) : c).replace(/[\s,;:.–—-]+$/, '') + '…';
+  }
+
+  // Each lesson's searchable fields, in the order "where it matched" is picked. Built once per lessons array.
+  var cache = { lessons: null, terms: null, index: null };
+  function lessonIndex(lessons, terms) {
+    if (cache.lessons === lessons && cache.terms === terms) return cache.index;
+    var index = lessons.map(function (l, i) {
+      var fields = [];
+      function add(where, raw, prefix) { if (typeof raw === 'string' && raw) fields.push({ where: where, raw: raw, text: (prefix || '') + plain(raw, terms) }); }
+      add('rule', l.rule);
+      (l.explain || []).forEach(function (x) { add('explain', x); });
+      if (l.example) { add('example', l.example.title); (l.example.lines || []).forEach(function (x) { add('example', x); }); }
+      (l.quiz || []).forEach(function (q) { add('quiz', q && q.q, 'In the quiz: '); add('quiz', q && q.why, 'In the quiz: '); });
+      var links = lessonView && lessonView.termsIn ? lessonView.termsIn(l) : [];
+      return { lesson: l, n: i + 1, title: plain(l.title, terms), fields: fields, links: links,
+        all: [plain(l.title, terms)].concat(fields.map(function (f) { return f.text.replace(/^In the quiz: /, ''); })).join(' \n ') };
+    });
+    cache = { lessons: lessons, terms: terms, index: index };
+    return index;
+  }
+
+  function search(query, src) {
+    src = src || {};
+    var terms = src.terms || {};
+    var findTerm = src.findTerm || function () { return null; };
+    var lessons = Array.isArray(src.lessons) ? src.lessons : [];
+    var myths = Array.isArray(src.myths) ? src.myths : [];
+    var ws = words(query);
+    var library = normalize(query).length >= MIN_LIBRARY;
+
+    // Words: today's fields (term + aliases + short), alphabetical by term.
+    var keys = Object.keys(terms).sort(function (a, b) { return terms[a].term.localeCompare(terms[b].term); });
+    var wordHits = keys.filter(function (k) {
+      var t = terms[k];
+      return hasAll(t.term + ' ' + (t.aliases || []).join(' ') + ' ' + t.short, ws);
+    });
+
+    var lessonHits = [], mythHits = [];
+    if (library) {
+      var linked = findTerm(query);
+      // A linked word's names count as lesson text for that word only, so "juice" finds lessons that say [[juice|vig]],
+      // while every query word must still appear somewhere ("vig zzzz" finds nothing).
+      var lt = linked && terms[linked];
+      var names = lt ? [lt.term, linked.replace(/-/g, ' ')].concat(lt.aliases || []).join(' \n ') : '';
+      var titled = [], rest = [];
+      lessonIndex(lessons, terms).forEach(function (e) {
+        var base = { id: e.lesson.id, n: e.n, title: e.title, minutes: e.lesson.minutes };
+        if (hasAll(e.title, ws)) return titled.push(Object.assign(base, { where: 'title', snippet: e.lesson.minutes + ' min' }));
+        if (hasAll(e.all, ws)) {
+          var f = e.fields.filter(function (x) { return hasAll(x.text, ws); })[0] || e.fields.filter(function (x) { return hasAny(x.text, ws); })[0];
+          return rest.push(Object.assign(base, { where: f.where, snippet: cut(f.text) }));
+        }
+        if (linked && e.links.indexOf(linked) >= 0 && hasAll(e.all + ' \n ' + names, ws)) {
+          var mark = '[[' + linked;
+          var g = e.fields.filter(function (x) { return x.raw.indexOf(mark + '|') >= 0 || x.raw.indexOf(mark + ']') >= 0; })[0];
+          rest.push(Object.assign(base, { where: 'link', snippet: g ? cut(g.text) : e.lesson.minutes + ' min' }));
+        }
+      });
+      lessonHits = titled.concat(rest);
+
+      myths.forEach(function (m) {
+        if (!m || !m.id) return;
+        var text = Array.isArray(m.text) ? m.text : [];
+        if (!hasAll((m.title || '') + ' \n ' + text.join(' \n '), ws)) return;
+        var hit = hasAll(m.title || '', ws) ? null : text.filter(function (x) { return hasAll(x, ws); })[0] || text.filter(function (x) { return hasAny(x, ws); })[0];
+        mythHits.push({ id: m.id, title: m.title || '', snippet: hit ? cut(plain(hit, terms)) : 'Mythbusters' });
+      });
+    }
+    return { lessons: lessonHits, words: wordHits, myths: mythHits, total: lessonHits.length + wordHits.length + mythHits.length };
+  }
+
+  return { normalize: normalize, search: search };
+});
+
 // ---- results.js ----
 // Results and Backtest tabs: our real, honest track record and every test we've run.
 (function (root, factory) {
@@ -8081,7 +8218,7 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
       if (window.BL.picks) window.BL.picks.start(data, document); // Learn > Our Picks (opens first when there are picks)
       if (window.BL.news) window.BL.news.start(data, document); // NFL news written by Claude (published app only)
     }
-    if (window.BL.lessonView) window.BL.lessonView.start(document); // Learn > Start here (Betting 101), works without data
+    if (window.BL.lessonView) window.BL.learnNav = window.BL.lessonView.start(document); // Learn > Start here (Betting 101), works without data; kept so Glossary search can open a lesson (E13)
     if (window.BL.compare) window.BL.compare.start(document); // Calculators > Compare two prices (practice only)
     if (window.BL.ufc) window.BL.ufc.start(window.BL_UFC || [], document); // UFC tab (market favorites, read-only)
     try { if (window.BL.ourSlip) window.BL.ourSlip.start(document); } catch (e) { /* Our Slip must never break the app */ }

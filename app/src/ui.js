@@ -212,20 +212,37 @@
     updateSliders();
   }
 
-  // ---------- Glossary tab ----------
+  // ---------- Glossary tab: one search for lessons and words (spec E13; myths plug in later) ----------
+  function plural(n, one) { return n + ' ' + one + (n === 1 ? '' : 's'); }
   function renderGlossary(query) {
-    var q = String(query || '').toLowerCase().trim();
-    var keys = Object.keys(BL.glossary.TERMS).sort(function (a, b) { return BL.glossary.TERMS[a].term.localeCompare(BL.glossary.TERMS[b].term); });
-    var shown = keys.filter(function (k) {
-      if (!q) return true;
-      var t = BL.glossary.TERMS[k];
-      return (t.term + ' ' + (t.aliases || []).join(' ') + ' ' + t.short).toLowerCase().indexOf(q) >= 0;
-    });
-    $('#gloss-list').innerHTML = shown.map(function (k) {
-      var t = BL.glossary.TERMS[k];
-      return '<li><button type="button" class="gloss-item" data-open-term="' + k + '"><b>' + BL.render.esc(t.term) + '</b><span>' + BL.render.esc(t.short) + '</span></button></li>';
+    var esc = BL.render.esc;
+    var q = String(query || '').trim();
+    // Looked up here, not at load: ui.js loads before lessons.js and library-search.js.
+    var r = BL.librarySearch.search(q, { terms: BL.glossary.TERMS, findTerm: BL.glossary.findTerm,
+      lessons: BL.lessons ? BL.lessons.LESSONS : [], myths: BL.myths || [] });
+    $('#lib-lessons').innerHTML = r.lessons.map(function (l) {
+      return '<li><button type="button" class="lib-item" data-lib-lesson="' + esc(l.id) + '"><b>Lesson ' + l.n + ' · ' + esc(l.title) + '</b><span>' + esc(l.snippet) + '</span></button></li>';
     }).join('');
-    $('#gloss-empty').hidden = shown.length > 0;
+    $('#gloss-list').innerHTML = r.words.map(function (k) {
+      var t = BL.glossary.TERMS[k];
+      return '<li><button type="button" class="gloss-item" data-open-term="' + k + '"><b>' + esc(t.term) + '</b><span>' + esc(t.short) + '</span></button></li>';
+    }).join('');
+    $('#lib-myths').innerHTML = r.myths.map(function (m) {
+      return '<li><button type="button" class="lib-item" data-lib-myth="' + esc(m.id) + '"><b>' + esc(m.title) + '</b><span>' + esc(m.snippet) + '</span></button></li>';
+    }).join('');
+    // Empty box = today's page: every word, no headings.
+    $('#lib-lessons-head').textContent = 'Lessons (' + r.lessons.length + ')';
+    $('#lib-words-head').textContent = 'Words (' + r.words.length + ')';
+    $('#lib-myths-head').textContent = 'Myths (' + r.myths.length + ')';
+    $('#lib-lessons-group').hidden = !q || !r.lessons.length;
+    $('#lib-words-head').hidden = !q || !r.words.length;
+    $('#lib-myths-group').hidden = !q || !r.myths.length;
+    $('#gloss-empty').hidden = r.total > 0;
+    var said = [];
+    if (r.lessons.length) said.push(plural(r.lessons.length, 'lesson'));
+    if (r.words.length) said.push(plural(r.words.length, 'word'));
+    if (r.myths.length) said.push(plural(r.myths.length, 'myth'));
+    $('#lib-status').textContent = !q ? '' : (said.length ? said.join(', ') : 'Nothing found');
   }
 
   // ---------- "What this page does" intros: Hide / Show intro, remembered per page ----------
@@ -401,6 +418,12 @@
       hideTip();
       if ($('#sheet-backdrop').hidden) openSheet({ type: 'term', key: key }, t);
       else { sheet.history.push({ type: 'term', key: key }); renderSheet(); }
+      return;
+    }
+    if (t.matches('[data-lib-lesson]')) {
+      if (e.detail > 1) return; // 2nd tap of a double tap would land on the lesson screen
+      selectTab('start');
+      if (BL.learnNav) BL.learnNav.open(t.getAttribute('data-lib-lesson'));
       return;
     }
     if (t.matches('[data-open-term]')) {
