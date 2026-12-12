@@ -1,0 +1,20 @@
+{
+ "about": "When each nflverse file was downloaded by scripts/fetch_nflverse.py (fetched_utc, UTC) and its sha256 right after download. paper_log.py trusts fetched_utc only while the file's sha256 still matches.",
+ "files": [
+  {
+   "file": "games.csv",
+   "fetched_utc": "2026-12-08T06:31:24Z",
+   "sha256": "9cee6064c2288ddd958bf0e0e3361049add854f3a88064fbe66848576f44c557"
+  },
+  {
+   "file": "injuries_2026.csv",
+   "fetched_utc": "2026-12-08T06:31:25Z",
+   "sha256": "68f3db338d50ca754c9b0e0634dba04c1d15c97e4581ec71e13798ff8c9490a1"
+  },
+  {
+   "file": "stats_player_week_2026.csv.gz",
+   "fetched_utc": "2026-12-08T06:31:24Z",
+   "sha256": "8eddbb1b7dbd3eb195f943147a0f935f693bbad0f5aeb64b4dce553d2d239bef"
+  }
+ ]
+}

@@ -1,15 +1,2634 @@
 {
- "asof": "2026-11-29",
+ "asof": "2026-12-08",
+ "recordsThrough": "2026-12-07",
  "source": "nflverse (free, open data). Consensus lines, not BetMGM.",
  "upcoming": [
   {
-   "id": "2026_12_NO_CIN",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
+   "id": "2026_14_MIN_NE",
+   "week": 14,
+   "date": "2026-12-10",
+   "kickoff": "2026-12-11T01:15:00Z",
+   "away": "MIN",
+   "home": "NE",
+   "awayName": "Minnesota Vikings",
+   "homeName": "New England Patriots",
+   "stadium": "Gillette Stadium",
+   "lat": 42.0909,
+   "lon": -71.2643,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Kirk Cousins",
+   "homeQB": "Tommy DeVito",
+   "spread": -5.5,
+   "awaySpreadOdds": -105,
+   "homeSpreadOdds": -114,
+   "total": 39.5,
+   "overOdds": -111,
+   "underOdds": -108,
+   "awayML": -246,
+   "homeML": 203,
+   "leans": {
+    "projMargin": -0.7,
+    "projTotal": 42.7,
+    "modelHomeWin": 0.48,
+    "marketHomeWin": 0.317,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 71,
+     "edge": 4.8
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 3.2
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 85
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 30\u201317 vs Panthers",
+      "W 28\u201314 vs Falcons",
+      "L 10\u201335 vs 49ers (neutral site)",
+      "W 30\u201310 at Packers",
+      "L 6\u201323 vs Bills"
+     ],
+     "home": [
+      "W 26\u201324 vs Bills",
+      "W 35\u201310 at Chargers",
+      "L 10\u201335 vs Lions (neutral site)",
+      "L 27\u201345 vs Packers",
+      "W 24\u201319 at Dolphins"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Vikings: about 68% after removing the sportsbook's cut.",
+      "Vikings are 9\u20133 this season; Patriots are 7\u20135.",
+      "Vikings won 3 of their last 5; Patriots won 3 of 5.",
+      "Vikings score 20.3 and allow 16.0 a game; Patriots score 23.5, allow 23.0.",
+      "Vikings are 4\u20131 on the road this season."
+     ]
+    },
+    "spread": {
+     "side": "HOME",
+     "bullets": [
+      "Our model expects the Vikings by about 1; the line says Vikings by 5.5.",
+      "Watch out: team strength favors the Vikings: Vikings +3.6, Patriots +1.4.",
+      "Patriots won 3 of their last 5; Vikings won 3 of 5.",
+      "Our model subtracts 3 points: Kirk Cousins started just 4 of 12 Vikings games.",
+      "Watch out: our model subtracts 3 points: DeVito started 1 of 12 Patriots games."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: Patriots win about 48 in 100 games like this; market says 32.",
+      "Watch out: team strength favors the Vikings: Vikings +3.6, Patriots +1.4.",
+      "Patriots won 3 of their last 5; Vikings won 3 of 5.",
+      "Our model subtracts 3 points: Kirk Cousins started just 4 of 12 Vikings games.",
+      "Watch out: our model subtracts 3 points: DeVito started 1 of 12 Patriots games."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "9\u20133",
+     "w": 9,
+     "l": 3,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20131",
+     "awayRec": "4\u20131",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC North",
+      "place": 2,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 20.3,
+     "pa": 16.0,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 30,
+       "pa": 17,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 28,
+       "pa": 14,
+       "opp": "ATL",
+       "oppName": "Falcons",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 35,
+       "opp": "SF",
+       "oppName": "49ers",
+       "where": "neutral",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 30,
+       "pa": 10,
+       "opp": "GB",
+       "oppName": "Packers",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 6,
+       "pa": 23,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "vs",
+       "date": "2026-11-09"
+      }
+     ]
+    },
+    "home": {
+     "record": "7\u20135",
+     "w": 7,
+     "l": 5,
+     "t": 0,
+     "games": 12,
+     "homeRec": "4\u20131",
+     "awayRec": "3\u20133",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "AFC East",
+      "place": 2,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 23.5,
+     "pa": 23.0,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 24,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 10,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 35,
+       "opp": "DET",
+       "oppName": "Lions",
+       "where": "neutral",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 27,
+       "pa": 45,
+       "opp": "GB",
+       "oppName": "Packers",
+       "where": "vs",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 24,
+       "pa": 19,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2022-11-24",
+      "season": 2022,
+      "week": 12,
+      "playoff": false,
+      "away": "NE",
+      "home": "MIN",
+      "awayScore": 26,
+      "homeScore": 33,
+      "neutral": false,
+      "stadium": "U.S. Bank Stadium",
+      "city": "Minnesota"
+     },
+     {
+      "date": "2018-12-02",
+      "season": 2018,
+      "week": 13,
+      "playoff": false,
+      "away": "MIN",
+      "home": "NE",
+      "awayScore": 10,
+      "homeScore": 24,
+      "neutral": false,
+      "stadium": "Gillette Stadium",
+      "city": "New England"
+     },
+     {
+      "date": "2014-09-14",
+      "season": 2014,
+      "week": 2,
+      "playoff": false,
+      "away": "NE",
+      "home": "MIN",
+      "awayScore": 30,
+      "homeScore": 7,
+      "neutral": false,
+      "stadium": "TCF Bank Stadium",
+      "city": "Minnesota"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_TB_BAL",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "away": "TB",
+   "home": "BAL",
+   "awayName": "Tampa Bay Buccaneers",
+   "homeName": "Baltimore Ravens",
+   "stadium": "M&T Bank Stadium",
+   "lat": 39.278,
+   "lon": -76.6227,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Baker Mayfield",
+   "homeQB": "Jacoby Brissett",
+   "spread": 2.5,
+   "awaySpreadOdds": -111,
+   "homeSpreadOdds": -108,
+   "total": 43.5,
+   "overOdds": -107,
+   "underOdds": -112,
+   "awayML": 112,
+   "homeML": -133,
+   "leans": {
+    "projMargin": -3.2,
+    "projTotal": 46.0,
+    "modelHomeWin": 0.405,
+    "marketHomeWin": 0.548,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": "AWAY",
+     "score": 77,
+     "edge": -5.7
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 2.5
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 83
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 20\u201312 vs Chargers",
+      "L 20\u201338 vs Panthers",
+      "L 21\u201331 at Lions",
+      "L 24\u201327 at Bears",
+      "W 16\u20130 vs Falcons"
+     ],
+     "home": [
+      "L 23\u201326 at Texans",
+      "L 33\u201335 at Panthers",
+      "L 20\u201323 vs Chargers",
+      "L 10\u201333 vs Jaguars",
+      "L 10\u201336 at Bills"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Ravens: about 55% after removing the sportsbook's cut.",
+      "Both teams are 4\u20138 this season.",
+      "Watch out: Buccaneers won 2 of their last 5; Ravens won 0.",
+      "Watch out: Buccaneers score 21.9, allow 21.6 a game; Ravens score 22.1, allow 26.7.",
+      "Watch out: Ravens are only 1\u20134 at home this season."
+     ]
+    },
+    "spread": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model expects the Buccaneers by about 3; the line says Ravens by 2.5.",
+      "Team strength, points better than average: Buccaneers +0.0, Ravens \u22123.3.",
+      "Both teams are 4\u20138 this season.",
+      "Our model subtracts 3 points: Jacoby Brissett started just 2 of 12 Ravens games.",
+      "Watch out: Buccaneers are only 2\u20133 on the road this season."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Buccaneers win about 60 in 100 games like this; market says 45.",
+      "Team strength, points better than average: Buccaneers +0.0, Ravens \u22123.3.",
+      "Both teams are 4\u20138 this season.",
+      "Our model subtracts 3 points: Jacoby Brissett started just 2 of 12 Ravens games.",
+      "Watch out: Buccaneers are only 2\u20133 on the road this season."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "4\u20138",
+     "w": 4,
+     "l": 8,
+     "t": 0,
+     "games": 12,
+     "homeRec": "2\u20135",
+     "awayRec": "2\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC South",
+      "place": 2,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 21.9,
+     "pa": 21.6,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 20,
+       "pa": 12,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 38,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "vs",
+       "date": "2026-11-30"
+      },
+      {
+       "res": "L",
+       "pf": 21,
+       "pa": 31,
+       "opp": "DET",
+       "oppName": "Lions",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 24,
+       "pa": 27,
+       "opp": "CHI",
+       "oppName": "Bears",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 16,
+       "pa": 0,
+       "opp": "ATL",
+       "oppName": "Falcons",
+       "where": "vs",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "4\u20138",
+     "w": 4,
+     "l": 8,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20134",
+     "awayRec": "2\u20134",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC North",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 22.1,
+     "pa": 26.7,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 23,
+       "pa": 26,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 33,
+       "pa": 35,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 23,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "vs",
+       "date": "2026-11-16"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 33,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "vs",
+       "date": "2026-11-05"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 36,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2024-10-21",
+      "season": 2024,
+      "week": 7,
+      "playoff": false,
+      "away": "BAL",
+      "home": "TB",
+      "awayScore": 41,
+      "homeScore": 31,
+      "neutral": false,
+      "stadium": "Raymond James Stadium",
+      "city": "Tampa Bay"
+     },
+     {
+      "date": "2022-10-27",
+      "season": 2022,
+      "week": 8,
+      "playoff": false,
+      "away": "BAL",
+      "home": "TB",
+      "awayScore": 27,
+      "homeScore": 22,
+      "neutral": false,
+      "stadium": "Raymond James Stadium",
+      "city": "Tampa Bay"
+     },
+     {
+      "date": "2018-12-16",
+      "season": 2018,
+      "week": 15,
+      "playoff": false,
+      "away": "TB",
+      "home": "BAL",
+      "awayScore": 12,
+      "homeScore": 20,
+      "neutral": false,
+      "stadium": "M&T Bank Stadium",
+      "city": "Baltimore"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_NO_CAR",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T18:00:00Z",
    "away": "NO",
-   "home": "CIN",
+   "home": "CAR",
    "awayName": "New Orleans Saints",
+   "homeName": "Carolina Panthers",
+   "stadium": "Bank of America Stadium",
+   "lat": 35.2258,
+   "lon": -80.8528,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": "Spencer Rattler",
+   "homeQB": "Bryce Young",
+   "spread": 5.5,
+   "awaySpreadOdds": -103,
+   "homeSpreadOdds": -116,
+   "total": 45.5,
+   "overOdds": -120,
+   "underOdds": 100,
+   "awayML": 200,
+   "homeML": -242,
+   "leans": {
+    "projMargin": 8.5,
+    "projTotal": 48.2,
+    "modelHomeWin": 0.737,
+    "marketHomeWin": 0.68,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 60,
+     "edge": 3.0
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 2.7
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 62
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 20\u201333 vs Packers",
+      "L 9\u201319 at Bengals",
+      "L 13\u201321 at Bears",
+      "L 17\u201320 vs Panthers",
+      "W 23\u201322 vs Browns"
+     ],
+     "home": [
+      "L 17\u201330 at Vikings",
+      "W 38\u201320 at Buccaneers",
+      "W 35\u201333 vs Ravens",
+      "W 20\u201317 at Saints",
+      "L 21\u201326 vs Broncos"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Panthers: about 68% after removing the sportsbook's cut.",
+      "Panthers are 6\u20136 this season; Saints are 3\u20139.",
+      "Watch out: Panthers are only 2\u20133 at home this season.",
+      "Panthers won 3 of their last 5; Saints won 1 of 5.",
+      "Panthers score 25.8 and allow 26.6 a game; Saints score 20.3, allow 25.8."
+     ]
+    },
+    "spread": {
+     "side": "HOME",
+     "bullets": [
+      "Our model expects the Panthers by about 9; the line says Panthers by 5.5.",
+      "Team strength, points better than average: Panthers \u22120.9, Saints \u22124.9.",
+      "Panthers are 6\u20136 this season; Saints are 3\u20139.",
+      "Our model subtracts 3 points: Spencer Rattler started just 1 of 12 Saints games.",
+      "Watch out: Panthers are only 2\u20133 at home this season."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: Panthers win about 74 in 100 games like this; market says 68.",
+      "Team strength, points better than average: Panthers \u22120.9, Saints \u22124.9.",
+      "Panthers are 6\u20136 this season; Saints are 3\u20139.",
+      "Our model subtracts 3 points: Spencer Rattler started just 1 of 12 Saints games.",
+      "Watch out: Panthers are only 2\u20133 at home this season."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "3\u20139",
+     "w": 3,
+     "l": 9,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20135",
+     "awayRec": "2\u20133",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC South",
+      "place": 3,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 20.3,
+     "pa": 25.8,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 33,
+       "opp": "GB",
+       "oppName": "Packers",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 9,
+       "pa": 19,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 21,
+       "opp": "CHI",
+       "oppName": "Bears",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 20,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 23,
+       "pa": 22,
+       "opp": "CLE",
+       "oppName": "Browns",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "home": {
+     "record": "6\u20136",
+     "w": 6,
+     "l": 6,
+     "t": 0,
+     "games": 12,
+     "homeRec": "2\u20133",
+     "awayRec": "4\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC South",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 25.8,
+     "pa": 26.6,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 30,
+       "opp": "MIN",
+       "oppName": "Vikings",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 38,
+       "pa": 20,
+       "opp": "TB",
+       "oppName": "Buccaneers",
+       "where": "at",
+       "date": "2026-11-30"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 33,
+       "opp": "BAL",
+       "oppName": "Ravens",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 20,
+       "pa": 17,
+       "opp": "NO",
+       "oppName": "Saints",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 21,
+       "pa": 26,
+       "opp": "DEN",
+       "oppName": "Broncos",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2026-11-15",
+      "season": 2026,
+      "week": 10,
+      "playoff": false,
+      "away": "CAR",
+      "home": "NO",
+      "awayScore": 20,
+      "homeScore": 17,
+      "neutral": false,
+      "stadium": "Caesars Superdome",
+      "city": "New Orleans"
+     },
+     {
+      "date": "2025-12-14",
+      "season": 2025,
+      "week": 15,
+      "playoff": false,
+      "away": "CAR",
+      "home": "NO",
+      "awayScore": 17,
+      "homeScore": 20,
+      "neutral": false,
+      "stadium": "Mercedes-Benz Superdome",
+      "city": "New Orleans"
+     },
+     {
+      "date": "2025-11-09",
+      "season": 2025,
+      "week": 10,
+      "playoff": false,
+      "away": "NO",
+      "home": "CAR",
+      "awayScore": 17,
+      "homeScore": 7,
+      "neutral": false,
+      "stadium": "Bank of America Stadium",
+      "city": "Carolina"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_ATL_CLE",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "away": "ATL",
+   "home": "CLE",
+   "awayName": "Atlanta Falcons",
+   "homeName": "Cleveland Browns",
+   "stadium": "Huntington Bank Field",
+   "lat": 41.5061,
+   "lon": -81.6995,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Michael Penix Jr.",
+   "homeQB": "Shedeur Sanders",
+   "spread": 4.5,
+   "awaySpreadOdds": -111,
+   "homeSpreadOdds": -108,
+   "total": 36.5,
+   "overOdds": -116,
+   "underOdds": -103,
+   "awayML": 186,
+   "homeML": -224,
+   "leans": {
+    "projMargin": 2.4,
+    "projTotal": 43.1,
+    "modelHomeWin": 0.572,
+    "marketHomeWin": 0.664,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -2.1
+    },
+    "total": {
+     "side": "OVER",
+     "score": 77,
+     "edge": 6.6
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 71
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 12\u201320 vs Lions",
+      "L 14\u201328 at Vikings",
+      "L 13\u201335 vs Chiefs",
+      "L 17\u201334 vs Bengals (neutral site)",
+      "L 0\u201316 at Buccaneers"
+     ],
+     "home": [
+      "W 27\u201310 vs Bengals",
+      "L 13\u201316 vs Raiders",
+      "W 27\u201324 vs Texans",
+      "L 22\u201323 at Saints",
+      "L 6\u201327 at Steelers"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Browns: about 66% after removing the sportsbook's cut.",
+      "Browns are 7\u20135 this season; Falcons are 3\u20139.",
+      "Browns won 2 of their last 5; Falcons won 0 of 5.",
+      "Browns score 19.0 and allow 20.5 a game; Falcons score 18.9, allow 25.5.",
+      "Browns are 5\u20131 at home this season."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Falcons win about 43 in 100 games like this; market says 34.",
+      "Watch out: team strength favors the Browns: Browns \u22121.8, Falcons \u22125.7.",
+      "Our model subtracts 3 points: Shedeur Sanders started just 2 of 12 Browns games.",
+      "Watch out: Browns have the better record, 7\u20135 to 3\u20139.",
+      "Watch out: Browns won 2 of their last 5; Falcons won 0."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 43 points; the over/under line is 36.5.",
+      "Falcons games average 44.4 total points; Browns games average 39.5.",
+      "Falcons score 18.9 a game; Browns allow 20.5.",
+      "Browns score 19.0 a game; Falcons allow 25.5."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "3\u20139",
+     "w": 3,
+     "l": 9,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20135",
+     "awayRec": "2\u20133",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC South",
+      "place": 3,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 18.9,
+     "pa": 25.5,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 12,
+       "pa": 20,
+       "opp": "DET",
+       "oppName": "Lions",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 14,
+       "pa": 28,
+       "opp": "MIN",
+       "oppName": "Vikings",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 35,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 34,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "neutral",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 0,
+       "pa": 16,
+       "opp": "TB",
+       "oppName": "Buccaneers",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "7\u20135",
+     "w": 7,
+     "l": 5,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20131",
+     "awayRec": "2\u20134",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC North",
+      "place": 3,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 19.0,
+     "pa": 20.5,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 10,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 16,
+       "opp": "LV",
+       "oppName": "Raiders",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 24,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 22,
+       "pa": 23,
+       "opp": "NO",
+       "oppName": "Saints",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 6,
+       "pa": 27,
+       "opp": "PIT",
+       "oppName": "Steelers",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2022-10-02",
+      "season": 2022,
+      "week": 4,
+      "playoff": false,
+      "away": "CLE",
+      "home": "ATL",
+      "awayScore": 20,
+      "homeScore": 23,
+      "neutral": false,
+      "stadium": "Mercedes-Benz Stadium",
+      "city": "Atlanta"
+     },
+     {
+      "date": "2018-11-11",
+      "season": 2018,
+      "week": 10,
+      "playoff": false,
+      "away": "ATL",
+      "home": "CLE",
+      "awayScore": 16,
+      "homeScore": 28,
+      "neutral": false,
+      "stadium": "FirstEnergy Stadium",
+      "city": "Cleveland"
+     },
+     {
+      "date": "2014-11-23",
+      "season": 2014,
+      "week": 12,
+      "playoff": false,
+      "away": "CLE",
+      "home": "ATL",
+      "awayScore": 26,
+      "homeScore": 24,
+      "neutral": false,
+      "stadium": "Georgia Dome",
+      "city": "Atlanta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_TEN_DET",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "away": "TEN",
+   "home": "DET",
+   "awayName": "Tennessee Titans",
+   "homeName": "Detroit Lions",
+   "stadium": "Ford Field",
+   "lat": 42.34,
+   "lon": -83.0456,
+   "roof": "dome",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Cam Ward",
+   "homeQB": "Jared Goff",
+   "spread": 8.5,
+   "awaySpreadOdds": -111,
+   "homeSpreadOdds": -108,
+   "total": 54.5,
+   "overOdds": -120,
+   "underOdds": 100,
+   "awayML": 377,
+   "homeML": -491,
+   "leans": {
+    "projMargin": 14.4,
+    "projTotal": 49.9,
+    "modelHomeWin": 0.857,
+    "marketHomeWin": 0.799,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": "HOME",
+     "score": 78,
+     "edge": 5.9
+    },
+    "total": {
+     "side": "UNDER",
+     "score": 66,
+     "edge": -4.6
+    },
+    "ml": {
+     "side": "HOME",
+     "score": 62
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 27\u201320 vs Commanders",
+      "L 20\u201337 at Jaguars",
+      "L 30\u201351 at Cowboys",
+      "L 23\u201340 vs Jaguars",
+      "L 36\u201343 at Bengals"
+     ],
+     "home": [
+      "W 20\u201312 at Falcons",
+      "L 35\u201339 vs Bears",
+      "W 31\u201321 vs Buccaneers",
+      "W 35\u201310 vs Patriots (neutral site)",
+      "W 19\u20139 at Dolphins"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Lions: about 80% after removing the sportsbook's cut.",
+      "Lions are 9\u20133 this season; Titans are 2\u201310.",
+      "Lions won 4 of their last 5; Titans won 1 of 5.",
+      "Lions score 28.6 and allow 22.6 a game; Titans score 20.3, allow 28.9.",
+      "Lions are 5\u20131 at home this season."
+     ]
+    },
+    "spread": {
+     "side": "HOME",
+     "bullets": [
+      "Our model expects the Lions by about 14; the line says Lions by 8.5.",
+      "Team strength, points better than average: Lions +5.0, Titans \u22127.9.",
+      "Lions are 9\u20133 this season; Titans are 2\u201310.",
+      "Lions won 4 of their last 5; Titans won 1 of 5.",
+      "Lions score 28.6 and allow 22.6 a game; Titans score 20.3, allow 28.9."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: Lions win about 86 in 100 games like this; market says 80.",
+      "Team strength, points better than average: Lions +5.0, Titans \u22127.9.",
+      "Lions are 9\u20133 this season; Titans are 2\u201310.",
+      "Lions won 4 of their last 5; Titans won 1 of 5.",
+      "Lions score 28.6 and allow 22.6 a game; Titans score 20.3, allow 28.9."
+     ]
+    },
+    "total": {
+     "side": "UNDER",
+     "bullets": [
+      "Our model expects about 50 points; the over/under line is 54.5.",
+      "Titans games average 49.3 total points; Lions games average 51.2.",
+      "Titans score 20.3 a game; Lions allow 22.6.",
+      "Lions score 28.6 a game; Titans allow 28.9.",
+      "Indoor game: our model adds 1 point, since weather can't slow scoring."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "2\u201310",
+     "w": 2,
+     "l": 10,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20135",
+     "awayRec": "1\u20135",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC South",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 20.3,
+     "pa": 28.9,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 20,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 37,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 30,
+       "pa": 51,
+       "opp": "DAL",
+       "oppName": "Cowboys",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 23,
+       "pa": 40,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 36,
+       "pa": 43,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "9\u20133",
+     "w": 9,
+     "l": 3,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20131",
+     "awayRec": "3\u20132",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "NFC North",
+      "place": 2,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 28.6,
+     "pa": 22.6,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 20,
+       "pa": 12,
+       "opp": "ATL",
+       "oppName": "Falcons",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 35,
+       "pa": 39,
+       "opp": "CHI",
+       "oppName": "Bears",
+       "where": "vs",
+       "date": "2026-11-26"
+      },
+      {
+       "res": "W",
+       "pf": 31,
+       "pa": 21,
+       "opp": "TB",
+       "oppName": "Buccaneers",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 10,
+       "opp": "NE",
+       "oppName": "Patriots",
+       "where": "neutral",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 19,
+       "pa": 9,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "at",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2024-10-27",
+      "season": 2024,
+      "week": 8,
+      "playoff": false,
+      "away": "TEN",
+      "home": "DET",
+      "awayScore": 14,
+      "homeScore": 52,
+      "neutral": false,
+      "stadium": "Ford Field",
+      "city": "Detroit"
+     },
+     {
+      "date": "2020-12-20",
+      "season": 2020,
+      "week": 15,
+      "playoff": false,
+      "away": "DET",
+      "home": "TEN",
+      "awayScore": 25,
+      "homeScore": 46,
+      "neutral": false,
+      "stadium": "Nissan Stadium",
+      "city": "Tennessee"
+     },
+     {
+      "date": "2016-09-18",
+      "season": 2016,
+      "week": 2,
+      "playoff": false,
+      "away": "TEN",
+      "home": "DET",
+      "awayScore": 16,
+      "homeScore": 15,
+      "neutral": false,
+      "stadium": "Ford Field",
+      "city": "Detroit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_CHI_MIA",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "away": "CHI",
+   "home": "MIA",
+   "awayName": "Chicago Bears",
+   "homeName": "Miami Dolphins",
+   "stadium": "Hard Rock Stadium",
+   "lat": 25.958,
+   "lon": -80.2389,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Caleb Williams",
+   "homeQB": "Kyle McCord",
+   "spread": -16.5,
+   "awaySpreadOdds": -117,
+   "homeSpreadOdds": -103,
+   "total": 43.5,
+   "overOdds": -102,
+   "underOdds": -118,
+   "awayML": -1780,
+   "homeML": 970,
+   "leans": {
+    "projMargin": -16.4,
+    "projTotal": 44.7,
+    "modelHomeWin": 0.112,
+    "marketHomeWin": 0.09,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 0.1
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 1.2
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 27\u20139 vs Jaguars",
+      "W 39\u201335 at Lions",
+      "W 21\u201313 vs Saints",
+      "W 27\u201324 vs Buccaneers",
+      "W 34\u201317 at Seahawks"
+     ],
+     "home": [
+      "L 10\u201341 at Broncos",
+      "L 12\u201323 vs Jets",
+      "L 9\u201326 at Bills",
+      "L 22\u201324 at Colts",
+      "L 9\u201319 vs Lions"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Bears: about 91% after removing the sportsbook's cut.",
+      "Bears are 10\u20132 this season; Dolphins are 1\u201311.",
+      "Bears won 5 of their last 5; Dolphins won 0 of 5.",
+      "Bears score 27.3 and allow 20.1 a game; Dolphins score 14.9, allow 26.2.",
+      "Bears are 4\u20131 on the road this season."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "10\u20132",
+     "w": 10,
+     "l": 2,
+     "t": 0,
+     "games": 12,
+     "homeRec": "6\u20131",
+     "awayRec": "4\u20131",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC North",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 27.3,
+     "pa": 20.1,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 9,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 39,
+       "pa": 35,
+       "opp": "DET",
+       "oppName": "Lions",
+       "where": "at",
+       "date": "2026-11-26"
+      },
+      {
+       "res": "W",
+       "pf": 21,
+       "pa": 13,
+       "opp": "NO",
+       "oppName": "Saints",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 24,
+       "opp": "TB",
+       "oppName": "Buccaneers",
+       "where": "vs",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 34,
+       "pa": 17,
+       "opp": "SEA",
+       "oppName": "Seahawks",
+       "where": "at",
+       "date": "2026-11-02"
+      }
+     ]
+    },
+    "home": {
+     "record": "1\u201311",
+     "w": 1,
+     "l": 11,
+     "t": 0,
+     "games": 12,
+     "homeRec": "0\u20135",
+     "awayRec": "1\u20136",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC East",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 14.9,
+     "pa": 26.2,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 41,
+       "opp": "DEN",
+       "oppName": "Broncos",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 12,
+       "pa": 23,
+       "opp": "NYJ",
+       "oppName": "Jets",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 9,
+       "pa": 26,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 22,
+       "pa": 24,
+       "opp": "IND",
+       "oppName": "Colts",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 9,
+       "pa": 19,
+       "opp": "DET",
+       "oppName": "Lions",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2022-11-06",
+      "season": 2022,
+      "week": 9,
+      "playoff": false,
+      "away": "MIA",
+      "home": "CHI",
+      "awayScore": 35,
+      "homeScore": 32,
+      "neutral": false,
+      "stadium": "Soldier Field",
+      "city": "Chicago"
+     },
+     {
+      "date": "2018-10-14",
+      "season": 2018,
+      "week": 6,
+      "playoff": false,
+      "away": "CHI",
+      "home": "MIA",
+      "awayScore": 28,
+      "homeScore": 31,
+      "neutral": false,
+      "stadium": "Hard Rock Stadium",
+      "city": "Miami"
+     },
+     {
+      "date": "2014-10-19",
+      "season": 2014,
+      "week": 7,
+      "playoff": false,
+      "away": "MIA",
+      "home": "CHI",
+      "awayScore": 27,
+      "homeScore": 14,
+      "neutral": false,
+      "stadium": "Soldier Field",
+      "city": "Chicago"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_DEN_NYJ",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "away": "DEN",
+   "home": "NYJ",
+   "awayName": "Denver Broncos",
+   "homeName": "New York Jets",
+   "stadium": "MetLife Stadium",
+   "lat": 40.8135,
+   "lon": -74.0745,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Bo Nix",
+   "homeQB": "Geno Smith",
+   "spread": -3.0,
+   "awaySpreadOdds": -117,
+   "homeSpreadOdds": -102,
+   "total": 42.5,
+   "overOdds": -114,
+   "underOdds": -105,
+   "awayML": -172,
+   "homeML": 144,
+   "leans": {
+    "projMargin": -3.7,
+    "projTotal": 44.7,
+    "modelHomeWin": 0.391,
+    "marketHomeWin": 0.393,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -0.7
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 2.2
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 41\u201310 vs Dolphins",
+      "L 5\u201327 at Steelers",
+      "W 38\u201324 vs Raiders",
+      "W 26\u201321 at Panthers",
+      "W 28\u201324 vs Chiefs"
+     ],
+     "home": [
+      "W 23\u201312 at Dolphins",
+      "W 27\u201324 at Chargers",
+      "L 12\u201331 vs Bills",
+      "L 12\u201335 at Chiefs",
+      "L 33\u201338 vs Raiders"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Broncos: about 61% after removing the sportsbook's cut.",
+      "Broncos are 9\u20133 this season; Jets are 4\u20138.",
+      "Broncos won 4 of their last 5; Jets won 2 of 5.",
+      "Broncos score 23.5 and allow 20.6 a game; Jets score 20.3, allow 24.2.",
+      "Broncos are 3\u20133 on the road this season."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "9\u20133",
+     "w": 9,
+     "l": 3,
+     "t": 0,
+     "games": 12,
+     "homeRec": "6\u20130",
+     "awayRec": "3\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC West",
+      "place": 1,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 23.5,
+     "pa": 20.6,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 41,
+       "pa": 10,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 5,
+       "pa": 27,
+       "opp": "PIT",
+       "oppName": "Steelers",
+       "where": "at",
+       "date": "2026-11-27"
+      },
+      {
+       "res": "W",
+       "pf": 38,
+       "pa": 24,
+       "opp": "LV",
+       "oppName": "Raiders",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 21,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 28,
+       "pa": 24,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "vs",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "4\u20138",
+     "w": 4,
+     "l": 8,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20134",
+     "awayRec": "3\u20134",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC East",
+      "place": 3,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 20.3,
+     "pa": 24.2,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 23,
+       "pa": 12,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 24,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 12,
+       "pa": 31,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 12,
+       "pa": 35,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 33,
+       "pa": 38,
+       "opp": "LV",
+       "oppName": "Raiders",
+       "where": "vs",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2025-10-12",
+      "season": 2025,
+      "week": 6,
+      "playoff": false,
+      "away": "DEN",
+      "home": "NYJ",
+      "awayScore": 13,
+      "homeScore": 11,
+      "neutral": true,
+      "stadium": "MetLife Stadium",
+      "city": "New York"
+     },
+     {
+      "date": "2024-09-29",
+      "season": 2024,
+      "week": 4,
+      "playoff": false,
+      "away": "DEN",
+      "home": "NYJ",
+      "awayScore": 10,
+      "homeScore": 9,
+      "neutral": false,
+      "stadium": "MetLife Stadium",
+      "city": "New York"
+     },
+     {
+      "date": "2023-10-08",
+      "season": 2023,
+      "week": 5,
+      "playoff": false,
+      "away": "NYJ",
+      "home": "DEN",
+      "awayScore": 31,
+      "homeScore": 21,
+      "neutral": false,
+      "stadium": "Empower Field at Mile High",
+      "city": "Denver"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_IND_PHI",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "away": "IND",
+   "home": "PHI",
+   "awayName": "Indianapolis Colts",
+   "homeName": "Philadelphia Eagles",
+   "stadium": "Lincoln Financial Field",
+   "lat": 39.9008,
+   "lon": -75.1675,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Anthony Richardson",
+   "homeQB": "Joe Milton III",
+   "spread": 3.0,
+   "awaySpreadOdds": -110,
+   "homeSpreadOdds": -109,
+   "total": 41.5,
+   "overOdds": -105,
+   "underOdds": -114,
+   "awayML": 133,
+   "homeML": -157,
+   "leans": {
+    "projMargin": 1.4,
+    "projTotal": 46.7,
+    "modelHomeWin": 0.542,
+    "marketHomeWin": 0.587,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -1.6
+    },
+    "total": {
+     "side": "OVER",
+     "score": 69,
+     "edge": 5.2
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 30\u201334 vs Giants",
+      "L 3\u201326 at Texans",
+      "W 24\u201322 vs Dolphins",
+      "L 23\u201327 vs Cowboys",
+      "L 7\u201342 at Jaguars"
+     ],
+     "home": [
+      "L 38\u201339 at Cardinals",
+      "W 39\u201338 at Cowboys",
+      "W 19\u201316 vs Steelers",
+      "L 11\u201319 vs Giants",
+      "L 10\u201327 at Commanders"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Eagles: about 59% after removing the sportsbook's cut.",
+      "Eagles are 4\u20138 this season; Colts are 3\u20139.",
+      "Watch out: Eagles are only 2\u20134 at home this season.",
+      "Eagles won 2 of their last 5; Colts won 1 of 5.",
+      "Eagles score 20.3 and allow 26.2 a game; Colts score 20.1, allow 27.6."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 47 points; the over/under line is 41.5.",
+      "Colts games average 47.7 total points; Eagles games average 46.5.",
+      "Colts score 20.1 a game; Eagles allow 26.2.",
+      "Eagles score 20.3 a game; Colts allow 27.6."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "3\u20139",
+     "w": 3,
+     "l": 9,
+     "t": 0,
+     "games": 12,
+     "homeRec": "2\u20134",
+     "awayRec": "0\u20135",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC South",
+      "place": 3,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 20.1,
+     "pa": 27.6,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 30,
+       "pa": 34,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 3,
+       "pa": 26,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "at",
+       "date": "2026-11-19"
+      },
+      {
+       "res": "W",
+       "pf": 24,
+       "pa": 22,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 23,
+       "pa": 27,
+       "opp": "DAL",
+       "oppName": "Cowboys",
+       "where": "vs",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 7,
+       "pa": 42,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "4\u20138",
+     "w": 4,
+     "l": 8,
+     "t": 0,
+     "games": 12,
+     "homeRec": "2\u20134",
+     "awayRec": "2\u20133",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC East",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 20.3,
+     "pa": 26.2,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 38,
+       "pa": 39,
+       "opp": "ARI",
+       "oppName": "Cardinals",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 39,
+       "pa": 38,
+       "opp": "DAL",
+       "oppName": "Cowboys",
+       "where": "at",
+       "date": "2026-11-26"
+      },
+      {
+       "res": "W",
+       "pf": 19,
+       "pa": 16,
+       "opp": "PIT",
+       "oppName": "Steelers",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 11,
+       "pa": 19,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "vs",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 27,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2022-11-20",
+      "season": 2022,
+      "week": 11,
+      "playoff": false,
+      "away": "PHI",
+      "home": "IND",
+      "awayScore": 17,
+      "homeScore": 16,
+      "neutral": false,
+      "stadium": "Lucas Oil Stadium",
+      "city": "Indianapolis"
+     },
+     {
+      "date": "2018-09-23",
+      "season": 2018,
+      "week": 3,
+      "playoff": false,
+      "away": "IND",
+      "home": "PHI",
+      "awayScore": 16,
+      "homeScore": 20,
+      "neutral": false,
+      "stadium": "Lincoln Financial Field",
+      "city": "Philadelphia"
+     },
+     {
+      "date": "2014-09-15",
+      "season": 2014,
+      "week": 2,
+      "playoff": false,
+      "away": "PHI",
+      "home": "IND",
+      "awayScore": 30,
+      "homeScore": 27,
+      "neutral": false,
+      "stadium": "Lucas Oil Stadium",
+      "city": "Indianapolis"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_HOU_WAS",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "away": "HOU",
+   "home": "WAS",
+   "awayName": "Houston Texans",
+   "homeName": "Washington Commanders",
+   "stadium": "Northwest Stadium",
+   "lat": 38.9078,
+   "lon": -76.8645,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "C.J. Stroud",
+   "homeQB": "Jayden Daniels",
+   "spread": -2.5,
+   "awaySpreadOdds": -116,
+   "homeSpreadOdds": -103,
+   "total": 44.5,
+   "overOdds": -113,
+   "underOdds": -106,
+   "awayML": -141,
+   "homeML": 119,
+   "leans": {
+    "projMargin": -3.4,
+    "projTotal": 45.9,
+    "modelHomeWin": 0.4,
+    "marketHomeWin": 0.438,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -0.9
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": 1.4
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 10\u201313 at Steelers",
+      "W 26\u201323 vs Ravens",
+      "W 26\u20133 vs Colts",
+      "L 24\u201327 at Browns",
+      "W 44\u201322 at Chargers"
+     ],
+     "home": [
+      "L 20\u201327 at Titans",
+      "W 27\u201317 at Cardinals",
+      "W 22\u201320 vs Bengals",
+      "W 24\u201321 at Giants",
+      "L 13\u201320 vs Rams"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Texans: about 56% after removing the sportsbook's cut.",
+      "Texans won 3 of their last 5; Commanders won 3 of 5.",
+      "Watch out: Commanders have the better record, 5\u20136\u20131 to 5\u20137.",
+      "Texans score 24.6 and allow 21.5 a game; Commanders score 22.1, allow 23.9.",
+      "Watch out: Texans are only 2\u20133 on the road this season."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "5\u20137",
+     "w": 5,
+     "l": 7,
+     "t": 0,
+     "games": 12,
+     "homeRec": "2\u20134",
+     "awayRec": "2\u20133",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC South",
+      "place": 2,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 24.6,
+     "pa": 21.5,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 13,
+       "opp": "PIT",
+       "oppName": "Steelers",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 23,
+       "opp": "BAL",
+       "oppName": "Ravens",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 3,
+       "opp": "IND",
+       "oppName": "Colts",
+       "where": "vs",
+       "date": "2026-11-19"
+      },
+      {
+       "res": "L",
+       "pf": 24,
+       "pa": 27,
+       "opp": "CLE",
+       "oppName": "Browns",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 44,
+       "pa": 22,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "at",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "home": {
+     "record": "5\u20136\u20131",
+     "w": 5,
+     "l": 6,
+     "t": 1,
+     "games": 12,
+     "homeRec": "3\u20131\u20131",
+     "awayRec": "2\u20134",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC East",
+      "place": 2,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 22.1,
+     "pa": 23.9,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 27,
+       "opp": "TEN",
+       "oppName": "Titans",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 17,
+       "opp": "ARI",
+       "oppName": "Cardinals",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 22,
+       "pa": 20,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "vs",
+       "date": "2026-11-23"
+      },
+      {
+       "res": "W",
+       "pf": 24,
+       "pa": 21,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "at",
+       "date": "2026-11-12"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 20,
+       "opp": "LA",
+       "oppName": "Rams",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2022-11-20",
+      "season": 2022,
+      "week": 11,
+      "playoff": false,
+      "away": "WAS",
+      "home": "HOU",
+      "awayScore": 23,
+      "homeScore": 10,
+      "neutral": false,
+      "stadium": "NRG Stadium",
+      "city": "Houston"
+     },
+     {
+      "date": "2018-11-18",
+      "season": 2018,
+      "week": 11,
+      "playoff": false,
+      "away": "HOU",
+      "home": "WAS",
+      "awayScore": 23,
+      "homeScore": 21,
+      "neutral": false,
+      "stadium": "FedExField",
+      "city": "Washington"
+     },
+     {
+      "date": "2014-09-07",
+      "season": 2014,
+      "week": 1,
+      "playoff": false,
+      "away": "WAS",
+      "home": "HOU",
+      "awayScore": 6,
+      "homeScore": 17,
+      "neutral": false,
+      "stadium": "NRG Stadium",
+      "city": "Houston"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_LAC_LV",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T21:05:00Z",
+   "away": "LAC",
+   "home": "LV",
+   "awayName": "Los Angeles Chargers",
+   "homeName": "Las Vegas Raiders",
+   "stadium": "Allegiant Stadium",
+   "lat": 36.0909,
+   "lon": -115.1833,
+   "roof": "dome",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": "Justin Herbert",
+   "homeQB": "Fernando Mendoza",
+   "spread": 3.5,
+   "awaySpreadOdds": -118,
+   "homeSpreadOdds": -101,
+   "total": 43.5,
+   "overOdds": -112,
+   "underOdds": -107,
+   "awayML": 146,
+   "homeML": -173,
+   "leans": {
+    "projMargin": 4.5,
+    "projTotal": 48.0,
+    "modelHomeWin": 0.63,
+    "marketHomeWin": 0.609,
+    "qbChange": true,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": 1.0
+    },
+    "total": {
+     "side": "OVER",
+     "score": 66,
+     "edge": 4.5
+    },
+    "ml": {
+     "side": null,
+     "score": null
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 12\u201320 at Buccaneers",
+      "L 10\u201335 vs Patriots",
+      "L 24\u201327 vs Jets",
+      "W 23\u201320 at Ravens",
+      "L 22\u201344 vs Texans"
+     ],
+     "home": [
+      "W 16\u201313 at Browns",
+      "L 24\u201338 at Broncos",
+      "L 13\u201321 vs Seahawks",
+      "L 17\u201338 at 49ers",
+      "W 38\u201333 at Jets"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Raiders: about 61% after removing the sportsbook's cut.",
+      "Raiders are 5\u20137 this season; Chargers are 1\u201311.",
+      "Watch out: Raiders are only 1\u20134 at home this season.",
+      "Raiders won 2 of their last 5; Chargers won 1 of 5.",
+      "Raiders score 24.3 and allow 28.3 a game; Chargers score 15.8, allow 26.8."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 48 points; the over/under line is 43.5.",
+      "Chargers games average 42.6 total points; Raiders games average 52.6.",
+      "Chargers score 15.8 a game; Raiders allow 28.3.",
+      "Watch out: Chargers games average only 42.6 points.",
+      "Raiders score 24.3 a game; Chargers allow 26.8."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "1\u201311",
+     "w": 1,
+     "l": 11,
+     "t": 0,
+     "games": 12,
+     "homeRec": "0\u20136",
+     "awayRec": "1\u20135",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC West",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 15.8,
+     "pa": 26.8,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 12,
+       "pa": 20,
+       "opp": "TB",
+       "oppName": "Buccaneers",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 35,
+       "opp": "NE",
+       "oppName": "Patriots",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 24,
+       "pa": 27,
+       "opp": "NYJ",
+       "oppName": "Jets",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 23,
+       "pa": 20,
+       "opp": "BAL",
+       "oppName": "Ravens",
+       "where": "at",
+       "date": "2026-11-16"
+      },
+      {
+       "res": "L",
+       "pf": 22,
+       "pa": 44,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "home": {
+     "record": "5\u20137",
+     "w": 5,
+     "l": 7,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20134",
+     "awayRec": "4\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC West",
+      "place": 3,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 24.3,
+     "pa": 28.3,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 16,
+       "pa": 13,
+       "opp": "CLE",
+       "oppName": "Browns",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 24,
+       "pa": 38,
+       "opp": "DEN",
+       "oppName": "Broncos",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 21,
+       "opp": "SEA",
+       "oppName": "Seahawks",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 38,
+       "opp": "SF",
+       "oppName": "49ers",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 38,
+       "pa": 33,
+       "opp": "NYJ",
+       "oppName": "Jets",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2026-09-20",
+      "season": 2026,
+      "week": 2,
+      "playoff": false,
+      "away": "LV",
+      "home": "LAC",
+      "awayScore": 26,
+      "homeScore": 14,
+      "neutral": false,
+      "stadium": "SoFi Stadium",
+      "city": "Los Angeles"
+     },
+     {
+      "date": "2025-11-30",
+      "season": 2025,
+      "week": 13,
+      "playoff": false,
+      "away": "LV",
+      "home": "LAC",
+      "awayScore": 14,
+      "homeScore": 31,
+      "neutral": false,
+      "stadium": "SoFi Stadium",
+      "city": "Los Angeles"
+     },
+     {
+      "date": "2025-09-15",
+      "season": 2025,
+      "week": 2,
+      "playoff": false,
+      "away": "LAC",
+      "home": "LV",
+      "awayScore": 20,
+      "homeScore": 9,
+      "neutral": false,
+      "stadium": "Allegiant Stadium",
+      "city": "Las Vegas"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_KC_CIN",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T18:00:00Z",
+   "away": "KC",
+   "home": "CIN",
+   "awayName": "Kansas City Chiefs",
    "homeName": "Cincinnati Bengals",
    "stadium": "Paycor Stadium",
    "lat": 39.0955,
@@ -17,287 +2636,1304 @@
    "roof": "outdoors",
    "neutral": false,
    "divisional": false,
-   "awayQB": "Tyler Shough",
+   "awayQB": "Patrick Mahomes",
    "homeQB": "Joe Burrow",
-   "spread": 9.5,
-   "awaySpreadOdds": -113,
-   "homeSpreadOdds": -106,
+   "spread": -3.0,
+   "awaySpreadOdds": -105,
+   "homeSpreadOdds": -114,
    "total": 47.5,
-   "overOdds": -112,
+   "overOdds": -113,
    "underOdds": -107,
-   "awayML": 378,
-   "homeML": -490,
+   "awayML": -146,
+   "homeML": 124,
    "leans": {
-    "projMargin": 11.3,
-    "projTotal": 48.3,
-    "modelHomeWin": 0.8,
-    "marketHomeWin": 0.799,
+    "projMargin": -2.2,
+    "projTotal": 44.7,
+    "modelHomeWin": 0.435,
+    "marketHomeWin": 0.429,
     "qbChange": false,
     "fewGames": false,
     "spread": {
      "side": null,
      "score": null,
-     "edge": 1.8
+     "edge": 0.8
     },
     "total": {
      "side": null,
      "score": null,
-     "edge": 0.8
+     "edge": -2.8
     },
     "ml": {
      "side": null,
      "score": null
     }
-   }
-  },
-  {
-   "id": "2026_12_BAL_HOU",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "away": "BAL",
-   "home": "HOU",
-   "awayName": "Baltimore Ravens",
-   "homeName": "Houston Texans",
-   "stadium": "Reliant Stadium",
-   "lat": 29.6847,
-   "lon": -95.4107,
-   "roof": "unknown",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Jacoby Brissett",
-   "homeQB": "C.J. Stroud",
-   "spread": 6.5,
-   "awaySpreadOdds": -106,
-   "homeSpreadOdds": -113,
-   "total": 47.5,
-   "overOdds": -114,
-   "underOdds": -105,
-   "awayML": 246,
-   "homeML": -302,
-   "leans": {
-    "projMargin": 12.1,
-    "projTotal": 47.7,
-    "modelHomeWin": 0.815,
-    "marketHomeWin": 0.722,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": "HOME",
-     "score": 76,
-     "edge": 5.6
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 17\u201310 at Rams",
+      "L 10\u201313 at Bills",
+      "W 34\u20137 vs Cardinals",
+      "W 35\u201313 at Falcons",
+      "W 35\u201312 vs Jets"
+     ],
+     "home": [
+      "L 10\u201327 at Browns",
+      "W 19\u20139 vs Saints",
+      "L 20\u201322 at Commanders",
+      "W 38\u201318 vs Steelers",
+      "W 34\u201317 vs Falcons (neutral site)"
+     ]
     },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": 0.2
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 71
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Chiefs: about 57% after removing the sportsbook's cut.",
+      "Chiefs are 9\u20133 this season; Bengals are 8\u20134.",
+      "Chiefs won 4 of their last 5; Bengals won 3 of 5.",
+      "Chiefs score 24.8 and allow 15.5 a game; Bengals score 27.3, allow 20.9.",
+      "Chiefs are 4\u20133 on the road this season."
+     ]
     }
+   },
+   "form": {
+    "away": {
+     "record": "9\u20133",
+     "w": 9,
+     "l": 3,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20130",
+     "awayRec": "4\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC West",
+      "place": 1,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 24.8,
+     "pa": 15.5,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 17,
+       "pa": 10,
+       "opp": "LA",
+       "oppName": "Rams",
+       "where": "at",
+       "date": "2026-12-03"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 13,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "at",
+       "date": "2026-11-26"
+      },
+      {
+       "res": "W",
+       "pf": 34,
+       "pa": 7,
+       "opp": "ARI",
+       "oppName": "Cardinals",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 13,
+       "opp": "ATL",
+       "oppName": "Falcons",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 12,
+       "opp": "NYJ",
+       "oppName": "Jets",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "home": {
+     "record": "8\u20134",
+     "w": 8,
+     "l": 4,
+     "t": 0,
+     "games": 12,
+     "homeRec": "4\u20131",
+     "awayRec": "3\u20133",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC North",
+      "place": 1,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 27.3,
+     "pa": 20.9,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 27,
+       "opp": "CLE",
+       "oppName": "Browns",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 19,
+       "pa": 9,
+       "opp": "NO",
+       "oppName": "Saints",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 22,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "at",
+       "date": "2026-11-23"
+      },
+      {
+       "res": "W",
+       "pf": 38,
+       "pa": 18,
+       "opp": "PIT",
+       "oppName": "Steelers",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 34,
+       "pa": 17,
+       "opp": "ATL",
+       "oppName": "Falcons",
+       "where": "neutral",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2024-09-15",
+      "season": 2024,
+      "week": 2,
+      "playoff": false,
+      "away": "CIN",
+      "home": "KC",
+      "awayScore": 25,
+      "homeScore": 26,
+      "neutral": false,
+      "stadium": "GEHA Field at Arrowhead Stadium",
+      "city": "Kansas City"
+     },
+     {
+      "date": "2023-12-31",
+      "season": 2023,
+      "week": 17,
+      "playoff": false,
+      "away": "CIN",
+      "home": "KC",
+      "awayScore": 17,
+      "homeScore": 25,
+      "neutral": false,
+      "stadium": "GEHA Field at Arrowhead Stadium",
+      "city": "Kansas City"
+     },
+     {
+      "date": "2023-01-29",
+      "season": 2022,
+      "week": 21,
+      "playoff": true,
+      "away": "CIN",
+      "home": "KC",
+      "awayScore": 20,
+      "homeScore": 23,
+      "neutral": false,
+      "stadium": "GEHA Field at Arrowhead Stadium",
+      "city": "Kansas City"
+     }
+    ]
    }
   },
   {
-   "id": "2026_12_NYG_IND",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
+   "id": "2026_14_NYG_SEA",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T21:25:00Z",
    "away": "NYG",
-   "home": "IND",
+   "home": "SEA",
    "awayName": "New York Giants",
-   "homeName": "Indianapolis Colts",
-   "stadium": "Lucas Oil Stadium",
-   "lat": 39.7601,
-   "lon": -86.1639,
-   "roof": "unknown",
+   "homeName": "Seattle Seahawks",
+   "stadium": "Lumen Field",
+   "lat": 47.5952,
+   "lon": -122.3316,
+   "roof": "outdoors",
    "neutral": false,
    "divisional": false,
    "awayQB": "J.J. McCarthy",
-   "homeQB": "Anthony Richardson",
-   "spread": -4.5,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -110,
-   "total": 41.5,
-   "overOdds": -114,
-   "underOdds": -105,
-   "awayML": -232,
-   "homeML": 192,
+   "homeQB": "Sam Darnold",
+   "spread": 7.5,
+   "awaySpreadOdds": -115,
+   "homeSpreadOdds": -104,
+   "total": 40.5,
+   "overOdds": -110,
+   "underOdds": -109,
+   "awayML": 278,
+   "homeML": -346,
    "leans": {
-    "projMargin": -3.8,
-    "projTotal": 45.4,
-    "modelHomeWin": 0.388,
-    "marketHomeWin": 0.329,
+    "projMargin": 6.9,
+    "projTotal": 44.1,
+    "modelHomeWin": 0.695,
+    "marketHomeWin": 0.746,
     "qbChange": false,
     "fewGames": false,
     "spread": {
      "side": null,
      "score": null,
-     "edge": 0.7
+     "edge": -0.6
     },
     "total": {
      "side": "OVER",
-     "score": 62,
-     "edge": 3.9
+     "score": 60,
+     "edge": 3.6
     },
     "ml": {
-     "side": "HOME",
-     "score": 62
+     "side": "AWAY",
+     "score": 60
     }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 23\u201333 vs 49ers",
+      "W 34\u201330 at Colts",
+      "W 23\u201318 vs Jaguars",
+      "L 21\u201324 vs Commanders",
+      "W 19\u201311 at Eagles"
+     ],
+     "home": [
+      "W 36\u201310 vs Cowboys",
+      "L 17\u201320 at 49ers",
+      "W 21\u201313 at Raiders",
+      "W 17\u20133 vs Cardinals",
+      "L 17\u201334 vs Bears"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Seahawks: about 75% after removing the sportsbook's cut.",
+      "Seahawks won 3 of their last 5; Giants won 3 of 5.",
+      "Watch out: Giants have the better record, 7\u20134\u20131 to 7\u20135.",
+      "Seahawks score 23.0 and allow 17.1 a game; Giants score 23.6, allow 23.1.",
+      "Seahawks are 5\u20132 at home this season."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Giants win about 31 in 100 games like this; market says 25.",
+      "Watch out: team strength favors the Seahawks: Seahawks +5.5, Giants \u22120.1.",
+      "Giants are 7\u20134\u20131 this season; Seahawks are 7\u20135.",
+      "Giants won 3 of their last 5; Seahawks won 3 of 5.",
+      "Giants had 1 more days of rest: our model adds 0.3 points."
+     ]
+    },
+    "total": {
+     "side": "OVER",
+     "bullets": [
+      "Our model expects about 44 points; the over/under line is 40.5.",
+      "Giants games average 46.7 total points; Seahawks games average 40.1.",
+      "Giants score 23.6 a game; Seahawks allow 17.1.",
+      "Watch out: Seahawks games average only 40.1 points.",
+      "Seahawks score 23.0 a game; Giants allow 23.1."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "7\u20134\u20131",
+     "w": 7,
+     "l": 4,
+     "t": 1,
+     "games": 12,
+     "homeRec": "4\u20133",
+     "awayRec": "3\u20131\u20131",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC East",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 23.6,
+     "pa": 23.1,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 23,
+       "pa": 33,
+       "opp": "SF",
+       "oppName": "49ers",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 34,
+       "pa": 30,
+       "opp": "IND",
+       "oppName": "Colts",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 23,
+       "pa": 18,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 21,
+       "pa": 24,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "vs",
+       "date": "2026-11-12"
+      },
+      {
+       "res": "W",
+       "pf": 19,
+       "pa": 11,
+       "opp": "PHI",
+       "oppName": "Eagles",
+       "where": "at",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "home": {
+     "record": "7\u20135",
+     "w": 7,
+     "l": 5,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20132",
+     "awayRec": "2\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC West",
+      "place": 2,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 23.0,
+     "pa": 17.1,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 36,
+       "pa": 10,
+       "opp": "DAL",
+       "oppName": "Cowboys",
+       "where": "vs",
+       "date": "2026-12-07"
+      },
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 20,
+       "opp": "SF",
+       "oppName": "49ers",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 21,
+       "pa": 13,
+       "opp": "LV",
+       "oppName": "Raiders",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 17,
+       "pa": 3,
+       "opp": "ARI",
+       "oppName": "Cardinals",
+       "where": "vs",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 34,
+       "opp": "CHI",
+       "oppName": "Bears",
+       "where": "vs",
+       "date": "2026-11-02"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2024-10-06",
+      "season": 2024,
+      "week": 5,
+      "playoff": false,
+      "away": "NYG",
+      "home": "SEA",
+      "awayScore": 29,
+      "homeScore": 20,
+      "neutral": false,
+      "stadium": "Lumen Field",
+      "city": "Seattle"
+     },
+     {
+      "date": "2023-10-02",
+      "season": 2023,
+      "week": 4,
+      "playoff": false,
+      "away": "SEA",
+      "home": "NYG",
+      "awayScore": 24,
+      "homeScore": 3,
+      "neutral": false,
+      "stadium": "MetLife Stadium",
+      "city": "New York"
+     },
+     {
+      "date": "2022-10-30",
+      "season": 2022,
+      "week": 8,
+      "playoff": false,
+      "away": "NYG",
+      "home": "SEA",
+      "awayScore": 13,
+      "homeScore": 27,
+      "neutral": false,
+      "stadium": "Lumen Field",
+      "city": "Seattle"
+     }
+    ]
    }
   },
   {
-   "id": "2026_12_TEN_JAX",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "away": "TEN",
+   "id": "2026_14_LA_SF",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-13T21:25:00Z",
+   "away": "LA",
+   "home": "SF",
+   "awayName": "Los Angeles Rams",
+   "homeName": "San Francisco 49ers",
+   "stadium": "Levi's Stadium",
+   "lat": 37.403,
+   "lon": -121.97,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": "Matthew Stafford",
+   "homeQB": "Brock Purdy",
+   "spread": 5.5,
+   "awaySpreadOdds": -104,
+   "homeSpreadOdds": -115,
+   "total": 46.5,
+   "overOdds": -114,
+   "underOdds": -105,
+   "awayML": 209,
+   "homeML": -253,
+   "leans": {
+    "projMargin": 3.9,
+    "projTotal": 46.3,
+    "modelHomeWin": 0.615,
+    "marketHomeWin": 0.689,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -1.6
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -0.2
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 66
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 10\u201317 vs Chiefs",
+      "W 26\u201313 vs Packers",
+      "W 34\u20136 at Cardinals",
+      "W 20\u201313 at Commanders",
+      "W 24\u20139 vs Chargers"
+     ],
+     "home": [
+      "W 33\u201323 at Giants",
+      "W 20\u201317 vs Seahawks",
+      "W 35\u201310 vs Vikings (neutral site)",
+      "W 46\u201340 at Cowboys",
+      "W 38\u201317 vs Raiders"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the 49ers: about 69% after removing the sportsbook's cut.",
+      "49ers are 11\u20131 this season; Rams are 7\u20135.",
+      "49ers won 5 of their last 5; Rams won 4 of 5.",
+      "49ers score 30.8 and allow 20.5 a game; Rams score 23.7, allow 18.1.",
+      "49ers are 6\u20130 at home this season."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Rams win about 39 in 100 games like this; market says 31.",
+      "Watch out: team strength favors the 49ers: 49ers +8.3, Rams +5.1.",
+      "Rams are 4\u20131 on the road this season.",
+      "Rams had 3 more days of rest: our model adds 0.8 points.",
+      "Watch out: 49ers have the better record, 11\u20131 to 7\u20135."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "7\u20135",
+     "w": 7,
+     "l": 5,
+     "t": 0,
+     "games": 12,
+     "homeRec": "3\u20133",
+     "awayRec": "4\u20131",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC West",
+      "place": 2,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 23.7,
+     "pa": 18.1,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 17,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "vs",
+       "date": "2026-12-03"
+      },
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 13,
+       "opp": "GB",
+       "oppName": "Packers",
+       "where": "vs",
+       "date": "2026-11-25"
+      },
+      {
+       "res": "W",
+       "pf": 34,
+       "pa": 6,
+       "opp": "ARI",
+       "oppName": "Cardinals",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 20,
+       "pa": 13,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 24,
+       "pa": 9,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "vs",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "11\u20131",
+     "w": 11,
+     "l": 1,
+     "t": 0,
+     "games": 12,
+     "homeRec": "6\u20130",
+     "awayRec": "3\u20131",
+     "neutralRec": "2\u20130",
+     "div": {
+      "name": "NFC West",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 30.8,
+     "pa": 20.5,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 33,
+       "pa": 23,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 20,
+       "pa": 17,
+       "opp": "SEA",
+       "oppName": "Seahawks",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 10,
+       "opp": "MIN",
+       "oppName": "Vikings",
+       "where": "neutral",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 46,
+       "pa": 40,
+       "opp": "DAL",
+       "oppName": "Cowboys",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 38,
+       "pa": 17,
+       "opp": "LV",
+       "oppName": "Raiders",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2026-09-10",
+      "season": 2026,
+      "week": 1,
+      "playoff": false,
+      "away": "SF",
+      "home": "LA",
+      "awayScore": 27,
+      "homeScore": 7,
+      "neutral": true,
+      "stadium": "Melbourne Cricket Ground",
+      "city": "Los Angeles"
+     },
+     {
+      "date": "2025-11-09",
+      "season": 2025,
+      "week": 10,
+      "playoff": false,
+      "away": "LA",
+      "home": "SF",
+      "awayScore": 42,
+      "homeScore": 26,
+      "neutral": false,
+      "stadium": "Levi's Stadium",
+      "city": "San Francisco"
+     },
+     {
+      "date": "2025-10-02",
+      "season": 2025,
+      "week": 5,
+      "playoff": false,
+      "away": "SF",
+      "home": "LA",
+      "awayScore": 26,
+      "homeScore": 23,
+      "neutral": false,
+      "stadium": "SoFi Stadium",
+      "city": "Los Angeles"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_BUF_GB",
+   "week": 14,
+   "date": "2026-12-13",
+   "kickoff": "2026-12-14T01:20:00Z",
+   "away": "BUF",
+   "home": "GB",
+   "awayName": "Buffalo Bills",
+   "homeName": "Green Bay Packers",
+   "stadium": "Lambeau Field",
+   "lat": 44.5013,
+   "lon": -88.0622,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": "Josh Allen",
+   "homeQB": "Jordan Love",
+   "spread": -2.5,
+   "awaySpreadOdds": -118,
+   "homeSpreadOdds": -101,
+   "total": 49.5,
+   "overOdds": -114,
+   "underOdds": -106,
+   "awayML": -147,
+   "homeML": 124,
+   "leans": {
+    "projMargin": -5.5,
+    "projTotal": 46.8,
+    "modelHomeWin": 0.343,
+    "marketHomeWin": 0.429,
+    "qbChange": false,
+    "fewGames": false,
+    "spread": {
+     "side": null,
+     "score": null,
+     "edge": -3.0
+    },
+    "total": {
+     "side": null,
+     "score": null,
+     "edge": -2.7
+    },
+    "ml": {
+     "side": "AWAY",
+     "score": 69
+    }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "L 24\u201326 at Patriots",
+      "W 13\u201310 vs Chiefs",
+      "W 26\u20139 vs Dolphins",
+      "W 31\u201312 at Jets",
+      "W 23\u20136 at Vikings"
+     ],
+     "home": [
+      "W 33\u201320 at Saints",
+      "L 13\u201326 at Rams",
+      "L 10\u201330 vs Vikings",
+      "W 45\u201327 at Patriots",
+      "W 27\u201319 vs Panthers"
+     ]
+    },
+    "likely": {
+     "side": "AWAY",
+     "bullets": [
+      "The betting market favors the Bills: about 57% after removing the sportsbook's cut.",
+      "Bills are 10\u20132 this season; Packers are 7\u20135.",
+      "Bills won 4 of their last 5; Packers won 3 of 5.",
+      "Bills score 29.2 and allow 20.3 a game; Packers score 22.7, allow 22.3.",
+      "Bills are 5\u20131 on the road this season."
+     ]
+    },
+    "ml": {
+     "side": "AWAY",
+     "bullets": [
+      "Our model: Bills win about 66 in 100 games like this; market says 57.",
+      "Team strength, points better than average: Bills +7.7, Packers +0.7.",
+      "Bills are 10\u20132 this season; Packers are 7\u20135.",
+      "Bills won 4 of their last 5; Packers won 3 of 5.",
+      "Bills score 29.2 and allow 20.3 a game; Packers score 22.7, allow 22.3."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "10\u20132",
+     "w": 10,
+     "l": 2,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20131",
+     "awayRec": "5\u20131",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC East",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 29.2,
+     "pa": 20.3,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 24,
+       "pa": 26,
+       "opp": "NE",
+       "oppName": "Patriots",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 13,
+       "pa": 10,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "vs",
+       "date": "2026-11-26"
+      },
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 9,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 31,
+       "pa": 12,
+       "opp": "NYJ",
+       "oppName": "Jets",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 23,
+       "pa": 6,
+       "opp": "MIN",
+       "oppName": "Vikings",
+       "where": "at",
+       "date": "2026-11-09"
+      }
+     ]
+    },
+    "home": {
+     "record": "7\u20135",
+     "w": 7,
+     "l": 5,
+     "t": 0,
+     "games": 12,
+     "homeRec": "3\u20132",
+     "awayRec": "4\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC North",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 22.7,
+     "pa": 22.3,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 33,
+       "pa": 20,
+       "opp": "NO",
+       "oppName": "Saints",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 26,
+       "opp": "LA",
+       "oppName": "Rams",
+       "where": "at",
+       "date": "2026-11-25"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 30,
+       "opp": "MIN",
+       "oppName": "Vikings",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 45,
+       "pa": 27,
+       "opp": "NE",
+       "oppName": "Patriots",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 19,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "vs",
+       "date": "2026-10-29"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2022-10-30",
+      "season": 2022,
+      "week": 8,
+      "playoff": false,
+      "away": "GB",
+      "home": "BUF",
+      "awayScore": 17,
+      "homeScore": 27,
+      "neutral": false,
+      "stadium": "New Era Field",
+      "city": "Buffalo"
+     },
+     {
+      "date": "2018-09-30",
+      "season": 2018,
+      "week": 4,
+      "playoff": false,
+      "away": "BUF",
+      "home": "GB",
+      "awayScore": 0,
+      "homeScore": 22,
+      "neutral": false,
+      "stadium": "Lambeau Field",
+      "city": "Green Bay"
+     },
+     {
+      "date": "2014-12-14",
+      "season": 2014,
+      "week": 15,
+      "playoff": false,
+      "away": "GB",
+      "home": "BUF",
+      "awayScore": 13,
+      "homeScore": 21,
+      "neutral": false,
+      "stadium": "Ralph Wilson Stadium",
+      "city": "Buffalo"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_14_PIT_JAX",
+   "week": 14,
+   "date": "2026-12-14",
+   "kickoff": "2026-12-15T01:15:00Z",
+   "away": "PIT",
    "home": "JAX",
-   "awayName": "Tennessee Titans",
+   "awayName": "Pittsburgh Steelers",
    "homeName": "Jacksonville Jaguars",
    "stadium": "EverBank Stadium",
    "lat": 30.3239,
    "lon": -81.6373,
    "roof": "outdoors",
    "neutral": false,
-   "divisional": true,
-   "awayQB": "Cam Ward",
-   "homeQB": "Trevor Lawrence",
-   "spread": 13.5,
-   "awaySpreadOdds": -106,
-   "homeSpreadOdds": -113,
-   "total": 47.5,
-   "overOdds": -107,
-   "underOdds": -112,
-   "awayML": 670,
-   "homeML": -1040,
-   "leans": {
-    "projMargin": 19.8,
-    "projTotal": 46.7,
-    "modelHomeWin": 0.929,
-    "marketHomeWin": 0.875,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": "HOME",
-     "score": 81,
-     "edge": 6.3
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": -0.8
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 61
-    }
-   }
-  },
-  {
-   "id": "2026_12_NYJ_MIA",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "away": "NYJ",
-   "home": "MIA",
-   "awayName": "New York Jets",
-   "homeName": "Miami Dolphins",
-   "stadium": "Hard Rock Stadium",
-   "lat": 25.958,
-   "lon": -80.2389,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": "Geno Smith",
-   "homeQB": "Kyle McCord",
-   "spread": -6.5,
-   "awaySpreadOdds": -111,
-   "homeSpreadOdds": -108,
-   "total": 39.5,
-   "overOdds": -111,
-   "underOdds": -108,
-   "awayML": -304,
-   "homeML": 246,
-   "leans": {
-    "projMargin": -3.8,
-    "projTotal": 43.9,
-    "modelHomeWin": 0.389,
-    "marketHomeWin": 0.278,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 2.7
-    },
-    "total": {
-     "side": "OVER",
-     "score": 65,
-     "edge": 4.4
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 75
-    }
-   }
-  },
-  {
-   "id": "2026_12_ATL_MIN",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T18:00:00Z",
-   "away": "ATL",
-   "home": "MIN",
-   "awayName": "Atlanta Falcons",
-   "homeName": "Minnesota Vikings",
-   "stadium": "U.S. Bank Stadium",
-   "lat": 44.9737,
-   "lon": -93.2581,
-   "roof": "dome",
-   "neutral": false,
    "divisional": false,
-   "awayQB": "Michael Penix Jr.",
-   "homeQB": "Kirk Cousins",
+   "awayQB": "Mason Rudolph",
+   "homeQB": "Trevor Lawrence",
    "spread": 6.5,
-   "awaySpreadOdds": -102,
-   "homeSpreadOdds": -118,
-   "total": 41.5,
-   "overOdds": -104,
-   "underOdds": -115,
-   "awayML": 256,
-   "homeML": -316,
+   "awaySpreadOdds": -110,
+   "homeSpreadOdds": -110,
+   "total": 40.5,
+   "overOdds": -117,
+   "underOdds": -102,
+   "awayML": 220,
+   "homeML": -268,
    "leans": {
-    "projMargin": 4.2,
-    "projTotal": 43.0,
-    "modelHomeWin": 0.621,
-    "marketHomeWin": 0.73,
+    "projMargin": 10.5,
+    "projTotal": 43.4,
+    "modelHomeWin": 0.781,
+    "marketHomeWin": 0.7,
     "qbChange": true,
     "fewGames": false,
     "spread": {
-     "side": null,
-     "score": null,
-     "edge": -2.3
+     "side": "HOME",
+     "score": 66,
+     "edge": 4.0
     },
     "total": {
      "side": null,
      "score": null,
-     "edge": 1.5
+     "edge": 2.9
     },
     "ml": {
-     "side": "AWAY",
-     "score": 75
+     "side": "HOME",
+     "score": 68
     }
+   },
+   "why": {
+    "last5": {
+     "away": [
+      "W 13\u201310 vs Texans",
+      "W 27\u20135 vs Broncos",
+      "L 16\u201319 at Eagles",
+      "L 18\u201338 at Bengals",
+      "W 27\u20136 vs Browns"
+     ],
+     "home": [
+      "L 9\u201327 at Bears",
+      "W 37\u201320 vs Titans",
+      "L 18\u201323 at Giants",
+      "W 40\u201323 at Titans",
+      "W 33\u201310 at Ravens"
+     ]
+    },
+    "likely": {
+     "side": "HOME",
+     "bullets": [
+      "The betting market favors the Jaguars: about 70% after removing the sportsbook's cut.",
+      "Both teams are 8\u20134 this season.",
+      "Jaguars won 3 of their last 5; Steelers won 3 of 5.",
+      "Jaguars score 27.8 and allow 17.8 a game; Steelers score 21.2, allow 18.0.",
+      "Jaguars are 4\u20130 at home this season."
+     ]
+    },
+    "spread": {
+     "side": "HOME",
+     "bullets": [
+      "Our model expects the Jaguars by about 11; the line says Jaguars by 6.5.",
+      "Team strength, points better than average: Jaguars +8.6, Steelers +2.6.",
+      "Both teams are 8\u20134 this season.",
+      "Jaguars won 3 of their last 5; Steelers won 3 of 5.",
+      "Our model subtracts 3 points: Mason Rudolph started just 2 of 12 Steelers games."
+     ]
+    },
+    "ml": {
+     "side": "HOME",
+     "bullets": [
+      "Our model: Jaguars win about 78 in 100 games like this; market says 70.",
+      "Team strength, points better than average: Jaguars +8.6, Steelers +2.6.",
+      "Both teams are 8\u20134 this season.",
+      "Jaguars won 3 of their last 5; Steelers won 3 of 5.",
+      "Our model subtracts 3 points: Mason Rudolph started just 2 of 12 Steelers games."
+     ]
+    }
+   },
+   "form": {
+    "away": {
+     "record": "8\u20134",
+     "w": 8,
+     "l": 4,
+     "t": 0,
+     "games": 12,
+     "homeRec": "6\u20130",
+     "awayRec": "1\u20134",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC North",
+      "place": 1,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 21.2,
+     "pa": 18.0,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 13,
+       "pa": 10,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 5,
+       "opp": "DEN",
+       "oppName": "Broncos",
+       "where": "vs",
+       "date": "2026-11-27"
+      },
+      {
+       "res": "L",
+       "pf": 16,
+       "pa": 19,
+       "opp": "PHI",
+       "oppName": "Eagles",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 18,
+       "pa": 38,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 6,
+       "opp": "CLE",
+       "oppName": "Browns",
+       "where": "vs",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "8\u20134",
+     "w": 8,
+     "l": 4,
+     "t": 0,
+     "games": 12,
+     "homeRec": "4\u20130",
+     "awayRec": "3\u20133",
+     "neutralRec": "1\u20131",
+     "div": {
+      "name": "AFC South",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 27.8,
+     "pa": 17.8,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 9,
+       "pa": 27,
+       "opp": "CHI",
+       "oppName": "Bears",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 37,
+       "pa": 20,
+       "opp": "TEN",
+       "oppName": "Titans",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 18,
+       "pa": 23,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 40,
+       "pa": 23,
+       "opp": "TEN",
+       "oppName": "Titans",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 33,
+       "pa": 10,
+       "opp": "BAL",
+       "oppName": "Ravens",
+       "where": "at",
+       "date": "2026-11-05"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2023-10-29",
+      "season": 2023,
+      "week": 8,
+      "playoff": false,
+      "away": "JAX",
+      "home": "PIT",
+      "awayScore": 20,
+      "homeScore": 10,
+      "neutral": false,
+      "stadium": "Acrisure Stadium",
+      "city": "Pittsburgh"
+     },
+     {
+      "date": "2020-11-22",
+      "season": 2020,
+      "week": 11,
+      "playoff": false,
+      "away": "PIT",
+      "home": "JAX",
+      "awayScore": 27,
+      "homeScore": 3,
+      "neutral": false,
+      "stadium": "TIAA Bank Stadium",
+      "city": "Jacksonville"
+     },
+     {
+      "date": "2018-11-18",
+      "season": 2018,
+      "week": 11,
+      "playoff": false,
+      "away": "PIT",
+      "home": "JAX",
+      "awayScore": 20,
+      "homeScore": 16,
+      "neutral": false,
+      "stadium": "TIAA Bank Stadium",
+      "city": "Jacksonville"
+     }
+    ]
    }
   },
   {
-   "id": "2026_12_NE_LAC",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T21:05:00Z",
-   "away": "NE",
+   "id": "2026_15_SF_LAC",
+   "week": 15,
+   "date": "2026-12-17",
+   "kickoff": "2026-12-18T01:15:00Z",
+   "away": "SF",
    "home": "LAC",
-   "awayName": "New England Patriots",
+   "awayName": "San Francisco 49ers",
    "homeName": "Los Angeles Chargers",
    "stadium": "SoFi Stadium",
    "lat": 33.9535,
@@ -305,47 +3941,2188 @@
    "roof": "dome",
    "neutral": false,
    "divisional": false,
-   "awayQB": "Drake Maye",
-   "homeQB": "DJ Uiagalelei",
-   "spread": -3.0,
-   "awaySpreadOdds": -118,
-   "homeSpreadOdds": -102,
-   "total": 36.5,
-   "overOdds": -104,
-   "underOdds": -116,
-   "awayML": -178,
-   "homeML": 150,
-   "leans": {
-    "projMargin": -9.9,
-    "projTotal": 46.2,
-    "modelHomeWin": 0.232,
-    "marketHomeWin": 0.385,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": "AWAY",
-     "score": 84,
-     "edge": -6.9
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "11\u20131",
+     "w": 11,
+     "l": 1,
+     "t": 0,
+     "games": 12,
+     "homeRec": "6\u20130",
+     "awayRec": "3\u20131",
+     "neutralRec": "2\u20130",
+     "div": {
+      "name": "NFC West",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 30.8,
+     "pa": 20.5,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 33,
+       "pa": 23,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 20,
+       "pa": 17,
+       "opp": "SEA",
+       "oppName": "Seahawks",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 10,
+       "opp": "MIN",
+       "oppName": "Vikings",
+       "where": "neutral",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 46,
+       "pa": 40,
+       "opp": "DAL",
+       "oppName": "Cowboys",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 38,
+       "pa": 17,
+       "opp": "LV",
+       "oppName": "Raiders",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
     },
-    "total": {
-     "side": "OVER",
-     "score": 85,
-     "edge": 9.7
+    "home": {
+     "record": "1\u201311",
+     "w": 1,
+     "l": 11,
+     "t": 0,
+     "games": 12,
+     "homeRec": "0\u20136",
+     "awayRec": "1\u20135",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC West",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 15.8,
+     "pa": 26.8,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 12,
+       "pa": 20,
+       "opp": "TB",
+       "oppName": "Buccaneers",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 35,
+       "opp": "NE",
+       "oppName": "Patriots",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 24,
+       "pa": 27,
+       "opp": "NYJ",
+       "oppName": "Jets",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 23,
+       "pa": 20,
+       "opp": "BAL",
+       "oppName": "Ravens",
+       "where": "at",
+       "date": "2026-11-16"
+      },
+      {
+       "res": "L",
+       "pf": 22,
+       "pa": 44,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
     },
-    "ml": {
-     "side": "AWAY",
-     "score": 85
-    }
+    "meetings": [
+     {
+      "date": "2022-11-13",
+      "season": 2022,
+      "week": 10,
+      "playoff": false,
+      "away": "LAC",
+      "home": "SF",
+      "awayScore": 16,
+      "homeScore": 22,
+      "neutral": false,
+      "stadium": "Levi's Stadium",
+      "city": "San Francisco"
+     },
+     {
+      "date": "2018-09-30",
+      "season": 2018,
+      "week": 4,
+      "playoff": false,
+      "away": "SF",
+      "home": "LAC",
+      "awayScore": 27,
+      "homeScore": 29,
+      "neutral": false,
+      "stadium": "StubHub Center",
+      "city": "Los Angeles"
+     },
+     {
+      "date": "2014-12-20",
+      "season": 2014,
+      "week": 16,
+      "playoff": false,
+      "away": "LAC",
+      "home": "SF",
+      "awayScore": 38,
+      "homeScore": 35,
+      "neutral": false,
+      "stadium": "Levi's Stadium",
+      "city": "San Francisco"
+     }
+    ]
    }
   },
   {
-   "id": "2026_12_WAS_ARI",
-   "week": 12,
-   "date": "2026-11-29",
-   "kickoff": "2026-11-29T21:25:00Z",
-   "away": "WAS",
+   "id": "2026_15_SEA_PHI",
+   "week": 15,
+   "date": "2026-12-19",
+   "kickoff": "2026-12-19T22:00:00Z",
+   "away": "SEA",
+   "home": "PHI",
+   "awayName": "Seattle Seahawks",
+   "homeName": "Philadelphia Eagles",
+   "stadium": "Lincoln Financial Field",
+   "lat": 39.9008,
+   "lon": -75.1675,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "7\u20135",
+     "w": 7,
+     "l": 5,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20132",
+     "awayRec": "2\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC West",
+      "place": 2,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 23.0,
+     "pa": 17.1,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 36,
+       "pa": 10,
+       "opp": "DAL",
+       "oppName": "Cowboys",
+       "where": "vs",
+       "date": "2026-12-07"
+      },
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 20,
+       "opp": "SF",
+       "oppName": "49ers",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 21,
+       "pa": 13,
+       "opp": "LV",
+       "oppName": "Raiders",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 17,
+       "pa": 3,
+       "opp": "ARI",
+       "oppName": "Cardinals",
+       "where": "vs",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 34,
+       "opp": "CHI",
+       "oppName": "Bears",
+       "where": "vs",
+       "date": "2026-11-02"
+      }
+     ]
+    },
+    "home": {
+     "record": "4\u20138",
+     "w": 4,
+     "l": 8,
+     "t": 0,
+     "games": 12,
+     "homeRec": "2\u20134",
+     "awayRec": "2\u20133",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC East",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 20.3,
+     "pa": 26.2,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 38,
+       "pa": 39,
+       "opp": "ARI",
+       "oppName": "Cardinals",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 39,
+       "pa": 38,
+       "opp": "DAL",
+       "oppName": "Cowboys",
+       "where": "at",
+       "date": "2026-11-26"
+      },
+      {
+       "res": "W",
+       "pf": 19,
+       "pa": 16,
+       "opp": "PIT",
+       "oppName": "Steelers",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 11,
+       "pa": 19,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "vs",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 27,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2023-12-18",
+      "season": 2023,
+      "week": 15,
+      "playoff": false,
+      "away": "PHI",
+      "home": "SEA",
+      "awayScore": 17,
+      "homeScore": 20,
+      "neutral": false,
+      "stadium": "Lumen Field",
+      "city": "Seattle"
+     },
+     {
+      "date": "2020-11-30",
+      "season": 2020,
+      "week": 12,
+      "playoff": false,
+      "away": "SEA",
+      "home": "PHI",
+      "awayScore": 23,
+      "homeScore": 17,
+      "neutral": false,
+      "stadium": "Lincoln Financial Field",
+      "city": "Philadelphia"
+     },
+     {
+      "date": "2020-01-05",
+      "season": 2019,
+      "week": 18,
+      "playoff": true,
+      "away": "SEA",
+      "home": "PHI",
+      "awayScore": 17,
+      "homeScore": 9,
+      "neutral": false,
+      "stadium": "Lincoln Financial Field",
+      "city": "Philadelphia"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_CHI_BUF",
+   "week": 15,
+   "date": "2026-12-19",
+   "kickoff": "2026-12-20T01:20:00Z",
+   "away": "CHI",
+   "home": "BUF",
+   "awayName": "Chicago Bears",
+   "homeName": "Buffalo Bills",
+   "stadium": "Highmark Stadium",
+   "lat": 42.7738,
+   "lon": -78.787,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "10\u20132",
+     "w": 10,
+     "l": 2,
+     "t": 0,
+     "games": 12,
+     "homeRec": "6\u20131",
+     "awayRec": "4\u20131",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC North",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 27.3,
+     "pa": 20.1,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 9,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 39,
+       "pa": 35,
+       "opp": "DET",
+       "oppName": "Lions",
+       "where": "at",
+       "date": "2026-11-26"
+      },
+      {
+       "res": "W",
+       "pf": 21,
+       "pa": 13,
+       "opp": "NO",
+       "oppName": "Saints",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 24,
+       "opp": "TB",
+       "oppName": "Buccaneers",
+       "where": "vs",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 34,
+       "pa": 17,
+       "opp": "SEA",
+       "oppName": "Seahawks",
+       "where": "at",
+       "date": "2026-11-02"
+      }
+     ]
+    },
+    "home": {
+     "record": "10\u20132",
+     "w": 10,
+     "l": 2,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20131",
+     "awayRec": "5\u20131",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC East",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 29.2,
+     "pa": 20.3,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 24,
+       "pa": 26,
+       "opp": "NE",
+       "oppName": "Patriots",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 13,
+       "pa": 10,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "vs",
+       "date": "2026-11-26"
+      },
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 9,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 31,
+       "pa": 12,
+       "opp": "NYJ",
+       "oppName": "Jets",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 23,
+       "pa": 6,
+       "opp": "MIN",
+       "oppName": "Vikings",
+       "where": "at",
+       "date": "2026-11-09"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2022-12-24",
+      "season": 2022,
+      "week": 16,
+      "playoff": false,
+      "away": "BUF",
+      "home": "CHI",
+      "awayScore": 35,
+      "homeScore": 13,
+      "neutral": false,
+      "stadium": "Soldier Field",
+      "city": "Chicago"
+     },
+     {
+      "date": "2018-11-04",
+      "season": 2018,
+      "week": 9,
+      "playoff": false,
+      "away": "CHI",
+      "home": "BUF",
+      "awayScore": 41,
+      "homeScore": 9,
+      "neutral": false,
+      "stadium": "New Era Field",
+      "city": "Buffalo"
+     },
+     {
+      "date": "2014-09-07",
+      "season": 2014,
+      "week": 1,
+      "playoff": false,
+      "away": "BUF",
+      "home": "CHI",
+      "awayScore": 23,
+      "homeScore": 20,
+      "neutral": false,
+      "stadium": "Soldier Field",
+      "city": "Chicago"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_CIN_CAR",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "away": "CIN",
+   "home": "CAR",
+   "awayName": "Cincinnati Bengals",
+   "homeName": "Carolina Panthers",
+   "stadium": "Bank of America Stadium",
+   "lat": 35.2258,
+   "lon": -80.8528,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "8\u20134",
+     "w": 8,
+     "l": 4,
+     "t": 0,
+     "games": 12,
+     "homeRec": "4\u20131",
+     "awayRec": "3\u20133",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC North",
+      "place": 1,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 27.3,
+     "pa": 20.9,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 27,
+       "opp": "CLE",
+       "oppName": "Browns",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 19,
+       "pa": 9,
+       "opp": "NO",
+       "oppName": "Saints",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 22,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "at",
+       "date": "2026-11-23"
+      },
+      {
+       "res": "W",
+       "pf": 38,
+       "pa": 18,
+       "opp": "PIT",
+       "oppName": "Steelers",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 34,
+       "pa": 17,
+       "opp": "ATL",
+       "oppName": "Falcons",
+       "where": "neutral",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "home": {
+     "record": "6\u20136",
+     "w": 6,
+     "l": 6,
+     "t": 0,
+     "games": 12,
+     "homeRec": "2\u20133",
+     "awayRec": "4\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC South",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 25.8,
+     "pa": 26.6,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 30,
+       "opp": "MIN",
+       "oppName": "Vikings",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 38,
+       "pa": 20,
+       "opp": "TB",
+       "oppName": "Buccaneers",
+       "where": "at",
+       "date": "2026-11-30"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 33,
+       "opp": "BAL",
+       "oppName": "Ravens",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 20,
+       "pa": 17,
+       "opp": "NO",
+       "oppName": "Saints",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 21,
+       "pa": 26,
+       "opp": "DEN",
+       "oppName": "Broncos",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2024-09-29",
+      "season": 2024,
+      "week": 4,
+      "playoff": false,
+      "away": "CIN",
+      "home": "CAR",
+      "awayScore": 34,
+      "homeScore": 24,
+      "neutral": false,
+      "stadium": "Bank of America Stadium",
+      "city": "Carolina"
+     },
+     {
+      "date": "2022-11-06",
+      "season": 2022,
+      "week": 9,
+      "playoff": false,
+      "away": "CAR",
+      "home": "CIN",
+      "awayScore": 21,
+      "homeScore": 42,
+      "neutral": false,
+      "stadium": "Paycor Stadium",
+      "city": "Cincinnati"
+     },
+     {
+      "date": "2018-09-23",
+      "season": 2018,
+      "week": 3,
+      "playoff": false,
+      "away": "CIN",
+      "home": "CAR",
+      "awayScore": 21,
+      "homeScore": 31,
+      "neutral": false,
+      "stadium": "Bank of America Stadium",
+      "city": "Carolina"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_MIA_GB",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "away": "MIA",
+   "home": "GB",
+   "awayName": "Miami Dolphins",
+   "homeName": "Green Bay Packers",
+   "stadium": "Lambeau Field",
+   "lat": 44.5013,
+   "lon": -88.0622,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "1\u201311",
+     "w": 1,
+     "l": 11,
+     "t": 0,
+     "games": 12,
+     "homeRec": "0\u20135",
+     "awayRec": "1\u20136",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC East",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 14.9,
+     "pa": 26.2,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 41,
+       "opp": "DEN",
+       "oppName": "Broncos",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 12,
+       "pa": 23,
+       "opp": "NYJ",
+       "oppName": "Jets",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 9,
+       "pa": 26,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 22,
+       "pa": 24,
+       "opp": "IND",
+       "oppName": "Colts",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 9,
+       "pa": 19,
+       "opp": "DET",
+       "oppName": "Lions",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "home": {
+     "record": "7\u20135",
+     "w": 7,
+     "l": 5,
+     "t": 0,
+     "games": 12,
+     "homeRec": "3\u20132",
+     "awayRec": "4\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC North",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 22.7,
+     "pa": 22.3,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 33,
+       "pa": 20,
+       "opp": "NO",
+       "oppName": "Saints",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 26,
+       "opp": "LA",
+       "oppName": "Rams",
+       "where": "at",
+       "date": "2026-11-25"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 30,
+       "opp": "MIN",
+       "oppName": "Vikings",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 45,
+       "pa": 27,
+       "opp": "NE",
+       "oppName": "Patriots",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 19,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "vs",
+       "date": "2026-10-29"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2024-11-28",
+      "season": 2024,
+      "week": 13,
+      "playoff": false,
+      "away": "MIA",
+      "home": "GB",
+      "awayScore": 17,
+      "homeScore": 30,
+      "neutral": false,
+      "stadium": "Lambeau Field",
+      "city": "Green Bay"
+     },
+     {
+      "date": "2022-12-25",
+      "season": 2022,
+      "week": 16,
+      "playoff": false,
+      "away": "GB",
+      "home": "MIA",
+      "awayScore": 26,
+      "homeScore": 20,
+      "neutral": false,
+      "stadium": "Hard Rock Stadium",
+      "city": "Miami"
+     },
+     {
+      "date": "2018-11-11",
+      "season": 2018,
+      "week": 10,
+      "playoff": false,
+      "away": "MIA",
+      "home": "GB",
+      "awayScore": 12,
+      "homeScore": 31,
+      "neutral": false,
+      "stadium": "Lambeau Field",
+      "city": "Green Bay"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_JAX_HOU",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "away": "JAX",
+   "home": "HOU",
+   "awayName": "Jacksonville Jaguars",
+   "homeName": "Houston Texans",
+   "stadium": "Reliant Stadium",
+   "lat": 29.6847,
+   "lon": -95.4107,
+   "roof": "unknown",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "8\u20134",
+     "w": 8,
+     "l": 4,
+     "t": 0,
+     "games": 12,
+     "homeRec": "4\u20130",
+     "awayRec": "3\u20133",
+     "neutralRec": "1\u20131",
+     "div": {
+      "name": "AFC South",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 27.8,
+     "pa": 17.8,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 9,
+       "pa": 27,
+       "opp": "CHI",
+       "oppName": "Bears",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 37,
+       "pa": 20,
+       "opp": "TEN",
+       "oppName": "Titans",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 18,
+       "pa": 23,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 40,
+       "pa": 23,
+       "opp": "TEN",
+       "oppName": "Titans",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 33,
+       "pa": 10,
+       "opp": "BAL",
+       "oppName": "Ravens",
+       "where": "at",
+       "date": "2026-11-05"
+      }
+     ]
+    },
+    "home": {
+     "record": "5\u20137",
+     "w": 5,
+     "l": 7,
+     "t": 0,
+     "games": 12,
+     "homeRec": "2\u20134",
+     "awayRec": "2\u20133",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC South",
+      "place": 2,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 24.6,
+     "pa": 21.5,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 13,
+       "opp": "PIT",
+       "oppName": "Steelers",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 23,
+       "opp": "BAL",
+       "oppName": "Ravens",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 3,
+       "opp": "IND",
+       "oppName": "Colts",
+       "where": "vs",
+       "date": "2026-11-19"
+      },
+      {
+       "res": "L",
+       "pf": 24,
+       "pa": 27,
+       "opp": "CLE",
+       "oppName": "Browns",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 44,
+       "pa": 22,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "at",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2026-10-18",
+      "season": 2026,
+      "week": 6,
+      "playoff": false,
+      "away": "HOU",
+      "home": "JAX",
+      "awayScore": 34,
+      "homeScore": 31,
+      "neutral": true,
+      "stadium": "Wembley Stadium",
+      "city": "Jacksonville"
+     },
+     {
+      "date": "2025-11-09",
+      "season": 2025,
+      "week": 10,
+      "playoff": false,
+      "away": "JAX",
+      "home": "HOU",
+      "awayScore": 29,
+      "homeScore": 36,
+      "neutral": false,
+      "stadium": "NRG Stadium",
+      "city": "Houston"
+     },
+     {
+      "date": "2025-09-21",
+      "season": 2025,
+      "week": 3,
+      "playoff": false,
+      "away": "HOU",
+      "home": "JAX",
+      "awayScore": 10,
+      "homeScore": 17,
+      "neutral": false,
+      "stadium": "TIAA Bank Stadium",
+      "city": "Jacksonville"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_CLE_NYG",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "away": "CLE",
+   "home": "NYG",
+   "awayName": "Cleveland Browns",
+   "homeName": "New York Giants",
+   "stadium": "MetLife Stadium",
+   "lat": 40.8135,
+   "lon": -74.0745,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "7\u20135",
+     "w": 7,
+     "l": 5,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20131",
+     "awayRec": "2\u20134",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC North",
+      "place": 3,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 19.0,
+     "pa": 20.5,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 10,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 16,
+       "opp": "LV",
+       "oppName": "Raiders",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 24,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 22,
+       "pa": 23,
+       "opp": "NO",
+       "oppName": "Saints",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 6,
+       "pa": 27,
+       "opp": "PIT",
+       "oppName": "Steelers",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "7\u20134\u20131",
+     "w": 7,
+     "l": 4,
+     "t": 1,
+     "games": 12,
+     "homeRec": "4\u20133",
+     "awayRec": "3\u20131\u20131",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC East",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 23.6,
+     "pa": 23.1,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 23,
+       "pa": 33,
+       "opp": "SF",
+       "oppName": "49ers",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 34,
+       "pa": 30,
+       "opp": "IND",
+       "oppName": "Colts",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 23,
+       "pa": 18,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 21,
+       "pa": 24,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "vs",
+       "date": "2026-11-12"
+      },
+      {
+       "res": "W",
+       "pf": 19,
+       "pa": 11,
+       "opp": "PHI",
+       "oppName": "Eagles",
+       "where": "at",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2024-09-22",
+      "season": 2024,
+      "week": 3,
+      "playoff": false,
+      "away": "NYG",
+      "home": "CLE",
+      "awayScore": 21,
+      "homeScore": 15,
+      "neutral": false,
+      "stadium": "FirstEnergy Stadium",
+      "city": "Cleveland"
+     },
+     {
+      "date": "2020-12-20",
+      "season": 2020,
+      "week": 15,
+      "playoff": false,
+      "away": "CLE",
+      "home": "NYG",
+      "awayScore": 20,
+      "homeScore": 6,
+      "neutral": false,
+      "stadium": "MetLife Stadium",
+      "city": "New York"
+     },
+     {
+      "date": "2016-11-27",
+      "season": 2016,
+      "week": 12,
+      "playoff": false,
+      "away": "NYG",
+      "home": "CLE",
+      "awayScore": 27,
+      "homeScore": 13,
+      "neutral": false,
+      "stadium": "FirstEnergy Stadium",
+      "city": "Cleveland"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_BAL_PIT",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "away": "BAL",
+   "home": "PIT",
+   "awayName": "Baltimore Ravens",
+   "homeName": "Pittsburgh Steelers",
+   "stadium": "Acrisure Stadium",
+   "lat": 40.4468,
+   "lon": -80.0158,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "4\u20138",
+     "w": 4,
+     "l": 8,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20134",
+     "awayRec": "2\u20134",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC North",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 22.1,
+     "pa": 26.7,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 23,
+       "pa": 26,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 33,
+       "pa": 35,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 23,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "vs",
+       "date": "2026-11-16"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 33,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "vs",
+       "date": "2026-11-05"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 36,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "8\u20134",
+     "w": 8,
+     "l": 4,
+     "t": 0,
+     "games": 12,
+     "homeRec": "6\u20130",
+     "awayRec": "1\u20134",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC North",
+      "place": 1,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 21.2,
+     "pa": 18.0,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 13,
+       "pa": 10,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 5,
+       "opp": "DEN",
+       "oppName": "Broncos",
+       "where": "vs",
+       "date": "2026-11-27"
+      },
+      {
+       "res": "L",
+       "pf": 16,
+       "pa": 19,
+       "opp": "PHI",
+       "oppName": "Eagles",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 18,
+       "pa": 38,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 6,
+       "opp": "CLE",
+       "oppName": "Browns",
+       "where": "vs",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2026-01-04",
+      "season": 2025,
+      "week": 18,
+      "playoff": false,
+      "away": "BAL",
+      "home": "PIT",
+      "awayScore": 24,
+      "homeScore": 26,
+      "neutral": false,
+      "stadium": "Acrisure Stadium",
+      "city": "Pittsburgh"
+     },
+     {
+      "date": "2025-12-07",
+      "season": 2025,
+      "week": 14,
+      "playoff": false,
+      "away": "PIT",
+      "home": "BAL",
+      "awayScore": 27,
+      "homeScore": 22,
+      "neutral": false,
+      "stadium": "M&T Bank Stadium",
+      "city": "Baltimore"
+     },
+     {
+      "date": "2025-01-11",
+      "season": 2024,
+      "week": 19,
+      "playoff": true,
+      "away": "PIT",
+      "home": "BAL",
+      "awayScore": 14,
+      "homeScore": 28,
+      "neutral": false,
+      "stadium": "M&T Bank Stadium",
+      "city": "Baltimore"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_NO_TB",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "away": "NO",
+   "home": "TB",
+   "awayName": "New Orleans Saints",
+   "homeName": "Tampa Bay Buccaneers",
+   "stadium": "Raymond James Stadium",
+   "lat": 27.9759,
+   "lon": -82.5033,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "3\u20139",
+     "w": 3,
+     "l": 9,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20135",
+     "awayRec": "2\u20133",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC South",
+      "place": 3,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 20.3,
+     "pa": 25.8,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 33,
+       "opp": "GB",
+       "oppName": "Packers",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 9,
+       "pa": 19,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 21,
+       "opp": "CHI",
+       "oppName": "Bears",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 20,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 23,
+       "pa": 22,
+       "opp": "CLE",
+       "oppName": "Browns",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "home": {
+     "record": "4\u20138",
+     "w": 4,
+     "l": 8,
+     "t": 0,
+     "games": 12,
+     "homeRec": "2\u20135",
+     "awayRec": "2\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC South",
+      "place": 2,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 21.9,
+     "pa": 21.6,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 20,
+       "pa": 12,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 38,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "vs",
+       "date": "2026-11-30"
+      },
+      {
+       "res": "L",
+       "pf": 21,
+       "pa": 31,
+       "opp": "DET",
+       "oppName": "Lions",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 24,
+       "pa": 27,
+       "opp": "CHI",
+       "oppName": "Bears",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 16,
+       "pa": 0,
+       "opp": "ATL",
+       "oppName": "Falcons",
+       "where": "vs",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2025-12-07",
+      "season": 2025,
+      "week": 14,
+      "playoff": false,
+      "away": "NO",
+      "home": "TB",
+      "awayScore": 24,
+      "homeScore": 20,
+      "neutral": false,
+      "stadium": "Raymond James Stadium",
+      "city": "Tampa Bay"
+     },
+     {
+      "date": "2025-10-26",
+      "season": 2025,
+      "week": 8,
+      "playoff": false,
+      "away": "TB",
+      "home": "NO",
+      "awayScore": 23,
+      "homeScore": 3,
+      "neutral": false,
+      "stadium": "Mercedes-Benz Superdome",
+      "city": "New Orleans"
+     },
+     {
+      "date": "2025-01-05",
+      "season": 2024,
+      "week": 18,
+      "playoff": false,
+      "away": "NO",
+      "home": "TB",
+      "awayScore": 19,
+      "homeScore": 27,
+      "neutral": false,
+      "stadium": "Raymond James Stadium",
+      "city": "Tampa Bay"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_IND_TEN",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "away": "IND",
+   "home": "TEN",
+   "awayName": "Indianapolis Colts",
+   "homeName": "Tennessee Titans",
+   "stadium": "Nissan Stadium",
+   "lat": 36.1665,
+   "lon": -86.7713,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "3\u20139",
+     "w": 3,
+     "l": 9,
+     "t": 0,
+     "games": 12,
+     "homeRec": "2\u20134",
+     "awayRec": "0\u20135",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC South",
+      "place": 3,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 20.1,
+     "pa": 27.6,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 30,
+       "pa": 34,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 3,
+       "pa": 26,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "at",
+       "date": "2026-11-19"
+      },
+      {
+       "res": "W",
+       "pf": 24,
+       "pa": 22,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 23,
+       "pa": 27,
+       "opp": "DAL",
+       "oppName": "Cowboys",
+       "where": "vs",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 7,
+       "pa": 42,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "2\u201310",
+     "w": 2,
+     "l": 10,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20135",
+     "awayRec": "1\u20135",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC South",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 20.3,
+     "pa": 28.9,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 20,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 37,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 30,
+       "pa": 51,
+       "opp": "DAL",
+       "oppName": "Cowboys",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 23,
+       "pa": 40,
+       "opp": "JAX",
+       "oppName": "Jaguars",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 36,
+       "pa": 43,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2026-10-18",
+      "season": 2026,
+      "week": 6,
+      "playoff": false,
+      "away": "TEN",
+      "home": "IND",
+      "awayScore": 26,
+      "homeScore": 20,
+      "neutral": false,
+      "stadium": "Lucas Oil Stadium",
+      "city": "Indianapolis"
+     },
+     {
+      "date": "2025-10-26",
+      "season": 2025,
+      "week": 8,
+      "playoff": false,
+      "away": "TEN",
+      "home": "IND",
+      "awayScore": 14,
+      "homeScore": 38,
+      "neutral": false,
+      "stadium": "Lucas Oil Stadium",
+      "city": "Indianapolis"
+     },
+     {
+      "date": "2025-09-21",
+      "season": 2025,
+      "week": 3,
+      "playoff": false,
+      "away": "IND",
+      "home": "TEN",
+      "awayScore": 41,
+      "homeScore": 20,
+      "neutral": false,
+      "stadium": "Nissan Stadium",
+      "city": "Tennessee"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_ATL_WAS",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-20T18:00:00Z",
+   "away": "ATL",
+   "home": "WAS",
+   "awayName": "Atlanta Falcons",
+   "homeName": "Washington Commanders",
+   "stadium": "Northwest Stadium",
+   "lat": 38.9078,
+   "lon": -76.8645,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "3\u20139",
+     "w": 3,
+     "l": 9,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20135",
+     "awayRec": "2\u20133",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC South",
+      "place": 3,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 18.9,
+     "pa": 25.5,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 12,
+       "pa": 20,
+       "opp": "DET",
+       "oppName": "Lions",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 14,
+       "pa": 28,
+       "opp": "MIN",
+       "oppName": "Vikings",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 35,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 34,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "neutral",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 0,
+       "pa": 16,
+       "opp": "TB",
+       "oppName": "Buccaneers",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "5\u20136\u20131",
+     "w": 5,
+     "l": 6,
+     "t": 1,
+     "games": 12,
+     "homeRec": "3\u20131\u20131",
+     "awayRec": "2\u20134",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC East",
+      "place": 2,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 22.1,
+     "pa": 23.9,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 27,
+       "opp": "TEN",
+       "oppName": "Titans",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 17,
+       "opp": "ARI",
+       "oppName": "Cardinals",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 22,
+       "pa": 20,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "vs",
+       "date": "2026-11-23"
+      },
+      {
+       "res": "W",
+       "pf": 24,
+       "pa": 21,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "at",
+       "date": "2026-11-12"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 20,
+       "opp": "LA",
+       "oppName": "Rams",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2025-09-28",
+      "season": 2025,
+      "week": 4,
+      "playoff": false,
+      "away": "WAS",
+      "home": "ATL",
+      "awayScore": 27,
+      "homeScore": 34,
+      "neutral": false,
+      "stadium": "Mercedes-Benz Stadium",
+      "city": "Atlanta"
+     },
+     {
+      "date": "2024-12-29",
+      "season": 2024,
+      "week": 17,
+      "playoff": false,
+      "away": "ATL",
+      "home": "WAS",
+      "awayScore": 24,
+      "homeScore": 30,
+      "neutral": false,
+      "stadium": "FedExField",
+      "city": "Washington"
+     },
+     {
+      "date": "2023-10-15",
+      "season": 2023,
+      "week": 6,
+      "playoff": false,
+      "away": "WAS",
+      "home": "ATL",
+      "awayScore": 24,
+      "homeScore": 16,
+      "neutral": false,
+      "stadium": "Mercedes-Benz Stadium",
+      "city": "Atlanta"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_NYJ_ARI",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-20T21:05:00Z",
+   "away": "NYJ",
    "home": "ARI",
-   "awayName": "Washington Commanders",
+   "awayName": "New York Jets",
    "homeName": "Arizona Cardinals",
    "stadium": "State Farm Stadium",
    "lat": 33.5276,
@@ -353,39 +6130,988 @@
    "roof": "unknown",
    "neutral": false,
    "divisional": false,
-   "awayQB": "Jayden Daniels",
-   "homeQB": "Josh Johnson",
-   "spread": -6.5,
-   "awaySpreadOdds": -109,
-   "homeSpreadOdds": -110,
-   "total": 42.5,
-   "overOdds": -105,
-   "underOdds": -114,
-   "awayML": -313,
-   "homeML": 254,
-   "leans": {
-    "projMargin": -8.4,
-    "projTotal": 46.3,
-    "modelHomeWin": 0.267,
-    "marketHomeWin": 0.272,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": -1.9
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "4\u20138",
+     "w": 4,
+     "l": 8,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20134",
+     "awayRec": "3\u20134",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC East",
+      "place": 3,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 20.3,
+     "pa": 24.2,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 23,
+       "pa": 12,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 24,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 12,
+       "pa": 31,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 12,
+       "pa": 35,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "L",
+       "pf": 33,
+       "pa": 38,
+       "opp": "LV",
+       "oppName": "Raiders",
+       "where": "vs",
+       "date": "2026-11-01"
+      }
+     ]
     },
-    "total": {
-     "side": "OVER",
-     "score": 62,
-     "edge": 3.8
+    "home": {
+     "record": "4\u20139",
+     "w": 4,
+     "l": 9,
+     "t": 0,
+     "games": 13,
+     "homeRec": "1\u20135",
+     "awayRec": "3\u20134",
+     "neutralRec": null,
+     "div": {
+      "name": "NFC West",
+      "place": 4,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 19.0,
+     "pa": 29.8,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 39,
+       "pa": 38,
+       "opp": "PHI",
+       "oppName": "Eagles",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 27,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 7,
+       "pa": 34,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 6,
+       "pa": 34,
+       "opp": "LA",
+       "oppName": "Rams",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 3,
+       "pa": 17,
+       "opp": "SEA",
+       "oppName": "Seahawks",
+       "where": "at",
+       "date": "2026-11-08"
+      }
+     ]
     },
-    "ml": {
-     "side": null,
-     "score": null
-    }
+    "meetings": [
+     {
+      "date": "2024-11-10",
+      "season": 2024,
+      "week": 10,
+      "playoff": false,
+      "away": "NYJ",
+      "home": "ARI",
+      "awayScore": 6,
+      "homeScore": 31,
+      "neutral": false,
+      "stadium": "State Farm Stadium",
+      "city": "Arizona"
+     },
+     {
+      "date": "2020-10-11",
+      "season": 2020,
+      "week": 5,
+      "playoff": false,
+      "away": "ARI",
+      "home": "NYJ",
+      "awayScore": 30,
+      "homeScore": 10,
+      "neutral": false,
+      "stadium": "MetLife Stadium",
+      "city": "New York"
+     },
+     {
+      "date": "2016-10-17",
+      "season": 2016,
+      "week": 6,
+      "playoff": false,
+      "away": "NYJ",
+      "home": "ARI",
+      "awayScore": 3,
+      "homeScore": 28,
+      "neutral": false,
+      "stadium": "University of Phoenix Stadium",
+      "city": "Arizona"
+     }
+    ]
    }
   },
+  {
+   "id": "2026_15_DAL_LA",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-20T21:25:00Z",
+   "away": "DAL",
+   "home": "LA",
+   "awayName": "Dallas Cowboys",
+   "homeName": "Los Angeles Rams",
+   "stadium": "SoFi Stadium",
+   "lat": 33.9535,
+   "lon": -118.3392,
+   "roof": "dome",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "5\u20138",
+     "w": 5,
+     "l": 8,
+     "t": 0,
+     "games": 13,
+     "homeRec": "2\u20134",
+     "awayRec": "3\u20133",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC East",
+      "place": 3,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 29.6,
+     "pa": 29.8,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 36,
+       "opp": "SEA",
+       "oppName": "Seahawks",
+       "where": "at",
+       "date": "2026-12-07"
+      },
+      {
+       "res": "L",
+       "pf": 38,
+       "pa": 39,
+       "opp": "PHI",
+       "oppName": "Eagles",
+       "where": "vs",
+       "date": "2026-11-26"
+      },
+      {
+       "res": "W",
+       "pf": 51,
+       "pa": 30,
+       "opp": "TEN",
+       "oppName": "Titans",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 40,
+       "pa": 46,
+       "opp": "SF",
+       "oppName": "49ers",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 23,
+       "opp": "IND",
+       "oppName": "Colts",
+       "where": "at",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "home": {
+     "record": "7\u20135",
+     "w": 7,
+     "l": 5,
+     "t": 0,
+     "games": 12,
+     "homeRec": "3\u20133",
+     "awayRec": "4\u20131",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC West",
+      "place": 2,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 23.7,
+     "pa": 18.1,
+     "last5": [
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 17,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "vs",
+       "date": "2026-12-03"
+      },
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 13,
+       "opp": "GB",
+       "oppName": "Packers",
+       "where": "vs",
+       "date": "2026-11-25"
+      },
+      {
+       "res": "W",
+       "pf": 34,
+       "pa": 6,
+       "opp": "ARI",
+       "oppName": "Cardinals",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 20,
+       "pa": 13,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 24,
+       "pa": 9,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "vs",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2023-10-29",
+      "season": 2023,
+      "week": 8,
+      "playoff": false,
+      "away": "LA",
+      "home": "DAL",
+      "awayScore": 20,
+      "homeScore": 43,
+      "neutral": false,
+      "stadium": "AT&T Stadium",
+      "city": "Dallas"
+     },
+     {
+      "date": "2022-10-09",
+      "season": 2022,
+      "week": 5,
+      "playoff": false,
+      "away": "DAL",
+      "home": "LA",
+      "awayScore": 22,
+      "homeScore": 10,
+      "neutral": false,
+      "stadium": "SoFi Stadium",
+      "city": "Los Angeles"
+     },
+     {
+      "date": "2020-09-13",
+      "season": 2020,
+      "week": 1,
+      "playoff": false,
+      "away": "DAL",
+      "home": "LA",
+      "awayScore": 17,
+      "homeScore": 20,
+      "neutral": false,
+      "stadium": "SoFi Stadium",
+      "city": "Los Angeles"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_DEN_LV",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-20T21:25:00Z",
+   "away": "DEN",
+   "home": "LV",
+   "awayName": "Denver Broncos",
+   "homeName": "Las Vegas Raiders",
+   "stadium": "Allegiant Stadium",
+   "lat": 36.0909,
+   "lon": -115.1833,
+   "roof": "dome",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "9\u20133",
+     "w": 9,
+     "l": 3,
+     "t": 0,
+     "games": 12,
+     "homeRec": "6\u20130",
+     "awayRec": "3\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC West",
+      "place": 1,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 23.5,
+     "pa": 20.6,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 41,
+       "pa": 10,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 5,
+       "pa": 27,
+       "opp": "PIT",
+       "oppName": "Steelers",
+       "where": "at",
+       "date": "2026-11-27"
+      },
+      {
+       "res": "W",
+       "pf": 38,
+       "pa": 24,
+       "opp": "LV",
+       "oppName": "Raiders",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 21,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 28,
+       "pa": 24,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "vs",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "5\u20137",
+     "w": 5,
+     "l": 7,
+     "t": 0,
+     "games": 12,
+     "homeRec": "1\u20134",
+     "awayRec": "4\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC West",
+      "place": 3,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 24.3,
+     "pa": 28.3,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 16,
+       "pa": 13,
+       "opp": "CLE",
+       "oppName": "Browns",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 24,
+       "pa": 38,
+       "opp": "DEN",
+       "oppName": "Broncos",
+       "where": "at",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "L",
+       "pf": 13,
+       "pa": 21,
+       "opp": "SEA",
+       "oppName": "Seahawks",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 17,
+       "pa": 38,
+       "opp": "SF",
+       "oppName": "49ers",
+       "where": "at",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 38,
+       "pa": 33,
+       "opp": "NYJ",
+       "oppName": "Jets",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2026-11-22",
+      "season": 2026,
+      "week": 11,
+      "playoff": false,
+      "away": "LV",
+      "home": "DEN",
+      "awayScore": 24,
+      "homeScore": 38,
+      "neutral": false,
+      "stadium": "Empower Field at Mile High",
+      "city": "Denver"
+     },
+     {
+      "date": "2025-12-07",
+      "season": 2025,
+      "week": 14,
+      "playoff": false,
+      "away": "DEN",
+      "home": "LV",
+      "awayScore": 24,
+      "homeScore": 17,
+      "neutral": false,
+      "stadium": "Allegiant Stadium",
+      "city": "Las Vegas"
+     },
+     {
+      "date": "2025-11-06",
+      "season": 2025,
+      "week": 10,
+      "playoff": false,
+      "away": "LV",
+      "home": "DEN",
+      "awayScore": 7,
+      "homeScore": 10,
+      "neutral": false,
+      "stadium": "Empower Field at Mile High",
+      "city": "Denver"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_DET_MIN",
+   "week": 15,
+   "date": "2026-12-20",
+   "kickoff": "2026-12-21T01:20:00Z",
+   "away": "DET",
+   "home": "MIN",
+   "awayName": "Detroit Lions",
+   "homeName": "Minnesota Vikings",
+   "stadium": "U.S. Bank Stadium",
+   "lat": 44.9737,
+   "lon": -93.2581,
+   "roof": "dome",
+   "neutral": false,
+   "divisional": true,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "9\u20133",
+     "w": 9,
+     "l": 3,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20131",
+     "awayRec": "3\u20132",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "NFC North",
+      "place": 2,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 28.6,
+     "pa": 22.6,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 20,
+       "pa": 12,
+       "opp": "ATL",
+       "oppName": "Falcons",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "L",
+       "pf": 35,
+       "pa": 39,
+       "opp": "CHI",
+       "oppName": "Bears",
+       "where": "vs",
+       "date": "2026-11-26"
+      },
+      {
+       "res": "W",
+       "pf": 31,
+       "pa": 21,
+       "opp": "TB",
+       "oppName": "Buccaneers",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 10,
+       "opp": "NE",
+       "oppName": "Patriots",
+       "where": "neutral",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 19,
+       "pa": 9,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "at",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "home": {
+     "record": "9\u20133",
+     "w": 9,
+     "l": 3,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20131",
+     "awayRec": "4\u20131",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC North",
+      "place": 2,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 20.3,
+     "pa": 16.0,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 30,
+       "pa": 17,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 28,
+       "pa": 14,
+       "opp": "ATL",
+       "oppName": "Falcons",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 35,
+       "opp": "SF",
+       "oppName": "49ers",
+       "where": "neutral",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 30,
+       "pa": 10,
+       "opp": "GB",
+       "oppName": "Packers",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 6,
+       "pa": 23,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "vs",
+       "date": "2026-11-09"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2026-11-01",
+      "season": 2026,
+      "week": 8,
+      "playoff": false,
+      "away": "MIN",
+      "home": "DET",
+      "awayScore": 15,
+      "homeScore": 19,
+      "neutral": false,
+      "stadium": "Ford Field",
+      "city": "Detroit"
+     },
+     {
+      "date": "2025-12-25",
+      "season": 2025,
+      "week": 17,
+      "playoff": false,
+      "away": "DET",
+      "home": "MIN",
+      "awayScore": 10,
+      "homeScore": 23,
+      "neutral": false,
+      "stadium": "U.S. Bank Stadium",
+      "city": "Minnesota"
+     },
+     {
+      "date": "2025-11-02",
+      "season": 2025,
+      "week": 9,
+      "playoff": false,
+      "away": "MIN",
+      "home": "DET",
+      "awayScore": 27,
+      "homeScore": 24,
+      "neutral": false,
+      "stadium": "Ford Field",
+      "city": "Detroit"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_15_NE_KC",
+   "week": 15,
+   "date": "2026-12-21",
+   "kickoff": "2026-12-22T01:15:00Z",
+   "away": "NE",
+   "home": "KC",
+   "awayName": "New England Patriots",
+   "homeName": "Kansas City Chiefs",
+   "stadium": "GEHA Field at Arrowhead Stadium",
+   "lat": 39.0489,
+   "lon": -94.4839,
+   "roof": "outdoors",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "7\u20135",
+     "w": 7,
+     "l": 5,
+     "t": 0,
+     "games": 12,
+     "homeRec": "4\u20131",
+     "awayRec": "3\u20133",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "AFC East",
+      "place": 2,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 23.5,
+     "pa": 23.0,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 26,
+       "pa": 24,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 10,
+       "opp": "LAC",
+       "oppName": "Chargers",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 35,
+       "opp": "DET",
+       "oppName": "Lions",
+       "where": "neutral",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 27,
+       "pa": 45,
+       "opp": "GB",
+       "oppName": "Packers",
+       "where": "vs",
+       "date": "2026-11-08"
+      },
+      {
+       "res": "W",
+       "pf": 24,
+       "pa": 19,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "at",
+       "date": "2026-11-01"
+      }
+     ]
+    },
+    "home": {
+     "record": "9\u20133",
+     "w": 9,
+     "l": 3,
+     "t": 0,
+     "games": 12,
+     "homeRec": "5\u20130",
+     "awayRec": "4\u20133",
+     "neutralRec": null,
+     "div": {
+      "name": "AFC West",
+      "place": 1,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 24.8,
+     "pa": 15.5,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 17,
+       "pa": 10,
+       "opp": "LA",
+       "oppName": "Rams",
+       "where": "at",
+       "date": "2026-12-03"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 13,
+       "opp": "BUF",
+       "oppName": "Bills",
+       "where": "at",
+       "date": "2026-11-26"
+      },
+      {
+       "res": "W",
+       "pf": 34,
+       "pa": 7,
+       "opp": "ARI",
+       "oppName": "Cardinals",
+       "where": "vs",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 13,
+       "opp": "ATL",
+       "oppName": "Falcons",
+       "where": "at",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "W",
+       "pf": 35,
+       "pa": 12,
+       "opp": "NYJ",
+       "oppName": "Jets",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2023-12-17",
+      "season": 2023,
+      "week": 15,
+      "playoff": false,
+      "away": "KC",
+      "home": "NE",
+      "awayScore": 27,
+      "homeScore": 17,
+      "neutral": false,
+      "stadium": "Gillette Stadium",
+      "city": "New England"
+     },
+     {
+      "date": "2020-10-05",
+      "season": 2020,
+      "week": 4,
+      "playoff": false,
+      "away": "NE",
+      "home": "KC",
+      "awayScore": 10,
+      "homeScore": 26,
+      "neutral": false,
+      "stadium": "Arrowhead Stadium",
+      "city": "Kansas City"
+     },
+     {
+      "date": "2019-12-08",
+      "season": 2019,
+      "week": 14,
+      "playoff": false,
+      "away": "KC",
+      "home": "NE",
+      "awayScore": 23,
+      "homeScore": 16,
+      "neutral": false,
+      "stadium": "Gillette Stadium",
+      "city": "New England"
+     }
+    ]
+   }
+  }
+ ],
+ "lastweek": [
   {
    "id": "2026_12_SEA_SF",
    "week": 12,
@@ -404,34 +7130,16 @@
    "awayQB": "Sam Darnold",
    "homeQB": "Mac Jones",
    "spread": -1.5,
-   "awaySpreadOdds": -108,
-   "homeSpreadOdds": -111,
+   "awaySpreadOdds": -104,
+   "homeSpreadOdds": -115,
    "total": 40.5,
    "overOdds": -108,
    "underOdds": -111,
-   "awayML": -120,
-   "homeML": 101,
-   "leans": {
-    "projMargin": 4.0,
-    "projTotal": 46.0,
-    "modelHomeWin": 0.617,
-    "marketHomeWin": 0.477,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": "HOME",
-     "score": 76,
-     "edge": 5.5
-    },
-    "total": {
-     "side": "OVER",
-     "score": 71,
-     "edge": 5.5
-    },
-    "ml": {
-     "side": "HOME",
-     "score": 83
-    }
+   "awayML": -115,
+   "homeML": -102,
+   "final": {
+    "away": 17,
+    "home": 20
    }
   },
   {
@@ -451,35 +7159,17 @@
    "divisional": false,
    "awayQB": "Fernando Mendoza",
    "homeQB": "Deshaun Watson",
-   "spread": 6.0,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -110,
+   "spread": 6.5,
+   "awaySpreadOdds": -113,
+   "homeSpreadOdds": -106,
    "total": 37.5,
-   "overOdds": -113,
-   "underOdds": -106,
-   "awayML": 209,
-   "homeML": -253,
-   "leans": {
-    "projMargin": 7.8,
-    "projTotal": 47.2,
-    "modelHomeWin": 0.718,
-    "marketHomeWin": 0.689,
-    "qbChange": true,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 1.8
-    },
-    "total": {
-     "side": "OVER",
-     "score": 85,
-     "edge": 9.7
-    },
-    "ml": {
-     "side": null,
-     "score": null
-    }
+   "overOdds": -101,
+   "underOdds": -119,
+   "awayML": 228,
+   "homeML": -279,
+   "final": {
+    "away": 16,
+    "home": 13
    }
   },
   {
@@ -499,35 +7189,17 @@
    "divisional": true,
    "awayQB": "Bryce Young",
    "homeQB": "Baker Mayfield",
-   "spread": 3.0,
-   "awaySpreadOdds": -107,
-   "homeSpreadOdds": -112,
+   "spread": 3.5,
+   "awaySpreadOdds": -116,
+   "homeSpreadOdds": -103,
    "total": 43.5,
-   "overOdds": -110,
-   "underOdds": -109,
-   "awayML": 143,
-   "homeML": -170,
-   "leans": {
-    "projMargin": 4.1,
-    "projTotal": 47.2,
-    "modelHomeWin": 0.619,
-    "marketHomeWin": 0.605,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 1.1
-    },
-    "total": {
-     "side": "OVER",
-     "score": 61,
-     "edge": 3.7
-    },
-    "ml": {
-     "side": null,
-     "score": null
-    }
+   "overOdds": -115,
+   "underOdds": -104,
+   "awayML": 159,
+   "homeML": -190,
+   "final": {
+    "away": 38,
+    "home": 20
    }
   },
   {
@@ -547,35 +7219,17 @@
    "divisional": false,
    "awayQB": "Patrick Mahomes",
    "homeQB": "Matthew Stafford",
-   "spread": -1.5,
-   "awaySpreadOdds": -107,
-   "homeSpreadOdds": -112,
+   "spread": 1.5,
+   "awaySpreadOdds": -117,
+   "homeSpreadOdds": -102,
    "total": 43.5,
-   "overOdds": -106,
-   "underOdds": -113,
-   "awayML": -119,
-   "homeML": 101,
-   "leans": {
-    "projMargin": 0.0,
-    "projTotal": 44.4,
-    "modelHomeWin": 0.501,
-    "marketHomeWin": 0.478,
-    "qbChange": false,
-    "fewGames": false,
-    "spread": {
-     "side": null,
-     "score": null,
-     "edge": 1.5
-    },
-    "total": {
-     "side": null,
-     "score": null,
-     "edge": 0.9
-    },
-    "ml": {
-     "side": null,
-     "score": null
-    }
+   "overOdds": -102,
+   "underOdds": -118,
+   "awayML": 100,
+   "homeML": -118,
+   "final": {
+    "away": 17,
+    "home": 10
    }
   },
   {
@@ -590,19 +7244,23 @@
    "stadium": "Mercedes-Benz Stadium",
    "lat": 33.7554,
    "lon": -84.4008,
-   "roof": "unknown",
+   "roof": "closed",
    "neutral": false,
    "divisional": false,
    "awayQB": "Jared Goff",
    "homeQB": "Michael Penix Jr.",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": -6.5,
+   "awaySpreadOdds": -118,
+   "homeSpreadOdds": -102,
+   "total": 54.5,
+   "overOdds": -111,
+   "underOdds": -108,
+   "awayML": -318,
+   "homeML": 258,
+   "final": {
+    "away": 20,
+    "home": 12
+   }
   },
   {
    "id": "2026_13_JAX_CHI",
@@ -621,14 +7279,18 @@
    "divisional": false,
    "awayQB": "Trevor Lawrence",
    "homeQB": "Caleb Williams",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": 3.0,
+   "awaySpreadOdds": -101,
+   "homeSpreadOdds": -119,
+   "total": 42.5,
+   "overOdds": -117,
+   "underOdds": -102,
+   "awayML": 145,
+   "homeML": -173,
+   "final": {
+    "away": 9,
+    "home": 27
+   }
   },
   {
    "id": "2026_13_CIN_CLE",
@@ -646,15 +7308,19 @@
    "neutral": false,
    "divisional": true,
    "awayQB": "Joe Burrow",
-   "homeQB": "Deshaun Watson",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "homeQB": "Shedeur Sanders",
+   "spread": -7.0,
+   "awaySpreadOdds": -109,
+   "homeSpreadOdds": -110,
+   "total": 39.5,
+   "overOdds": -103,
+   "underOdds": -116,
+   "awayML": -349,
+   "homeML": 280,
+   "final": {
+    "away": 10,
+    "home": 27
+   }
   },
   {
    "id": "2026_13_GB_NO",
@@ -672,15 +7338,19 @@
    "neutral": false,
    "divisional": false,
    "awayQB": "Jordan Love",
-   "homeQB": "Tyler Shough",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "homeQB": "Spencer Rattler",
+   "spread": -6.5,
+   "awaySpreadOdds": -110,
+   "homeSpreadOdds": -109,
+   "total": 44.5,
+   "overOdds": -117,
+   "underOdds": -102,
+   "awayML": -300,
+   "homeML": 244,
+   "final": {
+    "away": 33,
+    "home": 20
+   }
   },
   {
    "id": "2026_13_SF_NYG",
@@ -699,14 +7369,18 @@
    "divisional": false,
    "awayQB": "Brock Purdy",
    "homeQB": "J.J. McCarthy",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": -7.0,
+   "awaySpreadOdds": -117,
+   "homeSpreadOdds": -102,
+   "total": 47.5,
+   "overOdds": -112,
+   "underOdds": -107,
+   "awayML": -354,
+   "homeML": 284,
+   "final": {
+    "away": 33,
+    "home": 23
+   }
   },
   {
    "id": "2026_13_LAC_TB",
@@ -725,14 +7399,18 @@
    "divisional": false,
    "awayQB": "Justin Herbert",
    "homeQB": "Baker Mayfield",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": 6.0,
+   "awaySpreadOdds": -110,
+   "homeSpreadOdds": -110,
+   "total": 41.5,
+   "overOdds": -112,
+   "underOdds": -107,
+   "awayML": 232,
+   "homeML": -284,
+   "final": {
+    "away": 12,
+    "home": 20
+   }
   },
   {
    "id": "2026_13_WAS_TEN",
@@ -751,14 +7429,18 @@
    "divisional": false,
    "awayQB": "Jayden Daniels",
    "homeQB": "Cam Ward",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": -3.5,
+   "awaySpreadOdds": -112,
+   "homeSpreadOdds": -107,
+   "total": 41.5,
+   "overOdds": -113,
+   "underOdds": -106,
+   "awayML": -207,
+   "homeML": 173,
+   "final": {
+    "away": 20,
+    "home": 27
+   }
   },
   {
    "id": "2026_13_PHI_ARI",
@@ -772,19 +7454,23 @@
    "stadium": "State Farm Stadium",
    "lat": 33.5276,
    "lon": -112.2626,
-   "roof": "unknown",
+   "roof": "open",
    "neutral": false,
    "divisional": false,
    "awayQB": "Joe Milton III",
-   "homeQB": "Carson Beck",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "homeQB": "Kedon Slovis",
+   "spread": -3.5,
+   "awaySpreadOdds": -118,
+   "homeSpreadOdds": -101,
+   "total": 38.5,
+   "overOdds": -112,
+   "underOdds": -107,
+   "awayML": -209,
+   "homeML": 174,
+   "final": {
+    "away": 38,
+    "home": 39
+   }
   },
   {
    "id": "2026_13_MIA_DEN",
@@ -803,14 +7489,18 @@
    "divisional": false,
    "awayQB": "Kyle McCord",
    "homeQB": "Bo Nix",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": 16.5,
+   "awaySpreadOdds": 101,
+   "homeSpreadOdds": -121,
+   "total": 37.5,
+   "overOdds": -102,
+   "underOdds": -117,
+   "awayML": 1020,
+   "homeML": -1940,
+   "final": {
+    "away": 10,
+    "home": 41
+   }
   },
   {
    "id": "2026_13_CAR_MIN",
@@ -829,14 +7519,18 @@
    "divisional": false,
    "awayQB": "Bryce Young",
    "homeQB": "Kirk Cousins",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": 6.5,
+   "awaySpreadOdds": -105,
+   "homeSpreadOdds": -115,
+   "total": 44.5,
+   "overOdds": -113,
+   "underOdds": -106,
+   "awayML": 239,
+   "homeML": -293,
+   "final": {
+    "away": 17,
+    "home": 30
+   }
   },
   {
    "id": "2026_13_BUF_NE",
@@ -854,15 +7548,19 @@
    "neutral": false,
    "divisional": true,
    "awayQB": "Josh Allen",
-   "homeQB": "Drake Maye",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "homeQB": "Tommy DeVito",
+   "spread": -8.5,
+   "awaySpreadOdds": -105,
+   "homeSpreadOdds": -115,
+   "total": 44.5,
+   "overOdds": -110,
+   "underOdds": -109,
+   "awayML": -462,
+   "homeML": 358,
+   "final": {
+    "away": 24,
+    "home": 26
+   }
   },
   {
    "id": "2026_13_HOU_PIT",
@@ -881,14 +7579,18 @@
    "divisional": false,
    "awayQB": "C.J. Stroud",
    "homeQB": "Mason Rudolph",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
+   "spread": -2.5,
+   "awaySpreadOdds": -103,
+   "homeSpreadOdds": -116,
+   "total": 36.5,
+   "overOdds": -111,
+   "underOdds": -108,
+   "awayML": -130,
+   "homeML": 110,
+   "final": {
+    "away": 10,
+    "home": 13
+   }
   },
   {
    "id": "2026_13_DAL_SEA",
@@ -907,889 +7609,17 @@
    "divisional": false,
    "awayQB": "Dak Prescott",
    "homeQB": "Sam Darnold",
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_MIN_NE",
-   "week": 14,
-   "date": "2026-12-10",
-   "kickoff": "2026-12-11T01:15:00Z",
-   "away": "MIN",
-   "home": "NE",
-   "awayName": "Minnesota Vikings",
-   "homeName": "New England Patriots",
-   "stadium": "Gillette Stadium",
-   "lat": 42.0909,
-   "lon": -71.2643,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_TB_BAL",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T18:00:00Z",
-   "away": "TB",
-   "home": "BAL",
-   "awayName": "Tampa Bay Buccaneers",
-   "homeName": "Baltimore Ravens",
-   "stadium": "M&T Bank Stadium",
-   "lat": 39.278,
-   "lon": -76.6227,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_NO_CAR",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T18:00:00Z",
-   "away": "NO",
-   "home": "CAR",
-   "awayName": "New Orleans Saints",
-   "homeName": "Carolina Panthers",
-   "stadium": "Bank of America Stadium",
-   "lat": 35.2258,
-   "lon": -80.8528,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_ATL_CLE",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T18:00:00Z",
-   "away": "ATL",
-   "home": "CLE",
-   "awayName": "Atlanta Falcons",
-   "homeName": "Cleveland Browns",
-   "stadium": "Huntington Bank Field",
-   "lat": 41.5061,
-   "lon": -81.6995,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_TEN_DET",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T18:00:00Z",
-   "away": "TEN",
-   "home": "DET",
-   "awayName": "Tennessee Titans",
-   "homeName": "Detroit Lions",
-   "stadium": "Ford Field",
-   "lat": 42.34,
-   "lon": -83.0456,
-   "roof": "dome",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_CHI_MIA",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T18:00:00Z",
-   "away": "CHI",
-   "home": "MIA",
-   "awayName": "Chicago Bears",
-   "homeName": "Miami Dolphins",
-   "stadium": "Hard Rock Stadium",
-   "lat": 25.958,
-   "lon": -80.2389,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_DEN_NYJ",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T18:00:00Z",
-   "away": "DEN",
-   "home": "NYJ",
-   "awayName": "Denver Broncos",
-   "homeName": "New York Jets",
-   "stadium": "MetLife Stadium",
-   "lat": 40.8135,
-   "lon": -74.0745,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_IND_PHI",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T18:00:00Z",
-   "away": "IND",
-   "home": "PHI",
-   "awayName": "Indianapolis Colts",
-   "homeName": "Philadelphia Eagles",
-   "stadium": "Lincoln Financial Field",
-   "lat": 39.9008,
-   "lon": -75.1675,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_HOU_WAS",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T18:00:00Z",
-   "away": "HOU",
-   "home": "WAS",
-   "awayName": "Houston Texans",
-   "homeName": "Washington Commanders",
-   "stadium": "Northwest Stadium",
-   "lat": 38.9078,
-   "lon": -76.8645,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_LAC_LV",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T21:05:00Z",
-   "away": "LAC",
-   "home": "LV",
-   "awayName": "Los Angeles Chargers",
-   "homeName": "Las Vegas Raiders",
-   "stadium": "Allegiant Stadium",
-   "lat": 36.0909,
-   "lon": -115.1833,
-   "roof": "dome",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_KC_CIN",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T21:25:00Z",
-   "away": "KC",
-   "home": "CIN",
-   "awayName": "Kansas City Chiefs",
-   "homeName": "Cincinnati Bengals",
-   "stadium": "Paycor Stadium",
-   "lat": 39.0955,
-   "lon": -84.5161,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_NYG_SEA",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T21:25:00Z",
-   "away": "NYG",
-   "home": "SEA",
-   "awayName": "New York Giants",
-   "homeName": "Seattle Seahawks",
-   "stadium": "Lumen Field",
-   "lat": 47.5952,
-   "lon": -122.3316,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_LA_SF",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-13T21:25:00Z",
-   "away": "LA",
-   "home": "SF",
-   "awayName": "Los Angeles Rams",
-   "homeName": "San Francisco 49ers",
-   "stadium": "Levi's Stadium",
-   "lat": 37.403,
-   "lon": -121.97,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  },
-  {
-   "id": "2026_14_BUF_GB",
-   "week": 14,
-   "date": "2026-12-13",
-   "kickoff": "2026-12-14T01:20:00Z",
-   "away": "BUF",
-   "home": "GB",
-   "awayName": "Buffalo Bills",
-   "homeName": "Green Bay Packers",
-   "stadium": "Lambeau Field",
-   "lat": 44.5013,
-   "lon": -88.0622,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null
-  }
- ],
- "lastweek": [
-  {
-   "id": "2026_11_MIA_BUF",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "MIA",
-   "home": "BUF",
-   "awayName": "Miami Dolphins",
-   "homeName": "Buffalo Bills",
-   "stadium": "Highmark Stadium",
-   "lat": 42.7738,
-   "lon": -78.787,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": "Kyle McCord",
-   "homeQB": "Josh Allen",
-   "spread": 16.5,
-   "awaySpreadOdds": -108,
-   "homeSpreadOdds": -111,
-   "total": 45.5,
-   "overOdds": -105,
-   "underOdds": -114,
-   "awayML": 980,
-   "homeML": -1820,
-   "final": {
-    "away": 9,
-    "home": 26
-   }
-  },
-  {
-   "id": "2026_11_BAL_CAR",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "BAL",
-   "home": "CAR",
-   "awayName": "Baltimore Ravens",
-   "homeName": "Carolina Panthers",
-   "stadium": "Bank of America Stadium",
-   "lat": 35.2258,
-   "lon": -80.8528,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Jacoby Brissett",
-   "homeQB": "Bryce Young",
-   "spread": 2.5,
-   "awaySpreadOdds": -105,
-   "homeSpreadOdds": -114,
-   "total": 44.5,
-   "overOdds": -109,
-   "underOdds": -110,
-   "awayML": 119,
-   "homeML": -141,
-   "final": {
-    "away": 33,
-    "home": 35
-   }
-  },
-  {
-   "id": "2026_11_NO_CHI",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "NO",
-   "home": "CHI",
-   "awayName": "New Orleans Saints",
-   "homeName": "Chicago Bears",
-   "stadium": "Soldier Field",
-   "lat": 41.8623,
-   "lon": -87.6167,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Tyler Shough",
-   "homeQB": "Caleb Williams",
-   "spread": 11.5,
-   "awaySpreadOdds": -106,
-   "homeSpreadOdds": -113,
-   "total": 47.5,
-   "overOdds": -113,
-   "underOdds": -106,
-   "awayML": 488,
-   "homeML": -670,
-   "final": {
-    "away": 13,
-    "home": 21
-   }
-  },
-  {
-   "id": "2026_11_TEN_DAL",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "TEN",
-   "home": "DAL",
-   "awayName": "Tennessee Titans",
-   "homeName": "Dallas Cowboys",
-   "stadium": "AT&T Stadium",
-   "lat": 32.7473,
-   "lon": -97.0945,
-   "roof": "closed",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Cam Ward",
-   "homeQB": "Dak Prescott",
-   "spread": 7.5,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -109,
-   "total": 55.5,
-   "overOdds": -102,
-   "underOdds": -117,
-   "awayML": 288,
-   "homeML": -359,
-   "final": {
-    "away": 30,
-    "home": 51
-   }
-  },
-  {
-   "id": "2026_11_TB_DET",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "TB",
-   "home": "DET",
-   "awayName": "Tampa Bay Buccaneers",
-   "homeName": "Detroit Lions",
-   "stadium": "Ford Field",
-   "lat": 42.34,
-   "lon": -83.0456,
-   "roof": "dome",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Baker Mayfield",
-   "homeQB": "Jared Goff",
-   "spread": 3.5,
-   "awaySpreadOdds": -102,
-   "homeSpreadOdds": -118,
-   "total": 48.5,
-   "overOdds": -108,
-   "underOdds": -111,
-   "awayML": 184,
-   "homeML": -221,
-   "final": {
-    "away": 21,
-    "home": 31
-   }
-  },
-  {
-   "id": "2026_11_ARI_KC",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "ARI",
-   "home": "KC",
-   "awayName": "Arizona Cardinals",
-   "homeName": "Kansas City Chiefs",
-   "stadium": "GEHA Field at Arrowhead Stadium",
-   "lat": 39.0489,
-   "lon": -94.4839,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Josh Johnson",
-   "homeQB": "Patrick Mahomes",
-   "spread": 15.5,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -109,
-   "total": 40.5,
-   "overOdds": -107,
-   "underOdds": -112,
-   "awayML": 850,
-   "homeML": -1460,
-   "final": {
-    "away": 7,
-    "home": 34
-   }
-  },
-  {
-   "id": "2026_11_PIT_PHI",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T18:00:00Z",
-   "away": "PIT",
-   "home": "PHI",
-   "awayName": "Pittsburgh Steelers",
-   "homeName": "Philadelphia Eagles",
-   "stadium": "Lincoln Financial Field",
-   "lat": 39.9008,
-   "lon": -75.1675,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Aaron Rodgers",
-   "homeQB": "Joe Milton III",
-   "spread": -3.5,
-   "awaySpreadOdds": -114,
-   "homeSpreadOdds": -105,
-   "total": 37.5,
-   "overOdds": -107,
-   "underOdds": -112,
-   "awayML": -196,
-   "homeML": 164,
-   "final": {
-    "away": 16,
-    "home": 19
-   }
-  },
-  {
-   "id": "2026_11_NYJ_LAC",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T21:05:00Z",
-   "away": "NYJ",
-   "home": "LAC",
-   "awayName": "New York Jets",
-   "homeName": "Los Angeles Chargers",
-   "stadium": "SoFi Stadium",
-   "lat": 33.9535,
-   "lon": -118.3392,
-   "roof": "dome",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Geno Smith",
-   "homeQB": "Justin Herbert",
-   "spread": 3.0,
-   "awaySpreadOdds": -102,
-   "homeSpreadOdds": -118,
-   "total": 43.5,
-   "overOdds": -103,
-   "underOdds": -117,
-   "awayML": 152,
-   "homeML": -181,
-   "final": {
-    "away": 27,
-    "home": 24
-   }
-  },
-  {
-   "id": "2026_11_LV_DEN",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T21:25:00Z",
-   "away": "LV",
-   "home": "DEN",
-   "awayName": "Las Vegas Raiders",
-   "homeName": "Denver Broncos",
-   "stadium": "Empower Field at Mile High",
-   "lat": 39.7439,
-   "lon": -105.0201,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": "Fernando Mendoza",
-   "homeQB": "Bo Nix",
-   "spread": 11.5,
-   "awaySpreadOdds": -113,
-   "homeSpreadOdds": -106,
-   "total": 41.5,
-   "overOdds": -107,
-   "underOdds": -112,
-   "awayML": 474,
-   "homeML": -650,
-   "final": {
-    "away": 24,
-    "home": 38
-   }
-  },
-  {
-   "id": "2026_11_JAX_NYG",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-22T21:25:00Z",
-   "away": "JAX",
-   "home": "NYG",
-   "awayName": "Jacksonville Jaguars",
-   "homeName": "New York Giants",
-   "stadium": "MetLife Stadium",
-   "lat": 40.8135,
-   "lon": -74.0745,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Trevor Lawrence",
-   "homeQB": "J.J. McCarthy",
-   "spread": -6.0,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -110,
-   "total": 45.5,
-   "overOdds": -107,
-   "underOdds": -112,
-   "awayML": -261,
-   "homeML": 215,
-   "final": {
-    "away": 18,
-    "home": 23
-   }
-  },
-  {
-   "id": "2026_11_MIN_SF",
-   "week": 11,
-   "date": "2026-11-22",
-   "kickoff": "2026-11-23T01:20:00Z",
-   "away": "MIN",
-   "home": "SF",
-   "awayName": "Minnesota Vikings",
-   "homeName": "San Francisco 49ers",
-   "stadium": "Estadio Banorte",
-   "lat": 37.403,
-   "lon": -121.97,
-   "roof": "outdoors",
-   "neutral": true,
-   "divisional": false,
-   "awayQB": "Kirk Cousins",
-   "homeQB": "Brock Purdy",
-   "spread": 4.5,
-   "awaySpreadOdds": -116,
-   "homeSpreadOdds": -103,
-   "total": 44.5,
+   "spread": 5.5,
+   "awaySpreadOdds": -107,
+   "homeSpreadOdds": -112,
+   "total": 50.5,
    "overOdds": -117,
    "underOdds": -102,
-   "awayML": 170,
-   "homeML": -203,
+   "awayML": 205,
+   "homeML": -249,
    "final": {
     "away": 10,
-    "home": 35
-   }
-  },
-  {
-   "id": "2026_11_CIN_WAS",
-   "week": 11,
-   "date": "2026-11-23",
-   "kickoff": "2026-11-24T01:15:00Z",
-   "away": "CIN",
-   "home": "WAS",
-   "awayName": "Cincinnati Bengals",
-   "homeName": "Washington Commanders",
-   "stadium": "Northwest Stadium",
-   "lat": 38.9078,
-   "lon": -76.8645,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Joe Burrow",
-   "homeQB": "Jayden Daniels",
-   "spread": -6.0,
-   "awaySpreadOdds": -119,
-   "homeSpreadOdds": 100,
-   "total": 54.5,
-   "overOdds": -111,
-   "underOdds": -108,
-   "awayML": -292,
-   "homeML": 238,
-   "final": {
-    "away": 20,
-    "home": 22
-   }
-  },
-  {
-   "id": "2026_12_GB_LA",
-   "week": 12,
-   "date": "2026-11-25",
-   "kickoff": "2026-11-26T01:00:00Z",
-   "away": "GB",
-   "home": "LA",
-   "awayName": "Green Bay Packers",
-   "homeName": "Los Angeles Rams",
-   "stadium": "SoFi Stadium",
-   "lat": 33.9535,
-   "lon": -118.3392,
-   "roof": "dome",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Jordan Love",
-   "homeQB": "Matthew Stafford",
-   "spread": 2.5,
-   "awaySpreadOdds": -104,
-   "homeSpreadOdds": -115,
-   "total": 43.5,
-   "overOdds": -112,
-   "underOdds": -107,
-   "awayML": 116,
-   "homeML": -137,
-   "final": {
-    "away": 13,
-    "home": 26
-   }
-  },
-  {
-   "id": "2026_12_CHI_DET",
-   "week": 12,
-   "date": "2026-11-26",
-   "kickoff": "2026-11-26T18:00:00Z",
-   "away": "CHI",
-   "home": "DET",
-   "awayName": "Chicago Bears",
-   "homeName": "Detroit Lions",
-   "stadium": "Ford Field",
-   "lat": 42.34,
-   "lon": -83.0456,
-   "roof": "dome",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": "Caleb Williams",
-   "homeQB": "Jared Goff",
-   "spread": -1.5,
-   "awaySpreadOdds": -103,
-   "homeSpreadOdds": -117,
-   "total": 56.5,
-   "overOdds": -106,
-   "underOdds": -113,
-   "awayML": -116,
-   "homeML": -101,
-   "final": {
-    "away": 39,
-    "home": 35
-   }
-  },
-  {
-   "id": "2026_12_PHI_DAL",
-   "week": 12,
-   "date": "2026-11-26",
-   "kickoff": "2026-11-26T21:30:00Z",
-   "away": "PHI",
-   "home": "DAL",
-   "awayName": "Philadelphia Eagles",
-   "homeName": "Dallas Cowboys",
-   "stadium": "AT&T Stadium",
-   "lat": 32.7473,
-   "lon": -97.0945,
-   "roof": "closed",
-   "neutral": false,
-   "divisional": true,
-   "awayQB": "Joe Milton III",
-   "homeQB": "Dak Prescott",
-   "spread": 8.5,
-   "awaySpreadOdds": -110,
-   "homeSpreadOdds": -109,
-   "total": 49.5,
-   "overOdds": -117,
-   "underOdds": -103,
-   "awayML": 351,
-   "homeML": -451,
-   "final": {
-    "away": 39,
-    "home": 38
-   }
-  },
-  {
-   "id": "2026_12_KC_BUF",
-   "week": 12,
-   "date": "2026-11-26",
-   "kickoff": "2026-11-27T01:20:00Z",
-   "away": "KC",
-   "home": "BUF",
-   "awayName": "Kansas City Chiefs",
-   "homeName": "Buffalo Bills",
-   "stadium": "Highmark Stadium",
-   "lat": 42.7738,
-   "lon": -78.787,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Patrick Mahomes",
-   "homeQB": "Josh Allen",
-   "spread": 3.0,
-   "awaySpreadOdds": -119,
-   "homeSpreadOdds": -101,
-   "total": 46.5,
-   "overOdds": -105,
-   "underOdds": -115,
-   "awayML": 131,
-   "homeML": -156,
-   "final": {
-    "away": 10,
-    "home": 13
-   }
-  },
-  {
-   "id": "2026_12_DEN_PIT",
-   "week": 12,
-   "date": "2026-11-27",
-   "kickoff": "2026-11-27T20:00:00Z",
-   "away": "DEN",
-   "home": "PIT",
-   "awayName": "Denver Broncos",
-   "homeName": "Pittsburgh Steelers",
-   "stadium": "Acrisure Stadium",
-   "lat": 40.4468,
-   "lon": -80.0158,
-   "roof": "outdoors",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": "Bo Nix",
-   "homeQB": "Mason Rudolph",
-   "spread": -4.5,
-   "awaySpreadOdds": -119,
-   "homeSpreadOdds": -101,
-   "total": 36.5,
-   "overOdds": -112,
-   "underOdds": -107,
-   "awayML": -239,
-   "homeML": 198,
-   "final": {
-    "away": 5,
-    "home": 27
+    "home": 36
    }
   }
  ],
@@ -2026,10 +7856,13 @@
    }
   ],
   "gamelines_lastweek": {
-   "spread": "3\u20135",
-   "total": "3\u20134",
-   "moneyline": "4\u20135",
-   "pnl": -498
+   "season": 2026,
+   "week": 13,
+   "bets": 17,
+   "pnl": -741,
+   "spread": "1\u20134",
+   "total": "4\u20133",
+   "moneyline": "0\u20135"
   }
  },
  "backtests": [

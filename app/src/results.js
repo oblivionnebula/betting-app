@@ -39,10 +39,13 @@
         '<p class="small">Grade ' + esc(p.grade) + ' · actual <strong class="num">' + p.actual + ' yards</strong></p><p class="small">' + esc(p.note) + '</p></article>';
     });
 
+    // W2k: computed by build_app_data.py for the most recent week with every game final; always named by its week.
     var g = R.gamelines_lastweek;
-    h += '<h2 class="eyebrow">Game lines: last week</h2><article class="card"><p>Our first game-line model on last week\'s games: ' +
+    if (!g || !g.week) return h;
+    var money = g.pnl > 0 ? 'Up <span class="num">$' + g.pnl + '</span>' : g.pnl < 0 ? 'Down <span class="num">$' + Math.abs(g.pnl) + '</span>' : 'Even';
+    h += '<h2 class="eyebrow">Game lines: week ' + esc(String(g.week)) + '</h2><article class="card"><p>Our first game-line model on week ' + esc(String(g.week)) + ' games (' + esc(String(g.season)) + '): ' +
       term('spread', 'spread') + ' <strong class="num">' + esc(g.spread) + '</strong>, ' + term('total', 'total') + ' <strong class="num">' + esc(g.total) + '</strong>, ' +
-      term('moneyline', 'moneyline') + ' <strong class="num">' + esc(g.moneyline) + '</strong>. Down <span class="num">$' + Math.abs(g.pnl) + '</span> at $100 a bet.</p>' +
+      term('moneyline', 'moneyline') + ' <strong class="num">' + esc(g.moneyline) + '</strong>. ' + money + ' at $100 a bet.</p>' +
       render.learnBox('<p>Lesson: the line already knows about injuries and starting quarterbacks. A simple model that disagrees with it is usually wrong. See Backtest.</p>') + '</article>';
     return h;
   }

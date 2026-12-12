@@ -1,6 +1,7 @@
 """Builds app/samples/app-data.json for the Games, Props (real), Results and Backtest screens.
 Free sources only: nflverse games.csv, data/stadiums.json, saved graded picks, saved prop snapshot and backtest results.
-Usage: python3 scripts/build_app_data.py [YYYY-MM-DD as-of date, default today]"""
+Usage: python3 scripts/build_app_data.py [YYYY-MM-DD as-of date, default today]
+A date before today rebuilds that day as it stood at its start (scores from that day on ignored; scripts/asof_data.py)."""
 import csv, json, sys, datetime
 asof = sys.argv[1] if len(sys.argv) > 1 else datetime.date.today().isoformat()
 TEAMS = {"ARI":"Arizona Cardinals","ATL":"Atlanta Falcons","BAL":"Baltimore Ravens","BUF":"Buffalo Bills","CAR":"Carolina Panthers","CHI":"Chicago Bears","CIN":"Cincinnati Bengals","CLE":"Cleveland Browns","DAL":"Dallas Cowboys","DEN":"Denver Broncos","DET":"Detroit Lions","GB":"Green Bay Packers","HOU":"Houston Texans","IND":"Indianapolis Colts","JAX":"Jacksonville Jaguars","KC":"Kansas City Chiefs","LV":"Las Vegas Raiders","LAC":"Los Angeles Chargers","LA":"Los Angeles Rams","MIA":"Miami Dolphins","MIN":"Minnesota Vikings","NE":"New England Patriots","NO":"New Orleans Saints","NYG":"New York Giants","NYJ":"New York Jets","PHI":"Philadelphia Eagles","PIT":"Pittsburgh Steelers","SF":"San Francisco 49ers","SEA":"Seattle Seahawks","TB":"Tampa Bay Buccaneers","TEN":"Tennessee Titans","WAS":"Washington Commanders"}
@@ -13,7 +14,12 @@ def num(x):
 def intnum(x):
     v = num(x); return int(v) if v is not None else None
 
-rows = [r for r in csv.DictReader(open('data/nflverse/games.csv')) if r['season'] == '2026']
+# A past as-of date (S3c) is rebuilt from the data as it stood at the start of that day: scores from that day on are
+# cut and model v1 is rerun on that copy (scripts/asof_data.py). Today or later = the normal refresh, unchanged.
+# S3d: games on/after that day also get the lines, prices, listed QBs, roof and weather saved that day, where the
+# repo has a saved copy (asof_data.known_rows); otherwise those stay the latest ones and a note is printed.
+from asof_data import is_past
+GAMES, GL_ROWS, past, tmpdir = 'data/nflverse/games.csv', None, is_past(asof), None
 
 def kickoff_utc(r):
     # nflverse gametime is US Eastern local time
@@ -37,7 +43,7 @@ def game(r):
 
 end = (datetime.date.fromisoformat(asof) + datetime.timedelta(days=14)).isoformat()
 # Practice picks from the pre-registered game-line model v1 (backtests/game_lines_v1.py, run first). Unproven: shown with its test record.
-GL = {r['game']: r for r in json.load(open('backtests/game_lines_v1_rows.json'))}
+SAVED_GL = {r['game']: r for r in json.load(open('backtests/game_lines_v1_rows.json'))}
 def add_leans(g):
     r = GL.get(g['id'])
     if r:
@@ -47,7 +53,24 @@ def add_leans(g):
                           total=dict(side=r.get('total_pick'), score=r.get('total_score'), edge=r.get('total_edge')),
                           ml=dict(side=r.get('ml_pick'), score=r.get('ml_score')))
     return g
-upcoming = [add_leans(game(r)) for r in rows if asof <= r['gameday'] <= end and r['result'] == '']
+try:   # the past-date temp folder is removed even if a step below fails
+    if past:
+        import tempfile
+        from asof_data import rebuild_inputs, known_rows
+        tmpdir = tempfile.TemporaryDirectory()
+        known = known_rows(asof)
+        if known is None: print('note: no saved games.csv known on', asof, '- lines, QBs, roof and weather are the latest ones')
+        GAMES, GL_ROWS = rebuild_inputs(asof, tmpdir.name, known=known)
+    rows = [r for r in csv.DictReader(open(GAMES)) if r['season'] == '2026']
+    GL = {r['game']: r for r in GL_ROWS} if past else SAVED_GL
+    upcoming = [add_leans(game(r)) for r in rows if asof <= r['gameday'] <= end and r['result'] == '']
+    # "Why this pick" bullets in football words (Nebula, 2026-11-29), from this season's scores and model v1's own inputs.
+    from pick_reasons import add_reasons, records_through, load as load_games
+    add_reasons(upcoming, TEAMS, path=GAMES, gl_rows=GL, as_of=asof)
+    # G1: the "How they're doing" panel's date line: the last day with a final 2026 regular-season game, up to asof.
+    records_thru = records_through(load_games(GAMES), asof)
+finally:
+    if tmpdir: tmpdir.cleanup()
 lastweek = sorted([game(r) for r in rows if r['result'] != ''], key=lambda g: g['kickoff'])[-17:]
 
 graded = json.load(open('data/snapshots/2026_12_DEN_PIT-graded-receiving.json'))
@@ -89,15 +112,20 @@ backtests = [
     dict(name='Game-line model v1: moneyline', what="Our win chance vs the sportsbook's win chance, 2023–2026.", bets=508, won=239, lost=269, needed=None, verdict='No edge', detail='Lost money overall (−4.7%).'),
     dict(name='League baseline: every WR receiving Over', what='All receiving-yard Overs for wide receivers since 2023 (6,232 bets).', bets=6232, won=3056, lost=3176, needed=53.4, verdict='Loses', detail='Blindly betting Overs wins 49.0%, below what the price needs.')]
 # Owner-only Lab tab: the game-line model by season (same counting as backtests/game_lines_v1.py: grade 60+, before 2026 week 11).
+# Always the saved v1 rows: the pre-registered backtest result, also on a past-date rebuild.
 def season_rows(kind):
     outrows = []
-    hist = [x for x in GL.values() if not (x['season'] == 2026 and x['week'] >= 11)]
+    hist = [x for x in SAVED_GL.values() if not (x['season'] == 2026 and x['week'] >= 11)]
     for season in (2023, 2024, 2025, 2026, 'All'):
         b = [x for x in hist if (season == 'All' or x['season'] == season) and x.get(kind + '_result') and x.get(kind + '_score', 0) >= 60]
         w = sum(x[kind + '_result'] == 'WON' for x in b); l = sum(x[kind + '_result'] == 'LOST' for x in b)
         pnl = sum(x[kind + '_pnl'] for x in b)
         outrows.append(dict(season=season, won=w, lost=l, pushes=len(b) - w - l, pnl=round(pnl), roi=round(pnl / (100 * len(b)) * 100, 1) if b else 0))
     return outrows
+# Results tab "Game lines" card (W2k): computed, never hand-typed. The most recent 2026 week whose games are all
+# final and that has graded model picks, counted like the Lab (model v1 rows, grade 60+). Carries its week so the
+# app never calls a stale week "last week" (scripts/gamelines_week.py).
+from gamelines_week import gamelines_week
 lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has never seen'),
            best=dict(name='Median Gap v3 (receiving yards)', pct=52.5, bets=40, won=21, lost=19),
            gamelines=dict(spread=season_rows('spread'), total=season_rows('total'), ml=season_rows('ml')),
@@ -106,8 +134,8 @@ lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has ne
                  'Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.',
                  'Forward test: 8 Broncos–Steelers receiving picks locked before kickoff today. Graded after the game.',
                  'Keep logging v3 picks every week until it reaches 200 bets.'])
-out = dict(asof=asof, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek,
-           results=dict(forward=forward, lookback=lookback, gamelines_lastweek=dict(spread='3–5', total='3–4', moneyline='4–5', pnl=-498)),
+out = dict(asof=asof, recordsThrough=records_thru, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek,
+           results=dict(forward=forward, lookback=lookback, gamelines_lastweek=gamelines_week(rows, list(GL.values()))),
            backtests=backtests, lab=lab, realProps=real_props)
 # "Most likely" picks (Nebula, 2026-11-29): how often the moneyline favorite won, by its price (scripts/most_likely.py).
 from most_likely import buckets as most_likely_buckets

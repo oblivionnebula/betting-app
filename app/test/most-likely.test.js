@@ -6,6 +6,8 @@ const assert = require('node:assert/strict');
 const path = require('path');
 const { execFileSync } = require('child_process');
 const picks = require('../src/picks.js');
+const P = require('../src/plain.js');
+const { QB_NAMES } = require('./qb-names.js');
 
 const ROOT = path.join(__dirname, '..', '..');
 const SCRIPT = path.join(ROOT, 'scripts', 'most_likely.py');
@@ -130,7 +132,7 @@ test('browser 390px: Most likely first (MOST LIKELY tile, hit rate, money line, 
       const big = await card.locator('.ml-hit b').evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
       const small = await card.locator('.ml-money').evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
       assert.ok(big > small, 'hit rate big, money small');
-      assert.doesNotMatch(await card.innerText(), /bet this|lock|guarantee|Edge/i);
+      assert.doesNotMatch(P.withoutNames(await card.innerText(), QB_NAMES, /lock/i), /bet this|lock|guarantee|Edge/i); // W2l: real QB names ok
       if (i) {
         const pct = async (k) => Number((await cards.nth(k).locator('.ml-hit b').innerText()).match(/\d+/)[0]);
         assert.ok(await pct(i - 1) >= await pct(i), 'strongest first');

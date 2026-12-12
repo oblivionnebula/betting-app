@@ -137,7 +137,8 @@ test('public build: no prices by default, prices with --with-prices; normal buil
   assert.match(pub, /window\.BL_PUBLIC = \{"prices":false\}/);
   assert.match(priced, /window\.BL_PUBLIC = \{"prices":true\}/);
   assert.doesNotMatch(normal, /window\.BL_PUBLIC = /);
-  assert.doesNotMatch(pub, /"odds":/);
+  assert.doesNotMatch(pub, /"odds":-?\d/); // no prices (UFC cards keep an "odds" source note, U1)
+  assert.doesNotMatch(pub, /"[ab]_odds":/); // UFC fighter prices stripped too
   assert.match(priced, /"odds":-111/);
 });
 
@@ -223,6 +224,7 @@ test('browser (public site): no news.json → News stays hidden', { skip: playwr
   try {
     const context = await browser.newContext();
     await context.route('**/*', (r) => (r.request().url().startsWith(origin) ? r.continue() : r.abort()));
+    await context.clock.setFixedTime(new Date('2026-11-27T12:00:00Z')); // T28: the fixture's day, so the app still opens on Our Picks
     await context.addInitScript(() => { localStorage.setItem('bl-age-ok', 'yes'); });
     const page = await context.newPage();
     const errors = [];

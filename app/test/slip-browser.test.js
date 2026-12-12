@@ -15,34 +15,37 @@ try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 
 const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
+const { startServer } = require('./serve.js'); // the reload test only: file:// reloads lose saves in headless Chromium (T18)
 const ALLOWED_HOSTS = ['api.open-meteo.com', 'site.api.espn.com']; // weather + public scoreboard, as before
 const XSS = '<img src=x onerror="window.__xss=1">';
 
-let browser;
-test.before(async () => { if (playwright) browser = await playwright.chromium.launch(); });
-test.after(async () => { if (browser) await browser.close(); });
+let browser, server;
+test.before(async () => { if (playwright) browser = await playwright.chromium.launch(); server = await startServer(); });
+test.after(async () => { if (browser) await browser.close(); if (server) await server.close(); });
 
-async function openPage(context) {
+// served = true: load from the local test server (the reload test); only that exact origin is let through.
+async function openPage(context, served) {
   context = context || await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   const blocked = [];
+  const own = served ? (u) => server.isOwn(u) : (u) => u.startsWith('file:');
   await context.route('**/*', (route) => {
     const u = route.request().url();
-    if (u.startsWith('file:')) return route.continue();
+    if (own(u)) return route.continue();
     blocked.push(u);
     return route.abort();
   });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto(FILE_URL);
+  await page.goto(served ? server.urlFor(FILE_URL) : FILE_URL);
   if (await page.locator('#age-gate').isVisible()) await page.click('#age-yes');
   await page.click('.seg[data-tab="games"]'); // Learn opens on Our Picks now; these checks are on the Games cards
   return { page, context, errors, blocked };
 }
 const card = (page) => page.locator('.game-card[data-game="2026_12_DEN_PIT"]');
 
-test('slip: add 2 lines from a game card -> slip -> parlay odds -> ticket with watermark -> save -> Tickets (390px)', { skip }, async () => {
-  const { page, context, errors, blocked } = await openPage();
+test('slip (served on 127.0.0.1): add 2 lines from a game card -> slip -> parlay odds -> ticket with watermark -> save -> Tickets (390px)', { skip }, async () => {
+  const { page, context, errors, blocked } = await openPage(null, true);
   assert.equal(await page.locator('#slip-pill').isHidden(), true, 'no pill before any leg');
   // Every line on the card has a 44px "+" with a clear label.
   const adds = await card(page).locator('.slip-add').evaluateAll((bs) => bs.map((b) => {
