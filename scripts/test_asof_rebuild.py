@@ -34,6 +34,14 @@ def build(tmp, asof, past=None):
     return json.load(open(os.path.join(tmp, 'app', 'samples', 'app-data.json')))
 
 
+def check_spread_reasons_match_picks(test, out):
+    """S3e: games with a spread reason (why.spread) are exactly the games with a spread pick (leans.spread.side)."""
+    picks = {g['id'] for g in out['upcoming'] if ((g.get('leans') or {}).get('spread') or {}).get('side')}
+    reasons = {g['id'] for g in out['upcoming'] if 'spread' in (g.get('why') or {})}
+    test.assertTrue(picks)
+    test.assertEqual(reasons, picks)
+
+
 class IsPastAndCutScores(unittest.TestCase):
     def test_only_dates_before_today_are_past(self):
         today = datetime.date(2026, 12, 10)
@@ -189,6 +197,9 @@ class PastRebuild(unittest.TestCase):
         week_days = [r['gameday'] for r in P.load(GAMES) if r['season'] == '2026' and int(r['week']) == card['week']]
         self.assertTrue(max(week_days) < '2026-11-29', card)
 
+    def test_spread_reasons_match_spread_picks(self):
+        check_spread_reasons_match_picks(self, self.out)
+
     def test_lab_keeps_the_saved_backtest(self):
         now = json.load(open(os.path.join(ROOT, 'app', 'samples', 'app-data.json')))
         self.assertEqual(self.out['lab']['gamelines'], now['lab']['gamelines'])
@@ -216,6 +227,7 @@ class GameDayRefreshStillBuilds(unittest.TestCase):
         self.assertTrue(dec6)
         self.assertFalse(dec6 & {g['id'] for g in out['upcoming']})   # finished games leave the list, as before
         self.assertTrue(any(g['date'] == '2026-12-07' and 'spread' in g.get('why', {}) for g in out['upcoming']))
+        check_spread_reasons_match_picks(self, out)
 
 
 class BeforeTypeCheck(unittest.TestCase):
