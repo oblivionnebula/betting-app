@@ -408,7 +408,16 @@
   function hideTip() { $('#tooltip').hidden = true; tip.key = null; }
 
   // ---------- Events ----------
+  var libOpened = false; // a Glossary search lesson row was just tapped (T32)
   function onClick(e) {
+    // The 2nd tap of a double tap on a lesson row lands on the opened lesson; its press would move focus off the
+    // title (to the page or a word under the finger). Swallow it and put focus back on the title (T32).
+    if (libOpened && e.detail > 1) {
+      var title = document.getElementById('lesson-title');
+      if (title) title.focus();
+      return;
+    }
+    libOpened = false;
     var t = e.target.closest('button, [data-tab]');
     if (!t) { if (!e.target.closest('#tooltip')) hideTip(); return; }
 
@@ -424,6 +433,7 @@
       if (e.detail > 1) return; // 2nd tap of a double tap would land on the lesson screen
       selectTab('start');
       if (BL.learnNav) BL.learnNav.open(t.getAttribute('data-lib-lesson'));
+      libOpened = true;
       return;
     }
     if (t.matches('[data-open-term]')) {

@@ -104,6 +104,31 @@ test('E13a every snippet is at most 101 characters and has no [[ marks', () => {
   assert.ok(n > 40, 'checked ' + n + ' snippets');
 });
 
+test('T32 the "In the quiz: " label is never searched, so it cannot pick the "where it matched" line', () => {
+  // "in team": lesson 1's first quiz question has "team" but not "in"; only the label added "in". The line must really have both.
+  const ao = find('in team').lessons.find((l) => l.id === 'american-odds');
+  assert.equal(ao.snippet, 'In the quiz: You bet $100 on Team B at +200 and it wins. What is your profit?');
+  assert.notEqual(find('in −150').lessons[0].where, 'quiz', '"in" only came from the label');
+  assert.deepEqual(find('quiz').lessons, [], 'no lesson text says "quiz"');
+  assert.deepEqual(find('in the quiz').lessons, []);
+  // Whenever one line has every word, the shown line (label removed) has every word.
+  const unlabel = (x) => S.normalize(x.replace(/^In the quiz: /, ''));
+  let n = 0;
+  for (const q of ['in team', 'the -150', 'in what', 'in does', 'the quiz', 'in the', 'the parlay', 'in win']) {
+    for (const l of find(q).lessons) {
+      if (l.where === 'title' || l.where === 'link') continue;
+      const lesson = LESSONS.find((x) => x.id === l.id);
+      const lines = [lesson.rule].concat(lesson.explain, lesson.example.title, lesson.example.lines, ...lesson.quiz.map((z) => [z.q, z.why]));
+      const ws = S.normalize(q).split(' ');
+      const plainLine = (x) => S.normalize(String(x).replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, '$2'));
+      if (!lines.some((x) => x && ws.every((w) => plainLine(x).includes(w)))) continue;
+      n++;
+      if (!l.snippet.endsWith('…')) assert.ok(ws.every((w) => unlabel(l.snippet).includes(w)), q + ' / ' + l.id + ': ' + l.snippet);
+    }
+  }
+  assert.ok(n > 20, 'checked ' + n);
+});
+
 // ---------- Browser ----------
 
 let browser;
@@ -216,6 +241,27 @@ for (const width of [390, 320]) {
 
     const bad = outside.filter((u) => !ALLOWED_HOSTS.includes(new URL(u).hostname));
     assert.deepEqual(bad, [], 'only allowed hosts requested');
+    assert.deepEqual(errors, []);
+    await context.close();
+  });
+}
+
+for (const width of [390, 320]) {
+  test('T32 browser at ' + width + 'px: double tap on a lesson row keeps focus on the opened lesson title', { skip }, async () => {
+    const { page, context, errors } = await openGlossary(width);
+    const before = await progress(page);
+    for (const id of ['implied-vig', 'parlays']) {
+      await page.click('.tab[data-tab="glossary"]');
+      await page.fill('#gloss-search', 'vig');
+      await page.dblclick('[data-lib-lesson="' + id + '"]');
+      assert.ok(await page.locator('#screen-start').isVisible());
+      assert.equal(await page.evaluate(() => document.activeElement && document.activeElement.id), 'lesson-title', id);
+      assert.ok(await page.locator('#sheet-backdrop').isHidden(), 'the 2nd tap did not open a word sheet');
+    }
+    // The next single tap works as normal (only the 2nd tap of the double tap is ignored).
+    await page.click('[data-lesson-back]');
+    assert.equal(await page.locator('[data-lesson-open="parlays"]').count(), 1, 'Back to Betting 101 shows the list');
+    assert.equal(await progress(page), before, 'opening a lesson does not change progress');
     assert.deepEqual(errors, []);
     await context.close();
   });

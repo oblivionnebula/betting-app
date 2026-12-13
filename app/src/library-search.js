@@ -39,14 +39,20 @@
     if (cache.lessons === lessons && cache.terms === terms) return cache.index;
     var index = lessons.map(function (l, i) {
       var fields = [];
-      function add(where, raw, prefix) { if (typeof raw === 'string' && raw) fields.push({ where: where, raw: raw, text: (prefix || '') + plain(raw, terms) }); }
+      // match = the words only (what gets searched); text = what is shown, with the "In the quiz: " label for quiz lines.
+      // The label is never searched, so typing "in the quiz" can't pick a quiz line just because of the label (T32).
+      function add(where, raw, prefix) {
+        if (typeof raw !== 'string' || !raw) return;
+        var match = plain(raw, terms);
+        fields.push({ where: where, raw: raw, match: match, text: (prefix || '') + match });
+      }
       add('rule', l.rule);
       (l.explain || []).forEach(function (x) { add('explain', x); });
       if (l.example) { add('example', l.example.title); (l.example.lines || []).forEach(function (x) { add('example', x); }); }
       (l.quiz || []).forEach(function (q) { add('quiz', q && q.q, 'In the quiz: '); add('quiz', q && q.why, 'In the quiz: '); });
       var links = lessonView && lessonView.termsIn ? lessonView.termsIn(l) : [];
       return { lesson: l, n: i + 1, title: plain(l.title, terms), fields: fields, links: links,
-        all: [plain(l.title, terms)].concat(fields.map(function (f) { return f.text.replace(/^In the quiz: /, ''); })).join(' \n ') };
+        all: [plain(l.title, terms)].concat(fields.map(function (f) { return f.match; })).join(' \n ') };
     });
     cache = { lessons: lessons, terms: terms, index: index };
     return index;
@@ -80,7 +86,7 @@
         var base = { id: e.lesson.id, n: e.n, title: e.title, minutes: e.lesson.minutes };
         if (hasAll(e.title, ws)) return titled.push(Object.assign(base, { where: 'title', snippet: e.lesson.minutes + ' min' }));
         if (hasAll(e.all, ws)) {
-          var f = e.fields.filter(function (x) { return hasAll(x.text, ws); })[0] || e.fields.filter(function (x) { return hasAny(x.text, ws); })[0];
+          var f = e.fields.filter(function (x) { return hasAll(x.match, ws); })[0] || e.fields.filter(function (x) { return hasAny(x.match, ws); })[0];
           return rest.push(Object.assign(base, { where: f.where, snippet: cut(f.text) }));
         }
         if (linked && e.links.indexOf(linked) >= 0 && hasAll(e.all + ' \n ' + names, ws)) {
