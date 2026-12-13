@@ -3,9 +3,9 @@
  "event": "UFC 335: Oliveira vs. Lopes",
  "date": "2026-12-12",
  "location": "T-Mobile Arena, Las Vegas",
- "status": "upcoming",
+ "status": "final",
  "start_times_note": "Sat Dec 12: Early prelims 5:00pm ET / 2:00pm PT; Prelims 7:00pm ET / 4:00pm PT; Main card 9:00pm ET / 6:00pm PT. Per UFC.com event page (page modified 2026-12-07); SportsLine and ESPN show the same ET times. Times for single fights are not published; PT is converted from ET.",
- "notes": "Main card = fights 1–5; prelims 6–9; early prelims 10–13 (shown as Prelims). Pereira vs. Pavlovich is 5 rounds per Sherdog (Dec 7) and Fightful (Oct 3), checked 2026-12-08; UFC.com not checked. Card re-checked 2026-12-11: ESPN, FanDuel, bet365 and Covers list the same 13 fights in this order; no bout changes found. Sources disagree most on Padilla's price. Fights 11–12 (Wellmaker–Yannis, Hill–Dyer): DraftKings via scoresandstats.com, Dec 8.",
+ "notes": "Main card = fights 1–5; prelims 6–9; early prelims 10–13 (shown as Prelims). Pereira vs. Pavlovich is 5 rounds per Sherdog (Dec 7) and Fightful (Oct 3), checked 2026-12-08; UFC.com not checked. Card re-checked 2026-12-11: ESPN, FanDuel, bet365 and Covers list the same 13 fights in this order; no bout changes found. Sources disagree most on Padilla's price. Fights 11–12 (Wellmaker–Yannis, Hill–Dyer): DraftKings via scoresandstats.com, Dec 8. Results (posted 2026-12-13, checked against Sherdog and theScore; main event and fight 2 time also ESPN): Hooper vs. Padilla was ruled a no contest after an accidental knee to the groin (R2, 1:28), so it is refunded and left out of the record. Tafa vs. Pasley went ahead at a 222-lb catchweight after Tafa missed weight. Gordon vs. Green was a 165-lb catchweight; Green lost a point for an eye poke in R1.",
  "odds": {
   "type": "one sportsbook's current moneyline (American odds)",
   "sportsbook": "DraftKings",
@@ -13,6 +13,12 @@
   "captured": "2026-12-09",
   "captured_note": "DraftKings prices as published by CBS Sports in its UFC 335 guide (\"Odds via DraftKings (current as of Dec. 9)\"; article posted Dec 10, 8:30pm ET); no time of day given. CBS lists 11 fights; Wellmaker vs. Yannis and Hill vs. Dyer are DraftKings prices from scoresandstats.com/blog/ufc-335-odds-predictions/ (page text: \"DraftKings as listed by ESPN, read 2026-12-08 15:14 UTC\"; re-checked 2026-12-11) — so the on-screen \"Captured Dec 9\" does not apply to those two; the notes line says so. Read by Claude on 2026-12-11 around 10:40 UTC (the CBS page copy was fetched 2026-12-11 03:20 UTC). SportsLine's odds table (the Dec 7 source) could not be reached this time. Odds will move before fight night."
  },
+ "results_sources": [
+  "https://www.sherdog.com/news/news/UFC-335-Oliveira-vs-Lopes-playbyplay-results-round-scoring-203971",
+  "https://www.thescore.com/mma/news/3672594/ufc-335-oliveira-vs-lopes-results-analysis",
+  "https://www.espn.in/mma/fightcenter/_/id/600061401/league/ufc",
+  "https://bleacherreport.com/articles/25544452-charles-oliveira-diego-lopes-next-best-fights-after-ufc-335-results"
+ ],
  "fights": [
   {
    "order": 1,
@@ -23,7 +29,10 @@
    "a_odds": -155,
    "b": "Diego Lopes",
    "b_odds": 130,
-   "winner": null
+   "winner": "Diego Lopes",
+   "method": "KO (punch)",
+   "round": 1,
+   "time": "0:58"
   },
   {
    "order": 2,
@@ -34,7 +43,10 @@
    "a_odds": 154,
    "b": "Sergei Pavlovich",
    "b_odds": -185,
-   "winner": null
+   "winner": "Alex Pereira",
+   "method": "KO (punches)",
+   "round": 2,
+   "time": "2:28"
   },
   {
    "order": 3,
@@ -45,7 +57,10 @@
    "a_odds": -238,
    "b": "Charles Johnson",
    "b_odds": 195,
-   "winner": null
+   "winner": "Brandon Moreno",
+   "method": "Decision (unanimous)",
+   "round": 3,
+   "time": null
   },
   {
    "order": 4,
@@ -56,7 +71,10 @@
    "a_odds": -230,
    "b": "Jared Gordon",
    "b_odds": 190,
-   "winner": null
+   "winner": "Jared Gordon",
+   "method": "Decision (unanimous)",
+   "round": 3,
+   "time": null
   },
   {
    "order": 5,
@@ -67,7 +85,10 @@
    "a_odds": -1000,
    "b": "Chris Ewert",
    "b_odds": 650,
-   "winner": null
+   "winner": "Damian Pinas",
+   "method": "TKO (punches)",
+   "round": 1,
+   "time": "2:31"
   },
   {
    "order": 6,
@@ -78,7 +99,10 @@
    "a_odds": 230,
    "b": "Ethyn Ewing",
    "b_odds": -285,
-   "winner": null
+   "winner": "Ethyn Ewing",
+   "method": "Decision (unanimous)",
+   "round": 3,
+   "time": null
   },
   {
    "order": 7,
@@ -89,7 +113,10 @@
    "a_odds": 154,
    "b": "Chris Padilla",
    "b_odds": -185,
-   "winner": null
+   "winner": null,
+   "method": "No contest (accidental knee to the groin)",
+   "round": 2,
+   "time": "1:28"
   },
   {
    "order": 8,
@@ -100,7 +127,10 @@
    "a_odds": 280,
    "b": "Cody Haddon",
    "b_odds": -355,
-   "winner": null
+   "winner": "Cody Haddon",
+   "method": "Submission (rear-naked choke)",
+   "round": 2,
+   "time": "1:36"
   },
   {
    "order": 9,
@@ -111,7 +141,10 @@
    "a_odds": -345,
    "b": "Junior Tafa",
    "b_odds": 275,
-   "winner": null
+   "winner": "Junior Tafa",
+   "method": "TKO (punches)",
+   "round": 1,
+   "time": "3:54"
   },
   {
    "order": 10,
@@ -122,7 +155,10 @@
    "a_odds": 136,
    "b": "Michelle Montague",
    "b_odds": -162,
-   "winner": null
+   "winner": "Michelle Montague",
+   "method": "Technical submission (kimura)",
+   "round": 2,
+   "time": "2:20"
   },
   {
    "order": 11,
@@ -133,7 +169,10 @@
    "a_odds": -175,
    "b": "John Yannis",
    "b_odds": 145,
-   "winner": null
+   "winner": "John Yannis",
+   "method": "Decision (split)",
+   "round": 3,
+   "time": null
   },
   {
    "order": 12,
@@ -144,7 +183,10 @@
    "a_odds": 200,
    "b": "Shanelle Dyer",
    "b_odds": -245,
-   "winner": null
+   "winner": "Angela Hill",
+   "method": "Decision (unanimous)",
+   "round": 3,
+   "time": null
   },
   {
    "order": 13,
@@ -155,7 +197,10 @@
    "a_odds": -218,
    "b": "Nilson Rojas",
    "b_odds": 180,
-   "winner": null
+   "winner": "Roque Conceicao",
+   "method": "Decision (unanimous)",
+   "round": 3,
+   "time": null
   }
  ]
 }
