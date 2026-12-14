@@ -48,7 +48,7 @@ test('browser: 18 rows; 1–10 unchanged with 9 video chips; 11–12 plain rows 
   try {
     const { page, errors, outside } = await open(browser, FILE_URL);
     const rows = page.locator('.lesson-row[data-lesson-open]');
-    assert.equal(await rows.count(), 18);
+    assert.equal(await rows.count(), 20);
     const ids = await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-open')));
     assert.deepEqual(ids, LESSONS.map((l) => l.id));
     for (const l of LESSONS) {
@@ -74,7 +74,7 @@ test('browser: Next lesson goes 10 → 11 → 12 → 13 (E12); underlined words 
     const { page, errors, outside } = await open(browser, FILE_URL);
     await page.click('[data-lesson-open="expected-value"]');
     await page.click('[data-lesson-next="closing-line-value"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 11 of 18/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 11 of 20/);
     assert.match(await page.textContent('#main'), /Closing line value \(CLV\)/);
     const terms = { 'closing-line-value': ['clv', 'break-even', 'juice'], 'regression-to-mean': ['variance', 'line', 'hit-rate'] };
     for (const k of terms['closing-line-value']) {
@@ -86,7 +86,7 @@ test('browser: Next lesson goes 10 → 11 → 12 → 13 (E12); underlined words 
     assert.equal(await page.locator('.lesson-video').count(), 0, 'no video');
     assert.ok(await fits(page), 'lesson 11 fits 390 wide');
     await page.click('[data-lesson-next="regression-to-mean"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 12 of 18/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 12 of 20/);
     for (const k of terms['regression-to-mean']) {
       await page.click('.lesson-explain .term[data-term="' + k + '"]');
       assert.match(await page.locator('#sheet').innerText(), new RegExp(glossary.TERMS[k].term), k);
@@ -95,7 +95,7 @@ test('browser: Next lesson goes 10 → 11 → 12 → 13 (E12); underlined words 
     }
     assert.equal(await page.locator('[data-lesson-next="line-movement"]').count(), 1, 'E12: lesson 12 leads on to lesson 13');
     await page.click('[data-lesson-done]');
-    assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'end-of-course note is on the last lesson (lesson 18 since E14a)');
+    assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'end-of-course note is on the last lesson (lesson 20 since E14b)');
     assert.ok(await fits(page), 'lesson 12 fits 390 wide');
     assert.match(await page.locator('.rg-footer').innerText(), /1-800-GAMBLER/);
     assert.deepEqual(outside.filter((h) => !ALLOWED_HOSTS.includes(h)), [], 'no new outside hosts');
@@ -129,7 +129,7 @@ test('browser (served on 127.0.0.1): quiz 2 of 3 + Done saved for 11 and 12 and 
     assert.deepEqual(saved.lessons.props, before.lessons.props);
     assert.deepEqual(saved.myths, before.myths);
     for (const l of NEW) assert.equal(await page.locator('[data-lesson-open="' + l.id + '"] .lesson-status').innerText(), 'Done · quiz 2/3', l.id);
-    assert.match(await page.textContent('.course-head'), /Done so far: 3 of 18/);
+    assert.match(await page.textContent('.course-head'), /Done so far: 3 of 20/);
     assert.deepEqual(outside.filter((h) => !ALLOWED_HOSTS.includes(h)), [], 'no new outside hosts');
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }

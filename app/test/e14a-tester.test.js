@@ -27,10 +27,10 @@ const all = (l) => [l.title, l.rule].concat(l.explain.map(strip), l.example.titl
 
 // ---------- Unit ----------
 
-test('Tess E14a: positions and ids (lessons 17 and 18 are the last two, in order)', () => {
-  assert.equal(LESSONS.length, 18);
+test('Tess E14a: positions and ids (lessons 17 and 18 in order; E14b adds 19–20 after them)', () => {
+  assert.equal(LESSONS.length, 20);
   assert.equal(L17.id, 'prop-averages'); assert.equal(L18.id, 'usage-role');
-  assert.equal(new Set(LESSONS.map((l) => l.id)).size, 18, 'ids unique');
+  assert.equal(new Set(LESSONS.map((l) => l.id)).size, 20, 'ids unique');
 });
 
 test('Tess E14a: lesson 17 numbers recomputed with integer math (no float rounding hiding a slip)', () => {
@@ -98,7 +98,7 @@ test('Tess E14a: math comments and lesson text name no real player or team (comm
   rows.slice(1).forEach((r) => { const f = r.split(','); cols.forEach((i) => { const n = (f[i] || '').trim(); if (n.length > 3 && /[ .]/.test(n)) names.add(n); }); });
   assert.ok(names.size > 500, String(names.size));
   const src = fs.readFileSync(path.join(__dirname, '../src/lessons.js'), 'utf8');
-  const block = src.slice(src.indexOf('// Lesson 17 (E14a)'), src.indexOf('var COMING_SOON'));
+  const block = src.slice(src.indexOf('// Lesson 17 (E14a)'), src.indexOf('// Lesson 19 (E14b)')); // E14a lessons only (E14b checked in prop-lessons-e14b.test.js)
   assert.ok(block.length > 2000);
   const hay = block + '\n' + JSON.stringify([L17, L18]);
   names.forEach((n) => assert.ok(!new RegExp('(^|[^A-Za-z])' + n.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^A-Za-z])').test(hay), 'real player ' + n));
@@ -195,12 +195,12 @@ for (const width of [320, 390, 1280]) {
       const row17 = page.locator('[data-lesson-open="prop-averages"]');
       assert.match(await row17.innerText(), /Averages and sample size[\s\S]*3\s*min/);
       assert.match(await page.locator('[data-lesson-open="usage-role"]').innerText(), /Usage and role[\s\S]*3\s*min/);
-      assert.match(await page.textContent('.course-head'), /Done so far: 0 of 18/);
+      assert.match(await page.textContent('.course-head'), /Done so far: 0 of 20/);
 
       await page.click('[data-lesson-open="correlated-legs"]');
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 16 of 18/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 16 of 20/);
       await page.click('[data-lesson-next="prop-averages"]');
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 17 of 18/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 17 of 20/);
       assert.ok(await fits(page, width), 'lesson 17 fits ' + width);
       // Every underlined word opens its sheet.
       for (const k of ['line', 'hit-rate']) {
@@ -224,10 +224,10 @@ for (const width of [320, 390, 1280]) {
       const next = page.locator('[data-lesson-next="usage-role"]');
       await next.scrollIntoViewIfNeeded();
       await next.dblclick();
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 18 of 18/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 18 of 20/);
       assert.ok(await fits(page, width), 'lesson 18 fits ' + width);
       assert.equal(await page.locator('.lesson-explain .term').count(), 0, 'lesson 18 has no underlined words');
-      assert.equal(await page.locator('[data-lesson-next]').count(), 0, 'last lesson');
+      assert.equal(await page.locator('[data-lesson-next="injuries-workload"]').count(), 1, 'E14b: lesson 18 leads on to lesson 19');
       // Quiz on 18 at this width: all right, then Done.
       for (const q of L18.quiz) {
         await page.click('[data-quiz-pick="' + q.answer + '"]');
@@ -236,8 +236,8 @@ for (const width of [320, 390, 1280]) {
       }
       assert.match(await page.textContent('#quiz-score'), /You got 3 of 3\./);
       await page.locator('[data-lesson-done]').click();
-      assert.match(await page.textContent('#lesson-end'), /every lesson/);
-      assert.ok(await fits(page, width), 'end note fits');
+      assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E14b: end-of-course note moved to lesson 20');
+      assert.ok(await fits(page, width), 'end fits');
       assert.match(await page.locator('.rg-footer').innerText(), /1-800-GAMBLER/);
       assert.deepEqual(outside.filter((h) => !ALLOWED.includes(h)), []);
       assert.deepEqual(errors, []);
@@ -257,7 +257,7 @@ for (const width of [320, 390, 1280]) {
         assert.ok(await fits(page, width), 'results fit: ' + q);
         await item.scrollIntoViewIfNeeded();
         await item.click();
-        assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + n + ' of 18'), q);
+        assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + n + ' of 20'), q);
       }
       assert.deepEqual(errors, []);
     } finally { await browser.close(); }
@@ -290,7 +290,7 @@ test('Tess E14a browser (127.0.0.1): progress on 17 and 18 survives two reloads;
       assert.deepEqual(saved.lessons['usage-role'], { done: true, quiz: { best: 2, total: 3 } });
       assert.deepEqual(saved.lessons['prop-averages'], { done: true });
       assert.deepEqual(Object.keys(saved.lessons).sort(), ['prop-averages', 'usage-role']);
-      assert.match(await page.textContent('.course-head'), /Done so far: 2 of 18/);
+      assert.match(await page.textContent('.course-head'), /Done so far: 2 of 20/);
     }
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }

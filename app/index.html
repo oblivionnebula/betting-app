@@ -6055,6 +6055,89 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
           answer: 1,
           why: 'Yards need chances. 3 targets is a thin base for a big number.' }
       ]
+    },
+    {
+      // Lesson 19 (E14b). Every number invented. Team A: starting running back D out. Backup E, rushing yards Over 54.5 at −110.
+      //   Normal week: D 16 carries, E 6. E 4.2 yards a carry → 6 × 4.2 = 25.2 → about 25.
+      //   2 earlier games without D: E 15 carries, a third back 5 → 15 × 4.2 = 63.0. Line was 24.5, now 54.5.
+      //   −110 BE 110 ÷ 210 = 52.38% → 52.4%. Quiz: 14 × 4 = 56.
+      id: 'injuries-workload',
+      title: 'Injuries and workload',
+      minutes: 3,
+      explain: [
+        'When a starter is out, his snaps, targets or carries go to teammates. Usually split, not all to one player.',
+        'Look at games the starter missed before: who got the work then?',
+        'Injury news moves lines fast. By the time you see it, the [[line|line]] has often moved already.',
+        'Check the player you\'re looking at too: "questionable" means he may play less, or not at all.',
+        'A few games without the starter is a small sample. Treat what they show as a guess.'
+      ],
+      example: {
+        title: 'Made-up Team A: starting running back D is out. Backup E, rushing yards Over 54.5 at −110 (every number invented)',
+        lines: [
+          'Normal week: D gets 16 carries, E gets 6. E gains 4.2 yards a carry: about 6 × 4.2 = 25 yards.',
+          'In 2 earlier games D missed, E got 15 carries and a third back got 5. 15 × 4.2 = 63 yards.',
+          'E\'s line was 24.5 last week. On the news it\'s 54.5 now. −110 needs 52.4% to break even.',
+          'Could go wrong: the carries split differently, Team A falls behind and passes more, or 4.2 a carry doesn\'t hold. 2 games is a tiny sample.'
+        ]
+      },
+      rule: 'When a player is out, ask who gets his work, and whether the line already knows.',
+      video: null,
+      quiz: [
+        { q: 'Made-up: a backup gets 14 carries and gains 4 yards a carry. About how many rushing yards?',
+          choices: ['56', '18', '40'],
+          answer: 0,
+          why: '14 carries × 4 yards = 56. The work, not the name, drives the yards.' },
+        { q: 'Made-up: a team\'s top receiver is ruled out. What usually happens to his targets?',
+          choices: ['They disappear', 'They get split among teammates, often unevenly', 'They all go to the next receiver'],
+          answer: 1,
+          why: 'The passes still get thrown; usually several players share them.' },
+        { q: 'Made-up: you see injury news an hour after it broke. What should you expect?',
+          choices: ['The line still has the old number', 'The book waits until kickoff to react', 'The line may have moved already'],
+          answer: 2,
+          why: 'News moves lines fast; the price you see may already include it.' }
+      ]
+    },
+    {
+      // Lesson 20 (E14b). Every number invented. Quarterback F, passing yards Over 239.5 at −110, away at Team B.
+      //   Team B allows 255 a game over 10: 4 games vs strong passing offenses at 300 (= 1,200) + 6 others at 225 (= 1,350)
+      //   = 2,550 ÷ 10 = 255. A made-up average defense allows 225 (same as Team B's other 6).
+      //   F: home 262, away 238, 4 games each → (262 + 238) ÷ 2 = 250; gap 262 − 238 = 24. −110 BE 52.4%.
+      //   Quiz: (4 × 300 + 6 × 225) ÷ 10 = 255; mix-up (300 + 225) ÷ 2 = 262.5.
+      id: 'matchup-home-away',
+      title: 'Matchup and home/away',
+      minutes: 3,
+      explain: [
+        'Matchup = who he\'s facing. Some defenses give up more yards than others to passers, runners or receivers.',
+        'Check who they played: giving up lots of yards to strong offenses isn\'t the same as being a weak defense.',
+        'Home/away: compare his games at home with his games on the road. With only a few of each, a gap can easily be luck ([[variance|variance]]).',
+        'The book knows the matchup and the venue too. They\'re public, so the [[line|line]] usually includes them already.',
+        'Matchup and venue nudge your estimate. They\'re one piece of the picture, not the whole thing.'
+      ],
+      example: {
+        title: 'Made-up Quarterback F, passing yards Over 239.5 at −110, playing away at Team B (every number invented)',
+        lines: [
+          'Team B allows 255 passing yards a game over 10 games. A made-up average defense allows 225. Looks like a good matchup.',
+          'But in 4 of those games Team B faced strong passing offenses and allowed 300 a game. In the other 6: 225, just average.',
+          'Home/away: F averages 262 at home and 238 away, 4 games each. A 24-yard gap over 4 games each could easily be luck.',
+          'The price: −110 needs 52.4% to break even. The matchup and the venue nudge an estimate; they don\'t decide it.'
+        ]
+      },
+      rule: 'Check who a defense played before trusting its numbers. Small home/away gaps are often just noise.',
+      video: null,
+      quiz: [
+        { q: 'Made-up: a defense allowed 300 a game against 4 strong offenses and 225 against 6 others. What is its 10-game average?',
+          choices: ['262.5', '255', '300'],
+          answer: 1,
+          why: '(4 × 300 + 6 × 225) ÷ 10 = 2,550 ÷ 10 = 255. Weight by games; don\'t just average the two numbers.' },
+        { q: 'Made-up: a player averaged 70 yards at home and 58 away, 3 games each. What can you conclude?',
+          choices: ['He is better at home', 'His road games don\'t count', 'Very little: 3 games each is a tiny sample'],
+          answer: 2,
+          why: 'With 3 games each, a 12-yard gap could easily be luck.' },
+        { q: 'Made-up: the opponent gives up lots of rushing yards. Does the book know?',
+          choices: ['Almost surely: matchups are public, so the line likely includes it', 'No, it\'s a hidden edge', 'Only after kickoff'],
+          answer: 0,
+          why: 'Anyone can look up a matchup; the line is set with it in mind.' }
+      ]
     }
   ];
 

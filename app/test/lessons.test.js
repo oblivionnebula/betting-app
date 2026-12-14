@@ -18,7 +18,7 @@ const skip = playwright ? false : 'playwright not available';
 const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
 const { startServer } = require('./serve.js'); // reload tests only: file:// reloads lose saves in headless Chromium (T18)
 const L1 = LESSONS[0];
-const NO_VIDEO = ['expected-value', 'closing-line-value', 'regression-to-mean', 'line-movement', 'reading-line-moves', 'parlay-chances', 'correlated-legs', 'prop-averages', 'usage-role'];
+const NO_VIDEO = ['expected-value', 'closing-line-value', 'regression-to-mean', 'line-movement', 'reading-line-moves', 'parlay-chances', 'correlated-legs', 'prop-averages', 'usage-role', 'injuries-workload', 'matchup-home-away'];
 
 function fakeStorage(start) {
   const m = Object.assign({}, start || {});
@@ -27,13 +27,13 @@ function fakeStorage(start) {
 const blocked = () => { throw new Error('blocked'); };
 
 // ---- Lesson data ----
-test('all eighteen lessons are valid data with an optional 2–3 question quiz, and every glossary word exists', () => {
-  assert.equal(LESSONS.length, 18);
+test('all twenty lessons are valid data with an optional 2–3 question quiz, and every glossary word exists', () => {
+  assert.equal(LESSONS.length, 20);
   assert.equal(LESSONS[9].id, 'expected-value', 'Expected value comes after the nine');
   assert.deepEqual(LESSONS.slice(10, 12).map((l) => l.id), ['closing-line-value', 'regression-to-mean'], 'E9: CLV and Regression after Expected value');
   assert.deepEqual(LESSONS.slice(12, 14).map((l) => l.id), ['line-movement', 'reading-line-moves'], 'E12: line movement lessons after Regression');
   assert.deepEqual(LESSONS.slice(14, 16).map((l) => l.id), ['parlay-chances', 'correlated-legs'], 'E15: parlay lessons after the line movement lessons');
-  assert.deepEqual(LESSONS.slice(16).map((l) => l.id), ['prop-averages', 'usage-role'], 'E14a: player prop lessons after the parlay lessons');
+  assert.deepEqual(LESSONS.slice(16).map((l) => l.id), ['prop-averages', 'usage-role', 'injuries-workload', 'matchup-home-away'], 'E14a/E14b: player prop lessons after the parlay lessons');
   LESSONS.forEach((l) => {
     assert.deepEqual(V.checkLesson(l), [], l.id);
     assert.ok(Array.isArray(l.quiz) && l.quiz.length >= 2 && l.quiz.length <= 3, l.id + ': 2–3 quiz questions');
@@ -255,12 +255,12 @@ test('storage blocked: nothing throws, Done lasts for the visit only', () => {
 });
 
 // ---- Screens ----
-test('list: all eighteen clickable, Not started / Done, old scores not shown, no Coming soon', () => {
+test('list: all twenty clickable, Not started / Done, old scores not shown, no Coming soon', () => {
   const p = V.createProgress(() => fakeStorage({ 'bl.learn.v1': JSON.stringify({ lessons: { moneyline: { done: true, best: 3, total: 4 } } }) }));
   const h = V.listHtml(p);
-  assert.equal((h.match(/class="lesson-row" data-lesson-open=/g) || []).length, 18);
+  assert.equal((h.match(/class="lesson-row" data-lesson-open=/g) || []).length, 20);
   assert.equal((h.match(/>Done</g) || []).length, 1);
-  assert.equal((h.match(/>Not started</g) || []).length, 17);
+  assert.equal((h.match(/>Not started</g) || []).length, 19);
   assert.doesNotMatch(h, /Coming soon|\d\/\d|quiz/i, 'old 4-question scores are not shown');
   const q = V.listHtml(V.createProgress(() => fakeStorage({ 'bl.learn.v1': JSON.stringify({ lessons: { moneyline: { done: true, quiz: { best: 2, total: 3 } }, props: { quiz: { best: 1, total: 3 } } } }) })));
   assert.match(q, /data-lesson-open="moneyline">[\s\S]*?<span class="chip lesson-status chip-look">Done · quiz 2\/3<\/span>/);
@@ -274,7 +274,7 @@ test('list: all eighteen clickable, Not started / Done, old scores not shown, no
 test('lesson screen: progress, explanation, example, rule, end buttons; video slot only when set', () => {
   const l2 = LESSONS[1];
   const h = V.lessonHtml(l2, { done: false });
-  assert.match(h, /Lesson <span class="num">2<\/span> of <span class="num">18<\/span>/);
+  assert.match(h, /Lesson <span class="num">2<\/span> of <span class="num">20<\/span>/);
   assert.match(h, /<ul class="lesson-explain">(<li>[\s\S]*?<\/li>){4}<\/ul>/);
   assert.match(h, /Example — made-up prices/);
   assert.match(h, /Rule to remember<\/p><p class="lesson-rule-text">Favorite = more likely to win, not a better bet\.<\/p>/);
@@ -292,44 +292,51 @@ test('lesson screen: progress, explanation, example, rule, end buttons; video sl
   assert.doesNotMatch(V.lessonHtml(Object.assign({}, l2, { video: null }), { done: false }), /<video|lesson-video/, 'no video slot when video is null');
   // Expected value (lesson 10): EV calculator after the example, no video slot yet.
   const evh = V.lessonHtml(LESSONS[9], { done: false });
-  assert.match(evh, /Lesson <span class="num">10<\/span> of <span class="num">18<\/span>/);
+  assert.match(evh, /Lesson <span class="num">10<\/span> of <span class="num">20<\/span>/);
   assert.ok(evh.indexOf('lesson-example') < evh.indexOf('id="ev-tool"') && evh.indexOf('id="ev-tool"') < evh.indexOf('lesson-rule'), 'EV tool between example and rule');
   assert.doesNotMatch(evh, /<video|lesson-video/, 'no video for Expected value yet');
   assert.match(V.lessonHtml(LESSONS[8], { done: false }), /data-lesson-next="expected-value">Next lesson/, 'lesson 9 leads on to Expected value');
   // E9: Expected value → CLV → Regression to the mean, which is the last lesson.
   assert.match(evh, /data-lesson-next="closing-line-value">Next lesson/, 'lesson 10 leads on to CLV');
   const clvh = V.lessonHtml(LESSONS[10], { done: false });
-  assert.match(clvh, /Lesson <span class="num">11<\/span> of <span class="num">18<\/span>/);
+  assert.match(clvh, /Lesson <span class="num">11<\/span> of <span class="num">20<\/span>/);
   assert.match(clvh, /data-lesson-next="regression-to-mean">Next lesson/, 'lesson 11 leads on to Regression');
   const regh = V.lessonHtml(LESSONS[11], { done: false });
-  assert.match(regh, /Lesson <span class="num">12<\/span> of <span class="num">18<\/span>/);
+  assert.match(regh, /Lesson <span class="num">12<\/span> of <span class="num">20<\/span>/);
   assert.match(regh, /data-lesson-next="line-movement">Next lesson/, 'E12: lesson 12 leads on to lesson 13');
   // E12: Regression → How lines move → Reading a line move.
   const lmh = V.lessonHtml(LESSONS[12], { done: false });
-  assert.match(lmh, /Lesson <span class="num">13<\/span> of <span class="num">18<\/span>/);
+  assert.match(lmh, /Lesson <span class="num">13<\/span> of <span class="num">20<\/span>/);
   assert.match(lmh, /data-lesson-next="reading-line-moves">Next lesson/, 'lesson 13 leads on to lesson 14');
   const rlh = V.lessonHtml(LESSONS[13], { done: false });
-  assert.match(rlh, /Lesson <span class="num">14<\/span> of <span class="num">18<\/span>/);
+  assert.match(rlh, /Lesson <span class="num">14<\/span> of <span class="num">20<\/span>/);
   assert.match(rlh, /data-lesson-next="parlay-chances">Next lesson/, 'E15: lesson 14 leads on to lesson 15');
   // E15: Reading a line move → Why parlays are hard → Same-game and correlated legs.
   const pch = V.lessonHtml(LESSONS[14], { done: false });
-  assert.match(pch, /Lesson <span class="num">15<\/span> of <span class="num">18<\/span>/);
+  assert.match(pch, /Lesson <span class="num">15<\/span> of <span class="num">20<\/span>/);
   assert.match(pch, /data-lesson-next="correlated-legs">Next lesson/, 'lesson 15 leads on to lesson 16');
   const clh = V.lessonHtml(LESSONS[15], { done: false });
-  assert.match(clh, /Lesson <span class="num">16<\/span> of <span class="num">18<\/span>/);
+  assert.match(clh, /Lesson <span class="num">16<\/span> of <span class="num">20<\/span>/);
   assert.match(clh, /data-lesson-next="prop-averages">Next lesson/, 'E14a: lesson 16 leads on to lesson 17');
-  // E14a: Same-game and correlated legs → Averages and sample size → Usage and role, which is the last lesson.
+  // E14a: Same-game and correlated legs → Averages and sample size → Usage and role.
   const pah = V.lessonHtml(LESSONS[16], { done: false });
-  assert.match(pah, /Lesson <span class="num">17<\/span> of <span class="num">18<\/span>/);
+  assert.match(pah, /Lesson <span class="num">17<\/span> of <span class="num">20<\/span>/);
   assert.match(pah, /data-lesson-next="usage-role">Next lesson/, 'lesson 17 leads on to lesson 18');
   const urh = V.lessonHtml(LESSONS[17], { done: false });
-  assert.match(urh, /Lesson <span class="num">18<\/span> of <span class="num">18<\/span>/);
-  assert.doesNotMatch(urh, /data-lesson-next|Next lesson/, 'lesson 18 is the last');
-  [clvh, regh, lmh, rlh, clh, pah, urh].forEach((x) => assert.doesNotMatch(x, /<video|lesson-video|ev-tool|Try it/i, 'no video, tool or exercise'));
+  assert.match(urh, /Lesson <span class="num">18<\/span> of <span class="num">20<\/span>/);
+  assert.match(urh, /data-lesson-next="injuries-workload">Next lesson/, 'E14b: lesson 18 leads on to lesson 19');
+  // E14b: Usage and role → Injuries and workload → Matchup and home/away, which is the last lesson.
+  const iwh = V.lessonHtml(LESSONS[18], { done: false });
+  assert.match(iwh, /Lesson <span class="num">19<\/span> of <span class="num">20<\/span>/);
+  assert.match(iwh, /data-lesson-next="matchup-home-away">Next lesson/, 'lesson 19 leads on to lesson 20');
+  const mhh = V.lessonHtml(LESSONS[19], { done: false });
+  assert.match(mhh, /Lesson <span class="num">20<\/span> of <span class="num">20<\/span>/);
+  assert.doesNotMatch(mhh, /data-lesson-next|Next lesson/, 'lesson 20 is the last');
+  [clvh, regh, lmh, rlh, clh, pah, urh, iwh, mhh].forEach((x) => assert.doesNotMatch(x, /<video|lesson-video|ev-tool|Try it/i, 'no video, tool or exercise'));
   // E15b: lesson 15's only extra is the "Add a leg" card (no video, no EV calculator).
   assert.doesNotMatch(pch, /<video|lesson-video|id="ev-tool"/i);
   assert.match(pch, /id="ladder-tool"[^>]*>|class="card ev-tool" id="ladder-tool"/);
-  assert.equal(LESSONS[LESSONS.length - 1].id, 'usage-role');
+  assert.equal(LESSONS[LESSONS.length - 1].id, 'matchup-home-away');
   const last = V.endHtml(LESSONS[LESSONS.length - 1], { done: true, saved: true });
   assert.doesNotMatch(last, /Next lesson|Mark as done/);
   assert.match(last, /Done\.<\/b> Saved on this device/);
@@ -354,7 +361,7 @@ async function setup(browser, init, served) {
   return { context, page, errors };
 }
 
-test('browser (served on 127.0.0.1): Start here lists eighteen lessons; Mark as done and Next lesson save Done; survives reload', { skip }, async () => {
+test('browser (served on 127.0.0.1): Start here lists twenty lessons; Mark as done and Next lesson save Done; survives reload', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors } = await setup(browser, () => {
@@ -371,14 +378,14 @@ test('browser (served on 127.0.0.1): Start here lists eighteen lessons; Mark as 
     await page.click('.seg[data-tab="start"]');
     assert.match(await page.textContent('#intro-start-list'), /optional 3-question quiz/);
     assert.doesNotMatch(await page.textContent('#intro-start-list'), /No quizzes/);
-    assert.equal(await page.locator('.lesson-row[data-lesson-open]').count(), 18);
+    assert.equal(await page.locator('.lesson-row[data-lesson-open]').count(), 20);
     assert.equal(await page.locator('.is-soon').count(), 0);
     assert.match(await page.locator('[data-lesson-open="props"]').innerText(), /Done$/, 'old quiz save migrated');
     const row = page.locator('[data-lesson-open="american-odds"]');
     assert.match(await row.innerText(), /Reading American odds[\s\S]*2\s*min[\s\S]*Not started/);
     assert.ok((await row.boundingBox()).height >= 44);
     await row.click();
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 1 of 18/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 1 of 20/);
     assert.ok(await page.locator('.lesson-explain .term[data-term="minus-odds"]').isVisible(), 'glossary words underlined');
     assert.equal(await page.$eval('.lesson-explain li', (e) => getComputedStyle(e, '::marker').color), 'rgb(163, 255, 18)', 'lime bullets');
     assert.equal(await page.$eval('.lesson-rule', (e) => getComputedStyle(e).borderTopColor), 'rgb(163, 255, 18)', 'lime-bordered rule');
@@ -398,7 +405,7 @@ test('browser (served on 127.0.0.1): Start here lists eighteen lessons; Mark as 
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), 'fits 390 wide');
     assert.ok(await page.locator('.rg-footer').innerText().then((t) => /1-800-GAMBLER/.test(t)), 'footer stays');
     await page.click('[data-lesson-next="moneyline"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 2 of 18/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 2 of 20/);
     await page.click('[data-lesson-next="spreads-totals"]'); // reaching Next marks lesson 2 done
     await page.click('#lesson-end [data-lesson-back]');
     assert.match(await page.locator('[data-lesson-open="american-odds"]').innerText(), /Done$/);
@@ -410,10 +417,10 @@ test('browser (served on 127.0.0.1): Start here lists eighteen lessons; Mark as 
     assert.match(await page.locator('[data-lesson-open="moneyline"]').innerText(), /Done$/, 'kept after reload');
     // Learning Center cards: lesson 6 and lesson 7.
     await page.click('.hero-card [data-lesson-link="implied-vig"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 6 of 18/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 6 of 20/);
     await page.click('.lesson-back');
     await page.click('.hero-card [data-lesson-link="bankroll"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 7 of 18/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 7 of 20/);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });
