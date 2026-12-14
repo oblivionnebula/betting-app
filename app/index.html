@@ -5972,6 +5972,89 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
           answer: 0,
           why: 'Books know legs connect and price same-game parlays as one bet.' }
       ]
+    },
+    {
+      // Lesson 17 (E14a). Every number invented. Receiver A, receiving yards Over 59.5 at −115.
+      //   Last 5: 142 + 48 + 51 + 55 + 64 = 360 → 360 ÷ 5 = 72. Sorted 48, 51, 55, 64, 142 → median 55.
+      //   Without 142: 48 + 51 + 55 + 64 = 218 → 218 ÷ 4 = 54.5. Over 59.5: 142 and 64 → 2 of 5 = 40%.
+      //   −115 BE 115 ÷ 215 = 53.49% → 53.5%. One game of 5 = 1 ÷ 5 = 20 points of hit rate.
+      //   Quiz: 30 + 36 + 33 + 39 + 162 = 300 → average 60; sorted 30, 33, 36, 39, 162 → median 36.
+      id: 'prop-averages',
+      title: 'Averages and sample size',
+      minutes: 3,
+      explain: [
+        'One huge or tiny game can drag an average a long way.',
+        'So also check the middle game (the median), and count games over and under today\'s exact [[line|line]], not the lines he had back then.',
+        'Small samples swing: with 5 games, each game moves the [[hit-rate|hit rate]] by 20 points.',
+        'More games help, but only games where his role was the same.',
+        'A hit rate counts the past. It is not the chance the prop hits next game.'
+      ],
+      example: {
+        title: 'Made-up Receiver A, receiving yards Over 59.5 at −115 (every number invented)',
+        lines: [
+          'Last 5 games: 142, 48, 51, 55, 64. Average 360 ÷ 5 = 72 yards. Looks like an easy Over.',
+          'Middle game (median): 55. Without the 142-yard game, the average is 218 ÷ 4 = 54.5.',
+          'Against 59.5: over in only 2 of 5 (40%). The average says Over; the count says the opposite.',
+          'The price: −115 needs 53.5% to break even. Neither 72 yards nor 40% is the chance it hits. 5 games is just 5 games.'
+        ]
+      },
+      rule: 'Check the middle game and the count against the exact line, not just the average.',
+      video: null,
+      quiz: [
+        { q: 'Made-up tight end, last 5 games: 30, 36, 33, 39, 162 receiving yards. Which number best describes a typical game?',
+          choices: ['The average, 60', 'The middle game, 36', 'The biggest game, 162'],
+          answer: 1,
+          why: 'One 162-yard game drags the average to 60; most of his games were in the 30s.' },
+        { q: 'In a 5-game sample, how much does one game move the hit rate?',
+          choices: ['20 points', '1 point', '50 points'],
+          answer: 0,
+          why: '1 game out of 5 = 20%, so 5-game hit rates jump around a lot.' },
+        { q: 'Made-up: a prop hit in 4 of the last 5 games (80%). Its price needs 53.5% to break even. What can you say?',
+          choices: ['The chance it hits next game is 80%', '80% beats 53.5%, so it\'s a good bet', 'The 80% counts past games; it isn\'t the chance it hits next'],
+          answer: 2,
+          why: 'A hit rate is a count of the past, not a win chance. 5 games proves little.' }
+      ]
+    },
+    {
+      // Lesson 18 (E14a). Every number invented. Receiver C, receiving yards line 49.5 (no price needed).
+      //   Games 1–6: 4 targets × 8 yards a target = 32 a game. Games 7–9: 8 × 8 = 64 a game. 32 ÷ 4 = 8, 64 ÷ 8 = 8.
+      //   Season average: (6 × 32 + 3 × 64) ÷ 9 = (192 + 192) ÷ 9 = 384 ÷ 9 = 42.67 → about 42.7 (< 49.5); new role 64 (> 49.5).
+      //   Quiz: 6 targets × 9 yards = 54 (mix-ups: 6 + 9 = 15, 9 ÷ 6 = 1.5).
+      id: 'usage-role',
+      title: 'Usage and role',
+      minutes: 3,
+      explain: [
+        'Yards come from chances. Usage = how many chances he gets: targets (passes thrown to him), carries (runs), snaps (plays he\'s on the field).',
+        'Role = his job in the offense: starter or backup, main target or extra option.',
+        'Chances are steadier than yards. A big game on just a few targets often doesn\'t repeat.',
+        'When a role changes, older games stop describing him. A season average mixes the old role with the new one.',
+        'Ask why the role changed and whether it will last. A few games in a new role is still a small sample.'
+      ],
+      example: {
+        title: 'Made-up Receiver C, receiving yards line 49.5 (every number invented)',
+        lines: [
+          'Games 1–6: on the field for 55% of snaps, 4 targets a game, 32 yards a game.',
+          'Games 7–9: a bigger role, 85% of snaps, 8 targets a game, 64 yards a game.',
+          'Yards per target stayed 8 (32 ÷ 4 and 64 ÷ 8). His yards doubled because his chances doubled.',
+          'Season average: (6 × 32 + 3 × 64) ÷ 9 = 384 ÷ 9 ≈ 42.7, under 49.5. The new role says 64, over it. It depends on whether the role lasts, and 3 games is a small sample.'
+        ]
+      },
+      rule: 'Follow the chances (snaps, targets, carries), not just the yards.',
+      video: null,
+      quiz: [
+        { q: 'Made-up: a receiver gets 6 targets and gains 9 yards per target. About how many yards is that?',
+          choices: ['54', '15', '1.5'],
+          answer: 0,
+          why: '6 targets × 9 yards each = 54. More chances, more yards.' },
+        { q: 'Made-up: Receiver C played 55% of snaps for 6 games, then 85% for the last 3. Which games describe his role now?',
+          choices: ['All 9 equally', 'The first 6: there are more of them', 'The last 3, with care: it\'s still a small sample'],
+          answer: 2,
+          why: 'The older games show his old role; 3 games in the new role is still a small sample.' },
+        { q: 'Made-up: a receiver had 110 yards on just 3 targets last week. What\'s the main warning?',
+          choices: ['He will get 110 again', 'Few chances: big yards on 3 targets often don\'t repeat', 'Targets don\'t matter for yards'],
+          answer: 1,
+          why: 'Yards need chances. 3 targets is a thin base for a big number.' }
+      ]
     }
   ];
 

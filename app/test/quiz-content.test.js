@@ -16,14 +16,14 @@ const profit100 = (o) => (o < 0 ? 100 * 100 / -o : o);
 const money = (x) => '$' + Math.abs(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const right = (id, n) => { const q = byId[id].quiz[n]; return q.choices[q.answer]; };
 
-test('quiz shape: 16 lessons x 3 questions, 3 distinct choices, answers not all in the same slot', () => {
-  assert.equal(LESSONS.length, 16);
+test('quiz shape: 18 lessons x 3 questions, 3 distinct choices, answers not all in the same slot', () => {
+  assert.equal(LESSONS.length, 18);
   const slots = [0, 0, 0];
   LESSONS.forEach((l) => {
     assert.equal(l.quiz.length, 3, l.id);
     l.quiz.forEach((q) => { assert.equal(new Set(q.choices.map((c) => c.toLowerCase())).size, 3); slots[q.answer]++; });
   });
-  assert.equal(slots.reduce((a, b) => a + b), 48);
+  assert.equal(slots.reduce((a, b) => a + b), 54);
   slots.forEach((s) => assert.ok(s >= 5, 'answers spread over positions ' + slots));
 });
 
