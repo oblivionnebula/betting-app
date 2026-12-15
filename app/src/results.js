@@ -49,7 +49,7 @@
     var g = R.gamelines_lastweek;
     if (!g || !g.week) return h;
     var money = g.pnl > 0 ? 'Up <span class="num">$' + g.pnl + '</span>' : g.pnl < 0 ? 'Down <span class="num">$' + Math.abs(g.pnl) + '</span>' : 'Even';
-    h += '<h2 class="eyebrow">Game lines: week ' + esc(String(g.week)) + '</h2><article class="card">' + kindHtml('backtest') + '<p class="small">Worked out after the games, using the closing lines.</p><p>Our first game-line model on week ' + esc(String(g.week)) + ' games (' + esc(String(g.season)) + '): ' +
+    h += '<h2 class="eyebrow">Game lines: week ' + esc(String(g.week)) + '</h2><article class="card">' + kindHtml('backtest') + '<p class="small">Worked out after the games, using the ' + term('closing-line', 'closing lines') + '.</p><p>Our first game-line model on week ' + esc(String(g.week)) + ' games (' + esc(String(g.season)) + '): ' +
       term('spread', 'spread') + ' <strong class="num">' + esc(g.spread) + '</strong>, ' + term('total', 'total') + ' <strong class="num">' + esc(g.total) + '</strong>, ' +
       term('moneyline', 'moneyline') + ' <strong class="num">' + esc(g.moneyline) + '</strong>. ' + money + ' at $100 a bet.</p>' +
       render.learnBox('<p>Lesson: the line already knows about injuries and starting quarterbacks. A simple model that disagrees with it is usually wrong. See Backtest.</p>') + '</article>';

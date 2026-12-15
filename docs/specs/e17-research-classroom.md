@@ -48,7 +48,7 @@ Math comment for the file:
 - example.title: `Two rounds of tests we ran, as of Nov 28, 2026: none passed`
 - example.lines:
   1. `Round 1: 7 rules, written down first, then tested, mostly on 2016–2025 games. None passed.`
-  2. `One looked good: its single legs won 76.4% and needed 73.85%. It still failed: one season made 46% of the profit, and a gap that small could be luck.`
+  2. `The best-looking one: its single legs won 76.4% and needed 73.85%. It still failed: one season made 46% of the profit, and a gap that small could be luck.`
   3. `Round 2: 6 more rules, also written first. All 6 lost money. The closest won 51.2% and needed about 51.9%.`
   4. `7 + 6 = 13 rules, 0 passed. So we have no proven edge, and we say so. A failed test isn't a broken test: it did its job.`
 - rule: `Write the rule first, test it on new games, and count every try.`

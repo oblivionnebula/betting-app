@@ -40,7 +40,7 @@ test('Results: locked picks are Live paper picks; look-back and game-lines cards
   assert.ok(d.results.forward.length && d.results.lookback.length);
   const h = results.renderResults(d);
   labelled(h, want);
-  assert.ok(cards(h).pop().includes(LABEL.backtest + '<p class="small">Worked out after the games, using the closing lines.</p>'));
+  assert.ok(cards(h).pop().includes(LABEL.backtest + '<p class="small">Worked out after the games, using the <button type="button" class="term" data-term="closing-line">closing lines</button>.</p>'));
   d.results.gamelines_lastweek = null; d.results.forward.pop();
   labelled(results.renderResults(d), want.slice(1, -1));
 });

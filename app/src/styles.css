@@ -404,6 +404,8 @@ body.menu-open { overflow: hidden; }
 
 /* Lab (owner only) */
 .lab-big { font: 600 20px/1.3 var(--font-body); letter-spacing: -0.01em; margin-bottom: 4px; }
+.lab-big + .kind-row { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+.lab-big + .kind-row + .eyebrow { margin-top: 10px; }
 .meter { margin: 10px 0; }
 .meter-row { display: flex; justify-content: space-between; font-size: 13px; color: var(--text-secondary); margin-bottom: 6px; }
 .bar { height: 8px; border-radius: 8px; background: var(--border-subtle); overflow: hidden; }
