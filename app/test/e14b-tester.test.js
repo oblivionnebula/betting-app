@@ -3,7 +3,7 @@
 // sums built from per-game lists) from the Builder's tests; real-name check on lessons 19–20 AND their math comments
 // (the equivalent of the E14a check Bianca narrowed to 17–18), with the allowed role + letter names pinned;
 // honesty wording; browser at 320, 390 and 1280px (fit, underlined words, quiz optional, Done without quiz,
-// double clicks, a brand-new visitor, 18 -> 19 -> 20, end note on 20, reload on 127.0.0.1, library search).
+// double clicks, a brand-new visitor, 18 -> 19 -> 20, 20 leads on to 21 (E17a), reload on 127.0.0.1, library search).
 // All outside requests blocked. Run: node --test
 'use strict';
 const test = require('node:test');
@@ -28,15 +28,15 @@ const strip = (s) => s.replace(/\[\[[^|\]]+\|([^\]]+)\]\]/g, '$1');
 const all = (l) => [l.title, l.rule].concat(l.explain.map(strip), l.example.title, l.example.lines, l.quiz.flatMap((q) => [q.q, q.why].concat(q.choices))).join('\n');
 const shown = (l) => [l.title, l.rule].concat(l.explain.map(strip), l.example.title, l.example.lines).join('\n'); // without the quiz
 const SRC = fs.readFileSync(path.join(__dirname, '../src/lessons.js'), 'utf8');
-const BLOCK = SRC.slice(SRC.indexOf('// Lesson 19 (E14b)'), SRC.indexOf('var COMING_SOON'));
+const BLOCK = SRC.slice(SRC.indexOf('// Lesson 19 (E14b)'), SRC.indexOf('// Lesson 21 (E17a)')); // E14b lessons only (E17a checked in research-lessons.test.js)
 const right = (l, n) => l.quiz[n].choices[l.quiz[n].answer];
 
 // ---------- Unit ----------
 
-test('Tess E14b: positions and ids (19 and 20 are the last two, in order; 17–18 still before them)', () => {
-  assert.equal(LESSONS.length, 20);
-  assert.deepEqual(LESSONS.slice(16).map((l) => l.id), ['prop-averages', 'usage-role', 'injuries-workload', 'matchup-home-away']);
-  assert.equal(new Set(LESSONS.map((l) => l.id)).size, 20);
+test('Tess E14b: positions and ids (19 and 20 in order, 17–18 still before them; E17a adds 21–22 after them)', () => {
+  assert.equal(LESSONS.length, 22);
+  assert.deepEqual(LESSONS.slice(16, 20).map((l) => l.id), ['prop-averages', 'usage-role', 'injuries-workload', 'matchup-home-away']);
+  assert.equal(new Set(LESSONS.map((l) => l.id)).size, 22);
   assert.ok(BLOCK.length > 2000 && BLOCK.indexOf('// Lesson 20 (E14b)') > 0);
 });
 
@@ -215,7 +215,7 @@ async function clickTerms(page, width, keys, label) {
 }
 
 for (const width of [320, 390, 1280]) {
-  test('Tess E14b browser at ' + width + 'px: brand-new visitor, 18 -> 19 -> 20, fit, underlined words, quiz optional, Done without quiz, end note, double clicks', { skip }, async () => {
+  test('Tess E14b browser at ' + width + 'px: brand-new visitor, 18 -> 19 -> 20, fit, underlined words, quiz optional, Done without quiz, 20 leads on to 21, double clicks', { skip }, async () => {
     const browser = await playwright.chromium.launch();
     try {
       const { page, errors, outside } = await open(browser, FILE_URL, width);
@@ -223,17 +223,17 @@ for (const width of [320, 390, 1280]) {
       assert.equal(await page.evaluate(() => localStorage.getItem('bl.learn.v1')), null);
       await page.click('.seg[data-tab="start"]');
       assert.ok(await fits(page, width), 'list fits');
-      assert.equal(await page.locator('[data-lesson-open]').count(), 20);
+      assert.equal(await page.locator('[data-lesson-open]').count(), 22);
       assert.match(await page.locator('[data-lesson-open="injuries-workload"]').innerText(), /Injuries and workload[\s\S]*3\s*min/);
       assert.match(await page.locator('[data-lesson-open="matchup-home-away"]').innerText(), /Matchup and home\/away[\s\S]*3\s*min/);
       for (const id of ['injuries-workload', 'matchup-home-away']) assert.doesNotMatch(await page.locator('[data-lesson-open="' + id + '"]').innerText(), /video|advanced/i);
 
       await page.click('[data-lesson-open="usage-role"]');
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 18 of 20/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 18 of 22/);
       const to19 = page.locator('[data-lesson-next="injuries-workload"]');
       await to19.scrollIntoViewIfNeeded();
       await to19.dblclick(); // double click must land on 19, not skip to 20
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 19 of 20/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 19 of 22/);
       assert.ok(await fits(page, width), 'lesson 19 fits ' + width);
       assert.match(await page.locator('main').innerText(), /6 × 4\.2 = 25 yards/);
       await clickTerms(page, width, ['line'], 'L19');
@@ -249,10 +249,10 @@ for (const width of [320, 390, 1280]) {
       const to20 = page.locator('[data-lesson-next="matchup-home-away"]');
       await to20.scrollIntoViewIfNeeded();
       await to20.dblclick();
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 20 of 20/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 20 of 22/);
       assert.ok(await fits(page, width), 'lesson 20 fits ' + width);
       await clickTerms(page, width, ['variance', 'line'], 'L20');
-      assert.equal(await page.locator('[data-lesson-next]').count(), 0, 'lesson 20 is last');
+      assert.equal(await page.locator('[data-lesson-next="testing-rules"]').count(), 1, 'E17a: lesson 20 leads on to lesson 21');
       // Quiz on 20: the tempting wrong answer 262.5 first, then retry all right.
       await page.click('[data-quiz-pick="0"]');
       assert.match(await page.locator('main').innerText(), /Weight by games/);
@@ -266,7 +266,7 @@ for (const width of [320, 390, 1280]) {
       const done20 = page.locator('[data-lesson-done]');
       await done20.scrollIntoViewIfNeeded();
       await done20.dblclick();
-      assert.match(await page.textContent('#lesson-end'), /every lesson/, 'end-of-course note on 20');
+      assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E17a: end-of-course note moved to lesson 22');
       assert.ok(await fits(page, width), 'end note fits');
       saved = JSON.parse(await page.evaluate(() => localStorage.getItem('bl.learn.v1')));
       assert.deepEqual(saved.lessons['matchup-home-away'], { done: true, quiz: { best: 3, total: 3 } });
@@ -292,7 +292,7 @@ for (const width of [320, 390, 1280]) {
         assert.ok(await fits(page, width), 'results fit: ' + q);
         await item.scrollIntoViewIfNeeded();
         await item.click();
-        assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + n + ' of 20'), q);
+        assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + n + ' of 22'), q);
       }
       assert.deepEqual(errors, []);
     } finally { await browser.close(); }
@@ -330,7 +330,7 @@ test('Tess E14b browser (127.0.0.1): progress on 19 and 20 survives two reloads 
       assert.deepEqual(saved.lessons['prop-averages'], { done: true }, 'older lesson kept');
       assert.deepEqual(saved.myths, { m1: 'x' }, 'myths kept');
       assert.deepEqual(Object.keys(saved.lessons).sort(), ['injuries-workload', 'matchup-home-away', 'prop-averages']);
-      assert.match(await page.textContent('.course-head'), /Done so far: 3 of 20/);
+      assert.match(await page.textContent('.course-head'), /Done so far: 3 of 22/);
     }
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }

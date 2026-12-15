@@ -39,7 +39,7 @@ const right = (l, n) => l.quiz[n].choices[l.quiz[n].answer];
 
 // ---- Data ----
 test('E14a: lessons 1–16 unchanged; 17–18 appended after them (E14b adds 19–20) with the same shape, no group, label, video, tool or exercise', () => {
-  assert.equal(LESSONS.length, 20); // E14b added 19–20 (prop-lessons-e14b.test.js)
+  assert.equal(LESSONS.length, 22); // E14b added 19–20 (prop-lessons-e14b.test.js), E17a 21–22 (research-lessons.test.js)
   assert.deepEqual(JSON.parse(JSON.stringify(LESSONS.slice(0, 16))), BEFORE);
   assert.deepEqual(LESSONS.slice(15, 18).map((l) => l.id), ['correlated-legs', 'prop-averages', 'usage-role']);
   assert.deepEqual(NEW.map((l) => [l.title, l.minutes]), [['Averages and sample size', 3], ['Usage and role', 3]]);
@@ -190,12 +190,12 @@ async function open(browser, url, init, arg) {
 async function hideTip(page) { await page.mouse.move(0, 0); if (await page.locator('#tooltip').isVisible()) await page.keyboard.press('Escape'); await page.locator('#tooltip').waitFor({ state: 'hidden' }); }
 const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= 390);
 
-test('browser: 20 rows; 17–18 read "Averages and sample size · 3 min" and "Usage and role · 3 min", no chip or heading', { skip }, async () => {
+test('browser: 22 rows; 17–18 read "Averages and sample size · 3 min" and "Usage and role · 3 min", no chip or heading', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors, outside } = await open(browser, FILE_URL);
     const rows = page.locator('.lesson-row[data-lesson-open]');
-    assert.equal(await rows.count(), 20);
+    assert.equal(await rows.count(), 22);
     assert.deepEqual(await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-open'))), LESSONS.map((l) => l.id));
     assert.match(await page.locator('[data-lesson-open="prop-averages"]').innerText(), /Averages and sample size[\s\S]*3\s*min[\s\S]*Not started$/);
     assert.match(await page.locator('[data-lesson-open="usage-role"]').innerText(), /Usage and role[\s\S]*3\s*min[\s\S]*Not started$/);
@@ -216,7 +216,7 @@ test('browser: Next lesson goes 16 → 17 → 18 → 19 (E14b); numbers shown; s
     const { page, errors, outside } = await open(browser, FILE_URL);
     await page.click('[data-lesson-open="correlated-legs"]');
     await page.click('[data-lesson-next="prop-averages"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 17 of 20/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 17 of 22/);
     const m17 = await page.textContent('#main');
     ['72', '55', '54.5', '2 of 5 (40%)', '59.5', '53.5%', 'It is not the chance the prop hits next game'].forEach((s) => assert.ok(m17.includes(s), 'lesson 17 shows ' + s));
     for (const k of ['line', 'hit-rate']) {
@@ -229,12 +229,12 @@ test('browser: Next lesson goes 16 → 17 → 18 → 19 (E14b); numbers shown; s
     assert.equal(await page.locator('.ev-tool').count(), 0, 'no tool');
     assert.ok(await fits(page), 'lesson 17 fits 390 wide');
     await page.click('[data-lesson-next="usage-role"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 18 of 20/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 18 of 22/);
     const m18 = await page.textContent('#main');
     ['42.7', '32 ÷ 4 and 64 ÷ 8', '49.5'].forEach((s) => assert.ok(m18.includes(s), 'lesson 18 shows ' + s));
     assert.equal(await page.locator('[data-lesson-next="injuries-workload"]').count(), 1, 'E14b: lesson 18 leads on to lesson 19');
     await page.click('[data-lesson-done]');
-    assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E14b: end-of-course note moved to lesson 20');
+    assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E17a: end-of-course note is on lesson 22');
     assert.ok(await fits(page), 'lesson 18 fits 390 wide');
     assert.match(await page.locator('.rg-footer').innerText(), /1-800-GAMBLER/);
     assert.deepEqual(outside.filter((h) => !ALLOWED_HOSTS.includes(h)), []);
@@ -271,7 +271,7 @@ test('browser (served on 127.0.0.1): Done without quiz on 17, quiz 2 of 3 + Done
     assert.deepEqual(saved.myths, before.myths);
     assert.equal(await page.locator('[data-lesson-open="prop-averages"] .lesson-status').innerText(), 'Done');
     assert.equal(await page.locator('[data-lesson-open="usage-role"] .lesson-status').innerText(), 'Done · quiz 2/3');
-    assert.match(await page.textContent('.course-head'), /Done so far: 4 of 20/);
+    assert.match(await page.textContent('.course-head'), /Done so far: 4 of 22/);
     assert.deepEqual(outside.filter((h) => !ALLOWED_HOSTS.includes(h)), []);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }

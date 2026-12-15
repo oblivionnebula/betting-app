@@ -38,7 +38,7 @@
   }
 
   // Problems with a lesson's data, as plain sentences. [] = ready to show.
-  // Shape (Nebula 2026-11-28): id, title, minutes, explain[], example{title, lines[]}, rule, video,
+  // Shape (Nebula 2026-11-28): id, title, minutes, explain[], example{title, lines[], label?}, rule, video,
   // and an optional short quiz: quiz[ { q, choices[3], answer (index), why } ], 2–3 questions. "Done" never needs the quiz.
   function checkLesson(l) {
     var e = [];
@@ -211,7 +211,7 @@
       '<span style="width:' + Math.round((i + 1) / n * 100) + '%"></span></div></div>';
     h += '<h3 class="lesson-title" id="lesson-title" tabindex="-1">' + esc(l.title) + '</h3>';
     h += '<ul class="lesson-explain">' + l.explain.map(function (p) { return '<li>' + inline(p) + '</li>'; }).join('') + '</ul>';
-    h += '<div class="card lesson-example"><p class="eyebrow">Example — made-up prices</p><p class="lesson-ex-title"><b>' + esc(l.example.title) + '</b></p>' +
+    h += '<div class="card lesson-example"><p class="eyebrow">' + esc(l.example.label || 'Example — made-up prices') + '</p><p class="lesson-ex-title"><b>' + esc(l.example.title) + '</b></p>' +
       '<ul class="lesson-lines">' + l.example.lines.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
     if (l.tool === 'ev') h += evToolHtml();
     if (l.tool === 'parlay-ladder') h += ladderHtml(LADDER_START);

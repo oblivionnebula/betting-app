@@ -10,7 +10,9 @@
 // No HTML in here. Two small marks are turned into the app's look by lesson-view.js:
 //   [[key|words]] -> an underlined glossary word (key = a glossary.js entry), [[key]] uses the entry's own name.
 //   Odds, $ amounts and % are shown in the number font automatically.
-// Every price is made up (Team A / Team B, Book A / B / C). Education only: no lesson tells anyone what to bet.
+// In lessons 1–20 every price is made up (Team A / Team B, Book A / B / C). Education only: no lesson tells anyone what to bet.
+// Lessons 21–22 (E17a) quote our own finished tests instead: real numbers from DECISIONS.md, typed in as plain text.
+// They set `example.label`, which replaces the "Example — made-up prices" line above the example. Quiz numbers are still invented.
 // Video scripts for these lessons: docs/video-scripts/betting101.md.
 //
 // Math used below (checked by hand; same formulas as app/src/odds.js):
@@ -890,6 +892,94 @@
           choices: ['Almost surely: matchups are public, so the line likely includes it', 'No, it\'s a hidden edge', 'Only after kickoff'],
           answer: 0,
           why: 'Anyone can look up a matchup; the line is set with it in mind.' }
+      ]
+    },
+    {
+      // Lesson 21 (E17a). Example = our own real tests, DECISIONS.md 2026-11-28 (model search, and round 2). Quiz numbers invented.
+      //   Round 1: 7 rules, 0 passed. 76.4 − 73.85 = 2.55 points above break-even, but p 0.10 (bar: under 0.007) and one season = 46% of profit.
+      //   Round 2: 6 rules run, 6 lost money. Closest 51.2% vs about 51.9%: 51.9 − 51.2 = 0.7 points short. 7 + 6 = 13 rules, 0 passed.
+      //   Quiz: 20 × 5% = 1.
+      id: 'testing-rules',
+      title: 'Testing a betting rule',
+      minutes: 3,
+      explain: [
+        'A backtest plays a betting rule on past games. It shows what would have happened, not what will happen.',
+        'Write the rule down before you see any results. Changing it afterward until it looks good is called overfitting.',
+        'An overfit rule learned the luck in old games. It\'s like memorizing last year\'s test: perfect score then, no help on a new one.',
+        'So test it on games it has never seen (out-of-sample). The fairest check of all: picks saved before kickoff.',
+        'Try enough rules and one will look good by luck. So count every try, and show the ones that failed too.'
+      ],
+      example: {
+        label: 'Our own results — real tests, practice only',
+        title: 'Two rounds of tests we ran, as of Nov 28, 2026: none passed',
+        lines: [
+          'Round 1: 7 rules, written down first, then tested on 2016–2025 games. None passed.',
+          'One looked good: it won 76.4% and needed 73.85%. It still failed: one season made 46% of the profit, and a gap that small could be luck.',
+          'Round 2: 6 more rules, also written first. All 6 lost money. The closest won 51.2% and needed about 51.9%.',
+          '7 + 6 = 13 rules, 0 passed. So we have no proven edge, and we say so. A failed test isn\'t a broken test: it did its job.'
+        ]
+      },
+      rule: 'Write the rule first, test it on new games, and count every try.',
+      video: null,
+      quiz: [
+        { q: 'What is overfitting?',
+          choices: ['Betting too much on one game', 'Testing a rule on too many games', 'Changing a rule until it looks good on old games'],
+          answer: 2,
+          why: 'It fits the luck in the old games, so it usually falls apart on new ones.' },
+        { q: 'Made-up: you test 20 useless rules. Each has a 5% chance of looking good by luck. About how many will look good?',
+          choices: ['None', 'About 1', 'All 20'],
+          answer: 1,
+          why: '20 × 5% = 1. Try enough rules and luck alone makes one look good.' },
+        { q: 'Made-up: a rule won 60% on the games it was built from, then 50% on new games. Which number do you trust more?',
+          choices: ['50%, from games it had never seen', '60%, because it\'s higher', '55%, the average of the two'],
+          answer: 0,
+          why: 'The rule was shaped to fit the old games. Only new games test it fairly.' }
+      ]
+    },
+    {
+      // Lesson 22 (E17a). Example = our own real backtests, DECISIONS.md 2026-11-27 (Median Gap v2 and v3). Quiz numbers invented.
+      //   v2: 50 ÷ 99 = 50.505% → 50.5%. Needed 53.5% (−115: 115 ÷ 215 = 53.49%). −552 ÷ (99 × 100 = 9,900) = −5.576% → −5.6%. −552 ÷ 100 = −5.52 units.
+      //   v2 range: 1.96 × √(0.50505 × 0.49495 ÷ 99) = 1.96 × 0.05025 = 0.0985 → 40.7% to 60.4% → 41–60%.
+      //   v3: 21 ÷ 40 = 52.5%. Range: 1.96 × √(0.525 × 0.475 ÷ 40) = 1.96 × 0.07896 = 0.1548 → 37.0% to 68.0% → 37–68%.
+      //   Line moves, v2: 46 our way, 27 against (46 + 27 = 73; the other 99 − 73 = 26 didn't move).
+      //   Quiz 1: −200 BE 200 ÷ 300 = 66.7%, $100 wins $50: 60 × 50 − 40 × 100 = 3,000 − 4,000 = −1,000. Quiz 2: 150 ÷ (50 × 100) = 3%.
+      //   Quiz 2 mix-ups: 150 ÷ 100 = 150% (one bet, not all 50); 150 ÷ 100 = 1.5 is units, not %.
+      id: 'reading-records',
+      title: 'Reading a track record',
+      minutes: 3,
+      explain: [
+        'First ask what kind it is: a backtest (past games), hypothetical (made-up), or a live paper pick (saved before kickoff, no money bet).',
+        'Compare win % with the [[break-even|break-even]] %, and split by odds range: big favorites must win more often than underdogs to pay off.',
+        '[[roi|ROI]] = profit ÷ money bet. [[unit|Units]] = profit ÷ your usual bet size. They tell you if the record paid.',
+        'Every win % has a likely range around it. Few bets = a wide range, so it proves little (more on small samples in lesson 17).',
+        'Did the [[line|line]] move our way after the pick? That\'s a good sign for the price ([[clv|CLV]], lesson 11), not proof the rule works.'
+      ],
+      example: {
+        label: 'Our own results — real tests, practice only',
+        title: 'Our receiving-yards rule, Median Gap v2: a backtest from Nov 27, 2026, $100 a bet',
+        lines: [
+          '50 won, 49 lost: 50 ÷ 99 = 50.5%. It needed 53.5%. More wins than losses, and still not enough.',
+          'Money: down $552 on 99 × $100 = $9,900 bet. ROI: −552 ÷ 9,900 = −5.6%. In $100 units: −5.52.',
+          'Likely range: about 41–60%. That includes 53.5%, so 99 bets can\'t settle it either way.',
+          'Next version, v3: 21–19 = 52.5%, down $74. Only 40 bets, so a wider range: about 37–68%. Also not proven.',
+          'For v2 the line moved our way 46 times and against us 27. A good sign for the price, but the bets still lost money.'
+        ]
+      },
+      rule: 'Ask what kind of record it is, what it needed, and how many bets. Then look at the win %.',
+      video: null,
+      quiz: [
+        { q: 'Made-up record: 60 wins, 40 losses, every bet $100 at −200. Did it make money?',
+          choices: ['Yes: it won more than half', 'It came out even', 'No: it\'s down $1,000'],
+          answer: 2,
+          why: '−200 needs 66.7%. 60 × $50 = $3,000 won, 40 × $100 = $4,000 lost: down $1,000.' },
+        { q: 'Made-up: you\'re up $150 after 50 bets of $100 each. What is the ROI?',
+          choices: ['3%', '150%', '1.5%'],
+          answer: 0,
+          why: '$150 ÷ (50 × $100) = 150 ÷ 5,000 = 3%.' },
+        { q: 'Which of these is a live paper pick?',
+          choices: ['A rule replayed on last season\'s games', 'A pick saved before kickoff and graded after, with no money bet', 'A made-up example in a lesson'],
+          answer: 1,
+          why: 'It was saved before anyone knew the score. The first is a backtest; the last is hypothetical.' }
       ]
     }
   ];
