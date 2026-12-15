@@ -3,18 +3,18 @@
  "files": [
   {
    "file": "games.csv",
-   "fetched_utc": "2026-12-08T06:31:24Z",
-   "sha256": "9cee6064c2288ddd958bf0e0e3361049add854f3a88064fbe66848576f44c557"
+   "fetched_utc": "2026-12-15T10:43:01Z",
+   "sha256": "a6533755f49f9d46ce4ad0837e1fc4870cb95911e3a2b2295070398ffd8d38a7"
   },
   {
    "file": "injuries_2026.csv",
-   "fetched_utc": "2026-12-08T06:31:25Z",
-   "sha256": "68f3db338d50ca754c9b0e0634dba04c1d15c97e4581ec71e13798ff8c9490a1"
+   "fetched_utc": "2026-12-15T10:43:01Z",
+   "sha256": "cfc141794b152c9a33c6d8e5dec0daa3f04a0bad9f90fb8c2d028eda6e93ca51"
   },
   {
    "file": "stats_player_week_2026.csv.gz",
-   "fetched_utc": "2026-12-08T06:31:24Z",
-   "sha256": "8eddbb1b7dbd3eb195f943147a0f935f693bbad0f5aeb64b4dce553d2d239bef"
+   "fetched_utc": "2026-12-15T10:43:01Z",
+   "sha256": "2c5d0a165d9bebc6d6308a36183b645f31d17638a0e7b105f67828984cd81097"
   }
  ]
 }
