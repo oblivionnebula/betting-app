@@ -61,11 +61,12 @@ class IsPastAndCutScores(unittest.TestCase):
 
 class V1RowsAsOf(unittest.TestCase):
     def test_nothing_cut_reproduces_the_saved_v1_rows(self):
-        # No final scores on/after Dec 8 in the saved games.csv: v1 rerun must equal the committed rows exactly.
-        rows = list(csv.DictReader(open(GAMES)))
-        day = '2026-12-08'
-        if any(r['gameday'] >= day and r['result'] != '' for r in rows): self.skipTest('games.csv has scores after %s' % day)
+        # As-of day = the day after the newest final score in games.csv, so no score is cut on any weekly refresh (this
+        # never skips): the v1 rerun must equal the committed rows exactly. Red = v1 rows not rerun after a refresh.
+        last = max(r['gameday'] for r in csv.DictReader(open(GAMES)) if r['result'] != '')
+        day = (datetime.date.fromisoformat(last) + datetime.timedelta(days=1)).isoformat()
         _, gl = A.rebuild_inputs(day, tmpdir(self), games=GAMES)
+        self.assertTrue(any('final' in x for x in gl))   # graded rows are in the comparison
         self.assertEqual(gl, json.load(open(SAVED_GL)))
 
     def test_nov_29_rows_match_the_frozen_nov_29_rows_and_have_no_later_results(self):
@@ -78,7 +79,7 @@ class V1RowsAsOf(unittest.TestCase):
             # proj_total is not checked: nflverse fills roof/weather after kickoff (NYG@IND roof '' -> 'closed', +1 point).
         later = [x for x in gl if x['date'] >= '2026-11-29']
         self.assertTrue(later and not any('actual_margin' in x or 'spread_result' in x for x in later))
-        # Later games (Nov 30 to Dec 14): only games before Nov 29 count, as model_inputs(as_of=...) on the full file says.
+        # Later games (Nov 30 on): only games before Nov 29 count, as model_inputs(as_of=...) on the full file says.
         full = P.load(GAMES); fid = {r['game_id']: r for r in full}
         later_ids = [x['game'] for x in later if x['date'] > '2026-11-29']
         self.assertTrue(len(later_ids) > 20)
