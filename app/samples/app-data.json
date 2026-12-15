@@ -4976,6 +4976,404 @@
    }
   },
   {
+   "id": "2026_16_CIN_IND",
+   "week": 16,
+   "date": "2026-12-26",
+   "kickoff": "2026-12-26T21:30:00Z",
+   "away": "CIN",
+   "home": "IND",
+   "awayName": "Cincinnati Bengals",
+   "homeName": "Indianapolis Colts",
+   "stadium": "Lucas Oil Stadium",
+   "lat": 39.7601,
+   "lon": -86.1639,
+   "roof": "unknown",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "9\u20134",
+     "w": 9,
+     "l": 4,
+     "t": 0,
+     "games": 13,
+     "homeRec": "5\u20131",
+     "awayRec": "3\u20133",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC North",
+      "place": 1,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 27.5,
+     "pa": 20.8,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 30,
+       "pa": 20,
+       "opp": "KC",
+       "oppName": "Chiefs",
+       "where": "vs",
+       "date": "2026-12-13"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 27,
+       "opp": "CLE",
+       "oppName": "Browns",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 19,
+       "pa": 9,
+       "opp": "NO",
+       "oppName": "Saints",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 22,
+       "opp": "WAS",
+       "oppName": "Commanders",
+       "where": "at",
+       "date": "2026-11-23"
+      },
+      {
+       "res": "W",
+       "pf": 38,
+       "pa": 18,
+       "opp": "PIT",
+       "oppName": "Steelers",
+       "where": "vs",
+       "date": "2026-11-15"
+      }
+     ]
+    },
+    "home": {
+     "record": "4\u20139",
+     "w": 4,
+     "l": 9,
+     "t": 0,
+     "games": 13,
+     "homeRec": "2\u20134",
+     "awayRec": "1\u20135",
+     "neutralRec": "1\u20130",
+     "div": {
+      "name": "AFC South",
+      "place": 3,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 20.6,
+     "pa": 25.5,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 0,
+       "opp": "PHI",
+       "oppName": "Eagles",
+       "where": "at",
+       "date": "2026-12-13"
+      },
+      {
+       "res": "L",
+       "pf": 30,
+       "pa": 34,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 3,
+       "pa": 26,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "at",
+       "date": "2026-11-19"
+      },
+      {
+       "res": "W",
+       "pf": 24,
+       "pa": 22,
+       "opp": "MIA",
+       "oppName": "Dolphins",
+       "where": "vs",
+       "date": "2026-11-15"
+      },
+      {
+       "res": "L",
+       "pf": 23,
+       "pa": 27,
+       "opp": "DAL",
+       "oppName": "Cowboys",
+       "where": "vs",
+       "date": "2026-11-08"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2023-12-10",
+      "season": 2023,
+      "week": 14,
+      "playoff": false,
+      "away": "IND",
+      "home": "CIN",
+      "awayScore": 14,
+      "homeScore": 34,
+      "neutral": false,
+      "stadium": "Paycor Stadium",
+      "city": "Cincinnati"
+     },
+     {
+      "date": "2020-10-18",
+      "season": 2020,
+      "week": 6,
+      "playoff": false,
+      "away": "CIN",
+      "home": "IND",
+      "awayScore": 27,
+      "homeScore": 31,
+      "neutral": false,
+      "stadium": "Lucas Oil Stadium",
+      "city": "Indianapolis"
+     },
+     {
+      "date": "2018-09-09",
+      "season": 2018,
+      "week": 1,
+      "playoff": false,
+      "away": "CIN",
+      "home": "IND",
+      "awayScore": 34,
+      "homeScore": 23,
+      "neutral": false,
+      "stadium": "Lucas Oil Stadium",
+      "city": "Indianapolis"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026_16_WAS_MIN",
+   "week": 16,
+   "date": "2026-12-26",
+   "kickoff": "2026-12-27T01:00:00Z",
+   "away": "WAS",
+   "home": "MIN",
+   "awayName": "Washington Commanders",
+   "homeName": "Minnesota Vikings",
+   "stadium": "U.S. Bank Stadium",
+   "lat": 44.9737,
+   "lon": -93.2581,
+   "roof": "dome",
+   "neutral": false,
+   "divisional": false,
+   "awayQB": null,
+   "homeQB": null,
+   "spread": null,
+   "awaySpreadOdds": null,
+   "homeSpreadOdds": null,
+   "total": null,
+   "overOdds": null,
+   "underOdds": null,
+   "awayML": null,
+   "homeML": null,
+   "form": {
+    "away": {
+     "record": "6\u20136\u20131",
+     "w": 6,
+     "l": 6,
+     "t": 1,
+     "games": 13,
+     "homeRec": "4\u20131\u20131",
+     "awayRec": "2\u20134",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC East",
+      "place": 2,
+      "tied": false,
+      "of": 4
+     },
+     "pf": 22.1,
+     "pa": 23.5,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 22,
+       "pa": 19,
+       "opp": "HOU",
+       "oppName": "Texans",
+       "where": "vs",
+       "date": "2026-12-13"
+      },
+      {
+       "res": "L",
+       "pf": 20,
+       "pa": 27,
+       "opp": "TEN",
+       "oppName": "Titans",
+       "where": "at",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 27,
+       "pa": 17,
+       "opp": "ARI",
+       "oppName": "Cardinals",
+       "where": "at",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "W",
+       "pf": 22,
+       "pa": 20,
+       "opp": "CIN",
+       "oppName": "Bengals",
+       "where": "vs",
+       "date": "2026-11-23"
+      },
+      {
+       "res": "W",
+       "pf": 24,
+       "pa": 21,
+       "opp": "NYG",
+       "oppName": "Giants",
+       "where": "at",
+       "date": "2026-11-12"
+      }
+     ]
+    },
+    "home": {
+     "record": "10\u20133",
+     "w": 10,
+     "l": 3,
+     "t": 0,
+     "games": 13,
+     "homeRec": "5\u20131",
+     "awayRec": "5\u20131",
+     "neutralRec": "0\u20131",
+     "div": {
+      "name": "NFC North",
+      "place": 2,
+      "tied": true,
+      "of": 4
+     },
+     "pf": 19.5,
+     "pa": 15.5,
+     "last5": [
+      {
+       "res": "W",
+       "pf": 10,
+       "pa": 9,
+       "opp": "NE",
+       "oppName": "Patriots",
+       "where": "at",
+       "date": "2026-12-10"
+      },
+      {
+       "res": "W",
+       "pf": 30,
+       "pa": 17,
+       "opp": "CAR",
+       "oppName": "Panthers",
+       "where": "vs",
+       "date": "2026-12-06"
+      },
+      {
+       "res": "W",
+       "pf": 28,
+       "pa": 14,
+       "opp": "ATL",
+       "oppName": "Falcons",
+       "where": "vs",
+       "date": "2026-11-29"
+      },
+      {
+       "res": "L",
+       "pf": 10,
+       "pa": 35,
+       "opp": "SF",
+       "oppName": "49ers",
+       "where": "neutral",
+       "date": "2026-11-22"
+      },
+      {
+       "res": "W",
+       "pf": 30,
+       "pa": 10,
+       "opp": "GB",
+       "oppName": "Packers",
+       "where": "at",
+       "date": "2026-11-15"
+      }
+     ]
+    },
+    "meetings": [
+     {
+      "date": "2025-12-07",
+      "season": 2025,
+      "week": 14,
+      "playoff": false,
+      "away": "WAS",
+      "home": "MIN",
+      "awayScore": 0,
+      "homeScore": 31,
+      "neutral": false,
+      "stadium": "U.S. Bank Stadium",
+      "city": "Minnesota"
+     },
+     {
+      "date": "2022-11-06",
+      "season": 2022,
+      "week": 9,
+      "playoff": false,
+      "away": "MIN",
+      "home": "WAS",
+      "awayScore": 20,
+      "homeScore": 17,
+      "neutral": false,
+      "stadium": "FedExField",
+      "city": "Washington"
+     },
+     {
+      "date": "2019-10-24",
+      "season": 2019,
+      "week": 8,
+      "playoff": false,
+      "away": "WAS",
+      "home": "MIN",
+      "awayScore": 9,
+      "homeScore": 19,
+      "neutral": false,
+      "stadium": "U.S. Bank Stadium",
+      "city": "Minnesota"
+     }
+    ]
+   }
+  },
+  {
    "id": "2026_16_TB_ATL",
    "week": 16,
    "date": "2026-12-27",
@@ -5374,205 +5772,6 @@
    }
   },
   {
-   "id": "2026_16_CIN_IND",
-   "week": 16,
-   "date": "2026-12-26",
-   "kickoff": "2026-12-26T21:30:00Z",
-   "away": "CIN",
-   "home": "IND",
-   "awayName": "Cincinnati Bengals",
-   "homeName": "Indianapolis Colts",
-   "stadium": "Lucas Oil Stadium",
-   "lat": 39.7601,
-   "lon": -86.1639,
-   "roof": "unknown",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null,
-   "form": {
-    "away": {
-     "record": "9\u20134",
-     "w": 9,
-     "l": 4,
-     "t": 0,
-     "games": 13,
-     "homeRec": "5\u20131",
-     "awayRec": "3\u20133",
-     "neutralRec": "1\u20130",
-     "div": {
-      "name": "AFC North",
-      "place": 1,
-      "tied": false,
-      "of": 4
-     },
-     "pf": 27.5,
-     "pa": 20.8,
-     "last5": [
-      {
-       "res": "W",
-       "pf": 30,
-       "pa": 20,
-       "opp": "KC",
-       "oppName": "Chiefs",
-       "where": "vs",
-       "date": "2026-12-13"
-      },
-      {
-       "res": "L",
-       "pf": 10,
-       "pa": 27,
-       "opp": "CLE",
-       "oppName": "Browns",
-       "where": "at",
-       "date": "2026-12-06"
-      },
-      {
-       "res": "W",
-       "pf": 19,
-       "pa": 9,
-       "opp": "NO",
-       "oppName": "Saints",
-       "where": "vs",
-       "date": "2026-11-29"
-      },
-      {
-       "res": "L",
-       "pf": 20,
-       "pa": 22,
-       "opp": "WAS",
-       "oppName": "Commanders",
-       "where": "at",
-       "date": "2026-11-23"
-      },
-      {
-       "res": "W",
-       "pf": 38,
-       "pa": 18,
-       "opp": "PIT",
-       "oppName": "Steelers",
-       "where": "vs",
-       "date": "2026-11-15"
-      }
-     ]
-    },
-    "home": {
-     "record": "4\u20139",
-     "w": 4,
-     "l": 9,
-     "t": 0,
-     "games": 13,
-     "homeRec": "2\u20134",
-     "awayRec": "1\u20135",
-     "neutralRec": "1\u20130",
-     "div": {
-      "name": "AFC South",
-      "place": 3,
-      "tied": false,
-      "of": 4
-     },
-     "pf": 20.6,
-     "pa": 25.5,
-     "last5": [
-      {
-       "res": "W",
-       "pf": 27,
-       "pa": 0,
-       "opp": "PHI",
-       "oppName": "Eagles",
-       "where": "at",
-       "date": "2026-12-13"
-      },
-      {
-       "res": "L",
-       "pf": 30,
-       "pa": 34,
-       "opp": "NYG",
-       "oppName": "Giants",
-       "where": "vs",
-       "date": "2026-11-29"
-      },
-      {
-       "res": "L",
-       "pf": 3,
-       "pa": 26,
-       "opp": "HOU",
-       "oppName": "Texans",
-       "where": "at",
-       "date": "2026-11-19"
-      },
-      {
-       "res": "W",
-       "pf": 24,
-       "pa": 22,
-       "opp": "MIA",
-       "oppName": "Dolphins",
-       "where": "vs",
-       "date": "2026-11-15"
-      },
-      {
-       "res": "L",
-       "pf": 23,
-       "pa": 27,
-       "opp": "DAL",
-       "oppName": "Cowboys",
-       "where": "vs",
-       "date": "2026-11-08"
-      }
-     ]
-    },
-    "meetings": [
-     {
-      "date": "2023-12-10",
-      "season": 2023,
-      "week": 14,
-      "playoff": false,
-      "away": "IND",
-      "home": "CIN",
-      "awayScore": 14,
-      "homeScore": 34,
-      "neutral": false,
-      "stadium": "Paycor Stadium",
-      "city": "Cincinnati"
-     },
-     {
-      "date": "2020-10-18",
-      "season": 2020,
-      "week": 6,
-      "playoff": false,
-      "away": "CIN",
-      "home": "IND",
-      "awayScore": 27,
-      "homeScore": 31,
-      "neutral": false,
-      "stadium": "Lucas Oil Stadium",
-      "city": "Indianapolis"
-     },
-     {
-      "date": "2018-09-09",
-      "season": 2018,
-      "week": 1,
-      "playoff": false,
-      "away": "CIN",
-      "home": "IND",
-      "awayScore": 34,
-      "homeScore": 23,
-      "neutral": false,
-      "stadium": "Lucas Oil Stadium",
-      "city": "Indianapolis"
-     }
-    ]
-   }
-  },
-  {
    "id": "2026_16_LAC_MIA",
    "week": 16,
    "date": "2026-12-27",
@@ -5767,205 +5966,6 @@
       "neutral": false,
       "stadium": "SoFi Stadium",
       "city": "Los Angeles"
-     }
-    ]
-   }
-  },
-  {
-   "id": "2026_16_WAS_MIN",
-   "week": 16,
-   "date": "2026-12-26",
-   "kickoff": "2026-12-27T01:00:00Z",
-   "away": "WAS",
-   "home": "MIN",
-   "awayName": "Washington Commanders",
-   "homeName": "Minnesota Vikings",
-   "stadium": "U.S. Bank Stadium",
-   "lat": 44.9737,
-   "lon": -93.2581,
-   "roof": "dome",
-   "neutral": false,
-   "divisional": false,
-   "awayQB": null,
-   "homeQB": null,
-   "spread": null,
-   "awaySpreadOdds": null,
-   "homeSpreadOdds": null,
-   "total": null,
-   "overOdds": null,
-   "underOdds": null,
-   "awayML": null,
-   "homeML": null,
-   "form": {
-    "away": {
-     "record": "6\u20136\u20131",
-     "w": 6,
-     "l": 6,
-     "t": 1,
-     "games": 13,
-     "homeRec": "4\u20131\u20131",
-     "awayRec": "2\u20134",
-     "neutralRec": "0\u20131",
-     "div": {
-      "name": "NFC East",
-      "place": 2,
-      "tied": false,
-      "of": 4
-     },
-     "pf": 22.1,
-     "pa": 23.5,
-     "last5": [
-      {
-       "res": "W",
-       "pf": 22,
-       "pa": 19,
-       "opp": "HOU",
-       "oppName": "Texans",
-       "where": "vs",
-       "date": "2026-12-13"
-      },
-      {
-       "res": "L",
-       "pf": 20,
-       "pa": 27,
-       "opp": "TEN",
-       "oppName": "Titans",
-       "where": "at",
-       "date": "2026-12-06"
-      },
-      {
-       "res": "W",
-       "pf": 27,
-       "pa": 17,
-       "opp": "ARI",
-       "oppName": "Cardinals",
-       "where": "at",
-       "date": "2026-11-29"
-      },
-      {
-       "res": "W",
-       "pf": 22,
-       "pa": 20,
-       "opp": "CIN",
-       "oppName": "Bengals",
-       "where": "vs",
-       "date": "2026-11-23"
-      },
-      {
-       "res": "W",
-       "pf": 24,
-       "pa": 21,
-       "opp": "NYG",
-       "oppName": "Giants",
-       "where": "at",
-       "date": "2026-11-12"
-      }
-     ]
-    },
-    "home": {
-     "record": "10\u20133",
-     "w": 10,
-     "l": 3,
-     "t": 0,
-     "games": 13,
-     "homeRec": "5\u20131",
-     "awayRec": "5\u20131",
-     "neutralRec": "0\u20131",
-     "div": {
-      "name": "NFC North",
-      "place": 2,
-      "tied": true,
-      "of": 4
-     },
-     "pf": 19.5,
-     "pa": 15.5,
-     "last5": [
-      {
-       "res": "W",
-       "pf": 10,
-       "pa": 9,
-       "opp": "NE",
-       "oppName": "Patriots",
-       "where": "at",
-       "date": "2026-12-10"
-      },
-      {
-       "res": "W",
-       "pf": 30,
-       "pa": 17,
-       "opp": "CAR",
-       "oppName": "Panthers",
-       "where": "vs",
-       "date": "2026-12-06"
-      },
-      {
-       "res": "W",
-       "pf": 28,
-       "pa": 14,
-       "opp": "ATL",
-       "oppName": "Falcons",
-       "where": "vs",
-       "date": "2026-11-29"
-      },
-      {
-       "res": "L",
-       "pf": 10,
-       "pa": 35,
-       "opp": "SF",
-       "oppName": "49ers",
-       "where": "neutral",
-       "date": "2026-11-22"
-      },
-      {
-       "res": "W",
-       "pf": 30,
-       "pa": 10,
-       "opp": "GB",
-       "oppName": "Packers",
-       "where": "at",
-       "date": "2026-11-15"
-      }
-     ]
-    },
-    "meetings": [
-     {
-      "date": "2025-12-07",
-      "season": 2025,
-      "week": 14,
-      "playoff": false,
-      "away": "WAS",
-      "home": "MIN",
-      "awayScore": 0,
-      "homeScore": 31,
-      "neutral": false,
-      "stadium": "U.S. Bank Stadium",
-      "city": "Minnesota"
-     },
-     {
-      "date": "2022-11-06",
-      "season": 2022,
-      "week": 9,
-      "playoff": false,
-      "away": "MIN",
-      "home": "WAS",
-      "awayScore": 20,
-      "homeScore": 17,
-      "neutral": false,
-      "stadium": "FedExField",
-      "city": "Washington"
-     },
-     {
-      "date": "2019-10-24",
-      "season": 2019,
-      "week": 8,
-      "playoff": false,
-      "away": "WAS",
-      "home": "MIN",
-      "awayScore": 9,
-      "homeScore": 19,
-      "neutral": false,
-      "stadium": "U.S. Bank Stadium",
-      "city": "Minnesota"
      }
     ]
    }

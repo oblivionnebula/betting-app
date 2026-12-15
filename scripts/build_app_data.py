@@ -63,7 +63,8 @@ try:   # the past-date temp folder is removed even if a step below fails
         GAMES, GL_ROWS = rebuild_inputs(asof, tmpdir.name, known=known)
     rows = [r for r in csv.DictReader(open(GAMES)) if r['season'] == '2026']
     GL = {r['game']: r for r in GL_ROWS} if past else SAVED_GL
-    upcoming = [add_leans(game(r)) for r in rows if asof <= r['gameday'] <= end and r['result'] == '']
+    # In kickoff order: games.csv keeps its old row order when a game is moved to another day. Same kickoff = file order.
+    upcoming = sorted([add_leans(game(r)) for r in rows if asof <= r['gameday'] <= end and r['result'] == ''], key=lambda g: g['kickoff'])
     # "Why this pick" bullets in football words (Nebula, 2026-11-29), from this season's scores and model v1's own inputs.
     from pick_reasons import add_reasons, records_through, load as load_games
     add_reasons(upcoming, TEAMS, path=GAMES, gl_rows=GL, as_of=asof)

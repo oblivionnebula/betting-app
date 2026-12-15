@@ -206,6 +206,31 @@ class PastRebuild(unittest.TestCase):
         self.assertEqual(self.out['lab']['gamelines'], now['lab']['gamelines'])
 
 
+class UpcomingInKickoffOrder(unittest.TestCase):
+    """R2: games.csv keeps its row order when the league moves a game (CIN@IND and WAS@MIN to Sat Dec 26), so the Games
+    screen's day headings repeated. Here the moved games' rows are put last in the file, whatever nflverse does later."""
+
+    def test_moved_games_are_listed_by_kickoff_and_ties_keep_file_order(self):
+        tmp = tmpdir(self); data = os.path.join(tmp, 'data'); repo = os.path.join(tmp, 'repo')
+        os.makedirs(os.path.join(data, 'nflverse')); os.makedirs(repo)
+        for n in os.listdir(os.path.join(ROOT, 'data')):
+            if n != 'nflverse': os.symlink(os.path.join(ROOT, 'data', n), os.path.join(data, n))
+        for n in os.listdir(os.path.join(ROOT, 'data', 'nflverse')):
+            if n != 'games.csv': os.symlink(os.path.join(ROOT, 'data', 'nflverse', n), os.path.join(data, 'nflverse', n))
+        with open(GAMES, newline='') as f:
+            rd = csv.DictReader(f); fields = rd.fieldnames; rows = list(rd)
+        moved = ('2026_16_CIN_IND', '2026_16_WAS_MIN')
+        rows.sort(key=lambda r: r['game_id'] in moved)   # stable: everything else stays where it was
+        with open(os.path.join(data, 'nflverse', 'games.csv'), 'w', newline='') as f:
+            w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); w.writerows(rows)
+        link_repo(repo, data=data)
+        up = build(repo, '2026-12-14')['upcoming']
+        ids = [g['id'] for g in up]; place = {r['game_id']: i for i, r in enumerate(rows)}
+        self.assertTrue(set(moved) <= set(ids))
+        self.assertTrue(len({g['kickoff'] for g in up}) < len(up))   # ties are in the check
+        self.assertEqual(ids, [g['id'] for g in sorted(up, key=lambda g: (g['kickoff'], place[g['id']]))])
+
+
 class GameDayRefreshStillBuilds(unittest.TestCase):
     """docs/weekly-refresh.md on a game day (the S3b crash): games.csv with Dec 6 scores in, v1 rerun, normal build."""
 
