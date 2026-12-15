@@ -138,6 +138,10 @@ input:focus, textarea:focus { border-color: var(--accent-primary); outline: none
 .chip-look { background: var(--status-win-soft); color: var(--status-win); }
 .chip-pass { background: var(--status-loss-soft); color: var(--status-loss); }
 .chip-wait { background: var(--bg-elevated); color: var(--text-secondary); }
+/* E17b: what kind of record a card is (Backtest / Live paper pick). Neutral outline, never a win/loss color. */
+.chip-kind { background: none; border: 1px solid var(--border-strong); color: var(--text-primary); }
+.kind-row { margin: 0 0 10px; }
+.kind-key ul { margin: 0; padding-left: 20px; }
 .tag-demo { font: 600 10px var(--font-mono); letter-spacing: 0.06em; color: var(--status-loss); background: var(--status-loss-soft); border-radius: 6px; padding: 2px 6px; }
 .pass-reason { color: #FDA4AF; font-size: 14px; }
 .player, .game-title, .pick-title { font: 700 20px/1.25 var(--font-heading); letter-spacing: -0.01em; margin: 0 0 4px; }

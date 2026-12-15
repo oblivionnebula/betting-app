@@ -133,7 +133,7 @@ lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has ne
            next=['Full-season team-strength model using play-by-play efficiency (EPA), tested on seasons it never saw (board task T17).',
                  'Add injuries and starting-QB news before the line moves (free nflverse injury data).',
                  'Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.',
-                 'Forward test: 8 Broncos–Steelers receiving picks locked before kickoff today. Graded after the game.',
+                 'Forward test: 8 Broncos–Steelers receiving picks locked before kickoff on Nov 27. Graded after the game.',
                  'Keep logging v3 picks every week until it reaches 200 bets.'])
 out = dict(asof=asof, recordsThrough=records_thru, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek,
            results=dict(forward=forward, lookback=lookback, gamelines_lastweek=gamelines_week(rows, list(GL.values()))),

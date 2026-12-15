@@ -35,7 +35,7 @@ Both new lessons set `example.label: 'Our own results — real tests, practice o
 ### Lesson 21 — `id: 'testing-rules'`, title `Testing a betting rule`, minutes `3`
 Math comment for the file:
 `// Lesson 21 (E17a). Example = our own real tests, DECISIONS.md 2026-11-28 (model search, and round 2). Quiz numbers invented.`
-`//   Round 1: 7 rules, 0 passed. 76.4 − 73.85 = 2.55 points above break-even, but p 0.10 (bar: under 0.007) and one season = 46% of profit.`
+`//   Round 1: 7 rules, 0 passed. Wong teaser, single legs (not whole bets): 76.4 − 73.85 = 2.55 points above break-even, but p 0.10 (bar: under 0.007) and one season = 46% of profit.`
 `//   Round 2: 6 rules run, 6 lost money. Closest 51.2% vs about 51.9%: 51.9 − 51.2 = 0.7 points short. 7 + 6 = 13 rules, 0 passed.`
 `//   Quiz: 20 × 5% = 1.`
 - explain:
@@ -47,8 +47,8 @@ Math comment for the file:
 - links: none. (The glossary "Backtest" entry still says "Coming with the Backtest screen"; see Follow-ups.)
 - example.title: `Two rounds of tests we ran, as of Nov 28, 2026: none passed`
 - example.lines:
-  1. `Round 1: 7 rules, written down first, then tested on 2016–2025 games. None passed.`
-  2. `One looked good: it won 76.4% and needed 73.85%. It still failed: one season made 46% of the profit, and a gap that small could be luck.`
+  1. `Round 1: 7 rules, written down first, then tested, mostly on 2016–2025 games. None passed.`
+  2. `One looked good: its single legs won 76.4% and needed 73.85%. It still failed: one season made 46% of the profit, and a gap that small could be luck.`
   3. `Round 2: 6 more rules, also written first. All 6 lost money. The closest won 51.2% and needed about 51.9%.`
   4. `7 + 6 = 13 rules, 0 passed. So we have no proven edge, and we say so. A failed test isn't a broken test: it did its job.`
 - rule: `Write the rule first, test it on new games, and count every try.`
@@ -182,7 +182,7 @@ No number disagrees between DECISIONS, the reports and the screens. Three gaps, 
 Already pending, don't re-ask: "Advanced" label, headings for lesson groups, videos for lessons 11+.
 
 ## Follow-ups for the Manager (not in these slices)
-- The Broncos–Steelers paper picks still say "Waiting for the final", though the game was Nov 27. Grading them uses free nflverse stats (board task T14). The label is right either way. The Lab's "What we test next" also still says "before kickoff today".
+- The Broncos–Steelers paper picks still say "Waiting for the final", though the game was Nov 27. Grading them uses free nflverse stats (board task T14). The label is right either way.
 - Median Gap v3 was tested on the same 32 players and season as v2 (`backtests/median_gap_v3.py`), so its 40 bets aren't truly "never seen", yet the Lab counts them toward the 200-bet goal for unseen bets. Quinn should decide whether that bar should start at 0.
 - The glossary "Backtest" entry says "Coming with the Backtest screen" and "Unit" says "Used later on the Results screen". Both are out of date, and `glossary-e6.test.js` pins the text. Lesson 22 links to Unit.
 

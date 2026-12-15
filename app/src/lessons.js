@@ -896,7 +896,7 @@
     },
     {
       // Lesson 21 (E17a). Example = our own real tests, DECISIONS.md 2026-11-28 (model search, and round 2). Quiz numbers invented.
-      //   Round 1: 7 rules, 0 passed. 76.4 − 73.85 = 2.55 points above break-even, but p 0.10 (bar: under 0.007) and one season = 46% of profit.
+      //   Round 1: 7 rules, 0 passed. Wong teaser, single legs (not whole bets): 76.4 − 73.85 = 2.55 points above break-even, but p 0.10 (bar: under 0.007) and one season = 46% of profit.
       //   Round 2: 6 rules run, 6 lost money. Closest 51.2% vs about 51.9%: 51.9 − 51.2 = 0.7 points short. 7 + 6 = 13 rules, 0 passed.
       //   Quiz: 20 × 5% = 1.
       id: 'testing-rules',
@@ -913,8 +913,8 @@
         label: 'Our own results — real tests, practice only',
         title: 'Two rounds of tests we ran, as of Nov 28, 2026: none passed',
         lines: [
-          'Round 1: 7 rules, written down first, then tested on 2016–2025 games. None passed.',
-          'One looked good: it won 76.4% and needed 73.85%. It still failed: one season made 46% of the profit, and a gap that small could be luck.',
+          'Round 1: 7 rules, written down first, then tested, mostly on 2016–2025 games. None passed.',
+          'One looked good: its single legs won 76.4% and needed 73.85%. It still failed: one season made 46% of the profit, and a gap that small could be luck.',
           'Round 2: 6 more rules, also written first. All 6 lost money. The closest won 51.2% and needed about 51.9%.',
           '7 + 6 = 13 rules, 0 passed. So we have no proven edge, and we say so. A failed test isn\'t a broken test: it did its job.'
         ]
