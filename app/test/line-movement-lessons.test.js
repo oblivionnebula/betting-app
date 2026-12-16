@@ -123,7 +123,7 @@ async function hideTip(page) { await page.mouse.move(0, 0); if (await page.locat
 const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= 390);
 const reEsc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-test('browser: 18 rows; 13–14 read "How lines move (open → close) · 2 min" and "Reading a line move · 3 min", no chip or heading', { skip }, async () => {
+test('browser: 22 rows; 13–14 read "How lines move (open → close) · 2 min" and "Reading a line move · 3 min", no chip or heading', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors, outside } = await open(browser, FILE_URL);

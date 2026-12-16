@@ -72,7 +72,9 @@ try:   # the past-date temp folder is removed even if a step below fails
     records_thru = records_through(load_games(GAMES), asof)
 finally:
     if tmpdir: tmpdir.cleanup()
-lastweek = sorted([game(r) for r in rows if r['result'] != ''], key=lambda g: g['kickoff'])[-17:]
+# The last 17 finals, or more when needed so the last full week is never cut short (T33).
+from recent_finals import recent_finals
+lastweek = recent_finals(sorted([game(r) for r in rows if r['result'] != ''], key=lambda g: g['kickoff']), rows)
 
 graded = json.load(open('data/snapshots/2026_12_DEN_PIT-graded-receiving.json'))
 forward = [dict(player=p['player'], team=p['team'], side=p['side'], line=p['line'], odds=p.get('odds'), grade=p['grade'], score=p.get('score'),

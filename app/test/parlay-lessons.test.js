@@ -227,7 +227,7 @@ async function open(browser, url, init, arg) {
 }
 const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= 390);
 
-test('browser: 18 rows; 15–16 read "Why parlays are hard · 3 min" and "Same-game and correlated legs · 3 min", no chip or heading', { skip }, async () => {
+test('browser: 22 rows; 15–16 read "Why parlays are hard · 3 min" and "Same-game and correlated legs · 3 min", no chip or heading', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors, outside } = await open(browser, FILE_URL);

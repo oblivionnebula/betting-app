@@ -369,7 +369,7 @@ async function setup(browser, init, served) {
   return { context, page, errors };
 }
 
-test('browser (served on 127.0.0.1): Start here lists twenty lessons; Mark as done and Next lesson save Done; survives reload', { skip }, async () => {
+test('browser (served on 127.0.0.1): Start here lists twenty-two lessons; Mark as done and Next lesson save Done; survives reload', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors } = await setup(browser, () => {

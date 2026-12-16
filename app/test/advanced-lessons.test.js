@@ -43,7 +43,7 @@ async function open(browser, url, init, arg) {
 async function hideTip(page) { await page.mouse.move(0, 0); if (await page.locator('#tooltip').isVisible()) await page.keyboard.press('Escape'); await page.locator('#tooltip').waitFor({ state: 'hidden' }); }
 const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= 390);
 
-test('browser: 18 rows; 1–10 unchanged with 9 video chips; 11–12 plain rows with no chip or new heading', { skip }, async () => {
+test('browser: 22 rows; 1–10 unchanged with 9 video chips; 11–12 plain rows with no chip or new heading', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors, outside } = await open(browser, FILE_URL);

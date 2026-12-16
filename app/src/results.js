@@ -100,8 +100,8 @@
       '<p class="small">Not there yet. With only 40 bets, 52.5% could easily be luck: the likely true range is about 37–68%.</p></div>';
     h += '<h3 class="eyebrow">Rules we\'ve tested</h3><div class="card">' + kindHtml('backtest') + '<table class="lab-table"><thead><tr><th>Test</th><th>W–L</th><th>Win %</th><th>Needs</th></tr></thead><tbody>' +
       data.backtests.map(function (t) {
-        var p = t.won / (t.won + t.lost) * 100, ok = t.needed && p >= t.needed;
-        return '<tr><td>' + esc(t.name) + '<span class="small">' + esc(t.verdict) + '</span></td><td class="num">' + t.won + '–' + t.lost + '</td><td class="num ' + (ok ? 'hit' : 'miss') + '">' + p.toFixed(1) + '%</td><td class="num">' + (t.needed ? t.needed + '%' : '—') + '</td></tr>';
+        var n = t.won + t.lost, p = n ? t.won / n * 100 : 0, ok = t.needed && p >= t.needed; // 0 bets: a dash, no win/loss color
+        return '<tr><td>' + esc(t.name) + '<span class="small">' + esc(t.verdict) + '</span></td><td class="num">' + t.won + '–' + t.lost + '</td><td class="num' + (n ? ok ? ' hit' : ' miss' : '') + '">' + (n ? p.toFixed(1) + '%' : '—') + '</td><td class="num">' + (t.needed ? t.needed + '%' : '—') + '</td></tr>';
       }).join('') + '</tbody></table></div>';
     var names = { spread: 'Spread', total: 'Total', ml: 'Moneyline' };
     h += '<h3 class="eyebrow">Game-line model by season</h3><div class="card">' + kindHtml('backtest') + '<table class="lab-table"><thead><tr><th>Season</th><th>Spread</th><th>Total</th><th>Moneyline</th></tr></thead><tbody>' +

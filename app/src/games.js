@@ -279,6 +279,16 @@
     return h;
   }
 
+  // The finals of the last full week: the newest week with no game left in `upcoming`. null = none yet.
+  // Display only: data.lastweek holds more games, because slip-ui.js grades saved practice tickets from it.
+  function lastFullWeek(data) {
+    var open = {}, week = 0;
+    (data.upcoming || []).forEach(function (g) { open[g.week] = true; });
+    var done = (data.lastweek || []).filter(function (g) { return g.final && !open[g.week]; });
+    done.forEach(function (g) { week = Math.max(week, g.week); });
+    return week ? { week: week, games: done.filter(function (g) { return g.week === week; }) } : null;
+  }
+
   function renderGames(data) {
     (data.backtests || []).forEach(function (b) { Object.keys(TESTED).forEach(function (k) { if (b.name === TESTED[k]) testedRecords[k] = b; }); });
     var h = '<p class="intro">Tap a side to practice. Green outline = our pick.</p>';
@@ -290,8 +300,10 @@
       if (d !== day) { day = d; h += '<h2 class="day-head">' + esc(d) + '</h2>'; }
       h += gameCard(g, data);
     });
-    h += '<h2 class="day-head">Last week\'s finals</h2>';
-    h += '<ul class="finals">' + data.lastweek.slice().reverse().map(function (g) {
+    var last = lastFullWeek(data);
+    if (!last) return h + '<h2 class="day-head">Finals</h2><p class="small muted">Scores show here once every game of a week is over.</p>';
+    h += '<h2 class="day-head">Week ' + esc(String(last.week)) + ' finals</h2>';
+    h += '<ul class="finals">' + last.games.reverse().map(function (g) {
       return '<li><span>' + teams.badgeHtml(g.away) + esc(g.awayName) + ' <span class="num">' + g.final.away + '</span> @ ' + teams.badgeHtml(g.home) + esc(g.homeName) + ' <span class="num">' + g.final.home + '</span></span></li>';
     }).join('') + '</ul>';
     return h;
@@ -362,5 +374,5 @@
   }
 
   // lean/grade/TESTED are shared with Our Picks (picks.js) so both screens mark the same picks the same way.
-  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, gameCard: gameCard, formHtml: formHtml, meetingText: meetingText, meetingSummary: meetingSummary, dateWords: dateWords, describeWeather: describeWeather, weatherFlags: weatherFlags, plainRows: plainRows, questionRow: questionRow, gameHead: gameHead, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
+  return { lean: lean, grade: grade, TESTED: TESTED, signed: signed, bookLine: bookLine,isPlaying: isPlaying, renderGames: renderGames, lastFullWeek: lastFullWeek, gameCard: gameCard, formHtml: formHtml, meetingText: meetingText, meetingSummary: meetingSummary, dateWords: dateWords, describeWeather: describeWeather, weatherFlags: weatherFlags, plainRows: plainRows, questionRow: questionRow, gameHead: gameHead, pickHour: pickHour, weatherUrl: weatherUrl, startWeather: startWeather, weatherDelay: weatherDelay, latestWeather: latestWeather, WEATHER_HOST: WEATHER_HOST };
 });
