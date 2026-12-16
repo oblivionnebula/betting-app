@@ -163,7 +163,7 @@
     'unit': { term: 'Unit', aliases: ['units'],
       short: 'A standard bet size, so results compare fairly.',
       story: 'If your usual bet is $20, one unit = $20. Up 3 units = up $60.',
-      screen: 'The app counts in dollars, not units. The Game lines card on Results uses $100 a bet, so one unit there = $100.',
+      screen: 'Outside the lessons, the app counts in dollars. The Game lines card on Results uses $100 a bet, so one unit there = $100.',
       rule: 'Units measure results, not dollars.' , formula: '1 unit = a fixed slice of your bankroll (often 1–2%)\n  $1,000 bankroll × 1% = $10 per unit',
       technical: 'A unit is a fixed bet size, usually a small slice of your bankroll. Results counted in units (up 3 units, down 2 units) compare fairly between people who bet different amounts.',
       misconception: 'Units only mean something if the size stays the same. Changing your unit size after a losing run hides the real results.',

@@ -43,7 +43,7 @@
   function renderResults(data) {
     var R = data.results, h = '';
     var lb = R.lookback, won = lb.filter(function (x) { return x.result === 'Won'; }).length;
-    h += '<p class="lede">Some picks were saved before kickoff; others were worked out after the games. The label on each card says which. Practice only: no real money.</p>';
+    h += '<p class="lede">' + (R.forward.length ? 'Some picks were saved before kickoff; others were worked out after the games. The label on each card says which.' : 'These picks were worked out after the games.') + ' Practice only: no real money.</p>';
     h += render.learnBox('<ul><li>Backtest: a rule played on games that were already over.</li><li>Live paper pick: saved before kickoff. No money bet.</li>' +
       '<li>Hypothetical: made-up numbers, like lesson examples. None on this page.</li></ul>', 'What the labels mean', 'kind-key');
 
@@ -97,17 +97,17 @@
       '<p>Every record on this page is a Backtest: worked out after the games. No bets were made.' + (plain.MODEL_PROVEN ? '' : ' None has proven an edge.') + '</p>', 'What this means');
     h += mostLikelyBlock(data.mostLikely);
     data.backtests.forEach(function (b, i) {
-      var n = b.won + b.lost, p = n ? b.won / n : 0, se = Math.sqrt(p * (1 - p) / n);
+      var n = b.won + b.lost, p = n ? b.won / n : 0, se = n ? Math.sqrt(p * (1 - p) / n) : 0; // 0 bets: a dash and no range
       var lo = Math.max(0, p - 1.96 * se), hi = Math.min(1, p + 1.96 * se);
       var good = b.verdict.indexOf('Promising') === 0;
       h += '<article class="card">' + kindHtml('backtest') + '<div class="card-top"><h3 class="pick-title">' + esc(b.name) + '</h3><span class="chip ' + (good ? 'chip-look' : 'chip-pass') + '">' + esc(b.verdict) + '</span></div>' +
         '<p class="small">' + esc(b.what) + '</p>' +
         '<div class="bt-stats"><div><span class="num big">' + b.won + '–' + b.lost + '</span><span class="small">won–lost</span></div>' +
-        '<div><span class="num big">' + (p * 100).toFixed(1) + '%</span><span class="small">won</span></div>' +
+        '<div><span class="num big">' + (n ? (p * 100).toFixed(1) + '%' : '—') + '</span><span class="small">won</span></div>' +
         '<div><span class="num big">' + (b.needed ? b.needed + '%' : '—') + '</span><span class="small">needed</span></div></div>' +
-        '<div class="range" aria-hidden="true"><span class="range-band" style="left:' + (lo * 100).toFixed(1) + '%;width:' + ((hi - lo) * 100).toFixed(1) + '%"></span>' +
-        (b.needed ? '<span class="range-need" style="left:' + b.needed + '%"></span>' : '') + '</div>' +
-        '<p class="small">Likely true range: <span class="num">' + Math.round(lo * 100) + '–' + Math.round(hi * 100) + '%</span> over <span class="num">' + n.toLocaleString() + '</span> bets. ' + esc(b.detail) + '</p></article>';
+        (n ? '<div class="range" aria-hidden="true"><span class="range-band" style="left:' + (lo * 100).toFixed(1) + '%;width:' + ((hi - lo) * 100).toFixed(1) + '%"></span>' +
+        (b.needed ? '<span class="range-need" style="left:' + b.needed + '%"></span>' : '') + '</div>' : '') +
+        '<p class="small">' + (n ? 'Likely true range: <span class="num">' + Math.round(lo * 100) + '–' + Math.round(hi * 100) + '%</span> over <span class="num">' + n.toLocaleString() + '</span> bets. ' : 'No bets yet. ') + esc(b.detail) + '</p></article>';
     });
     return h;
   }

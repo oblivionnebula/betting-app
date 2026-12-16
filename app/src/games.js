@@ -279,14 +279,19 @@
     return h;
   }
 
-  // The finals of the last full week: the newest week with no game left in `upcoming`. null = none yet.
+  // The finals of the last full week. null = none yet. The build says which week (data.lastFullWeek, from
+  // recent_finals.py); older data without it: the newest week with no game left in `upcoming`.
   // Display only: data.lastweek holds more games, because slip-ui.js grades saved practice tickets from it.
   function lastFullWeek(data) {
-    var open = {}, week = 0;
-    (data.upcoming || []).forEach(function (g) { open[g.week] = true; });
-    var done = (data.lastweek || []).filter(function (g) { return g.final && !open[g.week]; });
-    done.forEach(function (g) { week = Math.max(week, g.week); });
-    return week ? { week: week, games: done.filter(function (g) { return g.week === week; }) } : null;
+    var open = {}, week = data.lastFullWeek;
+    var done = (data.lastweek || []).filter(function (g) { return g.final; });
+    if (typeof week !== 'number') {
+      week = 0;
+      (data.upcoming || []).forEach(function (g) { open[g.week] = true; });
+      done.forEach(function (g) { if (!open[g.week]) week = Math.max(week, g.week); });
+    }
+    var shown = done.filter(function (g) { return g.week === week; });
+    return shown.length ? { week: week, games: shown } : null;
   }
 
   function renderGames(data) {

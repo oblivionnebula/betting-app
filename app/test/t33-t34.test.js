@@ -48,6 +48,20 @@ test('T33: bye weeks (13 games), the season\'s last week, and nothing full yet',
   });
 });
 
+test('T33: the build\'s week number wins: a played game with no score yet keeps the week before up', () => {
+  const list = week(14, 15).concat(week(15, 15)), page = (n) => games.renderGames(Object.assign({}, FIX, { lastweek: list, upcoming: [open(16)], lastFullWeek: n }));
+  assert.match(page(14), /Week 14 finals/);
+  assert.match(page(15), /Week 15 finals/);
+  assert.match(page(0), /Scores show here once/);
+});
+
+test('T34: a rule with 0 bets has no range on Backtest; Results with no saved picks says so', () => {
+  const b = results.renderBacktests(Object.assign({}, FIX, { mostLikely: null, backtests: [Object.assign({}, FIX.backtests[0], { won: 0, lost: 0 })] }));
+  assert.doesNotMatch(b, /NaN|Likely true range|class="range"/);
+  assert.match(b, /No bets yet\./);
+  assert.doesNotMatch(results.renderResults({ results: { forward: [], lookback: [] } }).split('</p>')[0], /before kickoff/);
+});
+
 [['frozen data', DATA_FILE], ['today\'s data', path.join(__dirname, '..', 'samples', 'app-data.json')]].forEach(([name, file]) => {
   test('T33: one named, whole week on ' + name, () => {
     const d = load(file), last = games.lastFullWeek(d);

@@ -73,7 +73,7 @@ try:   # the past-date temp folder is removed even if a step below fails
 finally:
     if tmpdir: tmpdir.cleanup()
 # The last 17 finals, or more when needed so the last full week is never cut short (T33).
-from recent_finals import recent_finals
+from recent_finals import last_full_week, recent_finals
 lastweek = recent_finals(sorted([game(r) for r in rows if r['result'] != ''], key=lambda g: g['kickoff']), rows)
 
 graded = json.load(open('data/snapshots/2026_12_DEN_PIT-graded-receiving.json'))
@@ -143,7 +143,7 @@ lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has ne
                  'Add injuries and starting-QB news before the line moves (free nflverse injury data).',
                  'Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.',
                  'Save more v3 picks before kickoff, until it reaches 200 bets. Needs new player-prop prices.'])
-out = dict(asof=asof, recordsThrough=records_thru, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek,
+out = dict(asof=asof, recordsThrough=records_thru, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek, lastFullWeek=last_full_week(rows),
            results=dict(forward=forward, forwardSummary=summary(forward, grades['stake'] if grades else 100), lookback=lookback, gamelines_lastweek=gamelines_week(rows, list(GL.values()))),
            backtests=backtests, lab=lab, realProps=real_props)
 # "Most likely" picks (Nebula, 2026-11-29): how often the moneyline favorite won, by its price (scripts/most_likely.py).
