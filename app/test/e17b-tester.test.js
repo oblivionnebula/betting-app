@@ -28,7 +28,7 @@ SETS.forEach(([name, file]) => {
     assert.equal(r.length, R.forward.length + R.lookback.length + (g && g.week ? 1 : 0));
     R.forward.forEach((p, i) => {
       assert.deepEqual(kinds(r[i]), ['paper']);
-      [p.player, String(p.line), 'Grade ' + p.grade + ' · ' + p.score + '/100', 'Waiting for the final'].forEach((s) => assert.ok(text(r[i]).includes(s), s));
+      [p.player, String(p.line), 'Grade ' + p.grade + ' · ' + p.score + '/100', p.result || 'Waiting for the final'].forEach((s) => assert.ok(text(r[i]).includes(s), s));
     });
     R.lookback.forEach((p, i) => {
       const c = r[R.forward.length + i];

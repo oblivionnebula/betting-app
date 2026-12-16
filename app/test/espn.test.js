@@ -129,6 +129,7 @@ test('public build: no prices by default, prices with --with-prices; normal buil
   const bare = withoutPrices(data);
   bare.results.forward.concat(bare.results.lookback).forEach((p) => {
     assert.equal(p.odds, undefined);
+    assert.equal(p.profit, undefined, 'the profit on $100 would give the price away');
     (p.why || []).forEach((w) => assert.doesNotMatch(w, /^Price/));
     assert.ok(p.line !== undefined);
   });

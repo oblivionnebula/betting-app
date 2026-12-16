@@ -146,7 +146,7 @@ class MissingHistory(unittest.TestCase):
         clone = os.path.join(tmp, 'c')
         subprocess.run(['git', 'clone', '-q', '--depth', '1', 'file://' + ROOT, clone], check=True, capture_output=True)
         # the working-tree scripts under test, on top of the clone's committed data
-        for f in ('asof_data.py', 'build_app_data.py', 'recent_finals.py'): shutil.copy(os.path.join(ROOT, 'scripts', f), os.path.join(clone, 'scripts', f))
+        for f in ('asof_data.py', 'build_app_data.py', 'recent_finals.py', 'forward_results.py'): shutil.copy(os.path.join(ROOT, 'scripts', f), os.path.join(clone, 'scripts', f))
         self.assertEqual(git('rev-parse', '--is-shallow-repository', cwd=clone).strip(), 'true')
         p, out = build('2026-12-08', cwd_root=clone)
         self.assertEqual(p.returncode, 0, p.stderr)

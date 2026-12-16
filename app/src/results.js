@@ -20,6 +20,26 @@
   var KINDS = { backtest: 'Backtest', paper: 'Live paper pick' };
   function kindHtml(kind) { return '<p class="kind-row"><span class="chip chip-kind" data-kind="' + kind + '">' + KINDS[kind] + '</span></p>'; }
 
+  // T14: results of the picks saved before kickoff, merged in by build_app_data.py. No result yet = still waiting.
+  function isGraded(p) { return p.status === 'graded'; }
+  function actualHtml(p) {
+    if (!isGraded(p) || typeof p.actual !== 'number') return ''; // void: he didn't play
+    return ' · actual <strong class="num">' + p.actual + (p.actual === 1 ? ' yard' : ' yards') + '</strong>';
+  }
+  function dollars(n) { return '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
+  // "We saved these 8 practice picks before kickoff: 4 won, 4 lost, down $35.45 if you'd risked $100 on each. ..."
+  function forwardSummary(s) {
+    var one = s.picks === 1, start = 'We saved ' + (one ? 'this practice pick' : 'these ' + s.picks + ' practice picks') + ' before kickoff';
+    if (s.waiting === s.picks) return start + '. No results yet.';
+    var bits = [s.won + ' won', s.lost + ' lost'], risked = 'risked ' + dollars(s.stake) + (one ? '' : ' on each');
+    if (s.pushes) bits.push(s.pushes + (s.pushes === 1 ? ' push' : ' pushes') + ' (money back)');
+    if (s.voids) bits.push(s.voids + ' void (no bet)');
+    if (s.waiting) bits.push(s.waiting + ' still waiting');
+    var money = s.profit ? (s.profit > 0 ? 'up ' : 'down ') + dollars(s.profit) : 'no money up or down';
+    return start + ': ' + bits.join(', ') + ', ' + money + (s.waiting ? ' so far' : '') + ' if you\'d ' + risked + '. One game is too few to tell if the rule works.';
+  }
+  function forwardSummaryHtml(s) { return s ? '<p class="forward-summary">' + esc(forwardSummary(s)) + '</p>' : ''; }
+
   function renderResults(data) {
     var R = data.results, h = '';
     var lb = R.lookback, won = lb.filter(function (x) { return x.result === 'Won'; }).length;
@@ -27,12 +47,15 @@
     h += render.learnBox('<ul><li>Backtest: a rule played on games that were already over.</li><li>Live paper pick: saved before kickoff. No money bet.</li>' +
       '<li>Hypothetical: made-up numbers, like lesson examples. None on this page.</li></ul>', 'What the labels mean', 'kind-key');
 
-    h += '<h2 class="eyebrow">Locked before kickoff · ' + esc(R.forward.length ? R.forward[0].game : '') + '</h2>';
-    h += '<p class="small">Receiving yards, locked at 2:45am PT on Nov 27. ' + term('evidence-score', 'Grades') + ' are capped at B until the rule is proven.</p>';
+    if (R.forward.length) {
+      h += '<h2 class="eyebrow">Locked before kickoff · ' + esc(R.forward[0].game) + '</h2>' + forwardSummaryHtml(R.forwardSummary);
+      h += '<p class="small">Receiving yards, locked at 2:45am PT on Nov 27. The app\'s letter ' + term('evidence-score', 'grades') + ' are capped at B until the rule is proven.' +
+        (R.forward.some(isGraded) ? ' Dollars use the prices saved then, not closing prices.' : '') + '</p>';
+    }
     R.forward.forEach(function (p) {
-      h += '<article class="card">' + kindHtml('paper') + '<div class="card-top"><span class="small">' + teams.badgeHtml(p.team) + esc(p.team ? teams.get(p.team).name : '') + '</span>' + chip('Waiting for the final') + '</div>' +
+      h += '<article class="card">' + kindHtml('paper') + '<div class="card-top"><span class="small">' + teams.badgeHtml(p.team) + esc(p.team ? teams.get(p.team).name : '') + '</span>' + chip(isGraded(p) ? p.result : 'Waiting for the final') + '</div>' +
         '<h3 class="pick-title">' + esc(p.player) + ': ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
-        '<p class="small">' + term('evidence-score', 'Grade ' + p.grade + ' · ' + p.score + '/100') + '</p>' +
+        '<p class="small">' + term('evidence-score', 'Grade ' + p.grade + ' · ' + p.score + '/100') + actualHtml(p) + '</p>' + (isGraded(p) && p.note ? '<p class="small">' + esc(p.note) + '</p>' : '') +
         '<ul class="why">' + p.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
         (p.watch.length ? '<ul class="watch">' + p.watch.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') + '</article>';
     });
@@ -114,5 +137,5 @@
     return h;
   }
 
-  return { renderResults: renderResults, renderBacktests: renderBacktests, renderLab: renderLab };
+  return { forwardSummary: forwardSummary, renderResults: renderResults, renderBacktests: renderBacktests, renderLab: renderLab };
 });

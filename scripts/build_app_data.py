@@ -78,8 +78,15 @@ lastweek = recent_finals(sorted([game(r) for r in rows if r['result'] != ''], ke
 
 graded = json.load(open('data/snapshots/2026_12_DEN_PIT-graded-receiving.json'))
 forward = [dict(player=p['player'], team=p['team'], side=p['side'], line=p['line'], odds=p.get('odds'), grade=p['grade'], score=p.get('score'),
-                why=p['why'], watch=[w.replace('Outdoor game — check wind/rain before kickoff.', 'Outdoor game: the live forecast is on the Games tab and updates automatically.') for w in p['watch']], game='Denver Broncos @ Pittsburgh Steelers', market='Receiving yards', status='waiting')
+                why=p['why'], watch=p['watch'], game='Denver Broncos @ Pittsburgh Steelers', market='Receiving yards')
            for p in graded['picks'] if p['grade'] != 'PASS']
+# T14: results from scripts/grade_forward_props.py; a pick without one is 'waiting'. Only a waiting pick's weather line points to the live forecast.
+from forward_results import load_grades, merge, summary
+grades = load_grades('data/results/2026_12_DEN_PIT-receiving-grades.json', asof)
+forward = merge(forward, grades)
+for p in forward:
+    if p['status'] == 'waiting':
+        p['watch'] = [w.replace('Outdoor game — check wind/rain before kickoff.', 'Outdoor game: the live forecast is on the Games tab and updates automatically.') for w in p['watch']]
 # Learn > Props: a few easy real props from the saved snapshot (BetMGM rows only). Grade/why/watch only where
 # the grader scored that exact prop (it only grades receiving yards); everything else is a learning example.
 REAL_PROPS = [('Bo Nix', 'player_pass_yds'), ('Jonah Coleman', 'player_rush_yds'), ('Jaylen Waddle', 'player_reception_yds'),
@@ -135,13 +142,12 @@ lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has ne
            next=['Full-season team-strength model using play-by-play efficiency (EPA), tested on seasons it never saw (board task T17).',
                  'Add injuries and starting-QB news before the line moves (free nflverse injury data).',
                  'Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.',
-                 'Forward test: 8 Broncos–Steelers receiving picks locked before kickoff on Nov 27. Graded after the game.',
-                 'Keep logging v3 picks every week until it reaches 200 bets.'])
+                 'Save more v3 picks before kickoff, until it reaches 200 bets. Needs new player-prop prices.'])
 out = dict(asof=asof, recordsThrough=records_thru, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek,
-           results=dict(forward=forward, lookback=lookback, gamelines_lastweek=gamelines_week(rows, list(GL.values()))),
+           results=dict(forward=forward, forwardSummary=summary(forward, grades['stake'] if grades else 100), lookback=lookback, gamelines_lastweek=gamelines_week(rows, list(GL.values()))),
            backtests=backtests, lab=lab, realProps=real_props)
 # "Most likely" picks (Nebula, 2026-11-29): how often the moneyline favorite won, by its price (scripts/most_likely.py).
 from most_likely import buckets as most_likely_buckets
 out['mostLikely'] = most_likely_buckets()
 json.dump(out, open('app/samples/app-data.json', 'w'), indent=1)
-print('upcoming', len(upcoming), '| last week', len(lastweek), '| forward picks', len(forward), '| real props', len(props_cards))
+print('upcoming', len(upcoming), '| last week', len(lastweek), '| forward picks', len(forward), '(%d waiting)' % sum(p['status'] == 'waiting' for p in forward), '| real props', len(props_cards))

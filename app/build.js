@@ -45,6 +45,7 @@ function withoutPrices(data) {
   const R = out.results || {};
   ['forward', 'lookback'].forEach((k) => (R[k] || []).forEach((p) => {
     delete p.odds;
+    delete p.profit; // a win's profit at $100 gives the price away
     if (Array.isArray(p.why)) p.why = p.why.filter((w) => !/^Price\b/i.test(w));
   }));
   delete out.realProps; // Learn > Props real cards are built around their prices, so they're left out entirely

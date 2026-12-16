@@ -7893,12 +7893,16 @@
      "Price -111 needs 52.6% to break even."
     ],
     "watch": [
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Capped at B: the rule is still unproven (needs 100+ tested bets at 54%+ before any A)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
     "market": "Receiving yards",
-    "status": "waiting"
+    "status": "graded",
+    "result": "Lost",
+    "actual": 53,
+    "profit": -100.0,
+    "note": "5 catches on 8 targets."
    },
    {
     "player": "Evan Engram",
@@ -7915,11 +7919,15 @@
     ],
     "watch": [
      "Targets moving the other way (5.3 last 3 vs 3.1 before).",
-     "Outdoor game: the live forecast is on the Games tab and updates automatically."
+     "Outdoor game \u2014 check wind/rain before kickoff."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
     "market": "Receiving yards",
-    "status": "waiting"
+    "status": "graded",
+    "result": "Won",
+    "actual": 0,
+    "profit": 95.24,
+    "note": "0 catches on 2 targets."
    },
    {
     "player": "Darnell Washington",
@@ -7936,12 +7944,16 @@
      "Price -115 needs 53.5% to break even."
     ],
     "watch": [
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
     "market": "Receiving yards",
-    "status": "waiting"
+    "status": "graded",
+    "result": "Lost",
+    "actual": 0,
+    "profit": -100.0,
+    "note": "He played 37 offense snaps but had no catches, so the pick counts."
    },
    {
     "player": "Pat Bryant",
@@ -7958,12 +7970,16 @@
      "Price -135 needs 57.4% to break even."
     ],
     "watch": [
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
     "market": "Receiving yards",
-    "status": "waiting"
+    "status": "graded",
+    "result": "Won",
+    "actual": 42,
+    "profit": 74.07,
+    "note": "4 catches on 7 targets."
    },
    {
     "player": "DK Metcalf",
@@ -7980,12 +7996,16 @@
     ],
     "watch": [
      "Targets moving the other way (5.3 last 3 vs 8.3 before).",
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
     "market": "Receiving yards",
-    "status": "waiting"
+    "status": "graded",
+    "result": "Won",
+    "actual": 36,
+    "profit": 95.24,
+    "note": "3 catches on 4 targets."
    },
    {
     "player": "Roman Wilson",
@@ -8002,12 +8022,16 @@
     ],
     "watch": [
      "Targets moving the other way (4.3 last 3 vs 6.0 before).",
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
     "market": "Receiving yards",
-    "status": "waiting"
+    "status": "graded",
+    "result": "Won",
+    "actual": 37,
+    "profit": 100,
+    "note": "1 catch on 1 target."
    },
    {
     "player": "Pat Freiermuth",
@@ -8024,12 +8048,16 @@
     ],
     "watch": [
      "Targets moving the other way (3.3 last 3 vs 4.7 before).",
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
     "market": "Receiving yards",
-    "status": "waiting"
+    "status": "graded",
+    "result": "Lost",
+    "actual": 1,
+    "profit": -100.0,
+    "note": "1 catch on 1 target."
    },
    {
     "player": "Jaylen Warren",
@@ -8046,14 +8074,28 @@
     ],
     "watch": [
      "Targets moving the other way (3.7 last 3 vs 4.9 before).",
-     "Outdoor game: the live forecast is on the Games tab and updates automatically.",
+     "Outdoor game \u2014 check wind/rain before kickoff.",
      "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."
     ],
     "game": "Denver Broncos @ Pittsburgh Steelers",
     "market": "Receiving yards",
-    "status": "waiting"
+    "status": "graded",
+    "result": "Lost",
+    "actual": 0,
+    "profit": -100.0,
+    "note": "1 catch on 2 targets."
    }
   ],
+  "forwardSummary": {
+   "picks": 8,
+   "won": 4,
+   "lost": 4,
+   "pushes": 0,
+   "voids": 0,
+   "waiting": 0,
+   "stake": 100,
+   "profit": -35.45
+  },
   "lookback": [
    {
     "player": "Matthew Golden",
@@ -8335,8 +8377,7 @@
    "Full-season team-strength model using play-by-play efficiency (EPA), tested on seasons it never saw (board task T17).",
    "Add injuries and starting-QB news before the line moves (free nflverse injury data).",
    "Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.",
-   "Forward test: 8 Broncos\u2013Steelers receiving picks locked before kickoff on Nov 27. Graded after the game.",
-   "Keep logging v3 picks every week until it reaches 200 bets."
+   "Save more v3 picks before kickoff, until it reaches 200 bets. Needs new player-prop prices."
   ]
  },
  "realProps": {
