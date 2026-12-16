@@ -217,7 +217,7 @@
     'backtest': { term: 'Backtest', aliases: ['back test'],
       short: 'Testing a betting rule on past games to see how it would have done.',
       story: 'Like checking whether "bring an umbrella when it\'s cloudy" would have kept you dry last year.',
-      screen: 'The Backtest screen, under Progress, shows the rules we\'ve tested on past games, including ones that failed.',
+      screen: 'The Backtest screen, under Progress, shows rules we\'ve tested on past games, including ones that failed.',
       rule: 'Past results are not a promise.' },
     'projection': { term: 'Projection', aliases: ['model', 'estimate', 'probability'],
       short: 'An estimated chance the bet hits, made by a named person or model.',

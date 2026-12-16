@@ -81,7 +81,7 @@ test('E6: hold, implied probability, CLV and steam open their own entries (Ask b
 // T34: these two "On this screen" lines said a screen was still coming. Every other word of the old text stays pinned.
 const T34_SCREEN = {
   unit: 'Outside the lessons, the app counts in dollars. The Game lines card on Results uses $100 a bet, so one unit there = $100.',
-  backtest: 'The Backtest screen, under Progress, shows the rules we\'ve tested on past games, including ones that failed.',
+  backtest: 'The Backtest screen, under Progress, shows rules we\'ve tested on past games, including ones that failed.',
 };
 test('E6: existing text (incl. Nebula\'s approved break-even, hit rate, Pass) is unchanged', () => {
   Object.entries(BEFORE).forEach(([k, before]) => {
