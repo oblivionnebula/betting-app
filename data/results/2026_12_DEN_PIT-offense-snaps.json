@@ -1,0 +1,19 @@
+{
+ "about": "Snap counts for the 8 Broncos-Steelers picks only, copied from the free nflverse snap-count file so scripts/grade_forward_props.py runs offline. in_snap_file false would mean the player is absent from the file, so he played no snaps.",
+ "game": "2026_12_DEN_PIT",
+ "source": {
+  "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv",
+  "fetched_utc": "2026-12-16T10:42:41Z",
+  "sha256": "01fd9eb4df812dc8b6c021a9267cec80bb0571e6e19d0aaa235450d58e109775"
+ },
+ "players": [
+  {"player": "Jaylen Waddle", "team": "DEN", "name_in_source": "Jaylen Waddle", "in_snap_file": true, "offense_snaps": 47, "st_snaps": 0},
+  {"player": "Evan Engram", "team": "DEN", "name_in_source": "Evan Engram", "in_snap_file": true, "offense_snaps": 38, "st_snaps": 0},
+  {"player": "Darnell Washington", "team": "PIT", "name_in_source": "Darnell Washington", "in_snap_file": true, "offense_snaps": 37, "st_snaps": 5},
+  {"player": "Pat Bryant", "team": "DEN", "name_in_source": "Pat Bryant", "in_snap_file": true, "offense_snaps": 42, "st_snaps": 0},
+  {"player": "DK Metcalf", "team": "PIT", "name_in_source": "D.K. Metcalf", "in_snap_file": true, "offense_snaps": 38, "st_snaps": 0},
+  {"player": "Roman Wilson", "team": "PIT", "name_in_source": "Roman Wilson", "in_snap_file": true, "offense_snaps": 5, "st_snaps": 0},
+  {"player": "Pat Freiermuth", "team": "PIT", "name_in_source": "Pat Freiermuth", "in_snap_file": true, "offense_snaps": 36, "st_snaps": 2},
+  {"player": "Jaylen Warren", "team": "PIT", "name_in_source": "Jaylen Warren", "in_snap_file": true, "offense_snaps": 32, "st_snaps": 0}
+ ]
+}
