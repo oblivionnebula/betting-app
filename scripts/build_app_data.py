@@ -142,7 +142,7 @@ lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has ne
            next=['Full-season team-strength model using play-by-play efficiency (EPA), tested on seasons it never saw (board task T17).',
                  'Add injuries and starting-QB news before the line moves (free nflverse injury data).',
                  'Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.',
-                 'Save more v3 picks before kickoff, until it reaches 200 bets. Needs new player-prop prices.'])
+                 'Save v3 picks before kickoff until there are 200 bets. Needs new player-prop prices.'])
 out = dict(asof=asof, recordsThrough=records_thru, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek, lastFullWeek=last_full_week(rows),
            results=dict(forward=forward, forwardSummary=summary(forward, grades['stake'] if grades else 100), lookback=lookback, gamelines_lastweek=gamelines_week(rows, list(GL.values()))),
            backtests=backtests, lab=lab, realProps=real_props)

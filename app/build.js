@@ -48,6 +48,7 @@ function withoutPrices(data) {
     delete p.profit; // a win's profit at $100 gives the price away
     if (Array.isArray(p.why)) p.why = p.why.filter((w) => !/^Price\b/i.test(w));
   }));
+  if (R.forwardSummary) delete R.forwardSummary.profit; // so can the total (with one winner it is the price)
   delete out.realProps; // Learn > Props real cards are built around their prices, so they're left out entirely
   return out;
 }

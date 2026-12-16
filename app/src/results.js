@@ -27,7 +27,9 @@
     return ' · actual <strong class="num">' + p.actual + (p.actual === 1 ? ' yard' : ' yards') + '</strong>';
   }
   function dollars(n) { return '$' + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
-  // "We saved these 8 practice picks before kickoff: 4 won, 4 lost, down $35.45 if you'd risked $100 on each. ..."
+  // "We saved these 8 practice picks before kickoff: 4 won, 4 lost, up $20 if you'd risked $100 on each. ..."
+  // The public version without prices has no profit (it can give a price away), so the money words are left out.
+  function hasMoney(s) { return !!s && typeof s.profit === 'number'; }
   function forwardSummary(s) {
     var one = s.picks === 1, start = 'We saved ' + (one ? 'this practice pick' : 'these ' + s.picks + ' practice picks') + ' before kickoff';
     if (s.waiting === s.picks) return start + '. No results yet.';
@@ -36,7 +38,7 @@
     if (s.voids) bits.push(s.voids + ' void (no bet)');
     if (s.waiting) bits.push(s.waiting + ' still waiting');
     var money = s.profit ? (s.profit > 0 ? 'up ' : 'down ') + dollars(s.profit) : 'no money up or down';
-    return start + ': ' + bits.join(', ') + ', ' + money + (s.waiting ? ' so far' : '') + ' if you\'d ' + risked + '. One game is too few to tell if the rule works.';
+    return start + ': ' + bits.join(', ') + (hasMoney(s) ? ', ' + money + (s.waiting ? ' so far' : '') + ' if you\'d ' + risked : '') + '. One game is too few to tell if the rule works.';
   }
   function forwardSummaryHtml(s) { return s ? '<p class="forward-summary">' + esc(forwardSummary(s)) + '</p>' : ''; }
 
@@ -50,7 +52,7 @@
     if (R.forward.length) {
       h += '<h2 class="eyebrow">Locked before kickoff · ' + esc(R.forward[0].game) + '</h2>' + forwardSummaryHtml(R.forwardSummary);
       h += '<p class="small">Receiving yards, locked at 2:45am PT on Nov 27. The app\'s letter ' + term('evidence-score', 'grades') + ' are capped at B until the rule is proven.' +
-        (R.forward.some(isGraded) ? ' Dollars use the prices saved then, not closing prices.' : '') + '</p>';
+        (R.forward.some(isGraded) && hasMoney(R.forwardSummary) ? ' Dollars use the prices saved then, not closing prices.' : '') + '</p>';
     }
     R.forward.forEach(function (p) {
       h += '<article class="card">' + kindHtml('paper') + '<div class="card-top"><span class="small">' + teams.badgeHtml(p.team) + esc(p.team ? teams.get(p.team).name : '') + '</span>' + chip(isGraded(p) ? p.result : 'Waiting for the final') + '</div>' +
