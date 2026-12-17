@@ -92,6 +92,21 @@
       }).join('') + '</article>';
   }
 
+  // T36: the likely range (win % ± 1.96 standard errors) only means something with at least 5 wins and 5 losses, the usual
+  // rule of thumb for this formula. Below that (1 bet, all wins, no wins) it gives false precision like "100–100%".
+  var MIN_EACH = 5;
+  function likelyRange(won, lost) {
+    if (Math.min(won, lost) < MIN_EACH) return null;
+    var n = won + lost, p = won / n, se = Math.sqrt(p * (1 - p) / n);
+    return { lo: Math.max(0, p - 1.96 * se), hi: Math.min(1, p + 1.96 * se) };
+  }
+  function rangeText(n, r) {
+    if (!n) return 'No bets yet. ';
+    var count = '<span class="num">' + n.toLocaleString() + '</span> ';
+    if (!r) return count + (n === 1 ? 'bet' : 'bets') + ' so far: too few to give a likely true range. That takes at least ' + MIN_EACH + ' wins and ' + MIN_EACH + ' losses. ';
+    return 'Likely true range: <span class="num">' + Math.round(r.lo * 100) + '–' + Math.round(r.hi * 100) + '%</span> over ' + count + 'bets. ';
+  }
+
   function renderBacktests(data) {
     var h = '<p class="lede">Rules we\'ve tested, including ones that failed. A rule is only "proven" after ' +
       '<strong>55%+ over 200+ bets it has never seen</strong>.</p>';
@@ -99,17 +114,16 @@
       '<p>Every record on this page is a Backtest: worked out after the games. No bets were made.' + (plain.MODEL_PROVEN ? '' : ' None has proven an edge.') + '</p>', 'What this means');
     h += mostLikelyBlock(data.mostLikely);
     data.backtests.forEach(function (b, i) {
-      var n = b.won + b.lost, p = n ? b.won / n : 0, se = n ? Math.sqrt(p * (1 - p) / n) : 0; // 0 bets: a dash and no range
-      var lo = Math.max(0, p - 1.96 * se), hi = Math.min(1, p + 1.96 * se);
+      var n = b.won + b.lost, p = n ? b.won / n : 0, r = likelyRange(b.won, b.lost); // 0 bets: a dash and no range
       var good = b.verdict.indexOf('Promising') === 0;
       h += '<article class="card">' + kindHtml('backtest') + '<div class="card-top"><h3 class="pick-title">' + esc(b.name) + '</h3><span class="chip ' + (good ? 'chip-look' : 'chip-pass') + '">' + esc(b.verdict) + '</span></div>' +
         '<p class="small">' + esc(b.what) + '</p>' +
         '<div class="bt-stats"><div><span class="num big">' + b.won + '–' + b.lost + '</span><span class="small">won–lost</span></div>' +
         '<div><span class="num big">' + (n ? (p * 100).toFixed(1) + '%' : '—') + '</span><span class="small">won</span></div>' +
         '<div><span class="num big">' + (b.needed ? b.needed + '%' : '—') + '</span><span class="small">needed</span></div></div>' +
-        (n ? '<div class="range" aria-hidden="true"><span class="range-band" style="left:' + (lo * 100).toFixed(1) + '%;width:' + ((hi - lo) * 100).toFixed(1) + '%"></span>' +
+        (r ? '<div class="range" aria-hidden="true"><span class="range-band" style="left:' + (r.lo * 100).toFixed(1) + '%;width:' + ((r.hi - r.lo) * 100).toFixed(1) + '%"></span>' +
         (b.needed ? '<span class="range-need" style="left:' + b.needed + '%"></span>' : '') + '</div>' : '') +
-        '<p class="small">' + (n ? 'Likely true range: <span class="num">' + Math.round(lo * 100) + '–' + Math.round(hi * 100) + '%</span> over <span class="num">' + n.toLocaleString() + '</span> bets. ' : 'No bets yet. ') + esc(b.detail) + '</p></article>';
+        '<p class="small">' + rangeText(n, r) + esc(b.detail) + '</p></article>';
     });
     return h;
   }

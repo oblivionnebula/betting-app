@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-from forward_results import load_grades, merge, summary  # noqa: E402
+from forward_results import SAVED_WEATHER, load_grades, merge, summary, weather_line  # noqa: E402
 
 SNAP = ROOT / 'data/snapshots/2026_12_DEN_PIT-graded-receiving.json'
 GRADES = ROOT / 'data/results/2026_12_DEN_PIT-receiving-grades.json'
@@ -78,3 +78,11 @@ def test_no_file_or_no_entry_is_waiting(tmp_path):
 def test_rebuilding_a_day_before_the_final_shows_no_results():
     assert load_grades(str(GRADES), '2026-11-27') is None
     assert load_grades(str(GRADES), '2026-11-28')['game'] == '2026_12_DEN_PIT'
+
+
+def test_weather_line_points_to_the_live_forecast_only_before_the_game_is_over():
+    live, over = weather_line(SAVED_WEATHER, False), weather_line(SAVED_WEATHER, True)
+    assert live == 'Outdoor game: the live forecast is on the Games tab and updates automatically.'
+    assert over == "This was an outdoor game. It's over, so there's no live forecast to show."
+    assert weather_line('Capped at B.', True) == weather_line('Capped at B.', False) == 'Capped at B.'
+    assert any(SAVED_WEATHER in p['watch'] for p in saved())  # the saved picks still use the wording we replace

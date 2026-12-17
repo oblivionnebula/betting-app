@@ -212,7 +212,7 @@
     'bankroll': { term: 'Bankroll', aliases: [],
       short: 'The total money set aside for betting.',
       story: 'Like a vacation budget: once it\'s spent, you stop.',
-      screen: 'Used later for practice bets.',
+      screen: 'The app doesn\'t ask for or track your bankroll. My Practice Bets compares this week\'s pretend bets with a set weekly budget. Lesson 7 covers the basics.',
       rule: 'Never bet money outside your bankroll.' },
     'backtest': { term: 'Backtest', aliases: ['back test'],
       short: 'Testing a betting rule on past games to see how it would have done.',

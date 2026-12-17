@@ -78,15 +78,16 @@ test('E6: hold, implied probability, CLV and steam open their own entries (Ask b
   assert.ok(searchTab('implied probability').includes('implied-probability') && !searchTab('implied probability').includes('break-even'));
 });
 
-// T34: these two "On this screen" lines said a screen was still coming. Every other word of the old text stays pinned.
-const T34_SCREEN = {
+// T34, T36 (bankroll): these "On this screen" lines said something was still coming. Every other word of the old text stays pinned.
+const NEW_SCREEN = {
   unit: 'Outside the lessons, the app counts in dollars. The Game lines card on Results uses $100 a bet, so one unit there = $100.',
   backtest: 'The Backtest screen, under Progress, shows rules we\'ve tested on past games, including ones that failed.',
+  bankroll: 'The app doesn\'t ask for or track your bankroll. My Practice Bets compares this week\'s pretend bets with a set weekly budget. Lesson 7 covers the basics.',
 };
 test('E6: existing text (incl. Nebula\'s approved break-even, hit rate, Pass) is unchanged', () => {
   Object.entries(BEFORE).forEach(([k, before]) => {
     assert.ok(T[k], k + ' still exists');
-    Object.entries(before).forEach(([f, v]) => assert.deepEqual(T[k][f], f === 'screen' && T34_SCREEN[k] ? T34_SCREEN[k] : v, k + '.' + f + ' changed'));
+    Object.entries(before).forEach(([f, v]) => assert.deepEqual(T[k][f], f === 'screen' && NEW_SCREEN[k] ? NEW_SCREEN[k] : v, k + '.' + f + ' changed'));
   });
   ['break-even', 'hit-rate', 'pass'].forEach((k) => assert.ok(BEFORE[k], k + ' is in the snapshot'));
 });

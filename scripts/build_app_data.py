@@ -81,12 +81,13 @@ forward = [dict(player=p['player'], team=p['team'], side=p['side'], line=p['line
                 why=p['why'], watch=p['watch'], game='Denver Broncos @ Pittsburgh Steelers', market='Receiving yards')
            for p in graded['picks'] if p['grade'] != 'PASS']
 # T14: results from scripts/grade_forward_props.py; a pick without one is 'waiting'. Only a waiting pick's weather line points to the live forecast.
-from forward_results import load_grades, merge, summary
+from forward_results import load_grades, merge, summary, weather_line
+props_game_over = any(r['game_id'] == graded['game'] and r['result'] != '' for r in rows)
 grades = load_grades('data/results/2026_12_DEN_PIT-receiving-grades.json', asof)
 forward = merge(forward, grades)
 for p in forward:
     if p['status'] == 'waiting':
-        p['watch'] = [w.replace('Outdoor game — check wind/rain before kickoff.', 'Outdoor game: the live forecast is on the Games tab and updates automatically.') for w in p['watch']]
+        p['watch'] = [weather_line(w, props_game_over) for w in p['watch']]
 # Learn > Props: a few easy real props from the saved snapshot (BetMGM rows only). Grade/why/watch only where
 # the grader scored that exact prop (it only grades receiving yards); everything else is a learning example.
 REAL_PROPS = [('Bo Nix', 'player_pass_yds'), ('Jonah Coleman', 'player_rush_yds'), ('Jaylen Waddle', 'player_reception_yds'),
@@ -103,7 +104,7 @@ def real_prop(name, market):
     out = dict(player=name, team=player_team.get(r['gsis_id'], ''), market=market, line=r['line'], over=r['over_odds'], under=r['under_odds'], book='BetMGM', captured=r['captured_at'])
     if g:
         out['graded'] = dict(side=g['side'], grade=g['grade'], score=g.get('score'), why=g['why'], tested=g.get('tested_record'),
-                             watch=[w.replace('Outdoor game — check wind/rain before kickoff.', 'Outdoor game: the live forecast is on the Games tab and updates automatically.') for w in g['watch']])
+                             watch=[weather_line(w, props_game_over) for w in g['watch']])
     return out
 props_cards = [real_prop(n, m) for n, m in REAL_PROPS]
 real_props = dict(game='Broncos @ Steelers', day='Fri Nov 27', kickoff=snap['props'][0]['scheduled_start'],
