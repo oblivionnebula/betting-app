@@ -41,7 +41,7 @@ const right = (l, n) => l.quiz[n].choices[l.quiz[n].answer];
 
 // ---- Data ----
 test('E15: lessons 1–14 unchanged; 15–16 appended last with the same shape, no group, label, video or exercise (tool only on 15: E15b)', () => {
-  assert.equal(LESSONS.length, 22); // E14a added 17–18, E14b 19–20 (prop-lessons.test.js), E17a 21–22 (research-lessons.test.js)
+  assert.equal(LESSONS.length, 24); // E14a added 17–18, E14b 19–20 (prop-lessons.test.js), E17a 21–22, E18a 23–24
   assert.deepEqual(JSON.parse(JSON.stringify(LESSONS.slice(0, 14))), BEFORE);
   assert.deepEqual(LESSONS.slice(13, 16).map((l) => l.id), ['reading-line-moves', 'parlay-chances', 'correlated-legs']);
   assert.deepEqual(NEW.map((l) => [l.title, l.minutes]), [['Why parlays are hard', 3], ['Same-game and correlated legs', 3]]);
@@ -227,12 +227,12 @@ async function open(browser, url, init, arg) {
 }
 const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= 390);
 
-test('browser: 22 rows; 15–16 read "Why parlays are hard · 3 min" and "Same-game and correlated legs · 3 min", no chip or heading', { skip }, async () => {
+test('browser: 24 rows; 15–16 read "Why parlays are hard · 3 min" and "Same-game and correlated legs · 3 min", no chip or heading', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors, outside } = await open(browser, FILE_URL);
     const rows = page.locator('.lesson-row[data-lesson-open]');
-    assert.equal(await rows.count(), 22);
+    assert.equal(await rows.count(), 24);
     assert.deepEqual(await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-open'))), LESSONS.map((l) => l.id));
     assert.match(await page.locator('[data-lesson-open="parlay-chances"]').innerText(), /Why parlays are hard[\s\S]*3\s*min[\s\S]*Not started$/);
     assert.match(await page.locator('[data-lesson-open="correlated-legs"]').innerText(), /Same-game and correlated legs[\s\S]*3\s*min[\s\S]*Not started$/);
@@ -253,7 +253,7 @@ test('browser: Next lesson goes 14 → 15 → 16 → 17 (E14a); numbers shown; f
     const { page, errors, outside } = await open(browser, FILE_URL);
     await page.click('[data-lesson-open="reading-line-moves"]');
     await page.click('[data-lesson-next="parlay-chances"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 15 of 22/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 15 of 24/);
     const m15 = await page.textContent('#main');
     ['22.25%', '$300.91', '24.9%', '2.7 points short', '$10.80'].forEach((s) => assert.ok(m15.includes(s), 'lesson 15 shows ' + s));
     assert.equal(await page.locator('.lesson-video').count(), 0, 'no video');
@@ -261,7 +261,7 @@ test('browser: Next lesson goes 14 → 15 → 16 → 17 (E14a); numbers shown; f
     assert.equal(await page.locator('#ladder-tool').count(), 1, 'the E15b "Add a leg" card');
     assert.ok(await fits(page), 'lesson 15 fits 390 wide');
     await page.click('[data-lesson-next="correlated-legs"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 16 of 22/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 16 of 24/);
     assert.match(await page.textContent('#main'), /Same-game and correlated legs/);
     assert.equal(await page.locator('[data-lesson-next="prop-averages"]').count(), 1, 'E14a: lesson 16 leads on to lesson 17');
     await page.click('[data-lesson-done]');
@@ -299,7 +299,7 @@ test('browser (served on 127.0.0.1): quiz 2 of 3 + Done saved for 15 and 16 and 
     assert.deepEqual(saved.lessons['reading-line-moves'], before.lessons['reading-line-moves']);
     assert.deepEqual(saved.myths, before.myths);
     for (const l of NEW) assert.equal(await page.locator('[data-lesson-open="' + l.id + '"] .lesson-status').innerText(), 'Done · quiz 2/3', l.id);
-    assert.match(await page.textContent('.course-head'), /Done so far: 4 of 22/);
+    assert.match(await page.textContent('.course-head'), /Done so far: 4 of 24/);
     assert.deepEqual(outside.filter((h) => !ALLOWED_HOSTS.includes(h)), []);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }

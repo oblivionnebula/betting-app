@@ -10,7 +10,7 @@
 // No HTML in here. Two small marks are turned into the app's look by lesson-view.js:
 //   [[key|words]] -> an underlined glossary word (key = a glossary.js entry), [[key]] uses the entry's own name.
 //   Odds, $ amounts and % are shown in the number font automatically.
-// In lessons 1–20 every price is made up (Team A / Team B, Book A / B / C). Education only: no lesson tells anyone what to bet.
+// In lessons 1–20 and from 23 on, every price is made up (Team A / Team B, Book A / B / C). Education only: no lesson tells anyone what to bet.
 // Lessons 21–22 (E17a) quote our own finished tests instead: real numbers from DECISIONS.md, typed in as plain text.
 // They set `example.label`, which replaces the "Example — made-up prices" line above the example. Quiz numbers are still invented.
 // Video scripts for these lessons: docs/video-scripts/betting101.md.
@@ -980,6 +980,90 @@
           choices: ['A rule replayed on last season\'s games', 'A pick saved before kickoff and graded after, with no money bet', 'A made-up example in a lesson'],
           answer: 1,
           why: 'It was saved before anyone knew the score. The first is a backtest; the last is hypothetical.' }
+      ]
+    },
+    {
+      // Lesson 23 (E18a). Made-up game, Team A vs Team B; every number invented, and the nudge sizes are guesses, not measured facts.
+      //   50 + 6 = 56. 56 + 2 = 58. 58 − 3 = 55. Team B: 100 − 55 = 45 (ties left out).
+      //   Quiz: 50 + 5 − 3 = 52. Mix-ups: 50 + 5 + 3 = 58, 50 − 5 + 3 = 48.
+      id: 'own-estimate',
+      title: 'Write your estimate first',
+      minutes: 3,
+      explain: [
+        'Lesson 9 said: write your [[projection|estimate]] before you see the price. Here\'s how to get to a number.',
+        'Why first? Once you see a price, it\'s easy to drift toward it and stop checking your own reasons.',
+        'Start from a plain number, like 50% for two teams you can\'t tell apart. Then nudge it up or down for each real reason.',
+        'Keep nudges small and count each reason once. A good [[record|record]] and lots of points are often the same reason twice.',
+        'Write the number, the reasons and the day. The nudges are guesses, so the final % is a guess too.'
+      ],
+      example: {
+        label: 'Example — made-up teams and numbers',
+        title: 'Made-up game: Team A at home vs Team B. It\'s Tuesday, and you haven\'t looked at any price.',
+        lines: [
+          'Start: 50%. You can\'t tell the teams apart yet.',
+          'Team A scores more and gives up less over 10 games: +6 → 56%. It plays at home: +2 → 58%. Its top receiver is out: −3 → 55%.',
+          'Written down: Team A 55%, so Team B 45% (100 − 55, leaving out ties). Tuesday, price not seen.',
+          '+6, +2 and −3 are made-up guesses. Another careful person could land on 52% or 59% with the same facts.'
+        ]
+      },
+      rule: 'Your number first, your reasons next to it, then the price.',
+      video: null,
+      quiz: [
+        { q: 'Why write your estimate before you see the price?',
+          choices: ['It makes the bet more likely to win', 'The price can pull your guess toward it', 'Prices are hidden until kickoff'],
+          answer: 1,
+          why: 'A guess made after seeing the price is partly the price\'s guess, not yours.' },
+        { q: 'Made-up: you start at 50%, add 5 for a better offense and take off 3 for an injury. What is your estimate?',
+          choices: ['58%', '48%', '52%'],
+          answer: 2,
+          why: '50 + 5 − 3 = 52%. It\'s still a guess: you chose the nudges.' },
+        { q: 'Made-up: you add 4 for Team A\'s good record, then 4 more because it wins a lot. What went wrong?',
+          choices: ['The same reason was counted twice', 'The nudges were too small', 'Nothing: more reasons make a better estimate'],
+          answer: 0,
+          why: 'A good record means it wins a lot. One reason, one nudge.' }
+      ]
+    },
+    {
+      // Lesson 24 (E18a). Same made-up game as lesson 23; prices invented. Your numbers: Team A 55%, Team B 45%.
+      //   Team A −155: 155 ÷ 255 = 60.78% → 60.8%. 55 − 60.78 = −5.78 → 5.8 points short.
+      //   Team B +130: 100 ÷ 230 = 43.48% → 43.5%. 45 − 43.48 = 1.52 → 1.5 points above.
+      //   Team B average per $100: at 45% 0.45 × 130 − 0.55 × 100 = 58.50 − 55.00 = +3.50; at 42% 0.42 × 130 − 0.58 × 100 = 54.60 − 58.00 = −3.40.
+      //   Cut: 60.78 + 43.48 = 104.26 → 104.3%. Vig out: 60.78 ÷ 104.26 = 58.3% → about 58%; 43.48 ÷ 104.26 = 41.7% → about 42%. 45 − 42 = 3.
+      //   Quiz: 55 − 60 = −5. +100 BE 100 ÷ 200 = 50%; 48 − 50 = −2.
+      id: 'estimate-vs-price',
+      title: 'Your number vs the price',
+      minutes: 3,
+      explain: [
+        'Now look at the price. Turn both sides into their [[break-even|break-even]] %, and compare each one with your number.',
+        'Your number is below break-even? That side costs too much for you, even if you think it wins.',
+        'Above break-even? That\'s an [[edge|estimated edge]]: a gap on paper. It\'s only as good as your guess.',
+        'The price is information too. Take out the [[juice|vig]] (lesson 6). If your number is far off, ask what the market knows that you don\'t.',
+        'Small gap, or not sure? Skipping is a fine answer. And don\'t edit your number just to match the price.'
+      ],
+      example: {
+        title: 'Same made-up game. You wrote Team A 55%, Team B 45%. Now you look: Team A −155, Team B +130.',
+        lines: [
+          'Team A: −155 needs 155 ÷ 255 = 60.8%. Your 55% is 5.8 points short. You think Team A wins, and it still costs too much for your number.',
+          'Team B: +130 needs 100 ÷ 230 = 43.5%. Your 45% is 1.5 points above. On paper, that averages +$3.50 per $100.',
+          'Take out the cut: 60.8% + 43.5% = 104.3%, so the market says about 58% / 42%. If 42% is right, Team B averages −$3.40, not +$3.50.',
+          'Being off by 3 points flips the answer. A gap this thin proves nothing, and skipping the game is fine.'
+        ]
+      },
+      rule: 'Compare both sides with their break-even. A gap on paper is a guess, not proof.',
+      video: null,
+      quiz: [
+        { q: 'Made-up: you give Team A a 55% chance. Its price needs 60% to break even. What does that say?',
+          choices: ['It costs too much for your number, even if Team A is likelier to win', 'Team A will lose', 'It\'s a good price, because 55% is more than half'],
+          answer: 0,
+          why: '55% is 5 points under the 60% it needs. Likelier to win isn\'t the same as worth the price.' },
+        { q: 'Made-up: Team B is +100 and your estimate is 48%. How does it compare with break-even?',
+          choices: ['2 points above', 'Exactly even', '2 points below'],
+          answer: 2,
+          why: '+100 needs 100 ÷ 200 = 50%. 48 − 50 = 2 points below.' },
+        { q: 'Made-up: your estimate is 62%. With the vig out, the market says about 50%. What is the best next step?',
+          choices: ['Trust it: a big gap must be right', 'Look again: what might the market know that you missed?', 'Change your number to 50% and move on'],
+          answer: 1,
+          why: 'A big gap can mean you missed a fact. Look again before you believe it.' }
       ]
     }
   ];

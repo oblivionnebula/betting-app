@@ -39,7 +39,7 @@ const block = src.slice(src.indexOf('// Lesson 19 (E14b)'), src.indexOf('// Less
 
 // ---- Data ----
 test('E14b: lessons 1–18 unchanged; 19–20 appended after them (E17a adds 21–22) with the same shape, no group, label, video, tool or exercise', () => {
-  assert.equal(LESSONS.length, 22);
+  assert.equal(LESSONS.length, 24);
   assert.deepEqual(JSON.parse(JSON.stringify(LESSONS.slice(0, 18))), BEFORE);
   assert.deepEqual(LESSONS.slice(17, 20).map((l) => l.id), ['usage-role', 'injuries-workload', 'matchup-home-away']);
   assert.deepEqual(NEW.map((l) => [l.title, l.minutes]), [['Injuries and workload', 3], ['Matchup and home/away', 3]]);
@@ -168,12 +168,12 @@ async function open(browser, url, init, arg) {
 async function hideTip(page) { await page.mouse.move(0, 0); if (await page.locator('#tooltip').isVisible()) await page.keyboard.press('Escape'); await page.locator('#tooltip').waitFor({ state: 'hidden' }); }
 const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= 390);
 
-test('browser: 22 rows; 19–20 read "Injuries and workload · 3 min" and "Matchup and home/away · 3 min", no chip or heading', { skip }, async () => {
+test('browser: 24 rows; 19–20 read "Injuries and workload · 3 min" and "Matchup and home/away · 3 min", no chip or heading', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors, outside } = await open(browser, FILE_URL);
     const rows = page.locator('.lesson-row[data-lesson-open]');
-    assert.equal(await rows.count(), 22);
+    assert.equal(await rows.count(), 24);
     assert.deepEqual(await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-open'))), LESSONS.map((l) => l.id));
     assert.match(await page.locator('[data-lesson-open="injuries-workload"]').innerText(), /Injuries and workload[\s\S]*3\s*min[\s\S]*Not started$/);
     assert.match(await page.locator('[data-lesson-open="matchup-home-away"]').innerText(), /Matchup and home\/away[\s\S]*3\s*min[\s\S]*Not started$/);
@@ -194,7 +194,7 @@ test('browser: Next lesson goes 18 → 19 → 20; lesson 20 leads on to 21 (E17a
     const { page, errors, outside } = await open(browser, FILE_URL);
     await page.click('[data-lesson-open="usage-role"]');
     await page.click('[data-lesson-next="injuries-workload"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 19 of 22/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 19 of 24/);
     const m19 = await page.textContent('#main');
     ['6 × 4.2 = 25', '15 × 4.2 = 63', '24.5', '54.5', '52.4%'].forEach((s) => assert.ok(m19.includes(s), 'lesson 19 shows ' + s));
     const terms = { 'injuries-workload': ['line'], 'matchup-home-away': ['line', 'variance'] };
@@ -208,7 +208,7 @@ test('browser: Next lesson goes 18 → 19 → 20; lesson 20 leads on to 21 (E17a
     assert.equal(await page.locator('.ev-tool').count(), 0, 'no tool');
     assert.ok(await fits(page), 'lesson 19 fits 390 wide');
     await page.click('[data-lesson-next="matchup-home-away"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 20 of 22/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 20 of 24/);
     const m20 = await page.textContent('#main');
     ['255', '225', '262', '238', '24-yard gap', '52.4%'].forEach((s) => assert.ok(m20.includes(s), 'lesson 20 shows ' + s));
     for (const k of terms['matchup-home-away']) {
@@ -219,7 +219,7 @@ test('browser: Next lesson goes 18 → 19 → 20; lesson 20 leads on to 21 (E17a
     }
     assert.equal(await page.locator('[data-lesson-next="testing-rules"]').count(), 1, 'E17a: lesson 20 leads on to lesson 21');
     await page.click('[data-lesson-done]');
-    assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E17a: end-of-course note moved to lesson 22');
+    assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E18a: end-of-course note is on lesson 24');
     assert.ok(await fits(page), 'lesson 20 fits 390 wide');
     assert.match(await page.locator('.rg-footer').innerText(), /1-800-GAMBLER/);
     assert.deepEqual(outside.filter((h) => !ALLOWED_HOSTS.includes(h)), []);
@@ -256,7 +256,7 @@ test('browser (served on 127.0.0.1): Done without quiz on 19, quiz 2 of 3 + Done
     assert.deepEqual(saved.myths, before.myths);
     assert.equal(await page.locator('[data-lesson-open="injuries-workload"] .lesson-status').innerText(), 'Done');
     assert.equal(await page.locator('[data-lesson-open="matchup-home-away"] .lesson-status').innerText(), 'Done · quiz 2/3');
-    assert.match(await page.textContent('.course-head'), /Done so far: 4 of 22/);
+    assert.match(await page.textContent('.course-head'), /Done so far: 4 of 24/);
     assert.deepEqual(outside.filter((h) => !ALLOWED_HOSTS.includes(h)), []);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }

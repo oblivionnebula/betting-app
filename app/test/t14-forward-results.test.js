@@ -77,7 +77,7 @@ test('no saved picks: no "Locked before kickoff" heading, note or summary', () =
 test('Lab: the finished forward test is gone from "What we test next", and the v3 line is true', () => {
   const next = load(LIVE_FILE).lab.next;
   assert.doesNotMatch(next.join(' '), /Steelers|every week|Keep logging/);
-  assert.equal(next[next.length - 1], 'Save v3 picks before kickoff until there are 200 bets. Needs new player-prop prices.');
+  assert.equal(next[next.length - 1], 'Save v3 picks before kickoff until there are 200 new bets. Needs new player-prop prices.');
 });
 
 [320, 390, 1280].forEach((width) => {

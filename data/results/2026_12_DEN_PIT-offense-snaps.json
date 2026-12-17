@@ -6,6 +6,11 @@
   "fetched_utc": "2026-12-16T10:42:41Z",
   "sha256": "01fd9eb4df812dc8b6c021a9267cec80bb0571e6e19d0aaa235450d58e109775"
  },
+ "original_source": {
+  "name": "Pro-Football-Reference",
+  "note": "nflverse's own docs title this dataset 'Load Snap Counts from PFR'.",
+  "url": "https://rdrr.io/cran/nflreadr/man/load_snap_counts.html"
+ },
  "players": [
   {"player": "Jaylen Waddle", "team": "DEN", "name_in_source": "Jaylen Waddle", "in_snap_file": true, "offense_snaps": 47, "st_snaps": 0},
   {"player": "Evan Engram", "team": "DEN", "name_in_source": "Evan Engram", "in_snap_file": true, "offense_snaps": 38, "st_snaps": 0},

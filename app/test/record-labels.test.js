@@ -59,10 +59,10 @@ test('Backtest: one label per card, also when a rule is added or removed', () =>
   check(n - 1);
 });
 
-test('Lab: "Best so far" and both tables have one Backtest label each; "What we test next" has none', () => {
+test('Lab: "Best so far (old games)" and both tables have one Backtest label each; "What we test next" has none', () => {
   const h = results.renderLab(data());
   assert.deepEqual(kinds(h), ['backtest', 'backtest', 'backtest']);
-  assert.ok(h.includes(LABEL.backtest + '<p class="eyebrow">Best so far</p>'));
+  assert.ok(h.includes(LABEL.backtest + '<p class="eyebrow">Best so far (old games)</p>'));
   assert.equal(h.split(LABEL.backtest + '<table').length - 1, 2);
   assert.deepEqual(kinds(h.slice(h.indexOf('What we test next'))), []);
 });

@@ -1,7 +1,7 @@
 // E17a acceptance checks: Betting 101 lessons 21 (Testing a betting rule) and 22 (Reading a track record).
 // Spec: docs/specs/e17-research-classroom.md. The lesson text and math comments must match the spec word for word; every
 // number is recomputed here; every real number must be in DECISIONS.md and in the lesson; lessons 1–20 are pinned to the
-// copy taken before E17a. Browser: rows, example label, Next chain 20 → 21 → 22, end note on 22, underlined words,
+// copy taken before E17a. Browser: rows, example label, Next chain 20 → 21 → 22 → 23 (E18a), underlined words,
 // saved progress, storage blocked, 390 px fit, footer, no outside requests.
 // Run: node --test
 'use strict';
@@ -38,16 +38,16 @@ const shown = (s) => s.replace(/\[\[[^|\]]+\|([^\]]*)\]\]/g, '$1');
 const pieces = (l) => [l.title, l.rule].concat(l.explain, l.example.title, l.example.lines, l.quiz.flatMap((q) => [q.q].concat(q.choices, q.why)));
 const right = (l, n) => l.quiz[n].choices[l.quiz[n].answer];
 const src = read('../src/lessons.js');
-const block = src.slice(src.indexOf('// Lesson 21 (E17a)'), src.indexOf('var COMING_SOON')); // both lessons with math comments
+const block = src.slice(src.indexOf('// Lesson 21 (E17a)'), src.indexOf('// Lesson 23 (E18a)')); // both lessons with math comments
 const decisions = read('../../DECISIONS.md');
 const row = (start) => { const r = decisions.split('\n').filter((x) => x.includes(start)); assert.equal(r.length, 1, start); return r[0]; };
 const section = (head) => { const i = decisions.indexOf(head); assert.ok(i >= 0, head); const j = decisions.indexOf('\n## ', i + 1); return decisions.slice(i, j < 0 ? undefined : j); };
 
 // ---- Data ----
-test('E17a: lessons 1–20 unchanged; 21–22 appended last, right shape, no video, tool, exercise, group or Advanced label', () => {
-  assert.equal(LESSONS.length, 22);
+test('E17a: lessons 1–20 unchanged; 21–22 appended after them (E18a adds 23–24), right shape, no video, tool, exercise, group or Advanced label', () => {
+  assert.equal(LESSONS.length, 24);
   assert.deepEqual(JSON.parse(JSON.stringify(LESSONS.slice(0, 20))), BEFORE);
-  assert.deepEqual(LESSONS.slice(20).map((l) => [l.id, l.title, l.minutes]), [['testing-rules', 'Testing a betting rule', 3], ['reading-records', 'Reading a track record', 3]]);
+  assert.deepEqual(LESSONS.slice(20, 22).map((l) => [l.id, l.title, l.minutes]), [['testing-rules', 'Testing a betting rule', 3], ['reading-records', 'Reading a track record', 3]]);
   NEW.forEach((l) => {
     assert.deepEqual(V.checkLesson(l), [], l.id);
     assert.deepEqual(Object.keys(l).sort(), Object.keys(LESSONS[19]).sort(), l.id + ': same shape as lesson 20');
@@ -82,7 +82,7 @@ test('E17a: every sentence, quiz choice and math comment is the spec, word for w
 
 // ---- Example label ----
 test('example label: 21–22 say "Our own results", lessons 1–20 still say made-up prices, and the label is escaped', () => {
-  LESSONS.forEach((l, i) => {
+  LESSONS.slice(0, 22).forEach((l, i) => { // 23 on: handicapping-lessons.test.js
     const h = V.lessonHtml(l, { done: false });
     assert.ok(h.includes('<p class="eyebrow">' + (i < 20 ? MADE_UP : LABEL) + '</p><p class="lesson-ex-title">'), l.id);
     if (i >= 20) assert.doesNotMatch(h, /made-up prices/, l.id);
@@ -175,12 +175,12 @@ async function open(browser, url, init, arg) {
 async function hideTip(page) { await page.mouse.move(0, 0); if (await page.locator('#tooltip').isVisible()) await page.keyboard.press('Escape'); await page.locator('#tooltip').waitFor({ state: 'hidden' }); }
 const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= 390);
 
-test('browser: 22 rows, 21–22 without chip or heading; Next goes 20 → 21 → 22; labels, words and end note', { skip }, async () => {
+test('browser: 24 rows, 21–22 without chip or heading; Next goes 20 → 21 → 22 → 23; labels and words', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors, outside } = await open(browser, FILE_URL);
     const rows = page.locator('.lesson-row[data-lesson-open]');
-    assert.deepEqual(await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-open'))), BEFORE.map((l) => l.id).concat('testing-rules', 'reading-records'));
+    assert.deepEqual(await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-open'))), BEFORE.map((l) => l.id).concat('testing-rules', 'reading-records', 'own-estimate', 'estimate-vs-price'));
     assert.match(await rows.nth(20).innerText(), /^21\s+Testing a betting rule\s+3\s*min\s+Not started$/);
     assert.match(await rows.nth(21).innerText(), /^22\s+Reading a track record\s+3\s*min\s+Not started$/);
     assert.equal(await page.locator('.lesson-row .chip-video').count(), 9, 'still 9 video chips');
@@ -191,14 +191,14 @@ test('browser: 22 rows, 21–22 without chip or heading; Next goes 20 → 21 →
     await page.click('[data-lesson-open="matchup-home-away"]');
     assert.equal(await page.textContent('.lesson-example .eyebrow'), MADE_UP);
     await page.click('[data-lesson-next="testing-rules"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 21 of 22/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 21 of 24/);
     assert.equal(await page.textContent('.lesson-example .eyebrow'), LABEL);
     assert.match(await page.textContent('.lesson-example'), /13 rules, 0 passed\. So we have no proven edge/);
     assert.equal(await page.locator('.lesson-video, .ev-tool').count(), 0);
     assert.ok(await fits(page), 'lesson 21 fits 390 wide');
 
     await page.click('[data-lesson-next="reading-records"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 22 of 22/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 22 of 24/);
     assert.equal(await page.textContent('.lesson-example .eyebrow'), LABEL);
     for (const k of TERMS) {
       await page.click('.lesson-explain .term[data-term="' + k + '"]');
@@ -206,8 +206,8 @@ test('browser: 22 rows, 21–22 without chip or heading; Next goes 20 → 21 →
       await page.keyboard.press('Escape');
       await hideTip(page);
     }
-    assert.equal(await page.locator('[data-lesson-next]').count(), 0, 'last lesson: no Next lesson');
-    assert.match(await page.textContent('#lesson-end'), /every lesson/, 'end-of-course note');
+    assert.equal(await page.locator('[data-lesson-next="own-estimate"]').count(), 1, 'E18a: lesson 22 leads on to lesson 23');
+    assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E18a: end-of-course note is on lesson 24');
     assert.ok(await fits(page), 'lesson 22 fits 390 wide');
     assert.match(await page.locator('.rg-footer').innerText(), /1-800-GAMBLER/);
     assert.deepEqual(outside.filter((h) => !ALLOWED_HOSTS.includes(h)), []);

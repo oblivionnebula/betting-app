@@ -117,7 +117,7 @@ lookback = [
 backtests = [
     dict(name='Last-5 hot streak (receiving yards)', what="Bet the Over when a receiver beat today's line in 3 of his last 5 games.", bets=18, won=9, lost=9, needed=53.5, verdict='No edge', detail='A coin flip. The sportsbook already raises the line after a hot streak.'),
     dict(name='Median Gap v2 (32 top receivers)', what='Bet when his typical game (median of last 8) is 15%+ away from the opening line.', bets=99, won=50, lost=49, needed=53.5, verdict='No edge', detail='50.5%. But the line moved our way 46 times vs 27, a real signal, just not enough yet.'),
-    dict(name='Median Gap v3 (+ targets, game situation, weather)', what='v2 plus: targets not falling, team not a big favorite, no bad weather.', bets=40, won=21, lost=19, needed=53.5, verdict='Promising, not proven', detail='52.5% and the line moved our way 2 to 1. Needs 100+ more bets.'),
+    dict(name='Median Gap v3 (+ targets, game situation, weather)', what='v2 plus: targets not falling, team not a big favorite, no known bad weather (we had no weather data for these 40 bets).', bets=40, won=21, lost=19, needed=53.5, verdict='Promising, not proven', detail="52.5%, and the line moved our way 2 to 1. But all 40 bets were also in v2's test, so none are new. Needs 200 new bets."),
     dict(name='Game-line model v1: spread', what='Our own team-strength number vs the spread, 2023–2026.', bets=354, won=169, lost=185, needed=52.4, verdict='No edge', detail='When our simple model disagreed with the line, the line was usually right.'),
     dict(name='Game-line model v1: total', what='Projected points vs the over/under, 2023–2026.', bets=241, won=103, lost=138, needed=52.4, verdict='No edge', detail='The worst result: sportsbooks price scoring very well.'),
     dict(name='Game-line model v1: moneyline', what="Our win chance vs the sportsbook's win chance, 2023–2026.", bets=508, won=239, lost=269, needed=None, verdict='No edge', detail='Lost money overall (−4.7%).'),
@@ -138,12 +138,13 @@ def season_rows(kind):
 # app never calls a stale week "last week" (scripts/gamelines_week.py).
 from gamelines_week import gamelines_week
 lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has never seen'),
-           best=dict(name='Median Gap v3 (receiving yards)', pct=52.5, bets=40, won=21, lost=19),
+           # unseen (T35): bets on games the rule had never seen. 0: all 40 v3 bets are also v2 bets, with results known before v3 was written.
+           best=dict(name='Median Gap v3 (receiving yards)', pct=52.5, bets=40, won=21, lost=19, unseen=0),
            gamelines=dict(spread=season_rows('spread'), total=season_rows('total'), ml=season_rows('ml')),
            next=['Full-season team-strength model using play-by-play efficiency (EPA), tested on seasons it never saw (board task T17).',
                  'Add injuries and starting-QB news before the line moves (free nflverse injury data).',
                  'Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.',
-                 'Save v3 picks before kickoff until there are 200 bets. Needs new player-prop prices.'])
+                 'Save v3 picks before kickoff until there are 200 new bets. Needs new player-prop prices.'])
 out = dict(asof=asof, recordsThrough=records_thru, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek, lastFullWeek=last_full_week(rows),
            results=dict(forward=forward, forwardSummary=summary(forward, grades['stake'] if grades else 100), lookback=lookback, gamelines_lastweek=gamelines_week(rows, list(GL.values()))),
            backtests=backtests, lab=lab, realProps=real_props)

@@ -132,11 +132,13 @@
   function renderLab(data) {
     var L = data.lab; if (!L) return '';
     var b = L.best, g = L.goal;
+    var unseen = b.unseen || 0, r = likelyRange(b.won, b.lost); // T35: only bets on games the rule never saw count toward the goal; never b.bets
     var h = '<div class="card lab-goal"><p class="eyebrow" style="margin-top:0">The goal</p><p class="lab-big">' + esc(g.text) + '</p>' +
-      kindHtml('backtest') + '<p class="eyebrow">Best so far</p><p><b>' + esc(b.name) + '</b>: <span class="num">' + b.won + '–' + b.lost + '</span> = <span class="num be">' + b.pct + '%</span> over <span class="num">' + b.bets + '</span> bets.</p>' +
-      '<div class="meter"><div class="meter-row"><span>Win %</span><span class="num">' + b.pct + '% / ' + g.pct + '%</span></div><div class="bar"><span style="width:' + Math.min(100, b.pct / g.pct * 100).toFixed(1) + '%"></span></div></div>' +
-      '<div class="meter"><div class="meter-row"><span>Bets tested</span><span class="num">' + b.bets + ' / ' + g.bets + '</span></div><div class="bar"><span style="width:' + Math.min(100, b.bets / g.bets * 100).toFixed(1) + '%"></span></div></div>' +
-      '<p class="small">Not there yet. With only 40 bets, 52.5% could easily be luck: the likely true range is about 37–68%.</p></div>';
+      kindHtml('backtest') + '<p class="eyebrow">Best so far (old games)</p><p><b>' + esc(b.name) + '</b>: <span class="num">' + b.won + '–' + b.lost + '</span> = <span class="num be">' + b.pct + '%</span> over <span class="num">' + b.bets + '</span> bets.</p>' +
+      '<div class="meter"><div class="meter-row"><span>Win % on old games</span><span class="num">' + b.pct + '% / ' + g.pct + '%</span></div><div class="bar"><span style="width:' + Math.min(100, b.pct / g.pct * 100).toFixed(1) + '%"></span></div></div>' +
+      '<div class="meter"><div class="meter-row"><span>New bets</span><span class="num">' + unseen + ' / ' + g.bets + '</span></div><div class="bar"><span style="width:' + Math.min(100, unseen / g.bets * 100).toFixed(1) + '%"></span></div></div>' +
+      '<p class="small">Not there yet. These ' + b.bets + ' bets reused games we had already looked at, so they don\'t count toward the ' + g.bets + '.' +
+      (r ? ' Even on those, ' + b.pct + '% could easily be luck: the likely true range is about ' + Math.round(r.lo * 100) + '–' + Math.round(r.hi * 100) + '%.' : '') + '</p></div>';
     h += '<h3 class="eyebrow">Rules we\'ve tested</h3><div class="card">' + kindHtml('backtest') + '<table class="lab-table"><thead><tr><th>Test</th><th>W–L</th><th>Win %</th><th>Needs</th></tr></thead><tbody>' +
       data.backtests.map(function (t) {
         var n = t.won + t.lost, p = n ? t.won / n * 100 : 0, ok = t.needed && p >= t.needed; // 0 bets: a dash, no win/loss color
