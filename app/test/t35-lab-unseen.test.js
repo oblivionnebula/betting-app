@@ -8,6 +8,7 @@ const os = require('os');
 const path = require('path');
 const { pathToFileURL } = require('url');
 const results = require('../src/results.js');
+const propsReal = require('../src/props-real.js');
 const { buildHtml } = require('../build.js');
 
 let playwright = null;
@@ -46,10 +47,31 @@ test('T35: a missing count is 0, never the old bets; a real count fills the bar 
   assert.deepEqual(at(250), ['250 / 200', '100.0%']);
 });
 
+test('T35: the "reused games" sentence shows only at 0 new bets; odd counts (negative, not a number) are 0', () => {
+  const note = (unseen) => { const d = live(); d.lab.best.unseen = unseen; const h = results.renderLab(d); return [newBets(h)[0], text(/<p class="small">(Not there yet[\s\S]*?)<\/p>/.exec(h)[1])]; };
+  [0, -1, -40, NaN, Infinity, 'abc'].forEach((u) => assert.deepEqual(note(u), ['0 / 200', NOTE], String(u)));
+  const tail = ' 52.5% could easily be luck: the likely true range is about 37–68%.';
+  assert.deepEqual(note(12), ['12 / 200', 'Not there yet. 12 of these 40 bets count as new.' + tail]);
+  assert.deepEqual(note(1), ['1 / 200', 'Not there yet. 1 of these 40 bets counts as new.' + tail]);
+});
+
+test('T35: line movement is called a hint, not proof, on the Lab list and the v2 card', () => {
+  const d = live();
+  assert.equal(d.lab.next[2], "Track line movement: do we beat the closing line? In v3's old games the line moved our way 19 times and against us 9, but those bets were already in v2's test. A hint to check on new bets, not proof.");
+  assert.equal(d.backtests.find((x) => x.name.startsWith('Median Gap v2')).detail, "50.5%. The line moved our way 46 times vs 27. That's a good sign for the price, not proof, and the bets still lost money.");
+  assert.doesNotMatch(results.renderLab(d) + results.renderBacktests(d), /real signal|best early signal|2 to 1/);
+});
+
+test('T35: Learn > Props says the 40 tested bets were not new, on every card that shows the test record', () => {
+  const h = text(propsReal.renderRealProps(live().realProps)), all = h.split('Rule-tested picks: 21-19 (52.5%) in 40 bets').length - 1;
+  assert.equal(all, live().realProps.props.filter((p) => p.graded).length); assert.ok(all > 0);
+  assert.equal(h.split('promising, not proven (all 40 were reused from an earlier test, so none are new)').length - 1, all);
+});
+
 test('T35: the v3 card says its bets are not new and that we had no weather data', () => {
   const b = live().backtests.find((x) => x.name.startsWith('Median Gap v3'));
   assert.equal(b.what, 'v2 plus: targets not falling, team not a big favorite, no known bad weather (we had no weather data for these 40 bets).');
-  assert.equal(b.detail, "52.5%, and the line moved our way 2 to 1. But all 40 bets were also in v2's test, so none are new. Needs 200 new bets.");
+  assert.equal(b.detail, "52.5%, and the line moved our way 19 times vs 9. But all 40 bets were also in v2's test, so none are new. Needs 200 new bets.");
   assert.deepEqual([b.bets, b.won, b.lost, b.needed, b.verdict], [40, 21, 19, 53.5, 'Promising, not proven']);
 });
 

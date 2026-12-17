@@ -5,12 +5,18 @@ import json, os
 KEY = ('player', 'side', 'line', 'odds')   # a result only counts for exactly the pick we saved
 RESULTS = ('Won', 'Lost', 'Push', 'Void')
 SAVED_WEATHER = 'Outdoor game — check wind/rain before kickoff.'   # the saved picks' wording
+SAVED_TESTED = 'Rule-tested picks: 21-19 (52.5%) in 40 bets — promising, not proven'
 
 
 def weather_line(text, game_over):
     """The app's wording for the saved outdoor-game line (T36); any other line is returned unchanged."""
     return text.replace(SAVED_WEATHER, "This was an outdoor game. It's over, so there's no live forecast to show." if game_over else
                         'Outdoor game: the live forecast is on the Games tab and updates automatically.')
+
+
+def record_line(text):
+    """The app's wording for the saved v3 test record (T35): says its bets weren't new; any other text is returned unchanged."""
+    return text + ' (all 40 were reused from an earlier test, so none are new)' if text == SAVED_TESTED else text
 
 
 def load_grades(path, asof):

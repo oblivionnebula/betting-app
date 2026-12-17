@@ -8180,7 +8180,7 @@
    "lost": 49,
    "needed": 53.5,
    "verdict": "No edge",
-   "detail": "50.5%. But the line moved our way 46 times vs 27, a real signal, just not enough yet."
+   "detail": "50.5%. The line moved our way 46 times vs 27. That's a good sign for the price, not proof, and the bets still lost money."
   },
   {
    "name": "Median Gap v3 (+ targets, game situation, weather)",
@@ -8190,7 +8190,7 @@
    "lost": 19,
    "needed": 53.5,
    "verdict": "Promising, not proven",
-   "detail": "52.5%, and the line moved our way 2 to 1. But all 40 bets were also in v2's test, so none are new. Needs 200 new bets."
+   "detail": "52.5%, and the line moved our way 19 times vs 9. But all 40 bets were also in v2's test, so none are new. Needs 200 new bets."
   },
   {
    "name": "Game-line model v1: spread",
@@ -8378,7 +8378,7 @@
   "next": [
    "Full-season team-strength model using play-by-play efficiency (EPA), tested on seasons it never saw (board task T17).",
    "Add injuries and starting-QB news before the line moves (free nflverse injury data).",
-   "Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.",
+   "Track line movement: do we beat the closing line? In v3's old games the line moved our way 19 times and against us 9, but those bets were already in v2's test. A hint to check on new bets, not proof.",
    "Save v3 picks before kickoff until there are 200 new bets. Needs new player-prop prices."
   ]
  },
@@ -8427,7 +8427,7 @@
       "Low-scoring game expected (total 37.5)",
       "Price -111 needs 52.6% to break even."
      ],
-     "tested": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven",
+     "tested": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven (all 40 were reused from an earlier test, so none are new)",
      "watch": [
       "This was an outdoor game. It's over, so there's no live forecast to show.",
       "Capped at B: the rule is still unproven (needs 100+ tested bets at 54%+ before any A)."
@@ -8453,7 +8453,7 @@
       "Team underdog by 4.5 \u2014 no blowout run-the-clock risk.",
       "Price -115 needs 53.5% to break even."
      ],
-     "tested": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven",
+     "tested": "Rule-tested picks: 21-19 (52.5%) in 40 bets \u2014 promising, not proven (all 40 were reused from an earlier test, so none are new)",
      "watch": [
       "This was an outdoor game. It's over, so there's no live forecast to show.",
       "Game total is low (37.5) \u2014 fewer plays overall (\u221210)."

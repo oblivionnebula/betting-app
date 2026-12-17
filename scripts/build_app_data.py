@@ -81,7 +81,7 @@ forward = [dict(player=p['player'], team=p['team'], side=p['side'], line=p['line
                 why=p['why'], watch=p['watch'], game='Denver Broncos @ Pittsburgh Steelers', market='Receiving yards')
            for p in graded['picks'] if p['grade'] != 'PASS']
 # T14: results from scripts/grade_forward_props.py; a pick without one is 'waiting'. Only a waiting pick's weather line points to the live forecast.
-from forward_results import load_grades, merge, summary, weather_line
+from forward_results import load_grades, merge, record_line, summary, weather_line
 props_game_over = any(r['game_id'] == graded['game'] and r['result'] != '' for r in rows)
 grades = load_grades('data/results/2026_12_DEN_PIT-receiving-grades.json', asof)
 forward = merge(forward, grades)
@@ -103,7 +103,7 @@ def real_prop(name, market):
     g = next((p for p in graded['picks'] if market == 'player_reception_yds' and p['player'] == name and p['line'] == r['line'] and p['grade'] != 'PASS'), None)
     out = dict(player=name, team=player_team.get(r['gsis_id'], ''), market=market, line=r['line'], over=r['over_odds'], under=r['under_odds'], book='BetMGM', captured=r['captured_at'])
     if g:
-        out['graded'] = dict(side=g['side'], grade=g['grade'], score=g.get('score'), why=g['why'], tested=g.get('tested_record'),
+        out['graded'] = dict(side=g['side'], grade=g['grade'], score=g.get('score'), why=g['why'], tested=record_line(g.get('tested_record')),
                              watch=[weather_line(w, props_game_over) for w in g['watch']])
     return out
 props_cards = [real_prop(n, m) for n, m in REAL_PROPS]
@@ -116,8 +116,8 @@ lookback = [
     dict(player='Khalil Shakir', team='Buffalo Bills', game='Chiefs @ Bills (Thu)', side='OVER', line=39.5, odds=-113, grade='B', score=80, actual=33, result='Lost', note='Rain and wind in Buffalo. Our weather data was missing, which is why weather is now automatic.')]
 backtests = [
     dict(name='Last-5 hot streak (receiving yards)', what="Bet the Over when a receiver beat today's line in 3 of his last 5 games.", bets=18, won=9, lost=9, needed=53.5, verdict='No edge', detail='A coin flip. The sportsbook already raises the line after a hot streak.'),
-    dict(name='Median Gap v2 (32 top receivers)', what='Bet when his typical game (median of last 8) is 15%+ away from the opening line.', bets=99, won=50, lost=49, needed=53.5, verdict='No edge', detail='50.5%. But the line moved our way 46 times vs 27, a real signal, just not enough yet.'),
-    dict(name='Median Gap v3 (+ targets, game situation, weather)', what='v2 plus: targets not falling, team not a big favorite, no known bad weather (we had no weather data for these 40 bets).', bets=40, won=21, lost=19, needed=53.5, verdict='Promising, not proven', detail="52.5%, and the line moved our way 2 to 1. But all 40 bets were also in v2's test, so none are new. Needs 200 new bets."),
+    dict(name='Median Gap v2 (32 top receivers)', what='Bet when his typical game (median of last 8) is 15%+ away from the opening line.', bets=99, won=50, lost=49, needed=53.5, verdict='No edge', detail="50.5%. The line moved our way 46 times vs 27. That's a good sign for the price, not proof, and the bets still lost money."),
+    dict(name='Median Gap v3 (+ targets, game situation, weather)', what='v2 plus: targets not falling, team not a big favorite, no known bad weather (we had no weather data for these 40 bets).', bets=40, won=21, lost=19, needed=53.5, verdict='Promising, not proven', detail="52.5%, and the line moved our way 19 times vs 9. But all 40 bets were also in v2's test, so none are new. Needs 200 new bets."),
     dict(name='Game-line model v1: spread', what='Our own team-strength number vs the spread, 2023–2026.', bets=354, won=169, lost=185, needed=52.4, verdict='No edge', detail='When our simple model disagreed with the line, the line was usually right.'),
     dict(name='Game-line model v1: total', what='Projected points vs the over/under, 2023–2026.', bets=241, won=103, lost=138, needed=52.4, verdict='No edge', detail='The worst result: sportsbooks price scoring very well.'),
     dict(name='Game-line model v1: moneyline', what="Our win chance vs the sportsbook's win chance, 2023–2026.", bets=508, won=239, lost=269, needed=None, verdict='No edge', detail='Lost money overall (−4.7%).'),
@@ -143,7 +143,7 @@ lab = dict(goal=dict(pct=55, bets=200, text='55%+ over 200+ bets the rule has ne
            gamelines=dict(spread=season_rows('spread'), total=season_rows('total'), ml=season_rows('ml')),
            next=['Full-season team-strength model using play-by-play efficiency (EPA), tested on seasons it never saw (board task T17).',
                  'Add injuries and starting-QB news before the line moves (free nflverse injury data).',
-                 'Track line movement: do we beat the closing line? Median Gap v3 did 2 to 1, our best early signal.',
+                 "Track line movement: do we beat the closing line? In v3's old games the line moved our way 19 times and against us 9, but those bets were already in v2's test. A hint to check on new bets, not proof.",
                  'Save v3 picks before kickoff until there are 200 new bets. Needs new player-prop prices.'])
 out = dict(asof=asof, recordsThrough=records_thru, source='nflverse (free, open data). Consensus lines, not BetMGM.', upcoming=upcoming, lastweek=lastweek, lastFullWeek=last_full_week(rows),
            results=dict(forward=forward, forwardSummary=summary(forward, grades['stake'] if grades else 100), lookback=lookback, gamelines_lastweek=gamelines_week(rows, list(GL.values()))),

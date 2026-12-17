@@ -7,7 +7,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / 'scripts'))
-from forward_results import SAVED_WEATHER, load_grades, merge, summary, weather_line  # noqa: E402
+from forward_results import SAVED_TESTED, SAVED_WEATHER, load_grades, merge, record_line, summary, weather_line  # noqa: E402
 
 SNAP = ROOT / 'data/snapshots/2026_12_DEN_PIT-graded-receiving.json'
 GRADES = ROOT / 'data/results/2026_12_DEN_PIT-receiving-grades.json'
@@ -86,3 +86,11 @@ def test_weather_line_points_to_the_live_forecast_only_before_the_game_is_over()
     assert over == "This was an outdoor game. It's over, so there's no live forecast to show."
     assert weather_line('Capped at B.', True) == weather_line('Capped at B.', False) == 'Capped at B.'
     assert any(SAVED_WEATHER in p['watch'] for p in saved())  # the saved picks still use the wording we replace
+
+
+def test_record_line_says_the_40_bets_were_not_new_and_only_changes_that_wording():
+    assert record_line(SAVED_TESTED) == SAVED_TESTED + ' (all 40 were reused from an earlier test, so none are new)'
+    assert record_line('Another record') == 'Another record' and record_line(None) is None
+    assert {p['tested_record'] for p in saved()} == {SAVED_TESTED}  # the saved picks file keeps its own wording
+    shown = [p['graded']['tested'] for p in json.loads(APP.read_text(encoding='utf-8'))['realProps']['props'] if 'graded' in p]
+    assert shown and set(shown) == {record_line(SAVED_TESTED)}
