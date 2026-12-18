@@ -34,9 +34,9 @@ const right = (l, n) => l.quiz[n].choices[l.quiz[n].answer];
 // ---------- Unit ----------
 
 test('Tess E14b: positions and ids (19 and 20 in order, 17–18 still before them; E17a adds 21–22 after them)', () => {
-  assert.equal(LESSONS.length, 24);
+  assert.equal(LESSONS.length, 26);
   assert.deepEqual(LESSONS.slice(16, 20).map((l) => l.id), ['prop-averages', 'usage-role', 'injuries-workload', 'matchup-home-away']);
-  assert.equal(new Set(LESSONS.map((l) => l.id)).size, 24);
+  assert.equal(new Set(LESSONS.map((l) => l.id)).size, 26);
   assert.ok(BLOCK.length > 2000 && BLOCK.indexOf('// Lesson 20 (E14b)') > 0);
 });
 
@@ -223,17 +223,17 @@ for (const width of [320, 390, 1280]) {
       assert.equal(await page.evaluate(() => localStorage.getItem('bl.learn.v1')), null);
       await page.click('.seg[data-tab="start"]');
       assert.ok(await fits(page, width), 'list fits');
-      assert.equal(await page.locator('[data-lesson-open]').count(), 24);
+      assert.equal(await page.locator('[data-lesson-open]').count(), 26);
       assert.match(await page.locator('[data-lesson-open="injuries-workload"]').innerText(), /Injuries and workload[\s\S]*3\s*min/);
       assert.match(await page.locator('[data-lesson-open="matchup-home-away"]').innerText(), /Matchup and home\/away[\s\S]*3\s*min/);
       for (const id of ['injuries-workload', 'matchup-home-away']) assert.doesNotMatch(await page.locator('[data-lesson-open="' + id + '"]').innerText(), /video|advanced/i);
 
       await page.click('[data-lesson-open="usage-role"]');
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 18 of 24/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 18 of 26/);
       const to19 = page.locator('[data-lesson-next="injuries-workload"]');
       await to19.scrollIntoViewIfNeeded();
       await to19.dblclick(); // double click must land on 19, not skip to 20
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 19 of 24/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 19 of 26/);
       assert.ok(await fits(page, width), 'lesson 19 fits ' + width);
       assert.match(await page.locator('main').innerText(), /6 × 4\.2 = 25 yards/);
       await clickTerms(page, width, ['line'], 'L19');
@@ -249,7 +249,7 @@ for (const width of [320, 390, 1280]) {
       const to20 = page.locator('[data-lesson-next="matchup-home-away"]');
       await to20.scrollIntoViewIfNeeded();
       await to20.dblclick();
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 20 of 24/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 20 of 26/);
       assert.ok(await fits(page, width), 'lesson 20 fits ' + width);
       await clickTerms(page, width, ['variance', 'line'], 'L20');
       assert.equal(await page.locator('[data-lesson-next="testing-rules"]').count(), 1, 'E17a: lesson 20 leads on to lesson 21');
@@ -266,7 +266,7 @@ for (const width of [320, 390, 1280]) {
       const done20 = page.locator('[data-lesson-done]');
       await done20.scrollIntoViewIfNeeded();
       await done20.dblclick();
-      assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E18a: end-of-course note is on lesson 24');
+      assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E18b: end-of-course note is on lesson 26');
       assert.ok(await fits(page, width), 'end note fits');
       saved = JSON.parse(await page.evaluate(() => localStorage.getItem('bl.learn.v1')));
       assert.deepEqual(saved.lessons['matchup-home-away'], { done: true, quiz: { best: 3, total: 3 } });
@@ -292,7 +292,7 @@ for (const width of [320, 390, 1280]) {
         assert.ok(await fits(page, width), 'results fit: ' + q);
         await item.scrollIntoViewIfNeeded();
         await item.click();
-        assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + n + ' of 24'), q);
+        assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + n + ' of 26'), q);
       }
       assert.deepEqual(errors, []);
     } finally { await browser.close(); }
@@ -330,7 +330,7 @@ test('Tess E14b browser (127.0.0.1): progress on 19 and 20 survives two reloads 
       assert.deepEqual(saved.lessons['prop-averages'], { done: true }, 'older lesson kept');
       assert.deepEqual(saved.myths, { m1: 'x' }, 'myths kept');
       assert.deepEqual(Object.keys(saved.lessons).sort(), ['injuries-workload', 'matchup-home-away', 'prop-averages']);
-      assert.match(await page.textContent('.course-head'), /Done so far: 3 of 24/);
+      assert.match(await page.textContent('.course-head'), /Done so far: 3 of 26/);
     }
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }

@@ -1065,6 +1065,91 @@
           answer: 1,
           why: 'A big gap can mean you missed a fact. Look again before you believe it.' }
       ]
+    },
+    {
+      // Lesson 25 (E18b). Same made-up game as lessons 23–24; every number invented.
+      //   Tuesday: Team B 45%, +130 BE 43.48% → gap 1.52 → 1.5 points.
+      //   Friday: Team A 55 + 3 = 58%, Team B 100 − 58 = 42%. +140 BE 100 ÷ 240 = 41.67% → 41.7%. Gap 42 − 41.67 = 0.33 → 0.3 points.
+      //   Quiz: 55 − 12 = 43. Mix-up: 55 + 12 = 67.
+      id: 'change-your-mind',
+      title: 'What would change your mind?',
+      minutes: 3,
+      explain: [
+        'Before the game, list what would move your number: a quarterback ruled out, a starter coming back, bad weather.',
+        'Write which way and about how much, before it happens. Then news can\'t talk you into what you already wanted.',
+        'Write the best reason you could be wrong, too. If you can\'t think of one, keep looking.',
+        'New facts change your number. A loud opinion, or wanting a team to win, doesn\'t.',
+        'News moves the [[odds|price]] too (lesson 13). So redo both: your number and the [[break-even|break-even]] %.'
+      ],
+      example: {
+        title: 'Same made-up game. Tuesday: Team A 55%, Team B 45%. Team B\'s price was +130, which needs 43.5%.',
+        lines: [
+          'Tuesday\'s list: Team A\'s quarterback is ruled out: 12 points less for Team A. Its top receiver plays after all: 3 points more.',
+          'Best reason to doubt Team B: Team A has been the better team over 10 games.',
+          'Friday: the receiver is back. Team A 55 + 3 = 58%, so Team B is 42%. Just what the list said to do.',
+          'The price moved too. Team B is now +140, which needs 100 ÷ 240 = 41.7%. Tuesday\'s gap of 1.5 points is now 0.3.',
+          'The gap is almost gone. Changing your number for a new fact isn\'t giving up; it\'s the plan working.'
+        ]
+      },
+      rule: 'Decide now what would move your number, and by about how much.',
+      video: null,
+      quiz: [
+        { q: 'Which of these is a good reason to change your number?',
+          choices: ['A friend is very sure about Team A', 'You want Team A to win', 'A starter you counted on is ruled out'],
+          answer: 2,
+          why: 'That\'s a new fact about the game. Loud opinions and hopes aren\'t.' },
+        { q: 'Made-up: your estimate is 55%. Your list says: quarterback out, 12 points less. He is ruled out. What is your new number?',
+          choices: ['43%', '55%: stick with it', '67%'],
+          answer: 0,
+          why: '55 − 12 = 43%. You chose the size before the news, so you don\'t have to argue with yourself.' },
+        { q: 'Big news breaks right before the game. What do you redo?',
+          choices: ['Only your number', 'Your number and the price\'s break-even %', 'Nothing: your first number was fair'],
+          answer: 1,
+          why: 'News moves both. A new number next to an old price tells you little.' }
+      ]
+    },
+    {
+      // Lesson 26 (E18b). Same made-up game on Friday; every number invented. The range is a personal guess, not a calculated one.
+      //   Team B: 42 − 5 = 37, 42 + 5 = 47. +140 BE 100 ÷ 240 = 41.67% → 41.7% (inside 37–47).
+      //   Average per $100 at +140: 37% 51.80 − 63.00 = −11.20; 42% 58.80 − 58.00 = +0.80; 47% 65.80 − 53.00 = +12.80.
+      //   Team A: 100 − 47 = 53, 100 − 37 = 63. −175 BE 175 ÷ 275 = 63.64% → 63.6% (above 63).
+      //   Quiz 1: −110 BE 110 ÷ 210 = 52.4%, inside 48–56. Quiz 3: +120 BE 100 ÷ 220 = 45.5%, below 50–56.
+      id: 'estimate-range',
+      title: 'A range, not one number',
+      minutes: 3,
+      explain: [
+        'One number looks more exact than it is. "55%" really means "somewhere around 55%".',
+        'So write a low, a middle and a high. Ask: what if my biggest reason is wrong? What if it matters more than I think?',
+        'Less to go on = a wider range: few games, a new quarterback, a player who may not play.',
+        'Compare the whole range with the [[break-even|break-even]] %. If break-even is inside it, you can\'t tell if the price is good.',
+        'This range is your own guess; lesson 22\'s came from counting bets. The truth can still land outside it.'
+      ],
+      example: {
+        title: 'Same made-up game, Friday. Your number for Team B is 42%. Prices now: Team B +140, Team A −175.',
+        lines: [
+          'Your range for Team B: low 37%, middle 42%, high 47%. 5 points each way, because you don\'t know how healthy Team A\'s receiver is.',
+          '+140 needs 100 ÷ 240 = 41.7%. That\'s inside your range, so you can\'t tell if the price is good or bad.',
+          'Average per $100: −$11.20 at 37%, +$0.80 at 42%, +$12.80 at 47%. The middle number hides how unsure you are.',
+          'Team A\'s range is 53–63% (100 − 47 and 100 − 37). −175 needs 175 ÷ 275 = 63.6%, above all of it: too expensive even at your high number.',
+          'So one side is "can\'t tell" and the other is "too expensive". Neither answer says who wins.'
+        ]
+      },
+      rule: 'Write a low, a middle and a high. If break-even is in between, you can\'t tell.',
+      video: null,
+      quiz: [
+        { q: 'Made-up: your range is 48% to 56%. The price needs 52.4% to break even. What can you say?',
+          choices: ['It\'s a good price: 56% is above it', 'You can\'t tell: break-even is inside your range', 'It\'s a bad price: 48% is below it'],
+          answer: 1,
+          why: 'Part of your range is above 52.4% and part is below. Your guess can\'t settle it.' },
+        { q: 'Made-up: which game should get the wider range?',
+          choices: ['A new quarterback with only 2 games to look at', 'A steady team with 12 games to look at', 'Both the same'],
+          answer: 0,
+          why: 'Less to go on means more you could be wrong about.' },
+        { q: 'Made-up: your whole range, 50% to 56%, is above the 45.5% a +120 price needs. What can you say?',
+          choices: ['It will win', 'It\'s a proven edge', 'It looks good on paper, but the range is still your guess'],
+          answer: 2,
+          why: 'The range came from you. One game can\'t prove it right; only many saved and graded picks can test it.' }
+      ]
     }
   ];
 

@@ -44,8 +44,8 @@ const row = (start) => { const r = decisions.split('\n').filter((x) => x.include
 const section = (head) => { const i = decisions.indexOf(head); assert.ok(i >= 0, head); const j = decisions.indexOf('\n## ', i + 1); return decisions.slice(i, j < 0 ? undefined : j); };
 
 // ---- Data ----
-test('E17a: lessons 1–20 unchanged; 21–22 appended after them (E18a adds 23–24), right shape, no video, tool, exercise, group or Advanced label', () => {
-  assert.equal(LESSONS.length, 24);
+test('E17a: lessons 1–20 unchanged; 21–22 appended after them (E18a adds 23–24, E18b 25–26), right shape, no video, tool, exercise, group or Advanced label', () => {
+  assert.equal(LESSONS.length, 26);
   assert.deepEqual(JSON.parse(JSON.stringify(LESSONS.slice(0, 20))), BEFORE);
   assert.deepEqual(LESSONS.slice(20, 22).map((l) => [l.id, l.title, l.minutes]), [['testing-rules', 'Testing a betting rule', 3], ['reading-records', 'Reading a track record', 3]]);
   NEW.forEach((l) => {
@@ -175,12 +175,12 @@ async function open(browser, url, init, arg) {
 async function hideTip(page) { await page.mouse.move(0, 0); if (await page.locator('#tooltip').isVisible()) await page.keyboard.press('Escape'); await page.locator('#tooltip').waitFor({ state: 'hidden' }); }
 const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth <= 390);
 
-test('browser: 24 rows, 21–22 without chip or heading; Next goes 20 → 21 → 22 → 23; labels and words', { skip }, async () => {
+test('browser: 26 rows, 21–22 without chip or heading; Next goes 20 → 21 → 22 → 23; labels and words', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const { page, errors, outside } = await open(browser, FILE_URL);
     const rows = page.locator('.lesson-row[data-lesson-open]');
-    assert.deepEqual(await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-open'))), BEFORE.map((l) => l.id).concat('testing-rules', 'reading-records', 'own-estimate', 'estimate-vs-price'));
+    assert.deepEqual(await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-lesson-open'))), BEFORE.map((l) => l.id).concat('testing-rules', 'reading-records', 'own-estimate', 'estimate-vs-price', 'change-your-mind', 'estimate-range'));
     assert.match(await rows.nth(20).innerText(), /^21\s+Testing a betting rule\s+3\s*min\s+Not started$/);
     assert.match(await rows.nth(21).innerText(), /^22\s+Reading a track record\s+3\s*min\s+Not started$/);
     assert.equal(await page.locator('.lesson-row .chip-video').count(), 9, 'still 9 video chips');
@@ -191,14 +191,14 @@ test('browser: 24 rows, 21–22 without chip or heading; Next goes 20 → 21 →
     await page.click('[data-lesson-open="matchup-home-away"]');
     assert.equal(await page.textContent('.lesson-example .eyebrow'), MADE_UP);
     await page.click('[data-lesson-next="testing-rules"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 21 of 24/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 21 of 26/);
     assert.equal(await page.textContent('.lesson-example .eyebrow'), LABEL);
     assert.match(await page.textContent('.lesson-example'), /13 rules, 0 passed\. So we have no proven edge/);
     assert.equal(await page.locator('.lesson-video, .ev-tool').count(), 0);
     assert.ok(await fits(page), 'lesson 21 fits 390 wide');
 
     await page.click('[data-lesson-next="reading-records"]');
-    assert.match(await page.textContent('.lesson-progress'), /Lesson 22 of 24/);
+    assert.match(await page.textContent('.lesson-progress'), /Lesson 22 of 26/);
     assert.equal(await page.textContent('.lesson-example .eyebrow'), LABEL);
     for (const k of TERMS) {
       await page.click('.lesson-explain .term[data-term="' + k + '"]');
@@ -207,7 +207,7 @@ test('browser: 24 rows, 21–22 without chip or heading; Next goes 20 → 21 →
       await hideTip(page);
     }
     assert.equal(await page.locator('[data-lesson-next="own-estimate"]').count(), 1, 'E18a: lesson 22 leads on to lesson 23');
-    assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E18a: end-of-course note is on lesson 24');
+    assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E18b: end-of-course note is on lesson 26');
     assert.ok(await fits(page), 'lesson 22 fits 390 wide');
     assert.match(await page.locator('.rg-footer').innerText(), /1-800-GAMBLER/);
     assert.deepEqual(outside.filter((h) => !ALLOWED_HOSTS.includes(h)), []);

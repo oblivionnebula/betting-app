@@ -103,7 +103,7 @@ const noSideways = (page) => page.evaluate(() => {
   const out = [...document.querySelectorAll('#start-body *')].filter((e) => e.getClientRects().length && !e.closest('.visually-hidden') && (e.getBoundingClientRect().right > w + 1 || e.getBoundingClientRect().left < -1));
   return { page: document.documentElement.scrollWidth <= w, out: out.map((e) => e.className || e.tagName) };
 });
-const at = async (page, n) => assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + n + ' of 24'));
+const at = async (page, n) => assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + n + ' of 26'));
 const saved = (page) => page.evaluate((k) => JSON.parse(localStorage.getItem(k)), KEY);
 
 for (const width of [320, 390, 1280]) {
@@ -133,7 +133,7 @@ for (const width of [320, 390, 1280]) {
       assert.match(await page.locator('.rg-footer').innerText(), /21\+[\s\S]*1-800-GAMBLER/);
       await page.click('#lesson-end [data-lesson-back]');
       assert.equal(await page.evaluate(() => document.activeElement.getAttribute('data-lesson-open')), 'reading-records', 'back puts you on row 22');
-      assert.match(await page.textContent('.course-head'), /Done so far: 2 of 24/, 'Next marked 20 and 21 done, 22 was never marked');
+      assert.match(await page.textContent('.course-head'), /Done so far: 2 of 26/, 'Next marked 20 and 21 done, 22 was never marked');
       assert.equal(await page.locator('[data-lesson-open="reading-records"] .lesson-status').innerText(), 'Quiz 0/3');
       assert.deepEqual(asked.slice(before).filter((u) => !ALLOWED_HOSTS.includes(new URL(u).hostname)), []);
       assert.ok(asked.every((u) => ALLOWED_HOSTS.includes(new URL(u).hostname)), asked.join(' '));
@@ -163,7 +163,7 @@ for (const touch of [false, true]) {
       assert.equal(await page.locator('#lesson-done').count(), 1); await at(page, 21);
       await twice('[data-lesson-next]'); await at(page, 22);
       await twice('#lesson-end [data-lesson-back]');
-      assert.equal(await page.locator('.lesson-row').count(), 24, 'stays on the list');
+      assert.equal(await page.locator('.lesson-row').count(), 26, 'stays on the list');
       assert.deepEqual(errors, []);
     } finally { await browser.close(); }
   });
@@ -274,7 +274,7 @@ test('Tess E17a: library search on screen opens lessons 21 and 22; Next and Back
     }
     assert.equal(await page.locator('[data-lesson-next="own-estimate"]').count(), 1, 'E18a: lesson 22 leads on to lesson 23');
     await page.click('#lesson-end [data-lesson-back]');
-    assert.equal(await page.locator('.lesson-row').count(), 24);
+    assert.equal(await page.locator('.lesson-row').count(), 26);
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
 });

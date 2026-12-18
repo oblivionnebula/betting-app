@@ -93,11 +93,11 @@ function fromSpec(head, next) {
 test('Tess E18a: lessons 23 and 24 equal the spec, field for field and in order', () => {
   const want = [fromSpec('### Lesson 23', '### Lesson 24'), fromSpec('### Lesson 24', '### Files and tests (E18a)')];
   want.forEach((w) => assert.deepEqual([w.explain.length, w.example.lines.length, w.quiz.length], [5, 4, 3], 'spec parsed whole'));
-  assert.deepEqual(JSON.parse(JSON.stringify(LESSONS.slice(22))), want);
+  assert.deepEqual(JSON.parse(JSON.stringify(LESSONS.slice(22, 24))), want); // E18b adds 25–26 after them
 });
 
 test('Tess E18a: every sum printed in lessons 23–24 works out when the app text itself is evaluated', () => {
-  const [a, b] = LESSONS.slice(22), num = (s) => Number(s.replace('−', '-'));
+  const [a, b] = LESSONS.slice(22, 24), num = (s) => Number(s.replace('−', '-'));
   let pct = 50;
   const steps = [...a.example.lines[1].matchAll(/([+−]\d+) → (\d+)%/g)];
   assert.equal(steps.length, 3);
@@ -169,14 +169,14 @@ for (const width of [320, 390, 1280]) {
     try {
       await page.click('.seg[data-tab="start"]');
       const rows = page.locator('[data-lesson-open]');
-      assert.equal(await rows.count(), 24);
+      assert.equal(await rows.count(), 26);
       assert.deepEqual(await page.locator('.lesson-row .chip-video').evaluateAll((e) => e.map((x) => x.closest('[data-lesson-open]').dataset.lessonOpen)), LESSONS.filter((l) => l.video).map((l) => l.id));
       await rows.nth(21).click();
       assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/);
       const start = asked.length;
       for (const i of [22, 23]) {
         await page.click('[data-lesson-next]');
-        assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + (i + 1) + ' of 24'));
+        assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + (i + 1) + ' of 26'));
         assert.ok(await page.locator('#lesson-title').evaluate((e) => { const y = e.getBoundingClientRect().top; return y >= 0 && y < 200; }), 'lesson title is in view after Next');
         const ex = (await page.locator('.lesson-example').innerText());
         assert.ok(ex.toLowerCase().startsWith(i === 22 ? 'example — made-up teams and numbers' : 'example — made-up prices'), ex.slice(0, 60));
@@ -195,8 +195,8 @@ for (const width of [320, 390, 1280]) {
         assert.match(await page.locator('.rg-footer').innerText(), /1-800-GAMBLER/);
         if (SHOTS) await page.screenshot({ path: path.join(SHOTS, 'lesson' + (i + 1) + '-' + width + '.png'), fullPage: true });
       }
-      assert.equal(await page.locator('[data-lesson-next]').count(), 0);
-      assert.match(await page.textContent('#lesson-end'), /every lesson/);
+      assert.equal(await page.locator('[data-lesson-next="change-your-mind"]').count(), 1, 'E18b: lesson 24 leads on to lesson 25');
+      assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E18b: end-of-course note is on lesson 26');
       assert.deepEqual(asked.slice(start).filter((u) => !u.startsWith('file:')), []);
       assert.deepEqual(errors, []);
     } finally { await browser.close(); }
@@ -209,7 +209,7 @@ test('Tess E18a browser: double-clicks answer once; broken or missing saved quiz
     for (const bad of ['{"lessons":{"own-estimate":null,"estimate-vs-price":{"done":"yes","quiz":{"best":99}}}}', 'not json', '[]']) {
       await page.evaluate((v) => localStorage.setItem('bl.learn.v1', v), bad);
       await page.reload(); await page.click('.seg[data-tab="start"]');
-      assert.equal(await page.locator('[data-lesson-open]').count(), 24, bad);
+      assert.equal(await page.locator('[data-lesson-open]').count(), 26, bad);
     }
     await page.evaluate(() => localStorage.removeItem('bl.learn.v1'));
     await page.reload(); await page.click('.seg[data-tab="start"]');

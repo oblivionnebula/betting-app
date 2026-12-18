@@ -28,9 +28,9 @@ const all = (l) => [l.title, l.rule].concat(l.explain.map(strip), l.example.titl
 // ---------- Unit ----------
 
 test('Tess E14a: positions and ids (lessons 17 and 18 in order; E14b adds 19–20 after them)', () => {
-  assert.equal(LESSONS.length, 24);
+  assert.equal(LESSONS.length, 26);
   assert.equal(L17.id, 'prop-averages'); assert.equal(L18.id, 'usage-role');
-  assert.equal(new Set(LESSONS.map((l) => l.id)).size, 24, 'ids unique');
+  assert.equal(new Set(LESSONS.map((l) => l.id)).size, 26, 'ids unique');
 });
 
 test('Tess E14a: lesson 17 numbers recomputed with integer math (no float rounding hiding a slip)', () => {
@@ -195,12 +195,12 @@ for (const width of [320, 390, 1280]) {
       const row17 = page.locator('[data-lesson-open="prop-averages"]');
       assert.match(await row17.innerText(), /Averages and sample size[\s\S]*3\s*min/);
       assert.match(await page.locator('[data-lesson-open="usage-role"]').innerText(), /Usage and role[\s\S]*3\s*min/);
-      assert.match(await page.textContent('.course-head'), /Done so far: 0 of 24/);
+      assert.match(await page.textContent('.course-head'), /Done so far: 0 of 26/);
 
       await page.click('[data-lesson-open="correlated-legs"]');
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 16 of 24/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 16 of 26/);
       await page.click('[data-lesson-next="prop-averages"]');
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 17 of 24/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 17 of 26/);
       assert.ok(await fits(page, width), 'lesson 17 fits ' + width);
       // Every underlined word opens its sheet.
       for (const k of ['line', 'hit-rate']) {
@@ -224,7 +224,7 @@ for (const width of [320, 390, 1280]) {
       const next = page.locator('[data-lesson-next="usage-role"]');
       await next.scrollIntoViewIfNeeded();
       await next.dblclick();
-      assert.match(await page.textContent('.lesson-progress'), /Lesson 18 of 24/);
+      assert.match(await page.textContent('.lesson-progress'), /Lesson 18 of 26/);
       assert.ok(await fits(page, width), 'lesson 18 fits ' + width);
       assert.equal(await page.locator('.lesson-explain .term').count(), 0, 'lesson 18 has no underlined words');
       assert.equal(await page.locator('[data-lesson-next="injuries-workload"]').count(), 1, 'E14b: lesson 18 leads on to lesson 19');
@@ -236,7 +236,7 @@ for (const width of [320, 390, 1280]) {
       }
       assert.match(await page.textContent('#quiz-score'), /You got 3 of 3\./);
       await page.locator('[data-lesson-done]').click();
-      assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E18a: end-of-course note is on lesson 24');
+      assert.doesNotMatch(await page.textContent('#lesson-end'), /every lesson/, 'E18b: end-of-course note is on lesson 26');
       assert.ok(await fits(page, width), 'end fits');
       assert.match(await page.locator('.rg-footer').innerText(), /1-800-GAMBLER/);
       assert.deepEqual(outside.filter((h) => !ALLOWED.includes(h)), []);
@@ -257,7 +257,7 @@ for (const width of [320, 390, 1280]) {
         assert.ok(await fits(page, width), 'results fit: ' + q);
         await item.scrollIntoViewIfNeeded();
         await item.click();
-        assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + n + ' of 24'), q);
+        assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + n + ' of 26'), q);
       }
       assert.deepEqual(errors, []);
     } finally { await browser.close(); }
@@ -290,7 +290,7 @@ test('Tess E14a browser (127.0.0.1): progress on 17 and 18 survives two reloads;
       assert.deepEqual(saved.lessons['usage-role'], { done: true, quiz: { best: 2, total: 3 } });
       assert.deepEqual(saved.lessons['prop-averages'], { done: true });
       assert.deepEqual(Object.keys(saved.lessons).sort(), ['prop-averages', 'usage-role']);
-      assert.match(await page.textContent('.course-head'), /Done so far: 2 of 24/);
+      assert.match(await page.textContent('.course-head'), /Done so far: 2 of 26/);
     }
     assert.deepEqual(errors, []);
   } finally { await browser.close(); }
