@@ -1051,6 +1051,7 @@
       },
       rule: 'Compare both sides with their break-even. A gap on paper is a guess, not proof.',
       video: null,
+      tool: 'estimate-first', // E18c: "Try it: estimate first" card (lesson-view.js), fixed made-up game from ev.ESTIMATE_GAME
       quiz: [
         { q: 'Made-up: you give Team A a 55% chance. Its price needs 60% to break even. What does that say?',
           choices: ['It costs too much for your number, even if Team A is likelier to win', 'Team A will lose', 'It\'s a good price, because 55% is more than half'],

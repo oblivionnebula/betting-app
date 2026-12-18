@@ -181,12 +181,14 @@ Shown in lesson 24 after the example box and before the Rule. Lesson 24 gets `to
 
 **Step 2 (after the button; number can no longer be edited; focus moves to the result, read out by screen readers):**
 - `You wrote: Team C X%, Team D Y%.` (Y = 100 − X)
-- One row per team: price, break-even %, your %, gap in points, average per $100.
+- One row per team: price, break-even %, your %, the gap in words, average per $100, e.g. `Team C −130 needs 56.5% · your 50% · 6.5 under break-even · average −$11.54 per $100`. The gap is never "points" (reads like a football score): `6.5 under break-even` / `2.4 over break-even` / `right at break-even` (0 after rounding). "average" is underlined as `[[ev|average]]`. (Designer fixes, 2026-12-18.)
 - One sentence: Team C above → `On paper, your number is above Team C's break-even. That's your guess, not proof.`; Team D above → the same with Team D; neither → `At your number, neither side clears its break-even. Skipping is a fine answer.` (Both can't be above.)
-- Always: `With the vig out, the market says about 54% / 46%. If you're far from that, ask what you missed.` and `Made-up game, pretend money. Nothing here is saved or places a bet.`
+- Always: `With the vig out, the prices say about Team C 54%, Team D 46%. If you're far from that, ask what you missed.` and `Made-up game, pretend money. Nothing here is saved or places a bet.`
 - Button `Start over` (back to step 1, empty, focus in the field), with the note `You've seen the price now, so a second try isn't a fresh guess.`
 
 **Math:** Team C −130: 130 ÷ 230 = 56.52%, $100 wins $76.92. Team D +110: 100 ÷ 210 = 47.62%, $100 wins $110. Sum 104.14%; vig out 54.27% / 45.73%.
+
+In the table, − means under break-even and + means over (shown in words on screen, e.g. −6.5 → `6.5 under break-even`).
 
 | You type | Team C gap · average | Team D gap · average | Sentence |
 |---|---|---|---|
@@ -199,7 +201,7 @@ Shown in lesson 24 after the example box and before the Rule. Lesson 24 gets `to
 | 60 | +3.5 · +$6.15 | 40%: −7.6 · −$16.00 | Team C above |
 
 ### Acceptance checks (E18c)
-1. When I open lesson 24, I see the notes and an empty field, and no Team C or Team D price, not even in the page's HTML.
+1. When I open lesson 24, I see the notes and an empty field, and no Team C or Team D price, not even in the page's markup (the app's own script code may hold the numbers).
 2. When I tap the button with nothing, 0, 100, 55.5 or "abc", I see the error and still no price.
 3. When I type 50, 55 or 60, the rows and sentence match the table.
 4. When I tap Start over, the price is gone and the field is empty. After a reload, nothing I typed is saved and `bl.learn.v1` has no new keys.

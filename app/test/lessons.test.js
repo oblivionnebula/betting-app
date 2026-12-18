@@ -356,7 +356,10 @@ test('lesson screen: progress, explanation, example, rule, end buttons; video sl
   const erh = V.lessonHtml(LESSONS[25], { done: false });
   assert.match(erh, /Lesson <span class="num">26<\/span> of <span class="num">26<\/span>/);
   assert.doesNotMatch(erh, /data-lesson-next|Next lesson/, 'lesson 26 is the last');
-  [clvh, regh, lmh, rlh, clh, pah, urh, iwh, mhh, trh, rrh, oeh, evp, cym, erh].forEach((x) => assert.doesNotMatch(x, /<video|lesson-video|ev-tool|Try it/i, 'no video, tool or exercise'));
+  [clvh, regh, lmh, rlh, clh, pah, urh, iwh, mhh, trh, rrh, oeh, cym, erh].forEach((x) => assert.doesNotMatch(x, /<video|lesson-video|ev-tool|Try it/i, 'no video, tool or exercise'));
+  // E18c: lesson 24's only extra is the "Try it: estimate first" card.
+  assert.doesNotMatch(evp, /<video|lesson-video|id="ev-tool"|id="ladder-tool"/i);
+  assert.match(evp, /class="card ev-tool" id="est-tool"/);
   // E15b: lesson 15's only extra is the "Add a leg" card (no video, no EV calculator).
   assert.doesNotMatch(pch, /<video|lesson-video|id="ev-tool"/i);
   assert.match(pch, /id="ladder-tool"[^>]*>|class="card ev-tool" id="ladder-tool"/);

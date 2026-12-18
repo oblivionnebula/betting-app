@@ -93,6 +93,7 @@ function fromSpec(head, next) {
 test('Tess E18a: lessons 23 and 24 equal the spec, field for field and in order', () => {
   const want = [fromSpec('### Lesson 23', '### Lesson 24'), fromSpec('### Lesson 24', '### Files and tests (E18a)')];
   want.forEach((w) => assert.deepEqual([w.explain.length, w.example.lines.length, w.quiz.length], [5, 4, 3], 'spec parsed whole'));
+  want[1].tool = 'estimate-first'; // E18c: lesson 24 gets the "Try it: estimate first" card
   assert.deepEqual(JSON.parse(JSON.stringify(LESSONS.slice(22, 24))), want); // E18b adds 25–26 after them
 });
 

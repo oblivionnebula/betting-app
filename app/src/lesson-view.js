@@ -49,7 +49,7 @@
     if (!l.example || !l.example.title || !Array.isArray(l.example.lines) || !l.example.lines.length) e.push(l.id + ': example needs a title and lines');
     if (typeof l.rule !== 'string' || !l.rule) e.push(l.id + ': needs a one-line rule');
     if (l.video != null && !videoOf(l)) e.push(l.id + ': video needs a src (or null)');
-    if (l.tool != null && l.tool !== 'ev' && l.tool !== 'parlay-ladder') e.push(l.id + ': unknown tool ' + l.tool);
+    if (l.tool != null && l.tool !== 'ev' && l.tool !== 'parlay-ladder' && l.tool !== 'estimate-first') e.push(l.id + ': unknown tool ' + l.tool);
     if (l.quiz != null) {
       if (!Array.isArray(l.quiz) || l.quiz.length < 2 || l.quiz.length > 3) e.push(l.id + ': quiz needs 2 or 3 questions');
       else l.quiz.forEach(function (q, i) {
@@ -215,6 +215,7 @@
       '<ul class="lesson-lines">' + l.example.lines.map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul></div>';
     if (l.tool === 'ev') h += evToolHtml();
     if (l.tool === 'parlay-ladder') h += ladderHtml(LADDER_START);
+    if (l.tool === 'estimate-first') h += estimateHtml();
     h += '<div class="lesson-rule"><p class="eyebrow">Rule to remember</p><p class="lesson-rule-text">' + inline(l.rule) + '</p></div>';
     h += videoHtml(l);
     if (l.quiz && l.quiz.length) h += '<section class="lesson-quiz" id="lesson-quiz" aria-labelledby="quiz-h">' + quizHtml(l, newQuiz(), s && s.quizBest) + '</section>';
@@ -345,6 +346,41 @@
       '<p class="ev-verdict">Average <b class="num">' + esc(ev.signedMoney(st.avgPer100)) + '</b> per ' + inline('$100') + '</p>';
   }
 
+  // ---- Lesson 24 "Try it: estimate first" (spec E18c): fixed made-up game, math in ev.estimateFirst. Nothing saved. ----
+  // Step 1 has no price anywhere in its HTML; step 2 is drawn only after the button (estimateResultHtml).
+  function estimateHtml() {
+    return '<div class="card ev-tool" id="est-tool"><p class="eyebrow">Try it: estimate first</p>' +
+      '<p class="small">Made-up game: Team C at home vs Team D. No price yet.</p>' +
+      '<ul class="lesson-lines">' + ['Team C scores a little more per game. Team D gives up a little less.', 'A starting lineman for Team D may not play.',
+        'Both teams have played 9 games.'].map(function (x) { return '<li>' + inline(x) + '</li>'; }).join('') + '</ul>' +
+      '<div id="est-step">' + estimateFormHtml() + '</div>' +
+      '<div id="est-out" aria-live="polite"></div></div>';
+  }
+  function estimateFormHtml() {
+    return '<div class="field"><label for="est-pct">Your chance that Team C wins (%)</label>' +
+      '<input id="est-pct" type="text" inputmode="numeric" autocomplete="off" aria-describedby="est-help">' +
+      '<p class="small muted" id="est-help">This is your guess, not a fact.</p></div>' +
+      '<div class="ev-sims"><button type="button" class="btn btn-primary" data-est-save>Save my number, show the price</button></div>';
+  }
+  // Gap in words, not "points" (Designer: reads like a football score): 6.5 under / 2.4 over / right at break-even.
+  function gapText(g) { var r = Math.round(Math.abs(g) * 10) / 10; return r === 0 ? 'right at break-even' : r.toFixed(1) + (g < 0 ? ' under' : ' over') + ' break-even'; }
+  // r = ev.estimateFirst(...) with ok: true.
+  function estimateResultHtml(r) {
+    var c = r.sides[0], d = r.sides[1];
+    var verdict = r.above ? 'On paper, your number is above ' + r.above + '\'s [[break-even|break-even]]. That\'s your guess, not proof.'
+      : 'At your number, neither side clears its [[break-even|break-even]]. Skipping is a fine answer.';
+    return '<div id="est-result" tabindex="-1"><p class="ev-verdict" id="est-wrote"><b>You wrote: ' + inline(c.team + ' ' + c.pct + '%, ' + d.team + ' ' + d.pct + '%.') + '</b></p>' +
+      '<ul class="lesson-lines est-rows">' + r.sides.map(function (x) {
+        return '<li><b>' + esc(x.team) + '</b> ' + inline(oddsText(x.odds)) + ' needs <span class="be">' + esc(formatPct(x.breakEven)) + '</span>' +
+          inline(' · your ' + x.pct + '% · ' + gapText(x.gap) + ' · [[ev|average]] ' + ev.signedMoney(x.avgPer100) + ' per $100') + '</li>';
+      }).join('') + '</ul>' +
+      '<p class="ev-verdict">' + inline(verdict) + '</p>' +
+      '<p class="small">' + inline('With the [[juice|vig]] out, the prices say about ' + c.team + ' ' + Math.round(r.fair[0]) + '%, ' + d.team + ' ' + Math.round(r.fair[1]) + '%. If you\'re far from that, ask what you missed.') + '</p>' +
+      '<p class="small muted">Made-up game, pretend money. Nothing here is saved or places a bet.</p></div>' +
+      '<div class="ev-sims"><button type="button" class="btn btn-secondary" data-est-again>Start over</button></div>' +
+      '<p class="small muted">You\'ve seen the price now, so a second try isn\'t a fresh guess.</p>';
+  }
+
   // ---- DOM ----
   function start(doc, getStorage) {
     var body = doc.getElementById('start-body');
@@ -425,6 +461,31 @@
       if (add.disabled && doc.activeElement !== rem && (doc.activeElement === add || doc.activeElement === doc.body)) rem.focus();
       if (rem.disabled && doc.activeElement !== add && (doc.activeElement === rem || doc.activeElement === doc.body)) add.focus();
     }
+    // "Estimate first": step 1 -> step 2 on the button (or Enter in the field); Start over -> step 1, empty. Nothing is stored.
+    function estimateSave() {
+      var step = doc.getElementById('est-step'), out = doc.getElementById('est-out'), input = doc.getElementById('est-pct');
+      if (!step || !out || !input) return; // already on step 2
+      var r = ev.estimateFirst(input.value);
+      if (!r.ok) {
+        input.setAttribute('aria-invalid', 'true');
+        input.setAttribute('aria-describedby', 'est-help est-out');
+        out.innerHTML = '<p class="import-msg error">' + esc(r.error) + '</p>';
+        return;
+      }
+      step.innerHTML = '';
+      out.innerHTML = estimateResultHtml(r);
+      doc.getElementById('est-result').focus(); // the result is read out (aria-live) and keyboard users land on it
+    }
+    function estimateAgain() {
+      var step = doc.getElementById('est-step'), out = doc.getElementById('est-out');
+      if (!step || !out || doc.getElementById('est-pct')) return;
+      out.innerHTML = '';
+      step.innerHTML = estimateFormHtml();
+      doc.getElementById('est-pct').focus();
+    }
+    doc.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && e.target && e.target.id === 'est-pct' && body.contains(e.target)) { e.preventDefault(); estimateSave(); }
+    });
     function evInputs() {
       var v = function (id) { var el = doc.getElementById(id); return el ? el.value : ''; };
       return { odds: v('ev-odds'), stake: v('ev-stake'), pct: v('ev-pct') };
@@ -455,13 +516,14 @@
       lastSim = null;
     });
     doc.addEventListener('click', function (e) {
-      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again], [data-ladder-add], [data-ladder-remove], [data-quiz-pick], [data-quiz-next], [data-quiz-again]');
+      var t = e.target.closest('[data-lesson-open], [data-lesson-link], [data-lesson-back], [data-lesson-done], [data-lesson-next], [data-ev-sim], [data-ev-again], [data-ladder-add], [data-ladder-remove], [data-est-save], [data-est-again], [data-quiz-pick], [data-quiz-next], [data-quiz-again]');
       if (!t || !body.contains(t)) return;
       // These buttons redraw in place, so the 2nd click of a double-click/double-tap would land on whatever is drawn
       // under the finger (e.g. answer the next question). Only the first click counts; keyboard clicks have detail 0.
       // Back to Betting 101 draws the list, so its 2nd click lands on a lesson row or lesson link (T23): ignore those too.
       // Add a leg / Remove a leg (E15b): one tap = one leg, so a double tap doesn't jump two steps.
-      if (e.detail > 1 && t.matches('[data-quiz-pick], [data-quiz-next], [data-quiz-again], [data-lesson-done], [data-lesson-next], [data-lesson-back], [data-lesson-open], [data-lesson-link], [data-ladder-add], [data-ladder-remove]')) return;
+      // Save my number / Start over (E18c): the other one is drawn under the finger, so a double tap does one step.
+      if (e.detail > 1 && t.matches('[data-quiz-pick], [data-quiz-next], [data-quiz-again], [data-lesson-done], [data-lesson-next], [data-lesson-back], [data-lesson-open], [data-lesson-link], [data-ladder-add], [data-ladder-remove], [data-est-save], [data-est-again]')) return;
       if (t.hasAttribute('data-lesson-open')) return open(t.getAttribute('data-lesson-open'));
       if (t.hasAttribute('data-lesson-link')) return open(t.getAttribute('data-lesson-link')); // the "Understand the odds" cards
       if (t.hasAttribute('data-lesson-back')) return showList(s && s.id);
@@ -471,6 +533,8 @@
       if (t.hasAttribute('data-quiz-again') && s) { s.quiz = newQuiz(); return drawQuiz('[data-quiz-pick]'); }
       if (t.hasAttribute('data-ladder-add')) return ladderStep(1);
       if (t.hasAttribute('data-ladder-remove')) return ladderStep(-1);
+      if (t.hasAttribute('data-est-save')) return estimateSave();
+      if (t.hasAttribute('data-est-again')) return estimateAgain();
       if (t.hasAttribute('data-ev-sim') || t.hasAttribute('data-ev-again')) return runSim(Number(t.getAttribute('data-ev-sim') || t.getAttribute('data-ev-again')), t.hasAttribute('data-ev-again'));
       if (t.hasAttribute('data-lesson-done') && s) {
         markDone();
@@ -485,5 +549,5 @@
   }
 
   return { KEY: KEY, inline: inline, termsIn: termsIn, checkLesson: checkLesson, videoOf: videoOf, recordDone: recordDone, recordQuiz: recordQuiz,
-    quizScore: quizScore, statusText: statusText, createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, quizHtml: quizHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, ladderHtml: ladderHtml, start: start };
+    quizScore: quizScore, statusText: statusText, createProgress: createProgress, listHtml: listHtml, lessonHtml: lessonHtml, quizHtml: quizHtml, endHtml: endHtml, evResultHtml: evResultHtml, evSimHtml: evSimHtml, ladderHtml: ladderHtml, estimateHtml: estimateHtml, estimateResultHtml: estimateResultHtml, start: start };
 });

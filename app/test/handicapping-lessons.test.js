@@ -54,7 +54,8 @@ test('E18a: lessons 1–22 unchanged; 23–24 appended after them (E18b adds 25�
   assert.deepEqual(LESSONS.slice(22, 24).map((l) => [l.id, l.title, l.minutes]), [['own-estimate', 'Write your estimate first', 3], ['estimate-vs-price', 'Your number vs the price', 3]]);
   NEW.forEach((l, i) => {
     assert.deepEqual(V.checkLesson(l), [], l.id);
-    assert.deepEqual(Object.keys(l).sort(), Object.keys(LESSONS[19]).sort(), l.id + ': same shape as lesson 20');
+    assert.deepEqual(Object.keys(l).filter((k) => k !== 'tool').sort(), Object.keys(LESSONS[19]).sort(), l.id + ': same shape as lesson 20');
+    assert.equal(l.tool, i ? 'estimate-first' : undefined, l.id + ': E18c adds the "Try it: estimate first" card to lesson 24 only');
     assert.equal(l.video, null);
     assert.equal(l.example.label, i ? undefined : LABEL23);
     assert.equal(l.explain.length, 5); assert.equal(l.quiz.length, 3);
@@ -130,7 +131,9 @@ test('E18a wording: no promise words, names, HTML, −150 or "quiz" in the text;
 // ---- E18b: lessons 25 and 26 ----
 test('E18b: lessons 1–24 unchanged; 25–26 appended last, right shape, no video, tool, exercise, group or Advanced label', () => {
   assert.equal(LESSONS.length, 26);
-  assert.deepEqual(JSON.parse(JSON.stringify(LESSONS.slice(0, 24))), BEFORE_B);
+  const upTo24 = JSON.parse(JSON.stringify(LESSONS.slice(0, 24)));
+  assert.equal(upTo24[23].tool, 'estimate-first'); delete upTo24[23].tool; // E18c: lesson 24's only change is its card
+  assert.deepEqual(upTo24, BEFORE_B);
   assert.deepEqual(LESSONS.slice(24).map((l) => [l.id, l.title, l.minutes]), [['change-your-mind', 'What would change your mind?', 3], ['estimate-range', 'A range, not one number', 3]]);
   NEW_B.forEach((l, i) => {
     assert.deepEqual(V.checkLesson(l), [], l.id);
@@ -253,7 +256,8 @@ const fits = (page) => page.evaluate(() => document.documentElement.scrollWidth 
         await page.click('[data-lesson-next="' + l.id + '"]');
         assert.match(await page.textContent('.lesson-progress'), new RegExp('Lesson ' + (23 + i) + ' of 26'));
         assert.equal(await page.textContent('.lesson-example .eyebrow'), [LABEL23, MADE_UP, MADE_UP, MADE_UP][i]);
-        assert.equal(await page.locator('.lesson-video, .ev-tool').count(), 0);
+        assert.equal(await page.locator('.lesson-video').count(), 0);
+        assert.equal(await page.locator('.ev-tool').count(), l.id === 'estimate-vs-price' ? 1 : 0, 'E18c: only lesson 24 has a card');
         if (process.env.E18_SHOTS) await page.screenshot({ path: path.join(process.env.E18_SHOTS, 'e18-' + (23 + i) + '-' + width + '.png'), fullPage: true });
         for (const k of TERMS.concat(TERMS_B)[i]) {
           await page.click('.lesson-explain .term[data-term="' + k + '"]');
