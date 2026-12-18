@@ -78,7 +78,7 @@ Math comment:
 - example.lines:
   1. `Team A: −155 needs 155 ÷ 255 = 60.8%. Your 55% is 5.8 points short. You think Team A wins, and it still costs too much for your number.`
   2. `Team B: +130 needs 100 ÷ 230 = 43.5%. Your 45% is 1.5 points above. On paper, that averages +$3.50 per $100.`
-  3. `Take out the cut: 60.8% + 43.5% = 104.3%, so the market says about 58% / 42%. If 42% is right, Team B averages −$3.40, not +$3.50.`
+  3. `Take out the cut: 60.8% + 43.5% = 104.3%. 60.8 ÷ 104.3 = 58%: the market says about 58% / 42%. At 42%, Team B averages −$3.40, not +$3.50.`
   4. `Being off by 3 points flips the answer. A gap this thin proves nothing, and skipping the game is fine.`
 - rule: `Compare both sides with their break-even. A gap on paper is a guess, not proof.`
 - quiz (answers 0, 2, 1):

@@ -58,7 +58,7 @@
       h += '<article class="card">' + kindHtml('paper') + '<div class="card-top"><span class="small">' + teams.badgeHtml(p.team) + esc(p.team ? teams.get(p.team).name : '') + '</span>' + chip(isGraded(p) ? p.result : 'Waiting for the final') + '</div>' +
         '<h3 class="pick-title">' + esc(p.player) + ': ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
         '<p class="small">' + term('evidence-score', 'Grade ' + p.grade + ' · ' + p.score + '/100') + actualHtml(p) + '</p>' + (isGraded(p) && p.note ? '<p class="small">' + esc(p.note) + '</p>' : '') +
-        '<ul class="why">' + p.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
+        '<p class="label">What we wrote before kickoff</p><ul class="why">' + p.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
         (p.watch.length ? '<ul class="watch">' + p.watch.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') + '</article>';
     });
 
@@ -132,12 +132,14 @@
   function renderLab(data) {
     var L = data.lab; if (!L) return '';
     var b = L.best, g = L.goal;
-    var unseen = b.unseen > 0 && isFinite(b.unseen) ? Number(b.unseen) : 0, r = likelyRange(b.won, b.lost); // T35: only bets on games the rule never saw count toward the goal; never b.bets
+    var unseen = b.unseen > 0 && isFinite(b.unseen) ? Math.floor(Number(b.unseen)) : 0, r = likelyRange(b.won, b.lost); // T35: only bets on games the rule never saw count toward the goal; never b.bets
+    // T37: more new bets than the record shows (e.g. 50 vs 40) can't be "50 of these 40", so just give the count.
+    var newText = unseen > b.bets ? unseen + ' new ' + (unseen === 1 ? 'bet' : 'bets') + ' so far.' : unseen + ' of these ' + b.bets + ' bets ' + (unseen === 1 ? 'counts' : 'count') + ' as new.';
     var h = '<div class="card lab-goal"><p class="eyebrow" style="margin-top:0">The goal</p><p class="lab-big">' + esc(g.text) + '</p>' +
       kindHtml('backtest') + '<p class="eyebrow">Best so far (old games)</p><p><b>' + esc(b.name) + '</b>: <span class="num">' + b.won + '–' + b.lost + '</span> = <span class="num be">' + b.pct + '%</span> over <span class="num">' + b.bets + '</span> bets.</p>' +
       '<div class="meter"><div class="meter-row"><span>Win % on old games</span><span class="num">' + b.pct + '% / ' + g.pct + '%</span></div><div class="bar"><span style="width:' + Math.min(100, b.pct / g.pct * 100).toFixed(1) + '%"></span></div></div>' +
       '<div class="meter"><div class="meter-row"><span>New bets</span><span class="num">' + unseen + ' / ' + g.bets + '</span></div><div class="bar"><span style="width:' + Math.min(100, unseen / g.bets * 100).toFixed(1) + '%"></span></div></div>' +
-      '<p class="small">Not there yet. ' + (unseen ? unseen + ' of these ' + b.bets + ' bets ' + (unseen === 1 ? 'counts' : 'count') + ' as new.' :
+      '<p class="small">Not there yet. ' + (unseen ? newText :
         'These ' + b.bets + ' bets reused games we had already looked at, so they don\'t count toward the ' + g.bets + '.') +
       (r ? (unseen ? ' ' : ' Even on those, ') + b.pct + '% could easily be luck: the likely true range is about ' + Math.round(r.lo * 100) + '–' + Math.round(r.hi * 100) + '%.' : '') + '</p></div>';
     h += '<h3 class="eyebrow">Rules we\'ve tested</h3><div class="card">' + kindHtml('backtest') + '<table class="lab-table"><thead><tr><th>Test</th><th>W–L</th><th>Win %</th><th>Needs</th></tr></thead><tbody>' +

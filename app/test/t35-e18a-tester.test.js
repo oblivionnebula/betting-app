@@ -105,7 +105,7 @@ test('Tess E18a: every sum printed in lessons 23–24 works out when the app tex
   steps.forEach((m) => { pct += num(m[1]); assert.equal(pct, Number(m[2]), m[0]); });
   assert.equal(pct, 55);
   const eq = [...JSON.stringify([a, b]).matchAll(/(\d+(?:\.\d+)?)%? ([÷+−]) (\d+(?:\.\d+)?)%?(?: ([+−]) (\d+))? = (\d+(?:\.\d+)?)(%?)/g)];
-  assert.equal(eq.length, 6, eq.map((m) => m[0]).join(' ; '));
+  assert.equal(eq.length, 7, eq.map((m) => m[0]).join(' ; '));
   eq.forEach((m) => {
     let v = { '÷': Number(m[1]) / Number(m[3]) * 100, '+': Number(m[1]) + Number(m[3]), '−': Number(m[1]) - Number(m[3]) }[m[2]];
     if (m[4]) v += (m[4] === '+' ? 1 : -1) * Number(m[5]);

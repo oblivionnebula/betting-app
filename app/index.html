@@ -6250,7 +6250,7 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
           '50 won, 49 lost: 50 ÷ 99 = 50.5%. It needed 53.5%. More wins than losses, and still not enough.',
           'Money: down $552 on 99 × $100 = $9,900 bet. ROI: −552 ÷ 9,900 = −5.6%. In $100 units: −5.52.',
           'Likely range: about 41–60%. That includes 53.5%, so 99 bets can\'t settle it either way.',
-          'Next version, v3: 21–19 = 52.5%, down $74. Only 40 bets, so a wider range: about 37–68%. Also not proven.',
+          'Next version, v3: 21–19 = 52.5%, down $74. All 40 bets were already in v2\'s test, so none are new. Range: about 37–68%. Also not proven.',
           'For v2 the line moved our way 46 times and against us 27. A good sign for the price, but the bets still lost money.'
         ]
       },
@@ -6334,7 +6334,7 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
         lines: [
           'Team A: −155 needs 155 ÷ 255 = 60.8%. Your 55% is 5.8 points short. You think Team A wins, and it still costs too much for your number.',
           'Team B: +130 needs 100 ÷ 230 = 43.5%. Your 45% is 1.5 points above. On paper, that averages +$3.50 per $100.',
-          'Take out the cut: 60.8% + 43.5% = 104.3%, so the market says about 58% / 42%. If 42% is right, Team B averages −$3.40, not +$3.50.',
+          'Take out the cut: 60.8% + 43.5% = 104.3%. 60.8 ÷ 104.3 = 58%: the market says about 58% / 42%. At 42%, Team B averages −$3.40, not +$3.50.',
           'Being off by 3 points flips the answer. A gap this thin proves nothing, and skipping the game is fine.'
         ]
       },
@@ -7562,7 +7562,7 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
       h += '<article class="card">' + kindHtml('paper') + '<div class="card-top"><span class="small">' + teams.badgeHtml(p.team) + esc(p.team ? teams.get(p.team).name : '') + '</span>' + chip(isGraded(p) ? p.result : 'Waiting for the final') + '</div>' +
         '<h3 class="pick-title">' + esc(p.player) + ': ' + term('over-under', sideWord(p.side)) + ' <span class="num">' + p.line + '</span>' + oddsBit(p.odds) + '</h3>' +
         '<p class="small">' + term('evidence-score', 'Grade ' + p.grade + ' · ' + p.score + '/100') + actualHtml(p) + '</p>' + (isGraded(p) && p.note ? '<p class="small">' + esc(p.note) + '</p>' : '') +
-        '<ul class="why">' + p.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
+        '<p class="label">What we wrote before kickoff</p><ul class="why">' + p.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' +
         (p.watch.length ? '<ul class="watch">' + p.watch.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul>' : '') + '</article>';
     });
 
@@ -7636,12 +7636,14 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
   function renderLab(data) {
     var L = data.lab; if (!L) return '';
     var b = L.best, g = L.goal;
-    var unseen = b.unseen > 0 && isFinite(b.unseen) ? Number(b.unseen) : 0, r = likelyRange(b.won, b.lost); // T35: only bets on games the rule never saw count toward the goal; never b.bets
+    var unseen = b.unseen > 0 && isFinite(b.unseen) ? Math.floor(Number(b.unseen)) : 0, r = likelyRange(b.won, b.lost); // T35: only bets on games the rule never saw count toward the goal; never b.bets
+    // T37: more new bets than the record shows (e.g. 50 vs 40) can't be "50 of these 40", so just give the count.
+    var newText = unseen > b.bets ? unseen + ' new ' + (unseen === 1 ? 'bet' : 'bets') + ' so far.' : unseen + ' of these ' + b.bets + ' bets ' + (unseen === 1 ? 'counts' : 'count') + ' as new.';
     var h = '<div class="card lab-goal"><p class="eyebrow" style="margin-top:0">The goal</p><p class="lab-big">' + esc(g.text) + '</p>' +
       kindHtml('backtest') + '<p class="eyebrow">Best so far (old games)</p><p><b>' + esc(b.name) + '</b>: <span class="num">' + b.won + '–' + b.lost + '</span> = <span class="num be">' + b.pct + '%</span> over <span class="num">' + b.bets + '</span> bets.</p>' +
       '<div class="meter"><div class="meter-row"><span>Win % on old games</span><span class="num">' + b.pct + '% / ' + g.pct + '%</span></div><div class="bar"><span style="width:' + Math.min(100, b.pct / g.pct * 100).toFixed(1) + '%"></span></div></div>' +
       '<div class="meter"><div class="meter-row"><span>New bets</span><span class="num">' + unseen + ' / ' + g.bets + '</span></div><div class="bar"><span style="width:' + Math.min(100, unseen / g.bets * 100).toFixed(1) + '%"></span></div></div>' +
-      '<p class="small">Not there yet. ' + (unseen ? unseen + ' of these ' + b.bets + ' bets ' + (unseen === 1 ? 'counts' : 'count') + ' as new.' :
+      '<p class="small">Not there yet. ' + (unseen ? newText :
         'These ' + b.bets + ' bets reused games we had already looked at, so they don\'t count toward the ' + g.bets + '.') +
       (r ? (unseen ? ' ' : ' Even on those, ') + b.pct + '% could easily be luck: the likely true range is about ' + Math.round(r.lo * 100) + '–' + Math.round(r.hi * 100) + '%.' : '') + '</p></div>';
     h += '<h3 class="eyebrow">Rules we\'ve tested</h3><div class="card">' + kindHtml('backtest') + '<table class="lab-table"><thead><tr><th>Test</th><th>W–L</th><th>Win %</th><th>Needs</th></tr></thead><tbody>' +

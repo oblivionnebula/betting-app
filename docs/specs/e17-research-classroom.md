@@ -77,7 +77,7 @@ Math comment:
   1. `50 won, 49 lost: 50 ÷ 99 = 50.5%. It needed 53.5%. More wins than losses, and still not enough.`
   2. `Money: down $552 on 99 × $100 = $9,900 bet. ROI: −552 ÷ 9,900 = −5.6%. In $100 units: −5.52.`
   3. `Likely range: about 41–60%. That includes 53.5%, so 99 bets can't settle it either way.`
-  4. `Next version, v3: 21–19 = 52.5%, down $74. Only 40 bets, so a wider range: about 37–68%. Also not proven.`
+  4. `Next version, v3: 21–19 = 52.5%, down $74. All 40 bets were already in v2's test, so none are new. Range: about 37–68%. Also not proven.`
   5. `For v2 the line moved our way 46 times and against us 27. A good sign for the price, but the bets still lost money.`
 - rule: `Ask what kind of record it is, what it needed, and how many bets. Then look at the win %.`
 - quiz (answers 2, 0, 1):
