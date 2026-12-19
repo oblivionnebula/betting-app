@@ -795,6 +795,29 @@ input[aria-invalid="true"] { border-color: var(--status-loss); }
 .lines-table tr.ln-differ th[scope="row"] { box-shadow: inset 3px 0 0 var(--accent-primary); padding-left: 8px; }
 #lines-card .learn { margin: 12px 0 8px; }
 #lines-card .learn ul { margin: 0; padding-left: 20px; }
+/* E11b: made-up game board at the top of the card. Tapping a line fills Line A. */
+.ln-board-wrap { border-bottom: 1px solid var(--border-subtle); padding-bottom: 16px; margin-bottom: 16px; }
+.ln-board-wrap > .eyebrow:first-child { margin-top: 0; }
+.ln-board-intro .term { display: inline-flex; align-items: center; min-height: 44px; }
+.ln-game { padding: 12px 0; }
+.ln-game + .ln-game { border-top: 1px solid var(--border-subtle); }
+.ln-game-code { font: 700 15px var(--font-heading); color: var(--text-primary); margin: 0; }
+.ln-game-names { font-size: 13px; color: var(--text-secondary); margin: 0 0 12px; }
+.ln-picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px 8px; }
+.ln-pick { position: relative; display: flex; flex-direction: column; align-items: flex-start; text-align: left; min-height: 44px; min-width: 0;
+  padding: 8px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm);
+  color: var(--text-primary); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
+.ln-pick:hover { border-color: var(--border-strong); }
+.ln-pick-line { font: 700 15px var(--font-body); font-variant-numeric: tabular-nums; color: var(--text-primary); }
+.ln-pick-price { font-size: 13px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.ln-pick-price .be { font-size: 13px; }
+.ln-pick-line, .ln-pick-price { white-space: nowrap; }
+@media (max-width: 479px) { .ln-pick-line { font-size: 14px; } .ln-pick-price, .ln-pick-price .be { font-size: 12px; } }
+.ln-pick[aria-pressed="true"] { border: 1.5px solid var(--accent-primary); background: var(--accent-primary-soft); }
+/* The "Line A" tag sits on the top-right edge so the pressed state is not colour alone, and it never covers the line. */
+.ln-pick-tag { display: none; position: absolute; top: -8px; right: 8px; padding: 1px 6px; border-radius: 999px;
+  background: var(--accent-primary); color: var(--accent-on); font: 700 11px/1.3 var(--font-body); }
+.ln-pick[aria-pressed="true"] .ln-pick-tag { display: block; }
 
 /* Learn > Start here: "Understand the odds" (Nebula 2026-11-28 brand v1 mockup). Three cards on desktop, stacked on phones.
    On wide screens the block is wider than the 560px column so three cards fit. */

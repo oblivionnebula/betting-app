@@ -422,3 +422,148 @@ test('browser: E11 acceptance 2–5 — keyboard, Win/Loss cells, Over push, sam
     }
   } finally { await browser.close(); }
 });
+
+// ---- E11b: made-up game board that fills Line A (spec docs/specs/e11b-game-board.md) ----
+test('E11b data: 3 games, 9 picks, sane lines and prices, each pick works with its nearby Line B', () => {
+  assert.equal(C.LINE_BOARD.length, 3);
+  const picks = C.LINE_BOARD.flatMap((g) => g.picks);
+  assert.equal(picks.length, 9);
+  for (const p of picks) {
+    assert.ok(C.LINE_KINDS.includes(p.kind), p.id);
+    if (p.kind === 'spread') assert.ok(Math.abs(p.line) <= 10, p.id);
+    else assert.ok(p.line >= 38 && p.line <= 52, p.id);
+    assert.ok(p.odds >= -130 && p.odds <= 120, p.id);
+    assert.equal(p.pct, undefined, 'the % is computed, not stored');
+    const txt = (n) => (p.kind === 'spread' ? (n < 0 ? '-' + Math.abs(n) : '+' + n) : String(n));
+    assert.equal(C.compareLines(p.kind, txt(p.line), String(p.odds), txt(p.nearby), '-110').ok, true, p.id);
+  }
+});
+
+test('E11b HTML: every row of the spec table, exact wording, no real books, no links, no banned words', () => {
+  const plain = require('../src/plain.js');
+  const h = C.lineBoardHtml();
+  const rows = [['g1-spread', 'RIV −2.5', '−125', '55.6%'], ['g1-over', 'Over 44.5', '−110', '52.4%'], ['g1-under', 'Under 44.5', '−110', '52.4%'],
+    ['g2-spread', 'HBR +3.5', '−130', '56.5%'], ['g2-over', 'Over 41', '−105', '51.2%'], ['g2-under', 'Under 41', '−115', '53.5%'],
+    ['g3-spread', 'NGT +7', '−110', '52.4%'], ['g3-over', 'Over 47.5', '−120', '54.5%'], ['g3-under', 'Under 47.5', '+100', '50.0%']];
+  for (const [id, line, price, pct] of rows) {
+    assert.ok(h.includes('<button type="button" class="ln-pick" id="ln-pick-' + id + '" data-pick="' + id + '" aria-pressed="false">' +
+      '<span class="ln-pick-line">' + line + '</span><span class="visually-hidden">, price </span><span class="ln-pick-price num">' + price +
+      ' · <span class="be">' + pct + '</span></span>'), id);
+  }
+  for (const [code, names] of [['RIV @ LAK', 'Riverton Comets at Lakeshore Owls'], ['HBR @ SPR', 'Harbor City Gulls at Springvale Elks'], ['NGT @ BAY', 'Northgate Foxes at Bayport Herons']]) {
+    assert.ok(h.includes('<div class="ln-game" role="group" aria-label="' + code + '">'), code);
+    assert.ok(h.includes(names), names);
+  }
+  assert.ok(h.includes('<p class="eyebrow" id="ln-board-title">Pick a line from a game</p>'));
+  assert.ok(h.includes('<p class="small muted">Example — made-up prices</p>'));
+  assert.match(h, /Each game has a <button[^>]*data-term="spread">spread<\/button> and a <button[^>]*data-term="total">total<\/button>\. Tap one to fill in Line A\./);
+  assert.ok(h.includes('<div class="ln-board" role="group" aria-labelledby="ln-board-title">'));
+  assert.ok(h.includes('<p id="ln-board-status" class="small muted" aria-live="polite">Or skip this and type your own lines below.</p>'));
+  assert.ok(C.linesFormHtml().startsWith('<div class="card compare-card" id="lines-card">' + h), 'board is first in the card');
+  assert.doesNotMatch(h, /BetMGM|DraftKings|FanDuel|Caesars|https?:|-\d/i);
+  assert.equal(plain.bannedIn(h), null);
+  const p = (id) => C.LINE_BOARD.flatMap((g) => g.picks).find((x) => x.id === id);
+  assert.equal(C.boardStatusText(p('g1-spread')), 'Line A is RIV −2.5 at −125. RIV is Team A. Now type a nearby Line B, like −3.5, and its price.');
+  assert.equal(C.boardStatusText(p('g1-over')), 'Line A is Over 44.5 at −110. Now type a nearby Line B, like 45, and its price.');
+  assert.equal(C.boardStatusText(null), 'Or skip this and type your own lines below.');
+});
+
+test('browser: E11b acceptance 4–10 — tap fills Line A, keeps Line B, unpresses on hand edits, keyboard, widths, no requests', { skip }, async () => {
+  const browser = await playwright.chromium.launch();
+  try {
+    for (const width of [390, 320, 1280]) {
+      const context = await browser.newContext({ viewport: { width, height: 800 }, hasTouch: width < 1000, isMobile: width < 1000 });
+      const requests = [];
+      await context.route('**/*', (r) => { requests.push(r.request().url()); return r.request().url().startsWith('file:') ? r.continue() : r.abort(); });
+      await context.addInitScript(() => { try { localStorage.setItem('bl-age-ok', 'yes'); } catch (e) { /* none */ } });
+      const page = await context.newPage();
+      const errors = [];
+      page.on('pageerror', (e) => errors.push(String(e)));
+      await page.goto(FILE_URL);
+      await page.click('#menu-btn');
+      await page.click('[data-menu-go="calc"]');
+      const pressed = () => page.$$eval('.ln-pick[aria-pressed="true"]', (els) => els.map((e) => e.id));
+      const invalid = () => page.$$eval('#lines-card [aria-invalid]', (els) => els.map((e) => e.id));
+      const store = () => page.evaluate(() => JSON.stringify(Object.assign({}, localStorage)));
+      const storeBefore = await store();
+      const reqBefore = requests.length;
+
+      // 4. Tap RIV −2.5 with Line B empty: card filled, focus on Line B, empty state, no errors.
+      await page.click('#ln-pick-g1-spread');
+      assert.equal(await page.inputValue('#ln-kind'), 'spread');
+      assert.equal(await page.inputValue('#ln-a'), '−2.5');
+      assert.equal(await page.inputValue('#ln-a-odds'), '−125');
+      assert.equal(await page.evaluate(() => document.activeElement.id), 'ln-b');
+      assert.deepEqual(await pressed(), ['ln-pick-g1-spread']);
+      assert.equal(await page.textContent('#ln-board-status'), 'Line A is RIV −2.5 at −125. RIV is Team A. Now type a nearby Line B, like −3.5, and its price.');
+      assert.equal((await page.textContent('#ln-out')).trim(), 'Type two lines and their prices to see where they differ.');
+      assert.deepEqual(await invalid(), []);
+
+      // 5. Type Line B and its price: E11 Ex 1, button stays pressed.
+      await page.keyboard.type('−3.5');
+      await page.keyboard.press('Tab');
+      await page.keyboard.type('+105');
+      assert.match(await page.locator('#ln-out tr.ln-differ').innerText(), /Team A wins by 3[\s\S]*Win \+\$80\.00[\s\S]*Loss −\$100\.00/);
+      assert.deepEqual(await pressed(), ['ln-pick-g1-spread']);
+
+      // 6. Under 47.5 with Line B = 48 / −110 already typed: B kept, A filled, table shown, only that button pressed.
+      await page.fill('#ln-b', '48'); await page.fill('#ln-b-odds', '-110');
+      await page.click('#ln-pick-g3-under');
+      assert.equal(await page.inputValue('#ln-b'), '48');
+      assert.equal(await page.inputValue('#ln-b-odds'), '-110');
+      assert.equal(await page.inputValue('#ln-kind'), 'under');
+      assert.equal(await page.inputValue('#ln-a'), '47.5');
+      assert.equal(await page.inputValue('#ln-a-odds'), '+100');
+      assert.equal(await page.locator('#ln-out table.lines-table').count(), 1);
+      assert.deepEqual(await pressed(), ['ln-pick-g3-under']);
+
+      // 7. Tap RIV −2.5, then change Bet by hand: unpressed, default status, Line A kept, total error shown on Line A.
+      await page.fill('#ln-b', ''); await page.fill('#ln-b-odds', '');
+      await page.click('#ln-pick-g1-spread');
+      await page.selectOption('#ln-kind', 'over');
+      assert.deepEqual(await pressed(), []);
+      assert.equal(await page.textContent('#ln-board-status'), 'Or skip this and type your own lines below.');
+      assert.equal(await page.inputValue('#ln-a'), '−2.5');
+      assert.match(await page.textContent('#ln-out'), new RegExp(C.LINE_ERROR_TOTAL.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+      assert.equal(await page.getAttribute('#ln-a', 'aria-invalid'), 'true');
+
+      // Typing into Line A by hand still shows errors for empty Line B (the tap-only rule does not apply).
+      await page.selectOption('#ln-kind', 'spread');
+      await page.fill('#ln-a', '-2.5');
+      await page.fill('#ln-a-odds', '-125');
+      assert.match(await page.textContent('#ln-out'), /Spread lines look like/);
+      assert.equal(await page.getAttribute('#ln-b', 'aria-invalid'), 'true');
+
+      // 8. Keyboard: Enter on HBR +3.5, Space on Over 41; focus ring is lime.
+      await page.focus('#ln-pick-g2-spread');
+      await page.keyboard.press('Enter');
+      assert.equal(await page.inputValue('#ln-a'), '+3.5');
+      assert.equal(await page.inputValue('#ln-a-odds'), '−130');
+      assert.deepEqual(await pressed(), ['ln-pick-g2-spread']);
+      await page.focus('#ln-pick-g2-over');
+      await page.keyboard.press('Space');
+      assert.equal(await page.inputValue('#ln-kind'), 'over');
+      assert.equal(await page.inputValue('#ln-a'), '41');
+      assert.equal(await page.inputValue('#ln-a-odds'), '−105');
+      assert.deepEqual(await pressed(), ['ln-pick-g2-over']);
+      await page.focus('#ln-kind');
+      await page.keyboard.press('Shift+Tab'); // Bet -> last board button, by keyboard, so :focus-visible applies
+      const ring = await page.evaluate(() => { const s = getComputedStyle(document.activeElement); return document.activeElement.id + '|' + s.outlineStyle + '|' + s.outlineColor; });
+      assert.equal(ring, 'ln-pick-g3-under|solid|rgb(163, 255, 18)');
+
+      // 9. No sideways scroll, 44px targets, 2 columns at 320 and 3 at 390.
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'fits ' + width);
+      const small = await page.$$eval('.ln-pick, .ln-board-intro .term', (els) => els.map((e) => e.getBoundingClientRect().height).filter((h) => h < 44));
+      assert.deepEqual(small, [], '44px at ' + width);
+      const cols = await page.$eval('.ln-picks', (el) => getComputedStyle(el).gridTemplateColumns.split(' ').filter((t) => parseFloat(t) > 0).length); // auto-fit collapses empty tracks to 0px
+      if (width === 320) assert.equal(cols, 2);
+      else assert.equal(cols, 3);
+
+      // 10. No new requests, storage unchanged, nothing in the practice slip.
+      assert.equal(requests.length, reqBefore, 'no requests from taps');
+      assert.equal(await store(), storeBefore);
+      assert.deepEqual(errors, []);
+      await context.close();
+    }
+  } finally { await browser.close(); }
+});

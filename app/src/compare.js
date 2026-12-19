@@ -3,6 +3,7 @@
 // Practice only: fictional book names ("Book A" / "Book B"), no real prices, no links, nothing is placed.
 // The win % is always the user's own guess: every answer says so.
 // Also "Same bet, two lines" (spec E11): one bet at two different lines, Win/Push/Loss by final score. Made-up teams only.
+// E11b: a made-up game board at the top of that card; tapping a line fills Bet, Line A and its price (nothing saved).
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory(require('./odds.js'), require('./ev.js'), require('./render.js'));
   else { root.BL = root.BL || {}; root.BL.compare = factory(root.BL.odds, root.BL.ev, root.BL.render); }
@@ -173,11 +174,69 @@
     '<li>The .5 is called the ' + render.term('half-point', 'hook') + '. It makes a tie with the line impossible.</li>' +
     '<li>A friendlier number usually comes at a worse price. Whether it\'s worth it depends on how often games land in between, and that\'s an estimate.</li></ul>';
 
+  // ---- E11b: a made-up game board that fills Line A (spec docs/specs/e11b-game-board.md) ----
+  // Made-up teams and prices only. One spread per game, for the first-listed team ("Team A"). The % is computed, never stored.
+  var LINE_BOARD = [
+    { game: 'RIV @ LAK', names: 'Riverton Comets at Lakeshore Owls', picks: [
+      { id: 'g1-spread', kind: 'spread', team: 'RIV', line: -2.5, odds: -125, nearby: -3.5 },
+      { id: 'g1-over', kind: 'over', line: 44.5, odds: -110, nearby: 45 },
+      { id: 'g1-under', kind: 'under', line: 44.5, odds: -110, nearby: 45 }] },
+    { game: 'HBR @ SPR', names: 'Harbor City Gulls at Springvale Elks', picks: [
+      { id: 'g2-spread', kind: 'spread', team: 'HBR', line: 3.5, odds: -130, nearby: 2.5 },
+      { id: 'g2-over', kind: 'over', line: 41, odds: -105, nearby: 40.5 },
+      { id: 'g2-under', kind: 'under', line: 41, odds: -115, nearby: 41.5 }] },
+    { game: 'NGT @ BAY', names: 'Northgate Foxes at Bayport Herons', picks: [
+      { id: 'g3-spread', kind: 'spread', team: 'NGT', line: 7, odds: -110, nearby: 6.5 },
+      { id: 'g3-over', kind: 'over', line: 47.5, odds: -120, nearby: 47 },
+      { id: 'g3-under', kind: 'under', line: 47.5, odds: 100, nearby: 48 }] }
+  ];
+  var BOARD_DEFAULT_STATUS = 'Or skip this and type your own lines below.';
+
+  // What goes in a Line box: spread keeps its sign (−2.5, +3.5); totals are just the number (44.5).
+  function boxLine(kind, n) { return kind === 'spread' ? lineLabel('spread', n) : String(n); }
+  // Button line 1: "RIV −2.5" or "Over 44.5".
+  function pickLabel(p) { return p.kind === 'spread' ? p.team + ' ' + lineLabel('spread', p.line) : lineLabel(p.kind, p.line); }
+
+  function findPick(id) {
+    for (var g = 0; g < LINE_BOARD.length; g++) {
+      for (var i = 0; i < LINE_BOARD[g].picks.length; i++) if (LINE_BOARD[g].picks[i].id === id) return LINE_BOARD[g].picks[i];
+    }
+    return null;
+  }
+
+  // pick = a LINE_BOARD pick, or null for the default text.
+  function boardStatusText(pick) {
+    if (!pick) return BOARD_DEFAULT_STATUS;
+    var start = 'Line A is ' + pickLabel(pick) + ' at ' + odds.formatOdds(pick.odds) + '. ';
+    return start + (pick.kind === 'spread' ? pick.team + ' is Team A. ' : '') +
+      'Now type a nearby Line B, like ' + boxLine(pick.kind, pick.nearby) + ', and its price.';
+  }
+
+  function lineBoardHtml() {
+    var games = LINE_BOARD.map(function (g) {
+      var buttons = g.picks.map(function (p) {
+        return '<button type="button" class="ln-pick" id="ln-pick-' + p.id + '" data-pick="' + p.id + '" aria-pressed="false">' +
+          '<span class="ln-pick-line">' + esc(pickLabel(p)) + '</span><span class="visually-hidden">, price </span>' +
+          '<span class="ln-pick-price num">' + esc(odds.formatOdds(p.odds)) + ' · <span class="be">' + esc(odds.formatPct(odds.breakEven(p.odds))) + '</span></span>' +
+          '<span class="ln-pick-tag" aria-hidden="true">Line A</span></button>';
+      }).join('');
+      return '<div class="ln-game" role="group" aria-label="' + esc(g.game) + '">' +
+        '<p class="ln-game-code">' + esc(g.game) + '</p><p class="ln-game-names">' + esc(g.names) + '</p>' +
+        '<div class="ln-picks">' + buttons + '</div></div>';
+    }).join('');
+    return '<div class="ln-board-wrap">' +
+      '<p class="eyebrow" id="ln-board-title">Pick a line from a game</p>' +
+      '<p class="small muted">Example — made-up prices</p>' +
+      '<p class="small ln-board-intro">Each game has a ' + render.term('spread', 'spread') + ' and a ' + render.term('total', 'total') + '. Tap one to fill in Line A.</p>' +
+      '<div class="ln-board" role="group" aria-labelledby="ln-board-title">' + games + '</div>' +
+      '<p id="ln-board-status" class="small muted" aria-live="polite">' + BOARD_DEFAULT_STATUS + '</p></div>';
+  }
+
   function linesFormHtml() {
     function input(id, label, ph) {
       return '<div class="field"><label for="' + id + '">' + label + '</label><input id="' + id + '" type="text" inputmode="text" autocomplete="off" placeholder="' + ph + '"></div>';
     }
-    return '<div class="card compare-card" id="lines-card">' +
+    return '<div class="card compare-card" id="lines-card">' + lineBoardHtml() +
       '<div class="field"><label for="ln-kind">Bet</label><select id="ln-kind">' +
       '<option value="spread">Spread (Team A)</option><option value="over">Total: Over</option><option value="under">Total: Under</option></select></div>' +
       '<div class="compare-prices">' + input('ln-a', 'Line A', '-2.5') + input('ln-a-odds', 'Price for line A', '-125') + '</div>' +
@@ -231,9 +290,40 @@
       });
       doc.getElementById('ln-out').innerHTML = linesResultHtml(r);
     }
-    function onChange(e) { if (e.target && /^ln-(kind|a|a-odds|b|b-odds)$/.test(e.target.id)) update(); }
+    // E11b: only one board button is pressed at a time (pickId null = none).
+    function setPressed(pickId) {
+      Array.prototype.forEach.call(mount.querySelectorAll('.ln-pick'), function (b) {
+        b.setAttribute('aria-pressed', b.getAttribute('data-pick') === pickId ? 'true' : 'false');
+      });
+      doc.getElementById('ln-board-status').textContent = boardStatusText(pickId ? findPick(pickId) : null);
+    }
+    // Setting .value fires no input event, so this updates the results itself. Line B and its price keep what the user typed.
+    function pickLine(p) {
+      doc.getElementById('ln-kind').value = p.kind;
+      doc.getElementById('ln-a').value = boxLine(p.kind, p.line);
+      doc.getElementById('ln-a-odds').value = odds.formatOdds(p.odds);
+      setPressed(p.id);
+      if (v('ln-b').trim() === '' && v('ln-b-odds').trim() === '') {
+        // No errors for boxes the user hasn't reached yet (tap only; typing still runs update()).
+        Object.keys(ids).forEach(function (k) { doc.getElementById(ids[k]).removeAttribute('aria-invalid'); });
+        doc.getElementById('ln-out').innerHTML = linesResultHtml(null);
+      } else update();
+      doc.getElementById('ln-b').focus();
+    }
+    function onChange(e) {
+      if (!e.target || !/^ln-(kind|a|a-odds|b|b-odds)$/.test(e.target.id)) return;
+      // A hand edit to Bet, Line A or Price A means the board pick no longer matches: unpress it. Line B edits keep it.
+      if (/^ln-(kind|a|a-odds)$/.test(e.target.id)) setPressed(null);
+      update();
+    }
+    function onClick(e) {
+      var btn = e.target && e.target.closest ? e.target.closest('.ln-pick') : null;
+      var p = btn ? findPick(btn.getAttribute('data-pick')) : null;
+      if (p) pickLine(p);
+    }
     mount.addEventListener('input', onChange);
     mount.addEventListener('change', onChange);
+    mount.addEventListener('click', onClick);
     return { update: update };
   }
 
@@ -263,5 +353,6 @@
   return { BET_TYPES: BET_TYPES, BOOKS: BOOKS, CAVEAT: CAVEAT, compare: compare, formHtml: formHtml, resultHtml: resultHtml, start: start,
     LINE_KINDS: LINE_KINDS, LINE_ERROR_SPREAD: LINE_ERROR_SPREAD, LINE_ERROR_TOTAL: LINE_ERROR_TOTAL, SAME_LINE_ERROR: SAME_LINE_ERROR,
     GAP_ERROR: GAP_ERROR, LINES_CAVEAT: LINES_CAVEAT, parseLine: parseLine, compareLines: compareLines,
-    linesFormHtml: linesFormHtml, linesResultHtml: linesResultHtml, startLines: startLines };
+    linesFormHtml: linesFormHtml, linesResultHtml: linesResultHtml, startLines: startLines,
+    LINE_BOARD: LINE_BOARD, lineBoardHtml: lineBoardHtml, boardStatusText: boardStatusText };
 });

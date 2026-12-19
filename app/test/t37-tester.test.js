@@ -56,9 +56,12 @@ test('T37 Tess: every example line in lessons 22 and 24 fits 140 visible charact
   [NEW22, NEW24, LABEL, '50 new bets so far.'].forEach((t) => assert.doesNotMatch(t, PROMISE, t));
 });
 
-test('T37 Tess: freeze fixtures changed only the lesson 22 / 24 lines (compared with HEAD)', () => {
-  const head = (f) => JSON.parse(execFileSync('git', ['show', 'HEAD:app/test/fixtures/' + f], { cwd: ROOT, encoding: 'utf8' }));
-  const now = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', f), 'utf8'));
+// Pinned to the T37 commit and its parent (not HEAD), so this keeps working after T37 and later nights are committed.
+const T37_COMMIT = '2eb2e86b1c987f0b1f980ea02aa60ae2f4a45b33';
+const T37_PARENT = '88dbdd91627904d78bcab9081d93cbe443d17144';
+test('T37 Tess: freeze fixtures changed only the lesson 22 / 24 lines (T37 commit vs its parent)', () => {
+  const head = (f) => JSON.parse(execFileSync('git', ['show', T37_PARENT + ':app/test/fixtures/' + f], { cwd: ROOT, encoding: 'utf8' }));
+  const now = (f) => JSON.parse(execFileSync('git', ['show', T37_COMMIT + ':app/test/fixtures/' + f], { cwd: ROOT, encoding: 'utf8' }));
   const diffs = (a, b, at = '') => {
     if (typeof a !== 'object' || a === null) return a === b ? [] : [at];
     const keys = new Set(Object.keys(a).concat(Object.keys(b || {})));
@@ -68,10 +71,10 @@ test('T37 Tess: freeze fixtures changed only the lesson 22 / 24 lines (compared 
   assert.deepEqual(diffs(head('lessons-before-e18a.json'), now('lessons-before-e18a.json')), ['/' + i22 + '/example/lines/3']);
   assert.deepEqual(diffs(head('lessons-before-e18b.json'), now('lessons-before-e18b.json')), ['/' + i22 + '/example/lines/3', '/' + i24 + '/example/lines/2']);
   // Every other frozen fixture is untouched.
-  const changed = execFileSync('git', ['diff', '--name-only', 'HEAD', '--', 'app/test/fixtures'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').sort();
+  const changed = execFileSync('git', ['diff', '--name-only', T37_PARENT, T37_COMMIT, '--', 'app/test/fixtures'], { cwd: ROOT, encoding: 'utf8' }).trim().split('\n').sort();
   assert.deepEqual(changed, ['app/test/fixtures/lessons-before-e18a.json', 'app/test/fixtures/lessons-before-e18b.json']);
   // The freeze still bites: any other change to lessons 1–24 differs from the fixture.
-  const b = now('lessons-before-e18b.json'), live24 = JSON.parse(JSON.stringify(LESSONS.slice(0, 24)));
+  const b = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'lessons-before-e18b.json'), 'utf8')), live24 = JSON.parse(JSON.stringify(LESSONS.slice(0, 24)));
   live24[23].tool = b[23].tool; // E18c adds a tool to 24 (the existing freeze test accounts for this)
   assert.equal(diffs(b, live24).length, 0);
   live24[0].example.lines[0] += ' x';
