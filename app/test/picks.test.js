@@ -4,6 +4,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
 const picks = require('../src/picks.js');
+const P = require('../src/plain.js');
+const { QB_NAMES } = require('./qb-names.js');
 const news = require('../src/news.js');
 const data = require('../samples/app-data.json');
 
@@ -126,6 +128,7 @@ test('browser 390px: Our Picks cards look like Games cards (one question row, OU
   const browser = await playwright.chromium.launch();
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+    await context.clock.setFixedTime(new Date('2026-11-27T12:00:00Z')); // T28: the fixture's day (Fri Nov 27), before DEN @ PIT kicks off
     await context.route('**/*', (r) => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));
     await context.addInitScript(() => {
       localStorage.setItem('bl-age-ok', 'yes');
@@ -193,7 +196,7 @@ test('browser 390px: Our Picks cards look like Games cards (one question row, OU
     }
 
     const first = page.locator('.pick-card').first();
-    assert.doesNotMatch(await first.innerText(), /lock|bet this|guarantee/i);
+    assert.doesNotMatch(P.withoutNames(await first.innerText(), QB_NAMES, /lock/i), /lock|bet this|guarantee/i); // W2l: real QB names ok
     // Picked side matches the model's lean in the data.
     const pickSide = await first.locator('.side-add.is-pick').getAttribute('data-slip-side');
     assert.match(await first.locator('.side-add.is-pick').getAttribute('aria-label'), /^Our practice pick\. Add .+ to slip$/);

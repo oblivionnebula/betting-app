@@ -1,0 +1,183 @@
+{
+ "game": "2026_12_DEN_PIT",
+ "market": "Receiving yards",
+ "book": "BetMGM",
+ "final": {
+  "DEN": 5,
+  "PIT": 27
+ },
+ "graded_by": "scripts/grade_forward_props.py",
+ "stake": 100,
+ "saved": {
+  "commit": "82f98e3138b81c88e76dd9bd34389f841126ecf5",
+  "committed_utc": "2026-11-27T10:45:01Z",
+  "pushed_to_github_utc": "2026-11-27T10:45:03Z",
+  "kickoff_utc": "2026-11-27T20:00:00Z"
+ },
+ "picks": [
+  {
+   "player": "Jaylen Waddle",
+   "team": "DEN",
+   "side": "UNDER",
+   "line": 42.5,
+   "odds": -111,
+   "grade": "B",
+   "actual": 53,
+   "result": "Lost",
+   "profit": -100.0,
+   "offense_snaps": 47,
+   "note": "5 catches on 8 targets."
+  },
+  {
+   "player": "Evan Engram",
+   "team": "DEN",
+   "side": "UNDER",
+   "line": 20.5,
+   "odds": -105,
+   "grade": "B",
+   "actual": 0,
+   "result": "Won",
+   "profit": 95.24,
+   "offense_snaps": 38,
+   "note": "0 catches on 2 targets."
+  },
+  {
+   "player": "Darnell Washington",
+   "team": "PIT",
+   "side": "OVER",
+   "line": 15.5,
+   "odds": -115,
+   "grade": "C",
+   "actual": 0,
+   "result": "Lost",
+   "profit": -100.0,
+   "offense_snaps": 37,
+   "note": "He played 37 offense snaps but isn't in the stats file: 0 receiving yards, so the pick counts."
+  },
+  {
+   "player": "Pat Bryant",
+   "team": "DEN",
+   "side": "OVER",
+   "line": 24.5,
+   "odds": -135,
+   "grade": "C",
+   "actual": 42,
+   "result": "Won",
+   "profit": 74.07,
+   "offense_snaps": 42,
+   "note": "4 catches on 7 targets."
+  },
+  {
+   "player": "DK Metcalf",
+   "team": "PIT",
+   "side": "OVER",
+   "line": 28.5,
+   "odds": -105,
+   "grade": "C",
+   "actual": 36,
+   "result": "Won",
+   "profit": 95.24,
+   "offense_snaps": 38,
+   "note": "3 catches on 4 targets."
+  },
+  {
+   "player": "Roman Wilson",
+   "team": "PIT",
+   "side": "OVER",
+   "line": 14.5,
+   "odds": 100,
+   "grade": "C",
+   "actual": 37,
+   "result": "Won",
+   "profit": 100,
+   "offense_snaps": 5,
+   "note": "1 catch on 1 target."
+  },
+  {
+   "player": "Pat Freiermuth",
+   "team": "PIT",
+   "side": "OVER",
+   "line": 20.5,
+   "odds": -120,
+   "grade": "D",
+   "actual": 1,
+   "result": "Lost",
+   "profit": -100.0,
+   "offense_snaps": 36,
+   "note": "1 catch on 1 target."
+  },
+  {
+   "player": "Jaylen Warren",
+   "team": "PIT",
+   "side": "OVER",
+   "line": 16.5,
+   "odds": -135,
+   "grade": "D",
+   "actual": 0,
+   "result": "Lost",
+   "profit": -100.0,
+   "offense_snaps": 32,
+   "note": "1 catch on 2 targets."
+  }
+ ],
+ "summary": {
+  "picks": 8,
+  "won": 4,
+  "lost": 4,
+  "pushes": 0,
+  "voids": 0,
+  "profit": -35.45,
+  "win_pct": 50.0,
+  "break_even_pct": 53.5,
+  "likely_range_pct": [
+   21.5,
+   78.5
+  ],
+  "closing_line_value": null,
+  "closing_line_note": "Not measured: closing prop lines were not saved.",
+  "breakdown": {
+   "note": "Just a breakdown of the same picks, not a test. Far too few to say the letter grades work.",
+   "c_or_better": {
+    "picks": 6,
+    "won": 4,
+    "lost": 2,
+    "pushes": 0,
+    "voids": 0,
+    "profit": 164.55
+   },
+   "d": {
+    "picks": 2,
+    "won": 0,
+    "lost": 2,
+    "pushes": 0,
+    "voids": 0,
+    "profit": -200.0
+   }
+  },
+  "note": "8 picks from one game prove nothing either way. Practice only, no real money."
+ },
+ "sources": {
+  "picks": {
+   "file": "data/snapshots/2026_12_DEN_PIT-graded-receiving.json",
+   "sha256": "1cc6c1f0a4dc25ce4b3e3e7bda6475953a38e6c303eafaae58a501710481dbed"
+  },
+  "stats": {
+   "file": "data/nflverse/stats_player_week_2026.csv.gz",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv.gz",
+   "fetched_utc": "2026-12-15T10:43:01Z",
+   "sha256": "2c5d0a165d9bebc6d6308a36183b645f31d17638a0e7b105f67828984cd81097"
+  },
+  "final_score": {
+   "file": "data/nflverse/games.csv",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv",
+   "fetched_utc": "2026-12-15T10:43:01Z",
+   "sha256": "a6533755f49f9d46ce4ad0837e1fc4870cb95911e3a2b2295070398ffd8d38a7"
+  },
+  "snaps": {
+   "file": "data/results/2026_12_DEN_PIT-offense-snaps.json",
+   "url": "https://github.com/nflverse/nflverse-data/releases/download/snap_counts/snap_counts_2026.csv",
+   "fetched_utc": "2026-12-16T10:42:41Z",
+   "sha256": "01fd9eb4df812dc8b6c021a9267cec80bb0571e6e19d0aaa235450d58e109775"
+  }
+ }
+}

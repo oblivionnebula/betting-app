@@ -84,6 +84,29 @@
       profit: wins * win - (n - wins) * stake, worstStreak: worstLosingStreak(results), seed: seed };
   }
 
+  // Lesson 24 "Try it: estimate first" card (spec E18c). Fixed made-up game; prices invented. Nothing is saved.
+  //   Team C −130: 130 ÷ 230 = 56.52%, $100 wins $76.92. Team D +110: 100 ÷ 210 = 47.62%, $100 wins $110.
+  //   Sum 104.14%; vig out 54.27% / 45.73% → about 54% / 46%.
+  var ESTIMATE_GAME = [{ team: 'Team C', odds: -130 }, { team: 'Team D', odds: 110 }];
+  var ESTIMATE_ERROR = 'Type a whole number from 1 to 99, like 50.';
+
+  // text = your chance that Team C wins, a whole number 1–99 ("55" or "55%"). Team D gets 100 − that.
+  // Returns { ok: false, error } or { ok: true, pct, sides: [{ team, odds, pct, breakEven, gap (points), avgPer100 }],
+  // above: the team whose break-even your number clears, or null (both can't: the two break-evens add up to more than 100%), fair: vig-out % per side }.
+  function estimateFirst(text) {
+    var s = String(text == null ? '' : text).trim().replace(/%$/, '');
+    if (!/^\d{1,2}$/.test(s) || Number(s) < 1) return { ok: false, error: ESTIMATE_ERROR };
+    var pct = Number(s), mine = [pct, 100 - pct];
+    var bes = ESTIMATE_GAME.map(function (g) { return odds.breakEven(g.odds); }), sum = bes[0] + bes[1];
+    var sides = ESTIMATE_GAME.map(function (g, i) {
+      var p = mine[i] / 100;
+      return { team: g.team, odds: g.odds, pct: mine[i], breakEven: bes[i], gap: (p - bes[i]) * 100, avgPer100: expectedValue(g.odds, 100, p) };
+    });
+    var above = sides.filter(function (x) { return x.gap > 0; })[0];
+    return { ok: true, pct: pct, sides: sides, above: above ? above.team : null, fair: bes.map(function (b) { return b / sum * 100; }) };
+  }
+
   return { SHIFT: SHIFT, PCT_ERROR: PCT_ERROR, SIM_SIZES: SIM_SIZES, expectedValue: expectedValue, parsePct: parsePct,
-    signedMoney: signedMoney, calculate: calculate, rng: rng, worstLosingStreak: worstLosingStreak, simulate: simulate };
+    signedMoney: signedMoney, calculate: calculate, rng: rng, worstLosingStreak: worstLosingStreak, simulate: simulate,
+    ESTIMATE_GAME: ESTIMATE_GAME, ESTIMATE_ERROR: ESTIMATE_ERROR, estimateFirst: estimateFirst };
 });

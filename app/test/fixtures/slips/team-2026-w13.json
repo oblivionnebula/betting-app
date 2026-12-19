@@ -1,0 +1,50 @@
+{
+ "schema": "team-parlay-v1",
+ "label": "Practice",
+ "week": 13,
+ "season": 2026,
+ "logged_at": "2026-12-06T11:54:31Z",
+ "rule": "One leg of each kind from this week's practice log (data/paper/football-picks.json), each from a different game, skipping games with a QB warning: the moneyline = the Strong who-wins pick with the highest market chance; the spread = the Strong spread pick with the strongest read (ties: higher market chance); the total = the strongest total pick (Strong, else Lean). Logged before the first kickoff at the logged prices. (Nebula 2026-12-06: include spread, total and moneyline; selection order is a Manager default pending her confirmation.)",
+ "price_source": "Prices and lines as logged in data/paper/football-picks.json on 2026-11-30 (consensus, nflverse). Not BetMGM. Market chance = no-vig price from data/nflverse/games.csv (refreshed 2026-12-01) when the line there matches the logged line; otherwise null (line moved, not measured).",
+ "stake": 100,
+ "legs": [
+  {
+   "game_id": "2026_13_MIA_DEN",
+   "sport": "NFL",
+   "market": "moneyline",
+   "side": "DEN",
+   "line": null,
+   "label": "Broncos to win (vs Dolphins)",
+   "price": -1140,
+   "market_chance": 0.894,
+   "kickoff": "2026-12-06T21:05:00Z",
+   "result": null
+  },
+  {
+   "game_id": "2026_13_JAX_CHI",
+   "sport": "NFL",
+   "market": "spread",
+   "side": "JAX",
+   "line": 3.5,
+   "label": "Jaguars +3.5 (at Bears)",
+   "price": -112,
+   "market_chance": 0.505,
+   "kickoff": "2026-12-06T18:00:00Z",
+   "result": null
+  },
+  {
+   "game_id": "2026_13_DET_ATL",
+   "sport": "NFL",
+   "market": "total",
+   "side": "Over",
+   "line": 51.5,
+   "label": "Lions at Falcons: Over 51.5 total points",
+   "price": -108,
+   "market_chance": null,
+   "market_chance_note": "Line moved to 52.5 by Dec 1, so not measured; totals are priced near 50%.",
+   "kickoff": "2026-12-06T18:00:00Z",
+   "result": null
+  }
+ ],
+ "status": "open"
+}

@@ -124,9 +124,30 @@
     return (f.rain ? '🌧️ ' : '') + bits.join(' + ') + ' — usually fewer points';
   }
 
+  // Banned promise words (W2l), same rule as scripts/football_read.py banned_in: "lock", "guarantee", "free money"
+  // are never allowed, except inside an exact real QB full name from the data (e.g. "Drew Lock" is a player).
+  // Only whole names in the same case are skipped, so "a lock", "Bob Lock" or "Drew Locks" are still caught.
+  var PROMISE_WORDS = /\b(lock|locks|guaranteed|guarantee|free money)\b/i;
+  function escapeRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function withoutNames(text, names, re) {
+    re = re || PROMISE_WORDS;
+    var t = String(text == null ? '' : text);
+    Array.from(names || []).filter(function (n, i, all) { return typeof n === 'string' && re.test(n) && all.indexOf(n) === i; })
+      .sort(function (a, b) { return b.length - a.length; })
+      .forEach(function (n) { t = t.replace(new RegExp('(?<!\\w)' + escapeRe(n) + '(?!\\w)', 'g'), ' '); });
+    return t;
+  }
+  // The banned word found (e.g. "lock"), or null.
+  function bannedIn(text, names, re) {
+    re = re || PROMISE_WORDS;
+    var m = withoutNames(text, names, re).match(re);
+    return m ? m[0] : null;
+  }
+
   return { money: money, STAKE: STAKE, winOn: winOn, chanceWord: chanceWord, chanceOfOdds: chanceOfOdds, confidenceWord: confidenceWord,
     MODEL_PROVEN: MODEL_PROVEN, CONFIDENCE_NOTE: CONFIDENCE_NOTE,
     noVigChance: noVigChance, chanceBand: chanceBand, aboutFraction: aboutFraction, chanceLine: chanceLine, chanceDetail: chanceDetail,
     COIN_FLIP_NOTE: COIN_FLIP_NOTE,
-    propQuestion: propQuestion, spreadSide: spreadSide, winBy: winBy, shortText: shortText, badWeatherLine: badWeatherLine };
+    propQuestion: propQuestion, spreadSide: spreadSide, winBy: winBy, shortText: shortText, badWeatherLine: badWeatherLine,
+    PROMISE_WORDS: PROMISE_WORDS, withoutNames: withoutNames, bannedIn: bannedIn };
 });

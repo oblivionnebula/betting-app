@@ -1,0 +1,46 @@
+{
+ "schema": "team-parlay-v1",
+ "label": "Practice",
+ "week": 13,
+ "season": 2026,
+ "logged_at": "2026-12-06T11:21:28Z",
+ "rule": "3 legs = the three Strong who-wins practice picks with the highest market chance in the week's log (data/paper/football-picks.json), one per game, skipping games with a QB warning; logged before the first of those kickoffs at the logged prices. (Manager default, Nebula 2026-12-06 \u2014 pending her confirmation.)",
+ "price_source": "Prices as logged in data/paper/football-picks.json on 2026-11-30 (consensus, nflverse). Not BetMGM. Market chance = no-vig moneyline from data/nflverse/games.csv (refreshed 2026-12-01).",
+ "stake": 100,
+ "legs": [
+  {
+   "game_id": "2026_13_MIA_DEN",
+   "sport": "NFL",
+   "market": "who_wins",
+   "side": "DEN",
+   "label": "Broncos to win (vs Dolphins)",
+   "price": -1140,
+   "market_chance": 0.894,
+   "kickoff": "2026-12-06T21:05:00Z",
+   "result": null
+  },
+  {
+   "game_id": "2026_13_CIN_CLE",
+   "sport": "NFL",
+   "market": "who_wins",
+   "side": "CIN",
+   "label": "Bengals to win (at Browns)",
+   "price": -397,
+   "market_chance": 0.753,
+   "kickoff": "2026-12-06T18:00:00Z",
+   "result": null
+  },
+  {
+   "game_id": "2026_13_GB_NO",
+   "sport": "NFL",
+   "market": "who_wins",
+   "side": "GB",
+   "label": "Packers to win (at Saints)",
+   "price": -280,
+   "market_chance": 0.738,
+   "kickoff": "2026-12-06T18:00:00Z",
+   "result": null
+  }
+ ],
+ "status": "open"
+}

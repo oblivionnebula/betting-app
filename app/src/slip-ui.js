@@ -14,7 +14,12 @@
   try { storage = window.localStorage; } catch (e) { storage = null; }
   var loaded = S.loadTickets(storage);
   var tickets = loaded.tickets, stored = loaded.ok, confirming = null;
-  function persist() { stored = S.saveTickets(storage, tickets); }
+  var listeners = [];
+  // Every change to the saved list also tells Our Slip (our-slip.js), which shares this same array.
+  function persist() {
+    stored = S.saveTickets(storage, tickets);
+    listeners.slice().forEach(function (fn) { try { fn(); } catch (e) { /* keep going */ } });
+  }
   function findTicket(no) { for (var i = 0; i < tickets.length; i++) if (tickets[i].no === no) return tickets[i]; return null; }
 
   // ---- Games and final scores ----
@@ -367,12 +372,30 @@
     var box = $('#tickets-body');
     if (!box) return;
     regrade();
-    var h = tallyHtml(S.tally(tickets, finalFor, new Date()));
+    var practice = S.practiceOnly(tickets); // Our Slip's weekly records are real bets, not pretend money: they stay off this screen
+    var h = tallyHtml(S.tally(practice, finalFor, new Date()));
     if (!stored) h += '<p class="small">This browser won\'t let the app save, so tickets last until you close this page.</p>';
-    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My Practice Bets".</p>';
-    h += S.newestFirst(tickets).map(ticketItemHtml).join('');
+    if (!practice.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My Practice Bets".</p>';
+    h += S.newestFirst(practice).map(ticketItemHtml).join('');
     box.innerHTML = h;
   }
+  // Shared with Our Slip (our-slip.js) so both screens use one list and one save (no double writes).
+  BL.slipTickets = {
+    list: function () { return tickets; },
+    add: function (t) { tickets.push(t); persist(); renderTickets(); },
+    remove: function (no) { tickets = tickets.filter(function (x) { return x.no !== no; }); persist(); renderTickets(); },
+    // Taps Won / Lost / Push on a typed leg; tapping the same one again sets it back to pending.
+    setResult: function (no, i, res) {
+      var tk = findTicket(no), leg = tk && tk.legs[i];
+      if (!leg) return;
+      leg.result = leg.result === res ? 'pending' : res;
+      persist(); renderTickets();
+    },
+    onChange: function (fn) { listeners.push(fn); },
+    saved: function () { return stored; },
+    finalFor: finalFor
+  };
+
   function focusIn(sel) { var el = $(sel); if (el) el.focus(); }
 
   // ---- Events ----
