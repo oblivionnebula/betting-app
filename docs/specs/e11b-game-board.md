@@ -45,7 +45,7 @@ Inside `#lines-card`, **first thing in the card**, above the **Bet** select. Bui
 
 ## Buttons
 
-`<button type="button" class="ln-pick" id="ln-pick-g1-spread" data-pick="g1-spread" aria-pressed="false">`. Contents: `<span class="ln-pick-line">RIV −2.5</span><span class="visually-hidden">, price </span><span class="ln-pick-price num">−125 · <span class="be">55.6%</span></span>`.
+`<button type="button" class="ln-pick" id="ln-pick-g1-spread" data-pick="g1-spread" aria-pressed="false" aria-label="RIV −2.5, price −125, break-even 55.6%">` (T39: the label is computed, so screen readers skip the "·"). Contents: `<span class="ln-pick-line">RIV −2.5</span><span class="ln-pick-price num">−125 · <span class="be">55.6%</span></span>`.
 
 - Look: `--bg-elevated` fill, 1px `--border-subtle`, radius `--radius-sm`, padding 8px, left-aligned, min-height 44px (it will be about 56px). Line 1 is Inter 700 15px (14px on phones) `--text-primary`, tabular-nums. Line 2 is 13px (12px on phones) `--text-secondary`, with the % in lime `.be`. Hover: `--border-strong`. Focus: the global `:focus-visible` lime ring.
 - **Pressed** (`aria-pressed="true"`): 1.5px `--accent-primary` border and `--accent-primary-soft` fill (same as `.news-chip[aria-pressed="true"]`), plus a small `Line A` tag top-right (black `--accent-on` on lime, Inter 700 11px, `aria-hidden="true"`), so the pressed state isn't shown by colour alone. Only one button can be pressed at a time.
@@ -71,7 +71,7 @@ Tapping the button that is already pressed fills the same values again (this res
 
 - Tab order: the `spread` and `total` term buttons, then the 9 board buttons in table order (game 1 spread, Over, Under, then game 2 …), then Bet → Line A → Price A → Line B → Price B, then the learning-box terms (same as E11).
 - Native `<button>`: Enter and Space both work. No roving arrow keys (kept small on purpose).
-- A screen reader reads, e.g., "RIV −2.5, price −125 · 55.6%, toggle button, not pressed". The status change is announced by `aria-live`.
+- Each button has an `aria-label` built from the same values, so a screen reader reads, e.g., "RIV −2.5, price −125, break-even 55.6%, toggle button, not pressed" (totals: "Over 44.5, price −110, break-even 52.4%"). The visible text is unchanged. The status change is announced by `aria-live`.
 
 ## Layout
 

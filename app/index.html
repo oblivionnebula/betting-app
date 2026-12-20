@@ -6801,11 +6801,16 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
       'Now type a nearby Line B, like ' + boxLine(pick.kind, pick.nearby) + ', and its price.';
   }
 
+  // Screen-reader name for a board button: "RIV −2.5, price −125, break-even 55.6%".
+  function pickAriaLabel(p) {
+    return pickLabel(p) + ', price ' + odds.formatOdds(p.odds) + ', break-even ' + odds.formatPct(odds.breakEven(p.odds));
+  }
+
   function lineBoardHtml() {
     var games = LINE_BOARD.map(function (g) {
       var buttons = g.picks.map(function (p) {
-        return '<button type="button" class="ln-pick" id="ln-pick-' + p.id + '" data-pick="' + p.id + '" aria-pressed="false">' +
-          '<span class="ln-pick-line">' + esc(pickLabel(p)) + '</span><span class="visually-hidden">, price </span>' +
+        return '<button type="button" class="ln-pick" id="ln-pick-' + p.id + '" data-pick="' + p.id + '" aria-pressed="false" aria-label="' + esc(pickAriaLabel(p)) + '">' +
+          '<span class="ln-pick-line">' + esc(pickLabel(p)) + '</span>' +
           '<span class="ln-pick-price num">' + esc(odds.formatOdds(p.odds)) + ' · <span class="be">' + esc(odds.formatPct(odds.breakEven(p.odds))) + '</span></span>' +
           '<span class="ln-pick-tag" aria-hidden="true">Line A</span></button>';
       }).join('');

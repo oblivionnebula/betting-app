@@ -446,10 +446,12 @@ test('E11b HTML: every row of the spec table, exact wording, no real books, no l
     ['g2-spread', 'HBR +3.5', '−130', '56.5%'], ['g2-over', 'Over 41', '−105', '51.2%'], ['g2-under', 'Under 41', '−115', '53.5%'],
     ['g3-spread', 'NGT +7', '−110', '52.4%'], ['g3-over', 'Over 47.5', '−120', '54.5%'], ['g3-under', 'Under 47.5', '+100', '50.0%']];
   for (const [id, line, price, pct] of rows) {
-    assert.ok(h.includes('<button type="button" class="ln-pick" id="ln-pick-' + id + '" data-pick="' + id + '" aria-pressed="false">' +
-      '<span class="ln-pick-line">' + line + '</span><span class="visually-hidden">, price </span><span class="ln-pick-price num">' + price +
+    assert.ok(h.includes('<button type="button" class="ln-pick" id="ln-pick-' + id + '" data-pick="' + id + '" aria-pressed="false"' +
+      ' aria-label="' + line + ', price ' + price + ', break-even ' + pct + '">' +
+      '<span class="ln-pick-line">' + line + '</span><span class="ln-pick-price num">' + price +
       ' · <span class="be">' + pct + '</span></span>'), id);
   }
+  assert.ok(!h.includes('visually-hidden'), 'aria-label replaces the hidden ", price " span');
   for (const [code, names] of [['RIV @ LAK', 'Riverton Comets at Lakeshore Owls'], ['HBR @ SPR', 'Harbor City Gulls at Springvale Elks'], ['NGT @ BAY', 'Northgate Foxes at Bayport Herons']]) {
     assert.ok(h.includes('<div class="ln-game" role="group" aria-label="' + code + '">'), code);
     assert.ok(h.includes(names), names);
@@ -466,6 +468,22 @@ test('E11b HTML: every row of the spec table, exact wording, no real books, no l
   assert.equal(C.boardStatusText(p('g1-spread')), 'Line A is RIV −2.5 at −125. RIV is Team A. Now type a nearby Line B, like −3.5, and its price.');
   assert.equal(C.boardStatusText(p('g1-over')), 'Line A is Over 44.5 at −110. Now type a nearby Line B, like 45, and its price.');
   assert.equal(C.boardStatusText(null), 'Or skip this and type your own lines below.');
+});
+
+test('T39: board buttons have a clean screen-reader name (spread and total), no "·", no space before a comma', () => {
+  const h = C.lineBoardHtml();
+  const labels = {};
+  for (const m of h.matchAll(/<button[^>]*class="ln-pick" id="ln-pick-([^"]+)"[^>]*aria-label="([^"]*)"/g)) labels[m[1]] = m[2];
+  assert.equal(Object.keys(labels).length, 9);
+  assert.equal(labels['g1-spread'], 'RIV −2.5, price −125, break-even 55.6%');
+  assert.equal(labels['g2-spread'], 'HBR +3.5, price −130, break-even 56.5%');
+  assert.equal(labels['g1-over'], 'Over 44.5, price −110, break-even 52.4%');
+  assert.equal(labels['g3-under'], 'Under 47.5, price +100, break-even 50.0%');
+  for (const [id, label] of Object.entries(labels)) {
+    assert.ok(!label.includes('·'), id);
+    assert.doesNotMatch(label, /\s,|^\s|\s$|\s{2}/, id);
+    assert.doesNotMatch(label, /-\d/, id + ' uses the true minus sign');
+  }
 });
 
 test('browser: E11b acceptance 4–10 — tap fills Line A, keeps Line B, unpresses on hand edits, keyboard, widths, no requests', { skip }, async () => {

@@ -168,8 +168,9 @@ test('E11b Tess browser: double tap, re-tap resets an edited Line A, Line B edit
     assert.equal(await page.$$eval('#lines-card [aria-invalid]', (e) => e.length), 0);
     // Accessible name: line, price, %, no "Line A" tag text.
     const name = await page.locator('#ln-pick-g1-spread').evaluate((b) => b.innerText);
-    // Chromium joins the flex-item spans with a space ("RIV −2.5 , price …"); the words and order are what matter, and the "Line A" tag is left out.
-    assert.equal(await page.getByRole('button', { name: new RegExp('^RIV ' + M + '2\\.5 ?, price ' + M + '125 · 55\\.6%$'), pressed: true }).count(), 1, 'accessible name/pressed: ' + name);
+    // T39: the aria-label gives a clean name (no stray space before a comma, no "·"); the "Line A" tag is left out.
+    assert.equal(await page.getByRole('button', { name: 'RIV ' + M + '2.5, price ' + M + '125, break-even 55.6%', exact: true, pressed: true }).count(), 1, 'accessible name/pressed: ' + name);
+    assert.equal(await page.getByRole('button', { name: 'Over 44.5, price ' + M + '110, break-even 52.4%', exact: true, pressed: false }).count(), 1, 'total accessible name');
 
     // Line B edits do not clear the press.
     await page.fill('#ln-b', M + '3.5');
