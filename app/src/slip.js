@@ -24,6 +24,10 @@
   var FOOTER = 'Not a sportsbook. No bets, no money. 21+ · 1-800-GAMBLER';
   var AUTO = { spread: true, total: true, moneyline: true }; // graded from the final score
   var RESULTS = { won: true, lost: true, push: true };
+  // Practice journal (T40): two optional short notes written when the ticket is made.
+  var NOTE_MAX = 200;
+  var NOTE_LABELS = { why: 'Why I like it at this price', risk: 'What could go wrong' };
+  var NOTE_HEADING = 'What I wrote';
 
   function fmtLine(n) { return n === 0 ? 'PK' : (n > 0 ? '+' : '−') + Math.abs(n); }
   function gameLabel(g) { return g.away + ' @ ' + g.home; }
@@ -147,21 +151,41 @@
     return 'FTS-' + d.getFullYear() + '-' + pad(d.getMonth() + 1, 2) + '-' + pad(d.getDate(), 2) + '-' + pad(Math.floor(r() * 10000) % 10000, 4);
   }
 
+  // Journal note -> { why, risk } (trimmed, blank -> null), or null when there's nothing to keep.
+  // A bad note (not an object, a field that isn't text, or longer than NOTE_MAX) is dropped as a whole.
+  function cleanNote(n) {
+    if (!n || typeof n !== 'object' || Array.isArray(n)) return null;
+    var out = {}, keys = ['why', 'risk'];
+    for (var i = 0; i < keys.length; i++) {
+      var v = n[keys[i]];
+      if (v === undefined || v === null) { out[keys[i]] = null; continue; }
+      if (typeof v !== 'string') return null;
+      v = v.trim();
+      if (v.length > NOTE_MAX) return null;
+      out[keys[i]] = v || null;
+    }
+    return out.why || out.risk ? out : null;
+  }
+
   // taken: list of ticket numbers already used (to avoid a repeat).
-  function makeTicket(legs, mode, stakeText, now, rand, taken) {
+  // note (optional): { why, risk } from the practice slip; kept on the ticket only when something is filled in.
+  function makeTicket(legs, mode, stakeText, now, rand, taken, note) {
     var r = slipResult(legs, mode, stakeText);
     if (!r.ok) return r;
     now = now || new Date();
     var no = ticketNumber(now, rand), tries = 0;
     while (taken && taken.indexOf(no) >= 0 && tries++ < 50) no = ticketNumber(now, rand);
-    return { ok: true, ticket: {
+    var ticket = {
       v: 1, no: no, createdAt: now.toISOString(), type: r.mode, stake: r.stake,
       american: r.mode === 'parlay' ? r.american : null, breakEven: r.mode === 'parlay' ? r.breakEven : null, payout: r.total,
       legs: legs.map(function (l) {
         return { label: l.label, market: l.market, odds: l.odds, line: l.line === undefined ? null : l.line, team: l.team || null, side: l.side || null,
           gameId: l.gameId || null, game: l.game || null, kickoff: l.kickoff || null, result: 'pending' };
       })
-    } };
+    };
+    var n = cleanNote(note);
+    if (n) ticket.note = n;
+    return { ok: true, ticket: ticket };
   }
 
   function ticketStake(t) { return t.type === 'parlay' ? t.stake : t.stake * t.legs.length; }
@@ -250,12 +274,22 @@
     return t.type === 'parlay' ? odds.formatPct(t.breakEven, 2) : 'each bet its own % (above)';
   }
   function legOddsText(l) { return odds.formatOdds(l.odds) + ' · ' + odds.formatPct(odds.breakEven(l.odds)); }
+  // The filled-in journal lines, e.g. ['Why I like it at this price: Their QB is back']. Empty when there's no note.
+  function noteLines(t) {
+    var n = t && cleanNote(t.note), out = [];
+    if (!n) return out;
+    if (n.why) out.push(NOTE_LABELS.why + ': ' + n.why);
+    if (n.risk) out.push(NOTE_LABELS.risk + ': ' + n.risk);
+    return out;
+  }
 
   function ticketText(t) {
     var lines = [BRAND, 'PRACTICE TICKET — NOT A REAL BET', 'No. ' + t.no, whenText(t.createdAt), typeText(t), ''];
     t.legs.forEach(function (l, i) {
       lines.push((i + 1) + '. ' + l.label + (l.game ? ' (' + l.game + ')' : '') + '  ' + legOddsText(l));
     });
+    var notes = noteLines(t);
+    if (notes.length) lines.push.apply(lines, ['', NOTE_HEADING + ':'].concat(notes));
     lines.push('');
     if (t.type === 'parlay') lines.push('Combined odds: ' + parlay.formatAmerican(t.american));
     lines.push('Stake: ' + stakeText(t) + ' (pretend money)');
@@ -272,12 +306,21 @@
       t.legs.every(function (l) { return l && typeof l === 'object' && typeof l.label === 'string' && odds.isValidAmericanOdds(l.odds); }) &&
       (t.type !== 'parlay' || (t.legs.length >= 2 && typeof t.american === 'number' && typeof t.breakEven === 'number'));
   }
+  // Old tickets have no note and load as before; a bad note is dropped and the ticket still loads.
+  function withCleanNote(t) {
+    if (!('note' in t)) return t;
+    var n = cleanNote(t.note);
+    if (n && n.why === t.note.why && n.risk === t.note.risk) return t;
+    var copy = Object.assign({}, t);
+    if (n) copy.note = n; else delete copy.note;
+    return copy;
+  }
   function loadTickets(storage) {
     try {
       var raw = storage ? storage.getItem(STORE_KEY) : null;
       if (!raw) return { ok: !!storage, tickets: [] };
       var list = JSON.parse(raw);
-      return { ok: true, tickets: Array.isArray(list) ? list.filter(isTicket) : [] };
+      return { ok: true, tickets: Array.isArray(list) ? list.filter(isTicket).map(withCleanNote) : [] };
     } catch (e) { return { ok: false, tickets: [] }; }
   }
   function saveTickets(storage, list) {
@@ -299,6 +342,7 @@
     fmtLine: fmtLine, lineLeg: lineLeg, propLeg: propLeg, checkAdd: checkAdd, createSlip: createSlip,
     parseSlipStake: parseSlipStake, slipResult: slipResult, ticketNumber: ticketNumber, makeTicket: makeTicket, ticketStake: ticketStake,
     gradeLeg: gradeLeg, legResult: legResult, gradeTicket: gradeTicket, weekStart: weekStart, tally: tally,
+    NOTE_MAX: NOTE_MAX, NOTE_LABELS: NOTE_LABELS, NOTE_HEADING: NOTE_HEADING, cleanNote: cleanNote, noteLines: noteLines,
     whenText: whenText, typeText: typeText, stakeText: stakeText, needsText: needsText, legOddsText: legOddsText, ticketText: ticketText,
     isTicket: isTicket, loadTickets: loadTickets, saveTickets: saveTickets, newestFirst: newestFirst,
     isWeekly: isWeekly, practiceOnly: practiceOnly, weeklyOnly: weeklyOnly
