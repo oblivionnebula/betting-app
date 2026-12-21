@@ -281,3 +281,143 @@ test('Tess T41: Back from an unsaved ticket keeps what I typed in the note boxes
     assert.equal(await page.inputValue('#slip-note-risk'), 'Wind over 20 mph');
   } finally { await context.close(); }
 });
+
+// ---- Re-test of Bianca's fix (965dee7) ----
+const caret = (loc) => loc.evaluate((e) => [e.selectionStart, e.selectionEnd]);
+async function setCaret(loc, a, b) { await loc.evaluate((e, r) => { e.focus(); e.setSelectionRange(r[0], r[1]); }, [a, b === undefined ? a : b]); }
+
+test('Tess T41 re-test: Enter and multi-line pastes mid-text become one space and the cursor stays where you were typing', { skip }, async () => {
+  const { page, context, errors } = await open({ width: 390 });
+  await addLegAndOpenSlip(page);
+  const box = page.locator('#slip-note-why');
+  // Enter in the middle.
+  await box.fill('onetwo'); await setCaret(box, 3); await page.keyboard.press('Enter');
+  assert.equal(await box.inputValue(), 'one two');
+  assert.deepEqual(await caret(box), [4, 4]);
+  await page.keyboard.type('X');
+  assert.equal(await box.inputValue(), 'one Xtwo');
+  // Enter next to spaces: spaces around the break fold into one.
+  await box.fill('one  two'); await setCaret(box, 4); await page.keyboard.press('Enter');
+  assert.equal(await box.inputValue(), 'one two');
+  assert.deepEqual(await caret(box), [4, 4]);
+  // Multi-line paste (blank lines, tabs) in the middle. (Windows CRLF is tested with a real Ctrl+V below:
+  // Playwright's insertText keeps the \r, which a real paste doesn't, and then Chrome's caret count is off.)
+  await box.fill('startend'); await setCaret(box, 5);
+  await page.keyboard.insertText('a \n\n\tb\nc');
+  assert.equal(await box.inputValue(), 'starta b cend');
+  assert.deepEqual(await caret(box), [10, 10]);
+  await page.keyboard.type('!');
+  assert.equal(await box.inputValue(), 'starta b c!end');
+  // Paste over a selection.
+  await box.fill('keep REPLACE keep'); await setCaret(box, 5, 12);
+  await page.keyboard.insertText('x\ny');
+  assert.equal(await box.inputValue(), 'keep x y keep');
+  assert.deepEqual(await caret(box), [8, 8]);
+  // Mid-text paste that overflows 200 with line breaks: never > 200, counter agrees, cursor inside the box, text after the cursor kept.
+  await box.fill('a'.repeat(95) + 'b'.repeat(95)); await setCaret(box, 95);
+  await page.keyboard.insertText('L1\nL2\nL3\nL4\nL5');
+  const v = await box.inputValue();
+  assert.ok(v.length <= 200, 'length ' + v.length);
+  assert.ok(v.endsWith('b'.repeat(95)), v);
+  assert.ok(!/\n/.test(v), v);
+  assert.equal(await page.textContent('#slip-note-why-count'), v.length + '/200');
+  // (Cursor after an overflowing paste is checked with a real Ctrl+V below; Playwright's insertText puts it 4 too far on its own.)
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Tess T41 re-test: Back, edit, Make again, Save keeps the edited note; X without saving keeps the boxes; Save empties them', { skip }, async () => {
+  const { page, context, errors } = await open({ width: 390 });
+  await addLegAndOpenSlip(page);
+  await page.fill('#slip-note-why', 'First thought');
+  await page.click('#slip-make');
+  await page.click('#sheet-back');
+  assert.equal(await page.inputValue('#slip-note-why'), 'First thought');
+  await page.fill('#slip-note-why', 'Second thought');
+  await page.fill('#slip-stake', '25');
+  await page.click('#slip-make');
+  assert.ok((await page.innerText('#sheet .tk-notes')).includes(WHY + ': Second thought'));
+  // Close without saving: nothing saved, the note is still in the box next time.
+  await page.click('#sheet-close');
+  assert.equal((await savedList(page)).length, 0);
+  await page.click('#slip-pill');
+  assert.equal(await page.inputValue('#slip-note-why'), 'Second thought');
+  assert.equal(await page.textContent('#slip-note-why-count'), '14/200');
+  await page.click('#slip-make');
+  await page.click('#tk-save');
+  await page.click('#sheet-back');
+  assert.equal(await page.inputValue('#slip-note-why'), '');
+  assert.equal(await page.textContent('#slip-note-why-count'), '0/200');
+  const saved = await savedList(page);
+  assert.equal(saved.length, 1);
+  assert.deepEqual(saved[0].note, { why: 'Second thought', risk: null });
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Tess T41 re-test: Clear, or removing the last leg, means an old note never shows up on a new slip', { skip }, async () => {
+  const { page, context, errors } = await open({ width: 390 });
+  const other = () => page.locator('.game-card:not([data-game="2026_12_DEN_PIT"]) .slip-add').first();
+  await addLegAndOpenSlip(page);
+  await page.fill('#slip-note-why', 'PIT reason');
+  await page.fill('#slip-note-risk', 'PIT risk');
+  await page.click('#slip-clear');
+  await page.click('#sheet-close');
+  await other().click();
+  await page.click('#slip-pill');
+  assert.equal(await page.inputValue('#slip-note-why'), '');
+  assert.equal(await page.inputValue('#slip-note-risk'), '');
+  assert.equal(await page.textContent('#slip-note-why-count'), '0/200');
+  // Remove the last leg.
+  await page.fill('#slip-note-risk', 'NO risk');
+  await page.click('.slip-remove');
+  await page.click('#sheet-close');
+  await page.locator('.game-card[data-game="2026_12_DEN_PIT"]').getByLabel('Add PIT +4.5 to slip').click();
+  await page.click('#slip-pill');
+  assert.equal(await page.inputValue('#slip-note-risk'), '');
+  // Removing one of two legs keeps the note.
+  await page.fill('#slip-note-why', 'Two-leg note');
+  await page.click('#sheet-close');
+  await other().click();
+  await page.click('#slip-pill');
+  await page.locator('.slip-remove').first().click();
+  assert.equal(await page.inputValue('#slip-note-why'), 'Two-leg note');
+  // The hint is read with each box.
+  for (const id of ['slip-note-why', 'slip-note-risk']) {
+    assert.deepEqual((await page.getAttribute('#' + id, 'aria-describedby')).split(' '), ['slip-notes-hint', id + '-count']);
+  }
+  assert.equal(await page.locator('#slip-notes-hint').count(), 1);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('Tess T41 re-test: a real Ctrl+V of Windows text (CRLF) mid-text gives one space per break and the right cursor', { skip }, async () => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 844 } });
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await context.route('**/*', (route) => (route.request().url().startsWith('file:') ? route.continue() : route.abort()));
+  const page = await context.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(String(e)));
+  await page.goto(FILE_URL);
+  if (await page.locator('#age-gate').isVisible()) await page.click('#age-yes');
+  await addLegAndOpenSlip(page);
+  const box = page.locator('#slip-note-why');
+  await page.evaluate(() => navigator.clipboard.writeText('a \r\n\r\n\tb\r\nc'));
+  await box.fill('startend'); await setCaret(box, 5);
+  await page.keyboard.press('Control+V');
+  assert.equal(await box.inputValue(), 'starta b cend');
+  assert.deepEqual(await caret(box), [10, 10]);
+  await page.keyboard.type('!');
+  assert.equal(await box.inputValue(), 'starta b c!end');
+  assert.equal(await page.textContent('#slip-note-why-count'), '14/200');
+  // Overflowing multi-line paste mid-text: cut at 200, breaks become spaces, cursor right after the pasted part.
+  await page.evaluate(() => navigator.clipboard.writeText('L1\r\nL2\r\nL3\r\nL4\r\nL5'));
+  await box.fill('a'.repeat(95) + 'b'.repeat(95)); await setCaret(box, 95);
+  await page.keyboard.press('Control+V');
+  const v = await box.inputValue();
+  assert.ok(v.length <= 200 && v.startsWith('a'.repeat(95)) && v.endsWith('b'.repeat(95)) && !/[\r\n]/.test(v), JSON.stringify(v));
+  assert.equal(await page.textContent('#slip-note-why-count'), v.length + '/200');
+  assert.deepEqual(await caret(box), [v.length - 95, v.length - 95]);
+  assert.deepEqual(errors, []);
+  await context.close();
+});
