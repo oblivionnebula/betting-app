@@ -65,6 +65,7 @@ for (const width of [320, 390, 1280]) {
       assert.equal(oneLine(await page.locator('label[for="' + id + '"]').innerText()), label);
       assert.equal(await page.getByLabel(label, { exact: true }).getAttribute('id'), id);
       assert.equal(await page.locator('#' + id).getAttribute('maxlength'), '200');
+      assert.equal(await page.locator('#' + id).getAttribute('aria-describedby'), 'slip-notes-hint ' + id + '-count');
       assert.equal(await page.textContent('#' + id + '-count'), '0/200');
       const box = await page.locator('#' + id).boundingBox();
       assert.ok(box.height >= 44, id + ' height ' + box.height);
@@ -165,6 +166,14 @@ test('T41 check 3: the box stops at 200 (typing, pasting, emoji counted like cle
   // A line break becomes a space (a note is one line).
   await box.fill('Line one\nline two');
   assert.equal(await box.inputValue(), 'Line one line two');
+  await box.fill('Line one  \n\r\n \t line two');
+  assert.equal(await box.inputValue(), 'Line one line two');
+  // Pressing Enter mid-note: the break becomes a space and the cursor stays where it was.
+  await box.fill('abcdef');
+  await box.evaluate((e) => e.setSelectionRange(3, 3));
+  await page.keyboard.press('Enter');
+  await page.keyboard.type('X');
+  assert.equal(await box.inputValue(), 'abc Xdef');
   // Whatever the box allows, cleanNote keeps (nothing dropped whole).
   await box.fill('🏈'.repeat(150));
   const v = await box.inputValue();
@@ -172,6 +181,27 @@ test('T41 check 3: the box stops at 200 (typing, pasting, emoji counted like cle
   assert.deepEqual(S.cleanNote({ risk: v }), { why: null, risk: v });
   await page.click('#slip-make');
   assert.ok((await page.innerText('#sheet .ticket')).includes(RISK + ': ' + v));
+  assert.deepEqual(errors, []);
+  await context.close();
+});
+
+test('T41: Clear, or removing the last leg, empties the notes; a new slip starts blank', { skip }, async () => {
+  const { page, context, errors } = await open({ width: 390 });
+  await addLegAndOpenSlip(page);
+  assert.equal(await page.textContent('#slip-notes-hint'), 'Optional. Saved on the ticket so you can look back after the game. You can\'t change it later.');
+  await page.fill('#slip-note-why', 'PIT reason');
+  await page.click('#slip-clear');
+  await page.click('#sheet-close');
+  await page.locator('.game-card[data-game="2026_12_DEN_PIT"]').getByLabel('Add DEN ML to slip').click();
+  await page.click('#slip-pill');
+  assert.equal(await page.inputValue('#slip-note-why'), '');
+  await page.fill('#slip-note-risk', 'DEN reason');
+  await page.click('.slip-remove');
+  await page.click('#sheet-close');
+  await page.locator('.game-card[data-game="2026_12_DEN_PIT"]').getByLabel('Add PIT +4.5 to slip').click();
+  await page.click('#slip-pill');
+  assert.equal(await page.inputValue('#slip-note-risk'), '');
+  assert.equal(await page.textContent('#slip-note-risk-count'), '0/200');
   assert.deepEqual(errors, []);
   await context.close();
 });

@@ -146,26 +146,37 @@
   // Two optional note boxes (Why I like it at this price / What could go wrong), each with an "N/200" counter.
   function noteFieldsHtml() {
     return '<div class="slip-notes" role="group" aria-labelledby="slip-notes-title"><p class="eyebrow" id="slip-notes-title">Practice journal</p>' +
-      '<p class="small">Optional. Saved on the ticket so you can look back after the game. Can\'t be changed later.</p>' +
+      '<p class="small" id="slip-notes-hint">Optional. Saved on the ticket so you can look back after the game. You can\'t change it later.</p>' +
       NOTE_KEYS.map(function (k) {
         var id = 'slip-note-' + k, v = draft[k];
         return '<div class="field"><label for="' + id + '">' + esc(S.NOTE_LABELS[k]) + '</label>' +
-          '<textarea id="' + id + '" class="slip-note" data-note="' + k + '" rows="2" maxlength="' + S.NOTE_MAX + '" autocomplete="off" aria-describedby="' + id + '-count">' +
+          '<textarea id="' + id + '" class="slip-note" data-note="' + k + '" rows="2" maxlength="' + S.NOTE_MAX + '" autocomplete="off" aria-describedby="slip-notes-hint ' + id + '-count">' +
           esc(v) + '</textarea><p class="small num note-count" id="' + id + '-count">' + noteCountText(v) + '</p></div>';
       }).join('') + '</div>';
   }
   // Counts the way cleanNote() does (string length, so an emoji counts as 2).
   function noteCountText(v) { return v.length + '/' + S.NOTE_MAX; }
-  // One line only (a line break becomes a space), never past NOTE_MAX, never half an emoji.
+  // One line only: line breaks (with the spaces/tabs around them) become one space.
+  var BREAKS = /[ \t]*(\r\n?|\n)+[ \t]*/g;
+  function oneLineNote(v) { return v.replace(BREAKS, ' '); }
+  // Never past NOTE_MAX (counted like cleanNote()), never half an emoji (surrogate pair).
   function capNote(v) {
-    v = v.replace(/\r\n?|\n/g, ' ');
+    v = oneLineNote(v);
     if (v.length <= S.NOTE_MAX) return v;
     v = v.slice(0, S.NOTE_MAX);
     return /[\uD800-\uDBFF]$/.test(v) ? v.slice(0, -1) : v;
   }
   function onNoteInput(el) {
     var v = capNote(el.value);
-    if (v !== el.value) el.value = v;
+    if (v !== el.value) {
+      // Keep the cursor where it was, moved back by whatever was taken out before it.
+      var a = el.selectionStart, b = el.selectionEnd, raw = el.value;
+      el.value = v;
+      if (typeof a === 'number' && typeof b === 'number') {
+        var at = function (i) { return Math.min(oneLineNote(raw.slice(0, i)).length, v.length); };
+        try { el.setSelectionRange(at(a), at(b)); } catch (e) { /* not focused */ }
+      }
+    }
     draft[el.getAttribute('data-note')] = v;
     $('#' + el.id + '-count').textContent = noteCountText(v);
   }
@@ -220,7 +231,6 @@
   function makeTicket() {
     var r = S.makeTicket(store.legs, mode(), store.stake, new Date(), null, tickets.map(function (t) { return t.no; }), { why: draft.why, risk: draft.risk });
     if (!r.ok) { var m = $('#slip-msg'); m.className = 'import-msg error'; m.textContent = r.error; return; }
-    draft = { why: '', risk: '' }; // the notes now live on the ticket; the boxes start empty next time
     BL.ui.openSheet({ type: 'ticket', ticket: r.ticket, saved: false });
   }
 
@@ -229,6 +239,7 @@
     tickets.push(view.ticket);
     persist();
     view.saved = true;
+    draft = { why: '', risk: '' }; // the notes now live on a saved ticket; the boxes start empty next time
     var b = $('#tk-save'); b.disabled = true; b.textContent = 'Saved to My Practice Bets';
     $('#tk-msg').textContent = stored ? 'Saved. Find it in the ≡ menu → My Practice Bets.' : 'Saved for this visit (this browser won\'t let the app keep it after you close the page). Find it in the ≡ menu → My Practice Bets.';
     renderTickets();
@@ -457,7 +468,7 @@
     }
     if (t.matches('.mode-btn')) { store.setMode(t.getAttribute('data-mode')); return focusIn('.mode-btn[data-mode="' + store.mode + '"]'); }
     if (t.id === 'slip-make') return makeTicket();
-    if (t.id === 'slip-clear') { store.clear(); toast('Slip cleared.'); return $('#sheet').focus(); }
+    if (t.id === 'slip-clear') { draft = { why: '', risk: '' }; store.clear(); toast('Slip cleared.'); return $('#sheet').focus(); }
     if (t.id === 'tk-save' && view && view.ticket) return saveTicket(view);
     if (t.id === 'tk-image' && view && view.ticket) return saveImage(view.ticket);
     if (t.id === 'tk-copy' && view && view.ticket) return copyText(S.ticketText(view.ticket), $('#tk-msg'));
@@ -487,6 +498,7 @@
     BL.ui.registerSheet('ticket', { html: ticketSheetHtml });
     store.onChange(function () {
       updatePill(); syncAddButtons();
+      if (store.legs.length === 0) draft = { why: '', risk: '' }; // an empty slip starts a new journal entry
       var v = BL.ui.currentView();
       if (v && v.type === 'slip') BL.ui.renderSheet();
     });

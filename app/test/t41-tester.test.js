@@ -269,7 +269,7 @@ test('Tess T41: Our Slip tab has no journal boxes and shows no "What I wrote"', 
 });
 
 // Found 2026-12-21: notes vanish if you make a ticket, then tap Back without saving (e.g. to change the stake).
-test('Tess T41: Back from an unsaved ticket keeps what I typed in the note boxes', { skip, todo: 'bug: notes cleared on Make, lost if ticket not saved' }, async () => {
+test('Tess T41: Back from an unsaved ticket keeps what I typed in the note boxes', { skip }, async () => {
   const { page, context } = await open({ width: 390 });
   await addLegAndOpenSlip(page);
   await page.fill('#slip-note-why', 'Their QB is back');
