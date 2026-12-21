@@ -380,7 +380,7 @@
   }
 
   // ---------- Tooltip for underlined words ----------
-  var tip = { key: null, hideTimer: null, mutedAt: null, mouseAt: null };
+  var tip = { key: null, hideTimer: null, mutedAt: null, mouseAt: null, anchor: null };
   var lastPointer = 'mouse';
 
   function showTip(el) {
@@ -397,7 +397,14 @@
     var w = Math.min(300, document.documentElement.clientWidth - 16);
     box.style.width = w + 'px';
     box.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - w - 8)) + 'px';
-    box.style.top = (r.bottom + window.scrollY + 6) + 'px';
+    // On a computer (can hover), open above the word when it fits under the sticky top bar, so the box doesn't
+    // cover the next line (T42); else below as before. Phones (no hover) keep the box below, unchanged.
+    var h = box.getBoundingClientRect().height; // measured after the text and width are set
+    var bar = document.querySelector('.topbar');
+    var barBottom = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+    var canHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
+    var above = canHover && r.top - 6 - h >= barBottom;
+    box.style.top = ((above ? r.top - 6 - h : r.bottom + 6) + window.scrollY) + 'px';
   }
 
   function hideTipSoon() {
