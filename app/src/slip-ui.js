@@ -14,6 +14,8 @@
   try { storage = window.localStorage; } catch (e) { storage = null; }
   var loaded = S.loadTickets(storage);
   var tickets = loaded.tickets, stored = loaded.ok, confirming = null;
+  // Practice journal (T40/T41): what's typed in the two note boxes, kept here so a re-drawn slip doesn't lose it.
+  var NOTE_KEYS = ['why', 'risk'], draft = { why: '', risk: '' };
   var listeners = [];
   // Every change to the saved list also tells Our Slip (our-slip.js), which shares this same array.
   function persist() {
@@ -134,10 +136,49 @@
       '<input id="slip-stake" type="text" inputmode="decimal" autocomplete="off" value="' + esc(store.stake) + '"></div>';
     h += '<div id="slip-out" aria-live="polite">' + slipOutHtml() + '</div>';
     h += BL.render.learnBox('<p>' + esc(S.HONEST) + '</p>', 'What this means', 'slip-honest');
+    h += noteFieldsHtml();
     h += '<div class="slip-actions"><button type="button" id="slip-make" class="btn btn-primary">Make my ticket</button>' +
       '<button type="button" id="slip-clear" class="btn btn-secondary">Clear</button></div>' +
       '<p id="slip-msg" class="import-msg" role="status" aria-live="polite"></p>';
     return h;
+  }
+
+  // Two optional note boxes (Why I like it at this price / What could go wrong), each with an "N/200" counter.
+  function noteFieldsHtml() {
+    return '<div class="slip-notes" role="group" aria-labelledby="slip-notes-title"><p class="eyebrow" id="slip-notes-title">Practice journal</p>' +
+      '<p class="small">Optional. Saved on the ticket so you can look back after the game. Can\'t be changed later.</p>' +
+      NOTE_KEYS.map(function (k) {
+        var id = 'slip-note-' + k, v = draft[k];
+        return '<div class="field"><label for="' + id + '">' + esc(S.NOTE_LABELS[k]) + '</label>' +
+          '<textarea id="' + id + '" class="slip-note" data-note="' + k + '" rows="2" maxlength="' + S.NOTE_MAX + '" autocomplete="off" aria-describedby="' + id + '-count">' +
+          esc(v) + '</textarea><p class="small num note-count" id="' + id + '-count">' + noteCountText(v) + '</p></div>';
+      }).join('') + '</div>';
+  }
+  // Counts the way cleanNote() does (string length, so an emoji counts as 2).
+  function noteCountText(v) { return v.length + '/' + S.NOTE_MAX; }
+  // One line only (a line break becomes a space), never past NOTE_MAX, never half an emoji.
+  function capNote(v) {
+    v = v.replace(/\r\n?|\n/g, ' ');
+    if (v.length <= S.NOTE_MAX) return v;
+    v = v.slice(0, S.NOTE_MAX);
+    return /[\uD800-\uDBFF]$/.test(v) ? v.slice(0, -1) : v;
+  }
+  function onNoteInput(el) {
+    var v = capNote(el.value);
+    if (v !== el.value) el.value = v;
+    draft[el.getAttribute('data-note')] = v;
+    $('#' + el.id + '-count').textContent = noteCountText(v);
+  }
+
+  // "What I wrote": built only from noteLines() (cleaned, filled-in notes), each line escaped. '' when there's no note.
+  function notesHtml(t) {
+    var lines = S.noteLines(t);
+    if (!lines.length) return '';
+    return '<div class="tk-notes"><p class="tk-notes-title">' + esc(S.NOTE_HEADING) + '</p><ul>' + lines.map(function (line) {
+      var label = '';
+      NOTE_KEYS.forEach(function (k) { var p = S.NOTE_LABELS[k] + ': '; if (!label && line.indexOf(p) === 0) label = p; });
+      return '<li>' + (label ? '<span class="tk-note-label">' + esc(label) + '</span>' + esc(line.slice(label.length)) : esc(line)) + '</li>';
+    }).join('') + '</ul></div>';
   }
 
   // "DEN −4.5" with the team code as a team-color badge (same text). Labels without a team stay plain.
@@ -157,6 +198,7 @@
       return '<li><span class="tl-label">' + legLabel(l) + '</span>' + (l.game ? '<span class="small">' + esc(l.game) + '</span>' : '') +
         '<span class="tl-odds">' + plainOdds(l.odds) + '</span></li>';
     }).join('') + '</ol>';
+    h += notesHtml(t);
     h += '<dl class="ticket-sum">' +
       (t.type === 'parlay' ? '<div><dt>Combined odds</dt><dd class="num">' + BL.parlay.formatAmerican(t.american) + '</dd></div>' : '') +
       '<div><dt>Stake</dt><dd class="num">' + esc(S.stakeText(t)) + '</dd></div>' +
@@ -176,8 +218,9 @@
   }
 
   function makeTicket() {
-    var r = S.makeTicket(store.legs, mode(), store.stake, new Date(), null, tickets.map(function (t) { return t.no; }));
+    var r = S.makeTicket(store.legs, mode(), store.stake, new Date(), null, tickets.map(function (t) { return t.no; }), { why: draft.why, risk: draft.risk });
     if (!r.ok) { var m = $('#slip-msg'); m.className = 'import-msg error'; m.textContent = r.error; return; }
+    draft = { why: '', risk: '' }; // the notes now live on the ticket; the boxes start empty next time
     BL.ui.openSheet({ type: 'ticket', ticket: r.ticket, saved: false });
   }
 
@@ -353,6 +396,7 @@
       } else if (r === 'pending') li += '<p class="small muted">Grades itself when the final score is in.</p>';
       return li + '</li>';
     }).join('') + '</ol>';
+    h += notesHtml(t);
     h += '<dl class="tk-sum"><div><dt>Stake</dt><dd class="num">' + esc(S.stakeText(t)) + '</dd></div>' +
       (g.returned === null
         ? '<div><dt>Pays if it wins</dt><dd class="num">' + money(t.payout) + '</dd></div>'
@@ -448,10 +492,12 @@
     });
     document.addEventListener('click', onClick);
     document.addEventListener('input', function (e) {
+      if (e.target.matches && e.target.matches('.slip-note')) { if (!e.isComposing) onNoteInput(e.target); return; }
       if (e.target.id !== 'slip-stake') return;
       store.setStake(e.target.value);
       $('#slip-out').innerHTML = slipOutHtml();
     });
+    document.addEventListener('compositionend', function (e) { if (e.target.matches && e.target.matches('.slip-note')) onNoteInput(e.target); });
     document.addEventListener('bl-finals', renderTickets);
     $('#tickets-title').setAttribute('tabindex', '-1');
     updatePill();
