@@ -147,6 +147,26 @@ test('T42: word right under the top bar opens its box below and never over the t
   await ctx.close();
 });
 
+test('T42: on a 1280 desktop page, a touch press on a word opens the box below the word', { skip, timeout: 120000 }, async () => {
+  const { ctx, p } = await page({ viewport: { width: 1280, height: 800 } });
+  await p.evaluate(() => window.BL.ui.selectTab('calculators'));
+  await p.mouse.move(0, 0);
+  assert.ok(await p.evaluate(markStackedPair), 'found a word with room above it');
+  const A = p.locator('[data-t42="a"]');
+  await A.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  // A finger press (pointerType touch), then the mouseover the browser sends after a tap, shows the box.
+  await A.evaluate((e) => {
+    e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerType: 'touch' }));
+    e.dispatchEvent(new MouseEvent('mouseover', { bubbles: true }));
+  });
+  assert.equal(await tipShown(p), await A.getAttribute('data-term'), 'the box shows for the touched word');
+  const a = await rect(A), box = await boxRect(p);
+  assert.ok(box.top >= a.bottom - 0.5, 'box is below the word after a touch (box top ' + box.top + ', word bottom ' + a.bottom + ')');
+  assert.ok(Math.abs(box.top - a.bottom - 6) <= 1, 'gap stays 6px');
+  assert.deepEqual(p.errors, []);
+  await ctx.close();
+});
+
 for (const width of [390, 1280]) {
   test('T42: keyboard focus at ' + width + 'px shows the box fully on screen and never over the top bar', { skip, timeout: 120000 }, async () => {
     const { ctx, p } = await page({ viewport: { width, height: width === 390 ? 740 : 800 } });

@@ -3798,12 +3798,12 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
     var w = Math.min(300, document.documentElement.clientWidth - 16);
     box.style.width = w + 'px';
     box.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - w - 8)) + 'px';
-    // On a computer (can hover), open above the word when it fits under the sticky top bar, so the box doesn't
-    // cover the next line (T42); else below as before. Phones (no hover) keep the box below, unchanged.
+    // On a computer (mouse), open above the word when it fits under the sticky top bar, so the box doesn't cover
+    // the next line (T42); else below as before. Phones and touch (same test as the CSS mouse rule) keep it below.
     var h = box.getBoundingClientRect().height; // measured after the text and width are set
     var bar = document.querySelector('.topbar');
     var barBottom = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
-    var canHover = !window.matchMedia || window.matchMedia('(hover: hover)').matches;
+    var canHover = (!window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches) && lastPointer !== 'touch';
     var above = canHover && r.top - 6 - h >= barBottom;
     box.style.top = ((above ? r.top - 6 - h : r.bottom + 6) + window.scrollY) + 'px';
   }
