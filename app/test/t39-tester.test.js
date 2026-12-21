@@ -58,6 +58,7 @@ test('T39 Tess: every board button has an aria-label and starts not pressed (9 e
 
 async function open(browser, url, width) {
   const context = await browser.newContext({ viewport: { width, height: 900 } });
+  await context.route('**/*', (r) => (r.request().url().startsWith('file:') ? r.continue() : r.abort())); // block every outside request
   await context.addInitScript(() => { try { localStorage.setItem('bl-age-ok', 'yes'); } catch (e) { /* none */ } });
   const page = await context.newPage();
   await page.goto(url);
