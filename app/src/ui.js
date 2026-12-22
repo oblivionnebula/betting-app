@@ -392,19 +392,43 @@
     box.innerHTML = '<b>' + BL.render.esc(t.term) + '</b> — ' + BL.render.esc(t.short) +
       ' <button type="button" class="tip-more" data-open-term="' + key + '">Tap for more</button>';
     box.hidden = false;
+    box.style.maxHeight = ''; box.style.overflowY = ''; // a scroll-limited box never leaves the next one short (T44)
     tip.key = key; tip.anchor = el;
     var r = el.getBoundingClientRect();
     var w = Math.min(300, document.documentElement.clientWidth - 16);
     box.style.width = w + 'px';
     box.style.left = Math.max(8, Math.min(r.left, document.documentElement.clientWidth - w - 8)) + 'px';
     // On a computer (mouse), open above the word when it fits under the sticky top bar, so the box doesn't cover
-    // the next line (T42); else below as before. Phones and touch (same test as the CSS mouse rule) keep it below.
+    // the next line (T42); else below. Phones and touch (same test as the CSS mouse rule) prefer below, and go above
+    // when below would run under the bottom bars (T44). If neither side fits, use the side with more room and scroll.
     var h = box.getBoundingClientRect().height; // measured after the text and width are set
     var bar = document.querySelector('.topbar');
     var barBottom = bar ? Math.max(0, bar.getBoundingClientRect().bottom) : 0;
+    var roomAbove = r.top - 6 - barBottom, roomBelow = tipBottomLimit() - (r.bottom + 6);
     var canHover = (!window.matchMedia || window.matchMedia('(hover: hover) and (pointer: fine)').matches) && lastPointer !== 'touch';
-    var above = canHover && r.top - 6 - h >= barBottom;
+    var above;
+    if (canHover && h <= roomAbove) above = true;
+    else if (h <= roomBelow) above = false;
+    else if (h <= roomAbove) above = true;
+    else {
+      above = roomAbove > roomBelow;
+      h = Math.max(0, above ? roomAbove : roomBelow);
+      box.style.maxHeight = h + 'px'; box.style.overflowY = 'auto';
+    }
     box.style.top = ((above ? r.top - 6 - h : r.bottom + 6) + window.scrollY) + 'px';
+  }
+
+  // Bottom of the free band for the meaning box: the window's visible height, or the top of a fixed bottom bar
+  // (tab bar, slip dock) that is showing, whichever is higher on screen (T44).
+  function tipBottomLimit() {
+    var limit = document.documentElement.clientHeight;
+    ['.tabbar', '.slip-dock'].forEach(function (sel) {
+      var el = document.querySelector(sel);
+      if (!el || el.hidden) return;
+      var br = el.getBoundingClientRect();
+      if (br.height > 0) limit = Math.min(limit, br.top);
+    });
+    return limit;
   }
 
   function hideTipSoon() {
