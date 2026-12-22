@@ -392,7 +392,7 @@
     box.innerHTML = '<b>' + BL.render.esc(t.term) + '</b> — ' + BL.render.esc(t.short) +
       ' <button type="button" class="tip-more" data-open-term="' + key + '">Tap for more</button>';
     box.hidden = false;
-    box.style.maxHeight = ''; box.style.overflowY = ''; // a scroll-limited box never leaves the next one short (T44)
+    box.style.maxHeight = ''; box.style.overflowY = ''; box.style.overscrollBehavior = ''; // a scroll-limited box never leaves the next one short (T44)
     tip.key = key; tip.anchor = el;
     var r = el.getBoundingClientRect();
     var w = Math.min(300, document.documentElement.clientWidth - 16);
@@ -413,7 +413,7 @@
     else {
       above = roomAbove > roomBelow;
       h = Math.max(0, above ? roomAbove : roomBelow);
-      box.style.maxHeight = h + 'px'; box.style.overflowY = 'auto';
+      box.style.maxHeight = h + 'px'; box.style.overflowY = 'auto'; box.style.overscrollBehavior = 'contain'; // page behind stays put
     }
     box.style.top = ((above ? r.top - 6 - h : r.bottom + 6) + window.scrollY) + 'px';
   }

@@ -265,6 +265,7 @@ for (const [width, hover] of [[1280, true], [390, false]]) {
     else assert.ok(Math.abs(box.top - w.bottom - 6) <= 1, 'box below (more room there)');
     assert.ok(box.bottom <= w.top + 0.5 || box.top >= w.bottom - 0.5, 'box does not cover the word');
     assert.notEqual(await maxHeight(p), '', 'max-height is set');
+    assert.equal(await p.evaluate(() => document.getElementById('tooltip').style.overscrollBehavior), 'contain', 'scrolling the box does not scroll the page behind it');
     assert.ok(await p.evaluate(() => { const t = document.getElementById('tooltip'); return t.scrollHeight > t.clientHeight; }), 'the box scrolls');
     // Scroll the box to its end and use "Tap for more".
     await p.evaluate(() => { const t = document.getElementById('tooltip'); t.scrollTop = t.scrollHeight; });
@@ -287,6 +288,7 @@ for (const [width, hover] of [[1280, true], [390, false]]) {
     assert.ok(h2 <= b2.bottom - (w2.bottom + 6), 'precondition: second word has room below');
     await assertInside(p, 'second word');
     assert.equal(await maxHeight(p), '', 'second box has no max-height');
+    assert.equal(await p.evaluate(() => document.getElementById('tooltip').style.overscrollBehavior), '', 'second box has overscroll cleared');
     assert.ok(await p.evaluate(() => { const t = document.getElementById('tooltip'); return t.scrollHeight <= t.clientHeight; }), 'second box shows in full');
     assert.deepEqual(p.errors, []);
     assert.deepEqual(outsideFromBoxes(p), [], 'no outside requests');
