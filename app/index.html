@@ -3794,6 +3794,8 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
       ' <button type="button" class="tip-more" data-open-term="' + key + '">Tap for more</button>';
     box.hidden = false;
     box.style.maxHeight = ''; box.style.overflowY = ''; box.style.overscrollBehavior = ''; // a scroll-limited box never leaves the next one short (T44)
+    if (tip.anchor && tip.anchor !== el) describeByTip(tip.anchor, false);
+    describeByTip(el, true); // screen readers read the short meaning with the word (T45)
     tip.key = key; tip.anchor = el;
     var r = el.getBoundingClientRect();
     var w = Math.min(300, document.documentElement.clientWidth - 16);
@@ -3837,7 +3839,17 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
     tip.hideTimer = setTimeout(hideTip, 250);
   }
 
-  function hideTip() { $('#tooltip').hidden = true; tip.key = null; }
+  function hideTip() {
+    $('#tooltip').hidden = true; tip.key = null;
+    if (tip.anchor) describeByTip(tip.anchor, false);
+  }
+
+  // Add or remove only the "tooltip" id in a word's aria-describedby, keeping any other ids it already had (T45).
+  function describeByTip(el, on) {
+    var ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x !== 'tooltip'; });
+    if (on) ids.push('tooltip');
+    if (ids.length) el.setAttribute('aria-describedby', ids.join(' ')); else el.removeAttribute('aria-describedby');
+  }
 
   // ---------- Events ----------
   var libOpened = false; // a Glossary search lesson row was just tapped (T32)
