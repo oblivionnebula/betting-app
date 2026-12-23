@@ -30,6 +30,13 @@ test('formatMoney: commas every three digits, two decimals, same rounding as toF
   assert.equal(odds.formatMoney(2200000), '$2,200,000.00');
 });
 
+test('formatMoney: NaN, Infinity and 1e21+ fall back to plain toFixed(2), never ".undefined"', () => {
+  assert.equal(odds.formatMoney(NaN), '$NaN');
+  assert.equal(odds.formatMoney(Infinity), '$Infinity');
+  assert.equal(odds.formatMoney(1e22), '$1e+22');
+  assert.equal(odds.formatMoney(-1e21), '$-1e+21');
+});
+
 test('calculate: the sentence uses commas for big stakes', () => {
   const r = odds.calculate('-110', '1000');
   assert.ok(r.ok);
