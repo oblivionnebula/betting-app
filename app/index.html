@@ -262,7 +262,12 @@ input:focus, textarea:focus { border-color: var(--accent-primary); outline: none
 .calc-results dd { margin: 4px 0 0; font: 800 18px var(--font-mono); font-variant-numeric: tabular-nums; }
 
 /* Calculators tab: sliders */
-.slider-card .readout { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
+.slider-card .readout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
+.slider-card .readout > div:last-child { grid-column: 1 / -1; }
+@media (min-width: 560px) {
+  .slider-card .readout { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .slider-card .readout > div:last-child { grid-column: auto; }
+}
 .readout div { background: var(--bg-elevated); border-radius: var(--radius-sm); padding: 12px; min-width: 0; }
 .readout dt { font-size: 12px; color: var(--text-secondary); }
 .readout dd { margin: 4px 0 0; font: 800 clamp(17px, 5vw, 22px) var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
