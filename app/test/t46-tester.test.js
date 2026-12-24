@@ -1,4 +1,5 @@
 // T46 (Tess): edge cases for odds.formatMoney commas, every caller, and the 320px Payout tile before vs after.
+// Updated for T47: the 320px Payout tile check now asserts the number fits (T47 fixed the overflow).
 // Served over http by test/serve.js; every outside request is blocked. Fixture data only. Run: node --test test/t46-tester.test.js
 'use strict';
 const test = require('node:test');
@@ -136,20 +137,23 @@ function setSliders(p, oddsText, stake) {
 function measure(p) {
   return p.evaluate(() => {
     const dd = document.querySelector('#ro-pay'), tile = dd.parentElement;
-    const t = tile.getBoundingClientRect(), d = dd.getBoundingClientRect();
+    const t = tile.getBoundingClientRect();
     const cs = getComputedStyle(tile);
     const contentRight = t.right - parseFloat(cs.paddingRight);
+    // Text width from a Range, not the dd box: since T47 the dd can be much wider than its text.
+    const range = document.createRange(); range.selectNodeContents(dd);
+    const tr = range.getBoundingClientRect();
     return {
       text: dd.textContent, font: getComputedStyle(dd).fontSize,
-      textW: Math.round(dd.scrollWidth * 10) / 10,
-      pastPadding: Math.round((d.left + dd.scrollWidth - contentRight) * 10) / 10,
-      pastTile: Math.round((d.left + dd.scrollWidth - t.right) * 10) / 10,
+      textW: Math.round(tr.width * 10) / 10,
+      pastPadding: Math.round((tr.right - contentRight) * 10) / 10,
+      pastTile: Math.round((tr.right - t.right) * 10) / 10,
       pageScrollW: document.documentElement.scrollWidth,
     };
   });
 }
 
-test('browser: 320px Payout tile, before vs after the comma (measure; page must not scroll sideways)', { skip }, async (t) => {
+test('browser: 320px Payout tile, before vs after the comma: both fit inside the tile since T47; page must not scroll sideways', { skip }, async (t) => {
   const res = {};
   for (const [tag, oldF] of [['before', true], ['after', false]]) {
     const { ctx, p } = await open(writeBuild(tag), 320);
@@ -165,7 +169,10 @@ test('browser: 320px Payout tile, before vs after the comma (measure; page must 
   assert.equal(res.before.text, '$2000.00');
   assert.equal(res.after.text, '$2,000.00');
   assert.ok(res.after.pageScrollW <= 320, 'no sideways scroll at 320px');
-  assert.ok(res.before.pastPadding > 0, 'already spilled past the tile padding before T46 (so follow-up, not a T46 fix)');
+  // Before T47 "$2000.00" spilled ~20px past the tile padding here (the follow-up this test first documented).
+  // T47 gives Payout its own row on phones, so now both texts must sit inside the tile padding.
+  assert.ok(res.before.pastPadding <= 0.5, 'old "$2000.00" fits inside the tile padding after T47 (' + res.before.pastPadding + 'px past)');
+  assert.ok(res.after.pastPadding <= 0.5, '"$2,000.00" fits inside the tile padding after T47 (' + res.after.pastPadding + 'px past)');
 });
 
 test('browser: % calculator with a giant price shows no "undefined" on screen', { skip }, async () => {
