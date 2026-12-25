@@ -58,7 +58,7 @@
       screen: 'A passing yards prop is about the QB\'s total for the game.',
       rule: 'Passing = throwing it, counted in yards.',
       technical: 'Yards gained on the QB\'s completed passes, from the line of scrimmage to where the catcher is stopped, so running after the catch counts. Incomplete passes count 0. In official stats a sack doesn\'t lower the QB\'s passing yards.',
-      misconception: 'One huge game can pull his average up a lot. Look at a usual game (the middle one) and how often he throws, not just the average (Betting 101 lessons 17 and 20).',
+      misconception: 'One huge game can pull his average up a lot. Look at a usual game (the middle one) and how often he throws, not just the average (Betting 101 lessons 17 and 18).',
       related: ['qb', 'over-under', 'line'] },
     'receiving-yards': { term: 'Receiving yards', aliases: ['receiving'],
       short: 'How many yards a player gains on passes they catch.',
