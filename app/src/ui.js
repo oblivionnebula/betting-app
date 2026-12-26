@@ -480,6 +480,7 @@
       return;
     }
     if (t.matches('[data-open-term]')) {
+      if (e.detail > 1) return; // 2nd tap of a double tap lands on the word in the same spot on the new sheet (T49)
       var k = t.getAttribute('data-open-term');
       var anchor = t.matches('.gloss-item, .word') ? t : tip.anchor;
       hideTip();
