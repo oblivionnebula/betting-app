@@ -3914,7 +3914,10 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
     }
     if (t.matches('[data-open-calc]')) { sheet.history.push({ type: 'calc' }); renderSheet(); return; }
     if (t.id === 'menu-btn') return menuOpen() ? closeMenu() : openMenu();
-    if (t.id === 'menu-close') return closeMenu();
+    if (t.id === 'menu-close') {
+      if (e.detail > 1) return; // 2nd click of a double-click on the menu button lands on the menu's close button at small widths (T51)
+      return closeMenu();
+    }
     if (t.matches('[data-menu-go]')) return goArea(t.getAttribute('data-menu-go'));
     if (t.matches('.more-btn')) return BL.render.toggleMore(t, document);
     if (t.matches('.intro-toggle')) return toggleIntro(t);
