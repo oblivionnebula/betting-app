@@ -70,6 +70,10 @@ try:   # the past-date temp folder is removed even if a step below fails
     add_reasons(upcoming, TEAMS, path=GAMES, gl_rows=GL, as_of=asof)
     # G1: the "How they're doing" panel's date line: the last day with a final 2026 regular-season game, up to asof.
     records_thru = records_through(load_games(GAMES), asof)
+    # T3a: player cards (last 5, season, saved BetMGM lines) for teams playing in the next 14 days (scripts/player_cards.py).
+    import player_cards
+    players, players_thru = player_cards.build('data/nflverse/stats_player_week_2026.csv.gz', GAMES, 'data/snapshots/2026-11-27-DEN_PIT-props.json',
+                                               asof, {t for g in upcoming for t in (g['away'], g['home'])})
 finally:
     if tmpdir: tmpdir.cleanup()
 # The last 17 finals, or more when needed so the last full week is never cut short (T33).
@@ -151,5 +155,6 @@ out = dict(asof=asof, recordsThrough=records_thru, source='nflverse (free, open 
 # "Most likely" picks (Nebula, 2026-11-29): how often the moneyline favorite won, by its price (scripts/most_likely.py).
 from most_likely import buckets as most_likely_buckets
 out['mostLikely'] = most_likely_buckets()
+out['players'], out['playersThrough'] = players, players_thru
 json.dump(out, open('app/samples/app-data.json', 'w'), indent=1)
-print('upcoming', len(upcoming), '| last week', len(lastweek), '| forward picks', len(forward), '(%d waiting)' % sum(p['status'] == 'waiting' for p in forward), '| real props', len(props_cards))
+print('upcoming', len(upcoming), '| last week', len(lastweek), '| forward picks', len(forward), '(%d waiting)' % sum(p['status'] == 'waiting' for p in forward), '| real props', len(props_cards), '| players', len(players))
