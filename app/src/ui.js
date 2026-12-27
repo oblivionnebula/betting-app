@@ -523,7 +523,10 @@
     if (t.id === 'fab-calc') return openSheet({ type: 'calc' }, t);
     if (t.id === 'btn-disclaimer') return openSheet({ type: 'disclaimer' }, t);
     if (t.id === 'sheet-close') return closeSheet();
-    if (t.id === 'sheet-back') { sheet.history.pop(); renderSheet(); $('#sheet').focus(); return; }
+    if (t.id === 'sheet-back') {
+      if (e.detail > 1) return; // 2nd tap of a double tap on a word (e.g. "Odds" in the calculator) lands on Back (T50)
+      sheet.history.pop(); renderSheet(); $('#sheet').focus(); return;
+    }
     if (t.id === 'tip-ok') { $('#first-tip').hidden = true; try { localStorage.setItem('fts-tip-dismissed', '1'); } catch (err) { /* file:// may block storage */ } }
   }
 
@@ -572,7 +575,8 @@
     document.addEventListener('submit', function (e) {
       if (e.target.id === 'ask-form') { e.preventDefault(); answerAsk($('#ask-input').value); }
     });
-    $('#sheet-backdrop').addEventListener('click', function (e) { if (e.target.id === 'sheet-backdrop') closeSheet(); });
+    // e.detail > 1: the 2nd click of a double-click on a word can land on the dimmed area round the new sheet (T50).
+    $('#sheet-backdrop').addEventListener('click', function (e) { if (e.target.id === 'sheet-backdrop' && e.detail <= 1) closeSheet(); });
     $('#menu-backdrop').addEventListener('click', function (e) { if (e.target.id === 'menu-backdrop') closeMenu(); });
 
     var dismissed = false;
