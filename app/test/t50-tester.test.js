@@ -1,8 +1,8 @@
 // T50 (Tess): extra checks on top of t50-double-click-backdrop.test.js.
 // Real touch double taps, triple clicks, the Help (?) and calculator buttons, single taps still closing / going Back.
-// Two "todo" checks record problems found while testing T50 that its fix does not cover (they report, never fail
-// the suite): a double-click on some page words lands its 2nd click on the sheet's Close button, and a double-click
-// on the menu button lands its 2nd click on the menu's dimmed area.
+// Two checks record problems found while testing T50 and fixed in T51: a double-click on some page words lands its
+// 2nd click on the sheet's Close button, and a double-click on the menu button lands its 2nd click on the menu's
+// dimmed area.
 // Browser checks are served over http by test/serve.js; every outside request is blocked. Fixture data only. Run: node --test
 'use strict';
 const test = require('node:test');
@@ -137,9 +137,9 @@ for (const width of [320, 390, 1280]) {
   });
 }
 
-// Found while testing T50, not covered by its fix: the 2nd click lands on the sheet's Close button (not the dimmed
+// Found while testing T50, fixed in T51: the 2nd click lands on the sheet's Close button (not the dimmed
 // area), e.g. "betting lines" on the Learn tab at 390px.
-test('T50 tester 390px: double-click on "betting lines" (Learn tab) keeps the sheet open', { skip, todo: 'Close button has no e.detail > 1 guard' }, async () => {
+test('T50 tester 390px: double-click on "betting lines" (Learn tab) keeps the sheet open', { skip }, async () => {
   const { ctx, p } = await open(390);
   try {
     await p.evaluate(() => window.BL.ui.selectTab('learn'));
@@ -150,9 +150,9 @@ test('T50 tester 390px: double-click on "betting lines" (Learn tab) keeps the sh
   } finally { await ctx.close(); }
 });
 
-// Found while testing T50, out of its scope: #menu-backdrop has no guard, so a double-click on the menu button opens
-// the menu and the 2nd click closes it again (mouse at 320/390/1280).
-test('T50 tester 390px: double-click on the menu button leaves the menu open', { skip, todo: '#menu-backdrop has no e.detail > 1 guard' }, async () => {
+// Found while testing T50, fixed in T51: before #menu-backdrop had a guard, a double-click on the menu button opens
+// the menu and the 2nd click closed it again (mouse at 320/390/1280).
+test('T50 tester 390px: double-click on the menu button leaves the menu open', { skip }, async () => {
   const { ctx, p } = await open(390);
   try {
     await p.locator('#menu-btn').dblclick();

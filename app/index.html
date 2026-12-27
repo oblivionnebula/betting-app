@@ -3946,7 +3946,10 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
     if (t.id === 'fab-help') return openSheet({ type: 'help' }, t);
     if (t.id === 'fab-calc') return openSheet({ type: 'calc' }, t);
     if (t.id === 'btn-disclaimer') return openSheet({ type: 'disclaimer' }, t);
-    if (t.id === 'sheet-close') return closeSheet();
+    if (t.id === 'sheet-close') {
+      if (e.detail > 1) return; // 2nd tap of a double tap on a word (e.g. "betting lines") lands on Close (T51)
+      return closeSheet();
+    }
     if (t.id === 'sheet-back') {
       if (e.detail > 1) return; // 2nd tap of a double tap on a word (e.g. "Odds" in the calculator) lands on Back (T50)
       sheet.history.pop(); renderSheet(); $('#sheet').focus(); return;
@@ -4001,7 +4004,8 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
     });
     // e.detail > 1: the 2nd click of a double-click on a word can land on the dimmed area round the new sheet (T50).
     $('#sheet-backdrop').addEventListener('click', function (e) { if (e.target.id === 'sheet-backdrop' && e.detail <= 1) closeSheet(); });
-    $('#menu-backdrop').addEventListener('click', function (e) { if (e.target.id === 'menu-backdrop') closeMenu(); });
+    // e.detail > 1: the 2nd click of a double-click on the menu button lands on the menu's dimmed area (T51).
+    $('#menu-backdrop').addEventListener('click', function (e) { if (e.target.id === 'menu-backdrop' && e.detail <= 1) closeMenu(); });
 
     var dismissed = false;
     try { dismissed = localStorage.getItem('fts-tip-dismissed') === '1'; } catch (err) { dismissed = false; }
