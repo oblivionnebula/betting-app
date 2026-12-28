@@ -1,12 +1,12 @@
 // T51 (Tess): extra checks on top of t51-close-menu-double-click.test.js.
 // - A human-speed double-click (about 250 ms apart) on the menu button at phone widths, and any double-click with
 //   "reduce motion" switched on: the menu panel is already in place, so the 2nd click lands on the menu's own Close (✕)
-//   button, which has no e.detail > 1 guard, and the menu shuts again. These checks FAIL until that is fixed.
+//   button. Fixed in T51 (the ✕ button now ignores the 2nd click of a double-click).
 // - Triple clicks, keyboard Enter/Space on the menu button, the menu's ✕ and the sheet's Close, a double-click on the
 //   Bet Slip menu item.
-// - Two "todo" checks record problems outside T51's fix (they report, never fail the suite): a double-click on the UFC
-//   menu item at 390px lands its 2nd click on a word on the UFC page and opens that word's sheet; a double-click on
-//   Back from the Odds word in the calculator sheet goes back and then reopens Odds.
+// - Two checks first recorded here as "todo" and fixed in T52 (a word now ignores the 2nd click of a double-click):
+//   a double-click on the UFC menu item at 390px used to land its 2nd click on a word on the UFC page and open that
+//   word's sheet; a double-click on Back from the Odds word in the calculator sheet used to go back and reopen Odds.
 // Browser checks are served over http by test/serve.js; every outside request is blocked. Fixture data only. Run: node --test
 'use strict';
 const test = require('node:test');
@@ -152,21 +152,23 @@ test('T51 tester 1280px: triple-click on the menu button leaves the menu open', 
   } finally { await ctx.close(); }
 });
 
-// Outside T51: the 2nd click of a double-click on a menu item lands on the page that opens, e.g. a word on UFC.
-test('T51 tester 390px: double-click on the UFC menu item opens no word sheet', { skip, todo: 'word (.term) click has no e.detail > 1 guard' }, async () => {
+// Fixed in T52: the 2nd click of a double-click on a menu item lands on the page that opens, e.g. a word on UFC.
+test('T51 tester 390px: double-click on the UFC menu item opens no word sheet', { skip }, async () => {
   const { ctx, p } = await open(390);
   try {
     await p.locator('#menu-btn').click();
     await p.waitForTimeout(400);
     await p.locator('[data-menu-go="ufc"]').dblclick();
     await p.waitForTimeout(50);
+    assert.equal(await menuOpen(p), false, 'menu closed by the 1st click');
     assert.equal(await sheetOpen(p), false, 'no sheet opened by the 2nd click');
+    assert.deepEqual(p.errors, []);
   } finally { await ctx.close(); }
 });
 
-// Outside T51 (minor issue 3 from T50): double-click Back on the Odds sheet goes back to the calculator, then the
-// 2nd click lands on the calculator's "Odds" word and opens Odds again.
-test('T51 tester 390px: double-click Back from Odds (calculator) stays on the calculator', { skip, todo: 'word (.term) click has no e.detail > 1 guard' }, async () => {
+// Fixed in T52 (minor issue 3 from T50): double-click Back on the Odds sheet goes back to the calculator, and the
+// 2nd click, landing on the calculator's "Odds" word, no longer opens Odds again.
+test('T51 tester 390px: double-click Back from Odds (calculator) stays on the calculator', { skip }, async () => {
   const { ctx, p } = await open(390);
   try {
     await p.evaluate(() => document.getElementById('fab-help').click());
@@ -175,5 +177,6 @@ test('T51 tester 390px: double-click Back from Odds (calculator) stays on the ca
     assert.match(await title(p), /^Odds \(/);
     await p.locator('#sheet-back').dblclick();
     assert.equal(await title(p), 'Odds calculator');
+    assert.deepEqual(p.errors, []);
   } finally { await ctx.close(); }
 });

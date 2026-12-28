@@ -16,9 +16,10 @@ let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 
-test('T51: the source ignores the 2nd click of a double click on Close and on the menu backdrop', () => {
+test('T51: the source ignores the 2nd click of a double click on Close, the menu close button and the menu backdrop', () => {
   const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'ui.js'), 'utf8');
   assert.match(src, /if \(t\.id === 'sheet-close'\) \{\s*if \(e\.detail > 1\) return;/);
+  assert.match(src, /if \(t\.id === 'menu-close'\) \{\s*if \(e\.detail > 1\) return;/);
   assert.match(src, /\$\('#menu-backdrop'\)\.addEventListener\('click', function \(e\) \{ if \(e\.target\.id === 'menu-backdrop' && e\.detail <= 1\) closeMenu\(\); \}\);/);
 });
 

@@ -144,6 +144,8 @@ test('T27b tester: all Our Slip words + every form panel, 320/390/1280', { skip 
         // tap first row word on first panel opens its meaning
         const w = gp.locator('.form-panel:visible th .term').first();
         const pt = await w.evaluate((e) => { e.scrollIntoView({ block: 'center' }); const r = e.getBoundingClientRect(); return { x: r.left + 10, y: r.top + r.height - 4 }; });
+        // Wait out the double-tap window after the previous panel's tap: since T52 a word ignores the 2nd tap of a double tap.
+        if (touch) await gp.waitForTimeout(600);
         if (touch) await gp.touchscreen.tap(pt.x, pt.y); else await gp.mouse.click(pt.x, pt.y);
         assert.ok(await gp.locator('#sheet-backdrop').isVisible(), seg + ' row word bottom-of-box tap opens meaning' + at);
         await gp.keyboard.press('Escape');

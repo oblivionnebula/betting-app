@@ -452,7 +452,10 @@
 
   // ---------- Events ----------
   var libOpened = false; // a Glossary search lesson row was just tapped (T32)
+  var wordClicked = false; // the last click opened a word's sheet (T52)
   function onClick(e) {
+    var afterWord = wordClicked;
+    wordClicked = false;
     // The 2nd tap of a double tap on a lesson row lands on the opened lesson; its press would move focus off the
     // title (to the page or a word under the finger). Swallow it and put focus back on the title (T32).
     if (libOpened && e.detail > 1) {
@@ -465,6 +468,10 @@
     if (!t) { if (!e.target.closest('#tooltip')) hideTip(); return; }
 
     if (t.matches('.term, .q')) {
+      // 2nd click of a double-click on a menu item or Back lands on a word on the new screen: ignore it. Quick taps
+      // from one word to the next still open (T52).
+      if (e.detail > 1 && !afterWord) return;
+      wordClicked = true;
       var key = t.getAttribute('data-term');
       // On touch, the first tap shows the short tooltip; tapping again (or "Tap for more") opens the sheet.
       hideTip();

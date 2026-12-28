@@ -104,6 +104,9 @@ test('T27 tester: edges, neighbours, keyboard, colours, awkward words, no sidewa
         await reset(page);
         await B.open(page);
         if (!touch) await page.mouse.move(0, 0);
+        // Wait out the double-tap window: the browser counts a tap here and the last tap on the previous block as a
+        // double tap, and since T52 a word ignores the 2nd tap of a double tap that didn't start on a word.
+        if (touch) await page.waitForTimeout(600);
         const o = await page.evaluate(probe, { sel: B.sel, touch });
         assert.ok(o.n > 0, 'words found: ' + where);
         assert.deepEqual(o.bad, [], 'every point on a word is that word: ' + where);
