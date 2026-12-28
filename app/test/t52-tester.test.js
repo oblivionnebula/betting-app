@@ -7,9 +7,8 @@
 //   followed by a real double-click on Back or a menu item, still behaves; single clicks on words keep working.
 // - A menu-item click followed by word clicks with click count 2 and 3 (a triple-click) opens nothing.
 // - Word-to-word quick taps still stack (Odds, then Stake); a count-2 word click right after Back is ignored.
-// - One "todo" records a problem outside T52 (reports, never fails the suite): at 390px a double-click on Back from a
-//   word opened from the Help sheet goes back to Help, then the 2nd click lands on "Open the % odds calculator" (that
-//   button has no e.detail > 1 guard) and opens the calculator.
+// - At 390px a double-click on Back from a word opened from the Help sheet goes back to Help and stays there; the 2nd
+//   click lands on "Open the % odds calculator", which ignores it (was a "todo" here until T53 added the guard).
 // Browser checks are served over http by test/serve.js; every outside request is blocked. Fixture data only. Run: node --test
 'use strict';
 const test = require('node:test');
@@ -208,8 +207,8 @@ for (const width of [390, 1280]) {
   });
 }
 
-// Outside T52 (found while testing it): "Open the % odds calculator" in the Help sheet has no e.detail > 1 guard.
-test('T52 tester 390px: double-click Back from a word opened in Help stays on Help', { skip, todo: '[data-open-calc] has no e.detail > 1 guard' }, async () => {
+// Found while testing T52, fixed in T53: "Open the % odds calculator" in the Help sheet ignores the 2nd click.
+test('T52 tester 390px: double-click Back from a word opened in Help stays on Help', { skip }, async () => {
   const { ctx, p } = await open(390);
   try {
     await p.evaluate(() => document.getElementById('fab-help').click());

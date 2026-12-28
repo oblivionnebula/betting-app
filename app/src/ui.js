@@ -495,7 +495,10 @@
       else { sheet.history.push({ type: 'term', key: k }); renderSheet(); $('#sheet').focus(); }
       return;
     }
-    if (t.matches('[data-open-calc]')) { sheet.history.push({ type: 'calc' }); renderSheet(); return; }
+    if (t.matches('[data-open-calc]')) {
+      if (e.detail > 1) return; // 2nd click of a double-click on Back (from a word opened in Help) lands here at 390px (T53)
+      sheet.history.push({ type: 'calc' }); renderSheet(); return;
+    }
     if (t.id === 'menu-btn') return menuOpen() ? closeMenu() : openMenu();
     if (t.id === 'menu-close') {
       if (e.detail > 1) return; // 2nd click of a double-click on the menu button lands on the menu's close button at small widths (T51)
