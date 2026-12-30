@@ -1875,11 +1875,23 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
   'use strict';
 
   var TERMS = {
+    // T54b numbers (made-up prices and lines; checked against odds.js in test/t54b-more-bet-words.test.js):
+    //   −110: 110 ÷ 210 = 52.38% → 52.4% (odds.formatPct(odds.breakEven(-110))); both sides 2 × 0.52381 = 1.04762 → 104.8%
+    //   +120: 100 ÷ 220 = 45.45% → 45.5% (odds.formatPct(odds.breakEven(120)))
+    //   −115: 115 ÷ 215 = 53.49% → 53.5%; −105: 105 ÷ 205 = 51.22% → 51.2%; together 1.04708 → 104.7% (lesson 4's prices)
+    //   −125: odds.profit(-125, 50) = 50 × 100 ÷ 125 = $40; 125 ÷ 225 = 55.56% → 55.6%
+    //   −200: 200 ÷ 300 = 66.67% → 66.7%; one loss = −$200 = two wins of +$100 (lesson 1's price)
+    //   +150: odds.profit(150, 20) = 20 × 150 ÷ 100 = $30; 100 ÷ 250 = 40.0%
+    //   +250: 100 ÷ 350 = 28.57% → 28.6% (lesson 1's price)
+    //   63 > 62.5 > 62; whole-number line 62, result 62 → push
     'over-under': { term: 'Over/Under', aliases: ['over', 'under', 'o/u'],
       short: 'Bet on whether a number ends up above (Over) or below (Under) a set line.',
       story: 'A friend guesses you\'ll drink 2.5 coffees today. You can say "more" (Over) or "fewer" (Under).',
       screen: 'Each card shows the side being looked at, like Over 62.5.',
-      rule: 'Over wins above the line, Under wins below it.' },
+      rule: 'Over wins above the line, Under wins below it.',
+      technical: 'Over wins if the final number is above the line, Under wins if it\'s below. Made-up line 62.5 receiving yards: 63 is Over, 62 is Under. On a whole-number line like 62, exactly 62 is a push. Each side has its own price, so Over and Under can have different break-evens.',
+      misconception: 'Picking Over or Under isn\'t a 50/50 at no cost. Made-up Over 62.5 −115 and Under 62.5 −105 need 53.5% and 51.2% to break even: 104.7% together. The extra is the sportsbook\'s cut (Betting 101 lessons 4 and 6).',
+      related: ['line', 'half-point', 'push', 'total', 'prop'] },
     'half-point': { term: 'Half-point line (.5)', aliases: ['.5', 'half point', 'hook'],
       short: 'A line ending in .5, so there can never be a tie.',
       story: 'Nobody catches half a pass. With a line of 4.5, it\'s either 5+ or 4 or fewer.',
@@ -1974,17 +1986,26 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
       short: 'The price of a bet: how much you risk and how much you can win.',
       story: '−110 means risk $110 to win $100. +120 means risk $100 to win $120.',
       screen: 'Every price shows its break-even % right next to it.',
-      rule: 'Odds are the cost of the bet.' },
+      rule: 'Odds are the cost of the bet.',
+      technical: 'American odds are always on a $100 basis. Minus odds = what you risk to win $100; plus odds = what $100 wins. Made-up prices: −110 needs 52.4% to break even, +120 needs 45.5%. If the bet wins, your stake comes back plus the profit; if it loses, the stake is gone.',
+      misconception: 'Odds aren\'t the true chance of winning. They\'re a price with the sportsbook\'s cut built in: made-up −110 on both sides needs 52.4% each, 104.8% together, not 100% (Betting 101 lessons 1 and 6).',
+      related: ['minus-odds', 'plus-odds', 'break-even', 'implied-probability', 'payout'] },
     'minus-odds': { term: 'Minus odds', aliases: ['negative odds', 'favorite'],
       short: 'Odds like −115: you risk that much to win $100.',
       story: 'A pricier ticket for something more likely.',
       screen: '−115 means risk $115 to win $100, so you must win 53.5% to break even.',
-      rule: 'Minus = pay more to win $100.' },
+      rule: 'Minus = pay more to win $100.',
+      technical: 'Minus odds show what you risk to win $100. Profit = stake × 100 ÷ |odds|, so a made-up $50 at −125 wins $40. Break-even = |odds| ÷ (|odds| + 100): 125 ÷ 225 = 55.6%. The bigger the number after the minus, the more you risk for the same profit.',
+      misconception: 'A bigger minus number isn\'t safer, just pricier. A made-up −200 needs 66.7% to break even: one loss wipes out two wins (Betting 101 lessons 1 and 2).',
+      related: ['odds', 'plus-odds', 'break-even', 'moneyline'] },
     'plus-odds': { term: 'Plus odds', aliases: ['positive odds', 'underdog'],
       short: 'Odds like +120: risk $100 to win that much.',
       story: 'A cheaper ticket for something less likely.',
       screen: '+120 means risk $100 to win $120, so you must win 45.5% to break even.',
-      rule: 'Plus = win more than you risk.' },
+      rule: 'Plus = win more than you risk.',
+      technical: 'Plus odds show what a $100 bet wins. Profit = stake × odds ÷ 100, so a made-up $20 at +150 wins $30. Break-even = 100 ÷ (odds + 100): 100 ÷ 250 = 40.0%. The bigger the number, the less often the bet must win to come out even, and the less often it usually does.',
+      misconception: 'A big payout isn\'t a bargain by itself. A made-up +250 needs 28.6% to break even; if bets like it win less often than that, they lose money over time (Betting 101 lessons 1 and 2).',
+      related: ['odds', 'minus-odds', 'break-even', 'payout'] },
     'break-even': { term: 'Break-even', aliases: ['breakeven', 'break even', 'must win'],
       short: 'How often a bet at this price must win just to come out even.',
       story: 'You and a friend flip coins. Every loss you pay her $110, every win she pays you $100. Win exactly half and you still lose money. To come out even you must win a little more than half: 52.4% of the time.',
@@ -2031,7 +2052,10 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
       short: 'A bet on one thing inside a game, like a player\'s catches.',
       story: 'Instead of who wins, you bet on how many yards one player gets.',
       screen: 'Every card on Best Props is a player prop.',
-      rule: 'Prop = a bet on a detail, not the final score.' },
+      rule: 'Prop = a bet on a detail, not the final score.',
+      technical: 'A prop is graded on one stat or event inside the game, not the final score. Most player props have a line with an Over and an Under price; some are yes-or-no, like anytime touchdown. If the player doesn\'t play, what happens depends on the sportsbook\'s rules.',
+      misconception: 'Going over in 4 of the last 5 games doesn\'t make the Over a good bet. Five games is a tiny sample, one big game can pull the average up, and the line is set knowing those games (Betting 101 lessons 4 and 17).',
+      related: ['over-under', 'line', 'anytime-td', 'hit-rate'] },
     'line': { term: 'Line', aliases: ['number', 'threshold'],
       short: 'The number the bet is measured against, like 62.5 yards.',
       story: 'The bar on a high jump: you need to clear it (Over) or stay under it (Under).',
