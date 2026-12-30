@@ -3,3 +3,4 @@ data/nflverse/cache/
 app/.test-index-*.html
 scripts/__pycache__/
 backtests/__pycache__/
+app/.test-*.html
