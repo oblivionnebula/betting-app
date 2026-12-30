@@ -28,29 +28,41 @@ const skip = playwright ? false : 'playwright not available';
 const T = glossary.TERMS;
 const FIVE = ['over-under', 'odds', 'minus-odds', 'plus-odds', 'prop'];
 const NEW_FIELDS = ['technical', 'misconception', 'related'];
-const BEFORE = 'd60487f^'; // the commit just before T54b
-
-function gitShow(file) {
-  try { return execFileSync('git', ['show', BEFORE + ':' + file], { cwd: path.join(__dirname, '..', '..'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; }
+// T54b's own change, pinned at both ends so later glossary tasks (T54c, T54d, ...) can't break these checks:
+// BEFORE = the commit just before T54b, AFTER = T54b itself.
+const BEFORE = 'd60487f^';
+const AFTER = 'd60487f';
+function gitShow(rev, file) {
+  try { return execFileSync('git', ['show', rev + ':' + file], { cwd: path.join(__dirname, '..', '..'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; }
 }
-const oldGlossarySrc = gitShow('app/src/glossary.js');
-const noGit = oldGlossarySrc ? false : 'commit before T54b not available in git';
-function loadOldGlossary() {
-  const m = new Module(path.join(__dirname, '..', 'src', 'glossary-before-t54b.js'));
+const oldGlossarySrc = gitShow(BEFORE, 'app/src/glossary.js');
+const newGlossarySrc = gitShow(AFTER, 'app/src/glossary.js');
+const noGit = oldGlossarySrc && newGlossarySrc ? false : 'T54b commits not available in git';
+function loadGlossary(src, name) {
+  const m = new Module(path.join(__dirname, '..', 'src', name));
   m.filename = m.id; m.paths = Module._nodeModulePaths(path.dirname(m.id));
-  m._compile(oldGlossarySrc, m.id);
+  m._compile(src, m.id);
   return m.exports.TERMS;
 }
 
-test('T54b Tess: compared with the commit before T54b, only the 15 new fields were added', { skip: noGit }, () => {
-  const OLD = loadOldGlossary();
-  assert.deepEqual(Object.keys(T), Object.keys(OLD), 'same words in the same order');
-  Object.keys(T).forEach((k) => {
-    const now = Object.assign({}, T[k]);
+test('T54b Tess: T54b itself (d60487f^ -> d60487f) only added the 15 new fields', { skip: noGit }, () => {
+  const OLD = loadGlossary(oldGlossarySrc, 'glossary-before-t54b.js');
+  const NEW = loadGlossary(newGlossarySrc, 'glossary-t54b.js');
+  assert.deepEqual(Object.keys(NEW), Object.keys(OLD), 'same words in the same order');
+  Object.keys(NEW).forEach((k) => {
+    const now = Object.assign({}, NEW[k]);
     if (FIVE.includes(k)) {
-      NEW_FIELDS.forEach((f) => { assert.ok(!(f in OLD[k]), k + ' had no ' + f + ' before'); delete now[f]; });
+      NEW_FIELDS.forEach((f) => { assert.ok(!(f in OLD[k]), k + ' had no ' + f + ' before'); assert.ok(f in NEW[k], k + ' got ' + f); delete now[f]; });
     }
     assert.deepEqual(now, OLD[k], k + ' unchanged apart from the new fields');
+  });
+});
+
+test('T54b Tess: the five T54b words still carry their three new fields today', () => {
+  FIVE.forEach((k) => {
+    ['technical', 'misconception'].forEach((f) => assert.ok(typeof T[k][f] === 'string' && T[k][f].length > 20, k + '.' + f + ' still present'));
+    assert.ok(Array.isArray(T[k].related) && T[k].related.length >= 2, k + '.related still present');
+    T[k].related.forEach((r) => assert.ok(T[r] && r !== k, k + ' -> ' + r + ' is a real other word'));
   });
 });
 
@@ -119,12 +131,14 @@ test('T54b Tess: the help sheet shows the new text in full, escaped, with no str
   });
 });
 
-test('T54b Tess: index.html grew by under 4 KB and carries the new text', { skip: noGit }, () => {
-  const before = gitShow('app/index.html');
-  const now = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
-  const grew = Buffer.byteLength(now) - Buffer.byteLength(before);
+test('T54b Tess: T54b itself (d60487f^ -> d60487f) grew index.html by under 4 KB and put the new text in it', { skip: noGit }, () => {
+  const before = gitShow(BEFORE, 'app/index.html');
+  const after = gitShow(AFTER, 'app/index.html');
+  assert.ok(before && after, 'index.html at both commits');
+  const grew = Buffer.byteLength(after) - Buffer.byteLength(before);
   assert.ok(grew > 0 && grew < 4096, 'grew by ' + grew + ' bytes');
-  FIVE.forEach((k) => assert.ok(now.includes(JSON.stringify(T[k].technical).slice(1, 30)) || now.includes(T[k].technical.slice(0, 30).replace(/'/g, "\\'")), k + ' text in index.html'));
+  const NEW = loadGlossary(newGlossarySrc, 'glossary-t54b.js');
+  FIVE.forEach((k) => assert.ok(after.includes(JSON.stringify(NEW[k].technical).slice(1, 30)) || after.includes(NEW[k].technical.slice(0, 30).replace(/'/g, "\\'")), k + ' text in index.html'));
 });
 
 // ---- Browser ----

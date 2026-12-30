@@ -29,17 +29,20 @@ const T54B = ['over-under', 'odds', 'minus-odds', 'plus-odds', 'prop'];
 const NEW_FIELDS = ['technical', 'misconception', 'related'];
 const TEXT_FIELDS = ['technical', 'misconception'];
 
-// The glossary as it was just before T54c (the T54c spec commit), to prove nothing else moved.
+// T54c's own change, pinned at both ends so later glossary tasks (T54d, ...) can't break the history check:
+// BEFORE = the T54c spec commit (just before the build), AFTER = the T54c build commit.
 const BEFORE = 'd8cc80a';
-function gitShow(file) {
-  try { return execFileSync('git', ['show', BEFORE + ':' + file], { cwd: path.join(__dirname, '..', '..'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; }
+const AFTER = 'c8232f2';
+function gitShow(rev, file) {
+  try { return execFileSync('git', ['show', rev + ':' + file], { cwd: path.join(__dirname, '..', '..'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; }
 }
-const oldGlossarySrc = gitShow('app/src/glossary.js');
-const noGit = oldGlossarySrc ? false : 'commit before T54c not available in git';
-function loadOldGlossary() {
-  const m = new Module(path.join(__dirname, '..', 'src', 'glossary-before-t54c.js'));
+const oldGlossarySrc = gitShow(BEFORE, 'app/src/glossary.js');
+const newGlossarySrc = gitShow(AFTER, 'app/src/glossary.js');
+const noGit = oldGlossarySrc && newGlossarySrc ? false : 'T54c commits not available in git';
+function loadGlossary(src, name) {
+  const m = new Module(path.join(__dirname, '..', 'src', name));
   m.filename = m.id; m.paths = Module._nodeModulePaths(path.dirname(m.id));
-  m._compile(oldGlossarySrc, m.id);
+  m._compile(src, m.id);
   return m.exports.TERMS;
 }
 
@@ -202,20 +205,22 @@ test('T54c: Break-even, Hit rate and Pass stay untouched (no new sections)', () 
   });
 });
 
-test('T54c: compared with the commit before T54c, only the 15 new fields were added (T54b words byte-identical)', { skip: noGit }, () => {
-  const OLD = loadOldGlossary();
-  assert.deepEqual(Object.keys(T), Object.keys(OLD), 'same words in the same order');
-  Object.keys(T).forEach((k) => {
+test('T54c: T54c itself (d8cc80a -> c8232f2) only added the 15 new fields (T54b words byte-identical)', { skip: noGit }, () => {
+  const OLD = loadGlossary(oldGlossarySrc, 'glossary-before-t54c.js');
+  const NEW = loadGlossary(newGlossarySrc, 'glossary-t54c.js');
+  assert.deepEqual(Object.keys(NEW), Object.keys(OLD), 'same words in the same order');
+  Object.keys(NEW).forEach((k) => {
     if (FIVE.includes(k)) {
       NEW_FIELDS.forEach((f) => assert.ok(!(f in OLD[k]), k + ' had no ' + f + ' before'));
-      const copy = Object.assign({}, T[k]);
+      NEW_FIELDS.forEach((f) => assert.ok(f in NEW[k], k + ' got ' + f));
+      const copy = Object.assign({}, NEW[k]);
       NEW_FIELDS.forEach((f) => delete copy[f]);
       assert.deepEqual(copy, OLD[k], k + ': old text unchanged');
     } else {
-      assert.equal(JSON.stringify(T[k]), JSON.stringify(OLD[k]), k + ' unchanged');
+      assert.equal(JSON.stringify(NEW[k]), JSON.stringify(OLD[k]), k + ' unchanged');
     }
   });
-  T54B.forEach((k) => assert.equal(JSON.stringify(T[k]), JSON.stringify(OLD[k]), 'T54b ' + k + ' byte-identical'));
+  T54B.forEach((k) => assert.equal(JSON.stringify(NEW[k]), JSON.stringify(OLD[k]), 'T54b ' + k + ' byte-identical'));
 });
 
 // ---- Browser: acceptance 1, 2 and 5 at 320 / 390 / 1280, plus a double-click on a new related word ----
