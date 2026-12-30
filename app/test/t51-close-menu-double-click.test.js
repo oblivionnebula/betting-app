@@ -89,6 +89,9 @@ test('T51 browser 390px: double-click on "−105" (Progress tab) keeps the sheet
 });
 
 // Finds an "Over" on the Progress tab whose opened sheet puts Close under part of the word, then double taps there.
+// (T54b, Tess: the Over/Under sheet grew to its max height, so Close now sits near the top of the screen. Instead of
+// relying on where the word happens to scroll to, open the sheet once to find Close, then scroll the page so the word's
+// middle lines up with Close's middle, and check the word, not a header, is what a tap there hits.)
 test('T51 browser 1280px touch: double tap on "Over" where Close appears keeps the sheet open', { skip }, async () => {
   const { ctx, p } = await open(1280, true);
   try {
@@ -98,15 +101,21 @@ test('T51 browser 1280px touch: double tap on "Over" where Close appears keeps t
     for (let i = 0, n = await words.count(); i < n && !spot; i++) {
       const w = words.nth(i);
       await w.scrollIntoViewIfNeeded();
-      const a = await w.boundingBox();
       await w.evaluate((el) => el.click());
       const b = await p.locator('#sheet-close').boundingBox();
       await p.evaluate(() => window.BL.ui.closeSheet());
+      await w.evaluate((el, cy) => { const r = el.getBoundingClientRect(); window.scrollBy(0, r.y + r.height / 2 - cy); }, b.y + b.height / 2);
+      const a = await w.boundingBox();
       const x1 = Math.max(a.x, b.x), x2 = Math.min(a.x + a.width, b.x + b.width);
       const y1 = Math.max(a.y, b.y), y2 = Math.min(a.y + a.height, b.y + b.height);
-      if (x2 - x1 > 4 && y2 - y1 > 4) spot = { x: (x1 + x2) / 2, y: (y1 + y2) / 2 };
+      if (x2 - x1 > 4 && y2 - y1 > 4) {
+        const c = { x: (x1 + x2) / 2, y: (y1 + y2) / 2 };
+        const hitsWord = await w.evaluate((el, pt) => { const h = document.elementFromPoint(pt.x, pt.y); return !!h && (h === el || el.contains(h)); }, c);
+        if (hitsWord) spot = c;
+      }
     }
     assert.ok(spot, 'an "Over" sits where the Close button appears');
+    assert.equal(await sheetOpen(p), false, 'sheet closed before the double tap');
     await p.waitForTimeout(700);
     await p.touchscreen.tap(spot.x, spot.y);
     await p.waitForTimeout(60);
