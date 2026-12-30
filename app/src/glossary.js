@@ -30,7 +30,10 @@
       short: 'A line ending in .5, so there can never be a tie.',
       story: 'Nobody catches half a pass. With a line of 4.5, it\'s either 5+ or 4 or fewer.',
       screen: 'Cards with a .5 line say "can\'t push" because a tie is impossible.',
-      rule: '.5 lines always end in a hit or a miss, never a push.' },
+      rule: '.5 lines always end in a hit or a miss, never a push.',
+      technical: 'Yards, catches and points are whole numbers, so a result can never land exactly on a .5 line. Made-up examples: on 4.5 receptions, 5 is Over and 4 is Under. Team B +3.5 wins if Team B loses by exactly 3; Team B +3 would only push.',
+      misconception: 'A half-point doesn\'t make a bet safer, it only removes the push. A result that would push on a whole-number line becomes a full win or a full loss, so half a point can decide the bet (Betting 101 lessons 3 and 8).',
+      related: ['push', 'line', 'spread', 'total'] },
     'rb1': { term: 'RB1 / WR1 / QB1', aliases: ['wr1', 'qb1', 'rb1'],
       short: 'The team\'s main player at that position. RB1 — The team\'s main running back.',
       story: 'Like the head chef versus the backup cook.',
@@ -115,7 +118,10 @@
       short: 'The money you put on a bet.',
       story: 'You hand the cashier $20 to play: $20 is your stake.',
       screen: 'In the % calculator, Stake is how much you\'d risk.',
-      rule: 'Only stake what you can afford to lose.' },
+      rule: 'Only stake what you can afford to lose.',
+      technical: 'The stake is what you risk on one bet. Win: the stake comes back plus the profit. Lose: the whole stake is gone. Push: the stake comes back with no profit. Made-up example: $50 at −110 wins $45.45, so $95.45 comes back in total.',
+      misconception: 'Minus odds don\'t set how much you must bet. A made-up −110 is the price per $100 of profit: you can stake $11 to win $10 or $50 to win $45.45 (Betting 101 lesson 1).',
+      related: ['payout', 'odds', 'unit', 'bankroll'] },
     'odds': { term: 'Odds (American odds)', aliases: ['american odds', 'price'],
       short: 'The price of a bet: how much you risk and how much you can win.',
       story: '−110 means risk $110 to win $100. +120 means risk $100 to win $120.',
@@ -151,7 +157,10 @@
       short: 'What you get back if the bet wins: your stake plus the profit.',
       story: 'Bet $100 at +120 and win: you get your $100 back plus $120 profit = $220.',
       screen: 'The % calculator shows Profit if it hits and Total back.',
-      rule: 'Payout = stake + profit.' , formula: 'Minus odds: profit = stake × 100 ÷ |odds|\nPlus odds:  profit = stake × odds ÷ 100\nPayout (total back) = stake + profit\n  $100 at −110 → $90.91 + $100 = $190.91' },
+      rule: 'Payout = stake + profit.' , formula: 'Minus odds: profit = stake × 100 ÷ |odds|\nPlus odds:  profit = stake × odds ÷ 100\nPayout (total back) = stake + profit\n  $100 at −110 → $90.91 + $100 = $190.91',
+      technical: 'Payout = stake + profit: the total that comes back if the bet wins. Made-up examples: $100 at +120 pays $220 ($100 + $120 profit); $100 at −110 pays $190.91 ($100 + $90.91). A loss pays $0; a push returns only the stake.',
+      misconception: 'Payout and profit aren\'t the same number. Some screens show the total back, others only the profit: a made-up $100 at −110 is $190.91 back but $90.91 profit. Check which one you\'re reading (Betting 101 lesson 1).',
+      related: ['stake', 'odds', 'combined-odds', 'push'] },
     // T54 numbers (made-up teams and prices; checked against odds.js / parlay.js in test/t54-bet-type-words.test.js):
     //   −300: 300 ÷ 400 = 75.0% (odds.formatPct(odds.breakEven(-300)))
     //   −110 → decimal 1.90909; 1.90909² = 3.64463 → +264.46; 1 ÷ 3.64463 = 27.44% → 27.4% (same as lesson 5 and combined-odds story)
@@ -190,11 +199,23 @@
       technical: 'A prop is graded on one stat or event inside the game, not the final score. Most player props have a line with an Over and an Under price; some are yes-or-no, like anytime touchdown. If the player doesn\'t play, what happens depends on the sportsbook\'s rules.',
       misconception: 'Going over in 4 of the last 5 games doesn\'t make the Over a good bet. Five games is a tiny sample, one big game can pull the average up, and the line is set knowing those games (Betting 101 lessons 4 and 17).',
       related: ['over-under', 'line', 'anytime-td', 'hit-rate'] },
+    // T54c numbers (made-up prices and lines; checked against odds.js / grading.js in test/t54c-line-stake-payout-words.test.js):
+    //   −110 on $50: odds.profit(-110, 50) = 50 × 100 ÷ 110 = 45.4545 → $45.45; total back 50 + 45.45 = $95.45
+    //   −110 on $11: odds.profit(-110, 11) = 11 × 100 ÷ 110 = $10
+    //   +120 on $100: odds.profit(120, 100) = $120; payout $220 (same as the payout story)
+    //   −110 on $100: odds.profit(-110, 100) = 90.909 → $90.91; payout $190.91 (same as the payout formula and lesson 1)
+    //   63 > 62.5 → Over 62.5 wins; 63 < 64.5 → Over 64.5 loses
+    //   4.5 receptions: 5 > 4.5 Over, 4 < 4.5 Under. Lose by 3: +3.5 → wins by 0.5; +3 → exactly level → push (lesson 8's quiz)
+    //   Hit / miss: grading.gradeVsLine gives push only on a whole-number line, 'no-data' for a missing stat;
+    //   historicalRecord hit rate = hits ÷ (hits + misses)
     'line': { term: 'Line', aliases: ['number', 'threshold'],
       short: 'The number the bet is measured against, like 62.5 yards.',
       story: 'The bar on a high jump: you need to clear it (Over) or stay under it (Under).',
       screen: 'Each card shows the exact line, and past games are graded against that same number.',
-      rule: 'Same player, different line = different bet.' },
+      rule: 'Same player, different line = different bet.',
+      technical: 'The line is the exact number a bet is graded against: Over wins above it, Under below it, and on a spread it\'s the points added to or taken from a team. Made-up example: Over 62.5 and Over 64.5 receiving yards are different bets. A 63-yard game wins the first and loses the second.',
+      misconception: 'A line isn\'t a promise of what will happen, and it can move before kickoff. Grade past games against today\'s exact line, not the lines the player had back then (Betting 101 lessons 13 and 17).',
+      related: ['over-under', 'half-point', 'push', 'spread', 'opening-line'] },
     'push': { term: 'Push', aliases: ['tie', 'refund'],
       short: 'A tie with the line: you get your stake back, no win, no loss.',
       story: 'Line is 5 catches and he catches exactly 5: it\'s a draw, your money comes back.',
@@ -207,7 +228,10 @@
       short: 'Hit = the bet would have won. Miss = it would have lost.',
       story: 'Like a free throw: in or out.',
       screen: 'Past games are marked Hit, Miss, Push, or No data against this card\'s exact line.',
-      rule: 'Hit = won, miss = lost.' },
+      rule: 'Hit = won, miss = lost.',
+      technical: 'Each past game is graded against this card\'s exact line and side: Hit if the bet would have won, Miss if it would have lost, Push if the stat landed exactly on a whole-number line, No data if the stat is missing. Only hits and misses count toward the hit rate.',
+      misconception: 'A past Hit isn\'t a bet you could have won at today\'s price. The line and price back then may have been different; it only shows how the stat compared with today\'s number (Betting 101 lessons 4 and 17).',
+      related: ['hit-rate', 'push', 'line'] },
     'hit-rate': { term: 'Hit rate', aliases: ['hitrate', 'record', 'history'],
       short: 'How often this would have hit in past games. Not a win chance.',
       story: 'Hit rate is what happened (the past); break-even is the price.',
