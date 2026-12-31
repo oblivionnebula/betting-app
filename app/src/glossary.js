@@ -295,11 +295,24 @@
       technical: 'Vig (vigorish) is the sportsbook\'s margin built into the odds. Add up the break-even % of both sides: anything over 100% is the vig. At −110 / −110 that\'s 52.4% + 52.4% = 104.8%, so 4.8 points.',
       misconception: 'The juice isn\'t a fee on your receipt. It\'s hidden inside the price, so −110 quietly costs more than an even-money bet would.',
       related: ['hold', 'break-even', 'implied-probability', 'odds'] },
+    // T54d numbers (made-up amounts, prices and scores; checked in test/t54d-bankroll-record-consensus-words.test.js):
+    //   Bankroll: $500 × 2% = $10 per unit. 10 losses × $10 = $100. $100 ÷ $500 = 0.20 = 20%.
+    //   Chasing (lesson 7's numbers): flat 4 × $100 = $400; doubling $100 + $200 + $400 + $800 = $1,500.
+    //   Record: 6 + 4 + 1 = 11 games.
+    //   −300: 300 ÷ (300 + 100) = 300 ÷ 400 = 0.75 → 75.0% (odds.formatPct(odds.breakEven(-300)), same as the moneyline mix-up)
+    //   Last 5: "W 27–20": 27 > 20 → W.
+    //   Points scored: 22 + 31 = 53; 53 + 17 = 70; 70 + 24 = 94; 94 ÷ 4 = 23.5.
+    //   Average pulled up: 45 + 10 = 55; 55 + 12 = 67; 67 + 13 = 80; 80 ÷ 4 = 20.0. Games with 13 or fewer: 10, 12, 13 → 3 of 4.
+    //   −105: 105 ÷ 205 = 0.51220 → 51.2%; −115: 115 ÷ 215 = 0.53488 → 53.5% (odds.formatPct(odds.breakEven(…)), same as lesson 8)
+    //   Consensus: books at −3, −3, −3.5 → the typical (most common) line is −3.
     'bankroll': { term: 'Bankroll', aliases: [],
       short: 'The total money set aside for betting.',
       story: 'Like a vacation budget: once it\'s spent, you stop.',
       screen: 'The app doesn\'t ask for or track your bankroll. My Practice Bets compares this week\'s pretend bets with a set weekly budget. Lesson 7 covers the basics.',
-      rule: 'Never bet money outside your bankroll.' },
+      rule: 'Never bet money outside your bankroll.',
+      technical: 'Your bankroll is money set aside for betting that you can truly afford to lose; rent and bills are never part of it. Each bet is a small, fixed slice. Made-up example: a $500 bankroll with 1 unit = 2% means $10 bets. Ten losses in a row cost $100, 20% of the bankroll, so one bad stretch doesn\'t wipe it out.',
+      misconception: 'Betting bigger to win back losses (chasing) turns the same bad luck into far bigger damage. Made-up: 4 losses in a row cost $400 at a flat $100, but $1,500 if you double after each loss (Betting 101 lesson 7).',
+      related: ['unit', 'stake', 'variance'] },
     'backtest': { term: 'Backtest', aliases: ['back test'],
       short: 'Testing a betting rule on past games to see how it would have done.',
       story: 'Like checking whether "bring an umbrella when it\'s cloudy" would have kept you dry last year.',
@@ -319,7 +332,10 @@
       short: 'The typical line across the big sportsbooks, not one specific book.',
       story: 'Like the average price of gas in town: one station might be a few cents off.',
       screen: 'Game lines here are consensus lines. Your sportsbook may differ by a half-point or a few cents of odds.',
-      rule: 'Always check your own book\'s number before you bet.' },
+      rule: 'Always check your own book\'s number before you bet.',
+      technical: 'A consensus line is one typical line and price that sums up many sportsbooks, not one book\'s number. Made-up: if most books have Team A −3 and one has −3.5, the consensus is −3. The Games page copies consensus lines from free public data when the app\'s data is refreshed, so they can be out of date by kickoff.',
+      misconception: 'A consensus line isn\'t a price you can bet. Your own sportsbook may be a half-point or a few cents off, and that changes the bet: made-up −105 needs 51.2% to break even, −115 needs 53.5% (Betting 101 lesson 8).',
+      related: ['line', 'sportsbook', 'snapshot', 'closing-line'] },
     weather: { term: 'Weather', aliases: ['forecast', 'wind'],
       short: 'The live forecast at the stadium for kickoff, pulled automatically.',
       story: 'Like checking if it will rain before a picnic, except the app does it for you.',
@@ -422,7 +438,10 @@
       short: 'Wins–losses this season (ties added at the end, like 6–4–1).',
       story: 'Like a school team\'s season so far: 8–3 means 8 wins and 3 losses.',
       screen: 'Each game card shows both teams\' records, split into home, away and neutral-site games.',
-      rule: 'A record shows the past, not the next game.' },
+      rule: 'A record shows the past, not the next game.',
+      technical: 'Wins–losses in this season\'s regular-season games, with ties added as a third number. Made-up 6–4–1 = 6 wins, 4 losses, 1 tie in 11 games. Overtime counts and playoff games don\'t. Game cards split it into home, away and neutral-site games; check the "Records through" date to see how current it is.',
+      misconception: 'A better record doesn\'t make a team the better bet. Everyone, the sportsbook included, can see it, so it\'s usually already in the price: a made-up 9–2 favorite at −300 needs 75.0% to break even (Betting 101 lesson 2).',
+      related: ['last-5', 'points-per-game', 'division-place', 'moneyline'] },
     'division-place': { term: 'Division place', aliases: ['division', 'standings', 'division standing'],
       short: 'Where the team sits among the 4 teams in its group, by record only. Equal records show as tied.',
       story: 'Each team plays in a group of 4, like a small league table at school. 1st of 4 means the best record in that group.',
@@ -432,12 +451,18 @@
       short: 'Average points the team scored, and let the other team score, per game.',
       story: 'Add up every score this season and divide by the number of games.',
       screen: 'Game cards show "29.4 scored" and "23.5 allowed" for each team.',
-      rule: 'Scored minus allowed hints at how strong a team has been.' },
+      rule: 'Scored minus allowed hints at how strong a team has been.',
+      technical: 'Points scored ÷ games played, and points allowed ÷ games played, in this season\'s regular-season games, overtime included, to one decimal. Made-up: 22, 31, 17 and 24 scored in 4 games = 94 ÷ 4 = 23.5 scored a game.',
+      misconception: 'One big game can pull an average up. Made-up scores of 45, 10, 12 and 13 average 20.0 points, yet 3 of the 4 games were 13 or fewer. The average doesn\'t say who they played (Betting 101 lessons 17 and 20).',
+      related: ['record', 'last-5', 'total', 'spread'] },
     'last-5': { term: 'Last 5 games', aliases: ['last five', 'recent games', 'form'],
       short: 'Their 5 most recent games: W = won, L = lost, then the score.',
       story: 'Like checking a friend\'s last 5 bowling scores to see how they\'re doing lately.',
       screen: 'Game cards list each team\'s last 5 games, newest first, like "L 35–39 vs Bears".',
-      rule: 'Five games is a small sample: a hint, not proof.' },
+      rule: 'Five games is a small sample: a hint, not proof.',
+      technical: 'This season\'s 5 most recent regular-season games, newest first. W = won, L = lost, T = tie, then their score first. "vs" = at home (or a neutral site, which is marked), "at" = away. Made-up "W 27–20 at Team B" = won 27 to 20 away. Early in the season it shows fewer than 5.',
+      misconception: 'A hot or cold last 5 doesn\'t decide the next game. Losing 4 in a row doesn\'t make a team "due", five games mix skill with lots of luck, and the line already knows those results (Betting 101 lesson 12).',
+      related: ['record', 'points-per-game', 'variance', 'head-to-head'] },
     'head-to-head': { term: 'Last meetings (head-to-head)', aliases: ['head to head', 'h2h', 'last meetings', 'meetings'],
       short: 'The last times these two teams played each other.',
       story: 'Like looking up the last few times two chess players faced each other.',
