@@ -59,14 +59,16 @@ const SPEC = {
   },
 };
 
-// T54d's own change, pinned at the spec commit (just before the build). The build commit is the working copy here;
-// Tess can pin AFTER to the build commit once it exists, as was done for T54b/T54c.
+// T54d's own change, pinned at both ends so later glossary tasks (T54e, ...) can't break the history check:
+// BEFORE = the T54d spec commit (just before the build), AFTER = the T54d build commit.
 const BEFORE = '3011134';
+const AFTER = 'aa60529';
 function gitShow(rev, file) {
   try { return execFileSync('git', ['show', rev + ':' + file], { cwd: path.join(__dirname, '..', '..'), encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; }
 }
 const oldGlossarySrc = gitShow(BEFORE, 'app/src/glossary.js');
-const noGit = oldGlossarySrc ? false : 'T54d spec commit not available in git';
+const newGlossarySrc = gitShow(AFTER, 'app/src/glossary.js');
+const noGit = oldGlossarySrc && newGlossarySrc ? false : 'T54d commits not available in git';
 function loadGlossary(src, name) {
   const m = new Module(path.join(__dirname, '..', 'src', name));
   m.filename = m.id; m.paths = Module._nodeModulePaths(path.dirname(m.id));
@@ -229,8 +231,9 @@ test('T54d: Break-even, Hit rate, Pass and Sportsbook still have no exact meanin
   });
 });
 
-test('T54d: only the 15 new fields were added since the spec commit (T54/T54b/T54c words byte-identical)', { skip: noGit }, () => {
+test('T54d: T54d itself (3011134 -> aa60529) added only the 15 new fields (T54/T54b/T54c words byte-identical)', { skip: noGit }, () => {
   const OLD = loadGlossary(oldGlossarySrc, 'glossary-before-t54d.js');
+  const T = loadGlossary(newGlossarySrc, 'glossary-after-t54d.js');
   assert.deepEqual(Object.keys(T), Object.keys(OLD), 'same words in the same order');
   Object.keys(T).forEach((k) => {
     if (FIVE.includes(k)) {
