@@ -62,14 +62,16 @@ const SPEC = {
   },
 };
 
-// T54e's own change, pinned at the spec commit (just before the build). The build commit is the working copy here;
-// the tester can pin AFTER to the build commit once it exists, as was done for T54b/T54c/T54d.
+// T54e's own change, pinned at both ends so later glossary tasks (T54f, ...) can't break the history check:
+// BEFORE = the T54e spec commit (just before the build), AFTER = the T54e build commit.
 const BEFORE = 'e4420f3';
+const AFTER = 'fb392b5';
 function gitShow(rev, file) {
   try { return execFileSync('git', ['show', rev + ':' + file], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; }
 }
 const oldGlossarySrc = gitShow(BEFORE, 'app/src/glossary.js');
-const noGit = oldGlossarySrc ? false : 'T54e spec commit not available in git';
+const newGlossarySrc = gitShow(AFTER, 'app/src/glossary.js');
+const noGit = oldGlossarySrc && newGlossarySrc ? false : 'T54e commits not available in git';
 function loadGlossary(src, name) {
   const m = new Module(path.join(__dirname, '..', 'src', name));
   m.filename = m.id; m.paths = Module._nodeModulePaths(path.dirname(m.id));
@@ -244,8 +246,9 @@ test('T54e: Break-even, Hit rate, Pass and Sportsbook still have no exact meanin
   NEW_FIELDS.forEach((f) => assert.ok(!(f in T.qb), 'qb must not have ' + f));
 });
 
-test('T54e: only the 15 new fields were added since the spec commit (T54/T54b/T54c/T54d words byte-identical)', { skip: noGit }, () => {
+test('T54e: T54e itself (e4420f3 -> fb392b5) added only the 15 new fields (T54/T54b/T54c/T54d words byte-identical)', { skip: noGit }, () => {
   const OLD = loadGlossary(oldGlossarySrc, 'glossary-before-t54e.js');
+  const T = loadGlossary(newGlossarySrc, 'glossary-after-t54e.js');
   assert.deepEqual(Object.keys(T), Object.keys(OLD), 'same words in the same order');
   Object.keys(T).forEach((k) => {
     if (FIVE.includes(k)) {
