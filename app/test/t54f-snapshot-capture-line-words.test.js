@@ -73,14 +73,16 @@ const SPEC = {
   },
 };
 
-// T54f's own change, pinned at the spec commit (just before the build). The build commit is the working copy here;
-// the tester can pin AFTER to the build commit once it exists, as was done for T54b–T54e.
+// T54f's own change, pinned at both ends so later glossary tasks can't break the history check:
+// BEFORE = the T54f spec commit (just before the build), AFTER = the T54f build commit.
 const BEFORE = '863637e';
+const AFTER = 'fde91e0';
 function gitShow(rev, file) {
   try { return execFileSync('git', ['show', rev + ':' + file], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); } catch (e) { return null; }
 }
 const oldGlossarySrc = gitShow(BEFORE, 'app/src/glossary.js');
-const noGit = oldGlossarySrc ? false : 'T54f spec commit not available in git';
+const newGlossarySrc = gitShow(AFTER, 'app/src/glossary.js');
+const noGit = oldGlossarySrc && newGlossarySrc ? false : 'T54f commits not available in git';
 function loadGlossary(src, name) {
   const m = new Module(path.join(__dirname, '..', 'src', name));
   m.filename = m.id; m.paths = Module._nodeModulePaths(path.dirname(m.id));
@@ -270,8 +272,9 @@ test('T54f: Break-even, Hit rate, Pass and Sportsbook still have no exact meanin
   assert.ok(Array.isArray(T['public-betting'].related), 'public-betting keeps its related words');
 });
 
-test('T54f: only the 12 new fields were added since the spec commit (T54–T54e words and Payout byte-identical)', { skip: noGit }, () => {
+test('T54f: T54f itself (863637e -> fde91e0) added only the 12 new fields (T54–T54e words and Payout byte-identical)', { skip: noGit }, () => {
   const OLD = loadGlossary(oldGlossarySrc, 'glossary-before-t54f.js');
+  const T = loadGlossary(newGlossarySrc, 'glossary-after-t54f.js');
   assert.deepEqual(Object.keys(T), Object.keys(OLD), 'same words in the same order');
   Object.keys(T).forEach((k) => {
     if (FIVE.includes(k)) {
