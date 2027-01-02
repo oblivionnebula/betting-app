@@ -11,6 +11,7 @@ let playwright = null;
 try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
+const { startServer } = require('./serve.js'); // reload test only: file:// reloads lose saves in headless Chromium (T18)
 const TPL = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.template.html'), 'utf8');
 const PAGES = ['start', 'picks', 'games', 'props', 'news', 'calc', 'glossary', 'results', 'backtest', 'tickets', 'lab'];
 
@@ -31,8 +32,9 @@ test('every page (Learn, Calculators, Glossary, Progress, Lab) has one intro rig
     assert.match(s[p], /<\/h2>\s*<aside class="page-intro" data-intro="/, p + ': intro should come right after the page title');
     assert.ok(s[p].includes('data-intro="' + p + '"'), p + ': data-intro name');
   });
-  // Every screen that is a page in the app has an intro (Practice parlay sits under Calculators' intro).
-  Object.keys(s).filter((k) => k !== 'practice').forEach((k) => assert.ok(PAGES.includes(k), 'new page without an intro: ' + k));
+  // Every screen that is a page in the app has an intro (Practice parlay sits under Calculators' intro;
+  // UFC's and Our Slip's one-line intro is their group-head lede, per docs/specs/u1-ufc-tab.md and s1-our-slip.md).
+  Object.keys(s).filter((k) => k !== 'practice' && k !== 'ufc' && k !== 'ourslip').forEach((k) => assert.ok(PAGES.includes(k), 'new page without an intro: ' + k));
 });
 
 test('intro text: same title, 2-3 short bullets in everyday words, no hype', () => {
@@ -54,21 +56,25 @@ test('intro text: same title, 2-3 short bullets in everyday words, no hype', () 
   });
 });
 
-async function openPage(context) {
+let server;
+test.before(async () => { server = await startServer(); });
+test.after(async () => { if (server) await server.close(); });
+
+async function openPage(context, url) {
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto(FILE_URL);
+  await page.goto(url || FILE_URL);
   return { page, errors };
 }
 
-test('browser: intro shows by default, Hide is remembered per page after reload', { skip }, async () => {
+test('browser (served on 127.0.0.1): intro shows by default, Hide is remembered per page after reload', { skip }, async () => {
   const browser = await playwright.chromium.launch();
   try {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
-    await context.route('**/*', (r) => (r.request().url().startsWith('file:') ? r.continue() : r.abort()));
+    await context.route('**/*', (r) => (server.isOwn(r.request().url()) ? r.continue() : r.abort()));
     await context.addInitScript(() => { try { localStorage.setItem('bl-age-ok', 'yes'); } catch (e) { /* none */ } });
-    const { page, errors } = await openPage(context);
+    const { page, errors } = await openPage(context, server.urlFor(FILE_URL));
     await page.click('.seg[data-tab="games"]');
     const games = page.locator('[data-intro="games"]');
     assert.equal(await games.locator('.page-intro-list').isVisible(), true);

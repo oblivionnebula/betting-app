@@ -1,0 +1,1629 @@
+{
+ "preregistration": "backtests/w2_v1_1_preregistration.md (commit 579ca30)",
+ "run": "2026-12-01",
+ "regression": {
+  "games_compared": 4285,
+  "mismatches": 0,
+  "mismatch_ids": [],
+  "by_season": {
+   "2010": 254,
+   "2011": 255,
+   "2012": 255,
+   "2013": 253,
+   "2014": 252,
+   "2015": 253,
+   "2016": 252,
+   "2017": 251,
+   "2018": 253,
+   "2019": 251,
+   "2020": 253,
+   "2021": 269,
+   "2022": 265,
+   "2023": 267,
+   "2024": 267,
+   "2025": 265,
+   "2026": 170
+  },
+  "test_totals": {
+   "Who wins: Strong+Lean": {
+    "w2-v1": {
+     "n": 1907,
+     "wins": 1256,
+     "losses": 645,
+     "pushes": 6,
+     "profit": -4410.6,
+     "win_pct": 0.6607,
+     "breakeven": 0.6764
+    },
+    "w2-v1.1": {
+     "n": 1907,
+     "wins": 1256,
+     "losses": 645,
+     "pushes": 6,
+     "profit": -4410.6,
+     "win_pct": 0.6607,
+     "breakeven": 0.6764
+    },
+    "stored_w2_results": {
+     "n": 1907,
+     "wins": 1256,
+     "losses": 645,
+     "pushes": 6,
+     "profit": -4410.6,
+     "win_pct": 0.6607
+    },
+    "v1_equals_v1_1": true,
+    "equals_stored": true
+   },
+   "Who wins: Strong only": {
+    "w2-v1": {
+     "n": 1025,
+     "wins": 714,
+     "losses": 308,
+     "pushes": 3,
+     "profit": -4600.23,
+     "win_pct": 0.6986,
+     "breakeven": 0.7254
+    },
+    "w2-v1.1": {
+     "n": 1025,
+     "wins": 714,
+     "losses": 308,
+     "pushes": 3,
+     "profit": -4600.23,
+     "win_pct": 0.6986,
+     "breakeven": 0.7254
+    },
+    "stored_w2_results": {
+     "n": 1025,
+     "wins": 714,
+     "losses": 308,
+     "pushes": 3,
+     "profit": -4600.23,
+     "win_pct": 0.6986
+    },
+    "v1_equals_v1_1": true,
+    "equals_stored": true
+   },
+   "Spread: Strong+Lean": {
+    "w2-v1": {
+     "n": 1908,
+     "wins": 926,
+     "losses": 937,
+     "pushes": 45,
+     "profit": -6024.9,
+     "win_pct": 0.497,
+     "breakeven": 0.5134
+    },
+    "w2-v1.1": {
+     "n": 1908,
+     "wins": 926,
+     "losses": 937,
+     "pushes": 45,
+     "profit": -6024.9,
+     "win_pct": 0.497,
+     "breakeven": 0.5134
+    },
+    "stored_w2_results": {
+     "n": 1908,
+     "wins": 926,
+     "losses": 937,
+     "pushes": 45,
+     "profit": -6024.9,
+     "win_pct": 0.497
+    },
+    "v1_equals_v1_1": true,
+    "equals_stored": true
+   },
+   "Spread: Strong only": {
+    "w2-v1": {
+     "n": 1026,
+     "wins": 493,
+     "losses": 507,
+     "pushes": 26,
+     "profit": -3678.71,
+     "win_pct": 0.493,
+     "breakeven": 0.5119
+    },
+    "w2-v1.1": {
+     "n": 1026,
+     "wins": 493,
+     "losses": 507,
+     "pushes": 26,
+     "profit": -3678.71,
+     "win_pct": 0.493,
+     "breakeven": 0.5119
+    },
+    "stored_w2_results": {
+     "n": 1026,
+     "wins": 493,
+     "losses": 507,
+     "pushes": 26,
+     "profit": -3678.71,
+     "win_pct": 0.493
+    },
+    "v1_equals_v1_1": true,
+    "equals_stored": true
+   },
+   "Total: Strong+Lean": {
+    "w2-v1": {
+     "n": 750,
+     "wins": 354,
+     "losses": 388,
+     "pushes": 8,
+     "profit": -5521.32,
+     "win_pct": 0.4771,
+     "breakeven": 0.5159
+    },
+    "w2-v1.1": {
+     "n": 750,
+     "wins": 354,
+     "losses": 388,
+     "pushes": 8,
+     "profit": -5521.32,
+     "win_pct": 0.4771,
+     "breakeven": 0.5159
+    },
+    "stored_w2_results": {
+     "n": 750,
+     "wins": 354,
+     "losses": 388,
+     "pushes": 8,
+     "profit": -5521.32,
+     "win_pct": 0.4771
+    },
+    "v1_equals_v1_1": true,
+    "equals_stored": true
+   },
+   "Total: Strong only": {
+    "w2-v1": {
+     "n": 43,
+     "wins": 18,
+     "losses": 24,
+     "pushes": 1,
+     "profit": -688.94,
+     "win_pct": 0.4286,
+     "breakeven": 0.515
+    },
+    "w2-v1.1": {
+     "n": 43,
+     "wins": 18,
+     "losses": 24,
+     "pushes": 1,
+     "profit": -688.94,
+     "win_pct": 0.4286,
+     "breakeven": 0.515
+    },
+    "stored_w2_results": {
+     "n": 43,
+     "wins": 18,
+     "losses": 24,
+     "pushes": 1,
+     "profit": -688.94,
+     "win_pct": 0.4286
+    },
+    "v1_equals_v1_1": true,
+    "equals_stored": true
+   }
+  }
+ },
+ "week13": {
+  "games": [
+   {
+    "id": "2026_13_KC_LA",
+    "qb_source": {
+     "LA": {
+      "used": "nflverse",
+      "qb_name": "Matthew Stafford",
+      "nflverse_qb_name": "Matthew Stafford",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "KC": {
+      "used": "nflverse",
+      "qb_name": "Patrick Mahomes",
+      "nflverse_qb_name": "Patrick Mahomes",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "total": [
+      "Under",
+      "Lean",
+      -2
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "total": [
+      "Under",
+      "Lean",
+      -2
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "KC",
+      "Lean",
+      -2
+     ],
+     "total": [
+      "under",
+      "Lean",
+      -2
+     ]
+    },
+    "changed_vs_v1_same_data": [],
+    "changed_vs_logged_v1": [],
+    "factor_leans_changed": {},
+    "qb_warning": null
+   },
+   {
+    "id": "2026_13_CIN_CLE",
+    "qb_source": {
+     "CLE": {
+      "used": "nflverse",
+      "qb_name": "Shedeur Sanders",
+      "nflverse_qb_name": "Shedeur Sanders",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "CIN": {
+      "used": "nflverse",
+      "qb_name": "Joe Burrow",
+      "nflverse_qb_name": "Joe Burrow",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "CIN",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "CIN",
+      "Strong",
+      -6
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "CIN",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "CIN",
+      "Strong",
+      -6
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "CIN",
+      "Strong",
+      -5
+     ],
+     "spread": [
+      "CIN",
+      "Strong",
+      -5
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "changed_vs_v1_same_data": [],
+    "changed_vs_logged_v1": [
+     "who_wins",
+     "spread"
+    ],
+    "factor_leans_changed": {},
+    "qb_warning": null
+   },
+   {
+    "id": "2026_13_DET_ATL",
+    "qb_source": {
+     "ATL": {
+      "used": "nflverse",
+      "qb_name": "Michael Penix Jr.",
+      "nflverse_qb_name": "Michael Penix Jr.",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "DET": {
+      "used": "nflverse",
+      "qb_name": "Jared Goff",
+      "nflverse_qb_name": "Jared Goff",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "DET",
+      "Strong",
+      -6
+     ],
+     "total": [
+      "over",
+      "Lean",
+      3
+     ]
+    },
+    "changed_vs_v1_same_data": [],
+    "changed_vs_logged_v1": [
+     "total"
+    ],
+    "factor_leans_changed": {},
+    "qb_warning": null
+   },
+   {
+    "id": "2026_13_GB_NO",
+    "qb_source": {
+     "NO": {
+      "used": "nflverse",
+      "qb_name": "Tyler Shough",
+      "nflverse_qb_name": "Tyler Shough",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "GB": {
+      "used": "nflverse",
+      "qb_name": "Jordan Love",
+      "nflverse_qb_name": "Jordan Love",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "GB",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "changed_vs_v1_same_data": [],
+    "changed_vs_logged_v1": [],
+    "factor_leans_changed": {},
+    "qb_warning": null
+   },
+   {
+    "id": "2026_13_JAX_CHI",
+    "qb_source": {
+     "CHI": {
+      "used": "nflverse",
+      "qb_name": "Caleb Williams",
+      "nflverse_qb_name": "Caleb Williams",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "JAX": {
+      "used": "nflverse",
+      "qb_name": "Trevor Lawrence",
+      "nflverse_qb_name": "Trevor Lawrence",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "spread": [
+      "JAX",
+      "Strong",
+      -6
+     ],
+     "total": [
+      "under",
+      "Lean",
+      -2
+     ]
+    },
+    "changed_vs_v1_same_data": [],
+    "changed_vs_logged_v1": [
+     "total"
+    ],
+    "factor_leans_changed": {},
+    "qb_warning": null
+   },
+   {
+    "id": "2026_13_LAC_TB",
+    "qb_source": {
+     "TB": {
+      "used": "nflverse",
+      "qb_name": "Baker Mayfield",
+      "nflverse_qb_name": "Baker Mayfield",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "LAC": {
+      "used": "nflverse",
+      "qb_name": "DJ Uiagalelei",
+      "nflverse_qb_name": "DJ Uiagalelei",
+      "note_qb_name": "DJ Uiagalelei",
+      "source_name": "NFL.com",
+      "reason": "sourced note names the same QB nflverse lists; nflverse used"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "TB",
+      "Strong",
+      6
+     ],
+     "spread": [
+      "TB",
+      "Strong",
+      6
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "TB",
+      "Strong",
+      6
+     ],
+     "spread": [
+      "TB",
+      "Strong",
+      6
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "TB",
+      "Strong",
+      5
+     ],
+     "spread": [
+      "TB",
+      "Strong",
+      5
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "changed_vs_v1_same_data": [],
+    "changed_vs_logged_v1": [
+     "who_wins",
+     "spread"
+    ],
+    "factor_leans_changed": {},
+    "qb_warning": null
+   },
+   {
+    "id": "2026_13_SF_NYG",
+    "qb_source": {
+     "NYG": {
+      "used": "nflverse",
+      "qb_name": "J.J. McCarthy",
+      "nflverse_qb_name": "J.J. McCarthy",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "SF": {
+      "used": "research_note",
+      "qb_name": "Mac Jones",
+      "nflverse_qb_name": "Brock Purdy",
+      "note_qb_name": "Mac Jones",
+      "source_name": "ClutchPoints",
+      "reason": "sourced note names a different starter than nflverse lists; note used"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "SF",
+      "Strong",
+      -5
+     ],
+     "spread": [
+      "SF",
+      "Strong",
+      -5
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "SF",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "SF",
+      "Strong",
+      -4
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "SF",
+      "Strong",
+      -5
+     ],
+     "spread": [
+      "SF",
+      "Strong",
+      -5
+     ],
+     "total": [
+      "over",
+      "Lean",
+      2
+     ]
+    },
+    "changed_vs_v1_same_data": [
+     "who_wins",
+     "spread"
+    ],
+    "changed_vs_logged_v1": [
+     "who_wins",
+     "spread"
+    ],
+    "factor_leans_changed": {
+     "qb_change": [
+      null,
+      "NYG"
+     ]
+    },
+    "qb_warning": "This read uses sourced news for the starting QB: Mac Jones for the 49ers (nflverse lists Brock Purdy). News can be wrong or change before kickoff, so treat it with extra caution."
+   },
+   {
+    "id": "2026_13_WAS_TEN",
+    "qb_source": {
+     "TEN": {
+      "used": "nflverse",
+      "qb_name": "Cam Ward",
+      "nflverse_qb_name": "Cam Ward",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "WAS": {
+      "used": "nflverse",
+      "qb_name": "Jayden Daniels",
+      "nflverse_qb_name": "Jayden Daniels",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "spread": [
+      "WAS",
+      "Strong",
+      -4
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "changed_vs_v1_same_data": [],
+    "changed_vs_logged_v1": [],
+    "factor_leans_changed": {},
+    "qb_warning": null
+   },
+   {
+    "id": "2026_13_MIA_DEN",
+    "qb_source": {
+     "DEN": {
+      "used": "nflverse",
+      "qb_name": "Bo Nix",
+      "nflverse_qb_name": "Bo Nix",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "MIA": {
+      "used": "nflverse",
+      "qb_name": "Kyle McCord",
+      "nflverse_qb_name": "Kyle McCord",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "spread": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "spread": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "spread": [
+      "DEN",
+      "Strong",
+      7
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "changed_vs_v1_same_data": [],
+    "changed_vs_logged_v1": [],
+    "factor_leans_changed": {},
+    "qb_warning": null
+   },
+   {
+    "id": "2026_13_PHI_ARI",
+    "qb_source": {
+     "ARI": {
+      "used": "research_note",
+      "qb_name": "Josh Johnson",
+      "nflverse_qb_name": "Carson Beck",
+      "note_qb_name": "Josh Johnson",
+      "source_name": "Sportsnaut (Week 13 power rankings, Nov 29, 2026)",
+      "reason": "sourced note names a different starter than nflverse lists; note used"
+     },
+     "PHI": {
+      "used": "nflverse",
+      "qb_name": "Joe Milton III",
+      "nflverse_qb_name": "Joe Milton III",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "PHI",
+      "Lean",
+      -3
+     ],
+     "spread": [
+      "PHI",
+      "Lean",
+      -3
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "PHI",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "PHI",
+      "Lean",
+      -2
+     ],
+     "total": [
+      "Over",
+      "Lean",
+      2
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "PHI",
+      "Lean",
+      -3
+     ],
+     "spread": [
+      "PHI",
+      "Lean",
+      -3
+     ],
+     "total": [
+      "over",
+      "Lean",
+      2
+     ]
+    },
+    "changed_vs_v1_same_data": [
+     "who_wins",
+     "spread"
+    ],
+    "changed_vs_logged_v1": [
+     "who_wins",
+     "spread"
+    ],
+    "factor_leans_changed": {
+     "qb_change": [
+      "PHI",
+      null
+     ]
+    },
+    "qb_warning": "This read uses sourced news for the starting QB: Josh Johnson for the Cardinals (nflverse lists Carson Beck). News can be wrong or change before kickoff, so treat it with extra caution."
+   },
+   {
+    "id": "2026_13_BUF_NE",
+    "qb_source": {
+     "NE": {
+      "used": "research_note",
+      "qb_name": "Tommy DeVito",
+      "nflverse_qb_name": "Drake Maye",
+      "note_qb_name": "Tommy DeVito",
+      "source_name": "Boston Globe",
+      "reason": "sourced note names a different starter than nflverse lists; note used"
+     },
+     "BUF": {
+      "used": "nflverse",
+      "qb_name": "Josh Allen",
+      "nflverse_qb_name": "Josh Allen",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "BUF",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "BUF",
+      "Lean",
+      -2
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "BUF",
+      "Lean",
+      -3
+     ],
+     "spread": [
+      "BUF",
+      "Lean",
+      -3
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "BUF",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "BUF",
+      "Lean",
+      -2
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "changed_vs_v1_same_data": [
+     "who_wins",
+     "spread"
+    ],
+    "changed_vs_logged_v1": [
+     "who_wins",
+     "spread"
+    ],
+    "factor_leans_changed": {
+     "qb_change": [
+      null,
+      "BUF"
+     ]
+    },
+    "qb_warning": "This read uses sourced news for the starting QB: Tommy DeVito for the Patriots (nflverse lists Drake Maye). News can be wrong or change before kickoff, so treat it with extra caution."
+   },
+   {
+    "id": "2026_13_CAR_MIN",
+    "qb_source": {
+     "MIN": {
+      "used": "nflverse",
+      "qb_name": "Kirk Cousins",
+      "nflverse_qb_name": "Kirk Cousins",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "CAR": {
+      "used": "nflverse",
+      "qb_name": "Bryce Young",
+      "nflverse_qb_name": "Bryce Young",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "CAR",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "CAR",
+      "Lean",
+      -2
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "CAR",
+      "Lean",
+      -2
+     ],
+     "spread": [
+      "CAR",
+      "Lean",
+      -2
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "MIN",
+      "Lean",
+      3
+     ],
+     "spread": [
+      "MIN",
+      "Lean",
+      3
+     ],
+     "total": [
+      null,
+      "No pick",
+      -1
+     ]
+    },
+    "changed_vs_v1_same_data": [],
+    "changed_vs_logged_v1": [
+     "who_wins",
+     "spread"
+    ],
+    "factor_leans_changed": {},
+    "qb_warning": null
+   },
+   {
+    "id": "2026_13_HOU_PIT",
+    "qb_source": {
+     "PIT": {
+      "used": "nflverse",
+      "qb_name": "Mason Rudolph",
+      "nflverse_qb_name": "Mason Rudolph",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "HOU": {
+      "used": "nflverse",
+      "qb_name": "C.J. Stroud",
+      "nflverse_qb_name": "C.J. Stroud",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "spread": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "spread": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "spread": [
+      "HOU",
+      "Lean",
+      -3
+     ],
+     "total": [
+      null,
+      "No pick",
+      0
+     ]
+    },
+    "changed_vs_v1_same_data": [],
+    "changed_vs_logged_v1": [
+     "total"
+    ],
+    "factor_leans_changed": {},
+    "qb_warning": null
+   },
+   {
+    "id": "2026_13_DAL_SEA",
+    "qb_source": {
+     "SEA": {
+      "used": "nflverse",
+      "qb_name": "Sam Darnold",
+      "nflverse_qb_name": "Sam Darnold",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     },
+     "DAL": {
+      "used": "nflverse",
+      "qb_name": "Dak Prescott",
+      "nflverse_qb_name": "Dak Prescott",
+      "note_qb_name": null,
+      "source_name": null,
+      "reason": "no sourced QB note"
+     }
+    },
+    "v1_same_data": {
+     "who_wins": [
+      null,
+      "No pick",
+      1
+     ],
+     "spread": [
+      null,
+      "No pick",
+      1
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "v1_1": {
+     "who_wins": [
+      null,
+      "No pick",
+      1
+     ],
+     "spread": [
+      null,
+      "No pick",
+      1
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "logged_v1_2026_11_30": {
+     "who_wins": [
+      null,
+      "No pick",
+      1
+     ],
+     "spread": [
+      null,
+      "No pick",
+      1
+     ],
+     "total": [
+      null,
+      "No pick",
+      1
+     ]
+    },
+    "changed_vs_v1_same_data": [],
+    "changed_vs_logged_v1": [],
+    "factor_leans_changed": {},
+    "qb_warning": null
+   }
+  ],
+  "would_log_v1_1": [
+   {
+    "game_id": "2026_13_KC_LA",
+    "market": "who_wins",
+    "side": "KC",
+    "line": null,
+    "price": -130.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_KC_LA",
+    "market": "spread",
+    "side": "KC",
+    "line": -2.5,
+    "price": -106.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_KC_LA",
+    "market": "total",
+    "side": "Under",
+    "line": 43.5,
+    "price": -108.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_CIN_CLE",
+    "market": "who_wins",
+    "side": "CIN",
+    "line": null,
+    "price": -362.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_CIN_CLE",
+    "market": "spread",
+    "side": "CIN",
+    "line": -7.0,
+    "price": -114.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_DET_ATL",
+    "market": "who_wins",
+    "side": "DET",
+    "line": null,
+    "price": -258.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_DET_ATL",
+    "market": "spread",
+    "side": "DET",
+    "line": -5.5,
+    "price": -107.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_DET_ATL",
+    "market": "total",
+    "side": "Over",
+    "line": 52.5,
+    "price": -111.0,
+    "strength": "Lean",
+    "net": 2,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_GB_NO",
+    "market": "who_wins",
+    "side": "GB",
+    "line": null,
+    "price": -331.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_GB_NO",
+    "market": "spread",
+    "side": "GB",
+    "line": -7.0,
+    "price": -108.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_JAX_CHI",
+    "market": "who_wins",
+    "side": "JAX",
+    "line": null,
+    "price": 160.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_JAX_CHI",
+    "market": "spread",
+    "side": "JAX",
+    "line": 3.5,
+    "price": -112.0,
+    "strength": "Strong",
+    "net": -6,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_LAC_TB",
+    "market": "who_wins",
+    "side": "TB",
+    "line": null,
+    "price": -376.0,
+    "strength": "Strong",
+    "net": 6,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_LAC_TB",
+    "market": "spread",
+    "side": "TB",
+    "line": -7.0,
+    "price": -112.0,
+    "strength": "Strong",
+    "net": 6,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_SF_NYG",
+    "market": "who_wins",
+    "side": "SF",
+    "line": null,
+    "price": -283.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_SF_NYG",
+    "market": "spread",
+    "side": "SF",
+    "line": -6.0,
+    "price": -107.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_SF_NYG",
+    "market": "total",
+    "side": "Over",
+    "line": 45.5,
+    "price": -114.0,
+    "strength": "Lean",
+    "net": 2,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_WAS_TEN",
+    "market": "who_wins",
+    "side": "WAS",
+    "line": null,
+    "price": -268.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_WAS_TEN",
+    "market": "spread",
+    "side": "WAS",
+    "line": -5.5,
+    "price": -109.0,
+    "strength": "Strong",
+    "net": -4,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_MIA_DEN",
+    "market": "who_wins",
+    "side": "DEN",
+    "line": null,
+    "price": -1340.0,
+    "strength": "Strong",
+    "net": 7,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_MIA_DEN",
+    "market": "spread",
+    "side": "DEN",
+    "line": -14.5,
+    "price": -113.0,
+    "strength": "Strong",
+    "net": 7,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_PHI_ARI",
+    "market": "who_wins",
+    "side": "PHI",
+    "line": null,
+    "price": -222.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_PHI_ARI",
+    "market": "spread",
+    "side": "PHI",
+    "line": -4.5,
+    "price": -114.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_PHI_ARI",
+    "market": "total",
+    "side": "Over",
+    "line": 38.5,
+    "price": -104.0,
+    "strength": "Lean",
+    "net": 2,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_BUF_NE",
+    "market": "who_wins",
+    "side": "BUF",
+    "line": null,
+    "price": -480.0,
+    "strength": "Lean",
+    "net": -3,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_BUF_NE",
+    "market": "spread",
+    "side": "BUF",
+    "line": -9.5,
+    "price": -113.0,
+    "strength": "Lean",
+    "net": -3,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_CAR_MIN",
+    "market": "who_wins",
+    "side": "CAR",
+    "line": null,
+    "price": 252.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_CAR_MIN",
+    "market": "spread",
+    "side": "CAR",
+    "line": 6.5,
+    "price": -110.0,
+    "strength": "Lean",
+    "net": -2,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_HOU_PIT",
+    "market": "who_wins",
+    "side": "HOU",
+    "line": null,
+    "price": -147.0,
+    "strength": "Lean",
+    "net": -3,
+    "version": "w2-v1.1"
+   },
+   {
+    "game_id": "2026_13_HOU_PIT",
+    "market": "spread",
+    "side": "HOU",
+    "line": -2.5,
+    "price": -118.0,
+    "strength": "Lean",
+    "net": -3,
+    "version": "w2-v1.1"
+   }
+  ],
+  "n_would_log": 30
+ }
+}

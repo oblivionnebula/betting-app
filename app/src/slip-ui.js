@@ -14,7 +14,14 @@
   try { storage = window.localStorage; } catch (e) { storage = null; }
   var loaded = S.loadTickets(storage);
   var tickets = loaded.tickets, stored = loaded.ok, confirming = null;
-  function persist() { stored = S.saveTickets(storage, tickets); }
+  // Practice journal (T40/T41): what's typed in the two note boxes, kept here so a re-drawn slip doesn't lose it.
+  var NOTE_KEYS = ['why', 'risk'], draft = { why: '', risk: '' };
+  var listeners = [];
+  // Every change to the saved list also tells Our Slip (our-slip.js), which shares this same array.
+  function persist() {
+    stored = S.saveTickets(storage, tickets);
+    listeners.slice().forEach(function (fn) { try { fn(); } catch (e) { /* keep going */ } });
+  }
   function findTicket(no) { for (var i = 0; i < tickets.length; i++) if (tickets[i].no === no) return tickets[i]; return null; }
 
   // ---- Games and final scores ----
@@ -129,10 +136,60 @@
       '<input id="slip-stake" type="text" inputmode="decimal" autocomplete="off" value="' + esc(store.stake) + '"></div>';
     h += '<div id="slip-out" aria-live="polite">' + slipOutHtml() + '</div>';
     h += BL.render.learnBox('<p>' + esc(S.HONEST) + '</p>', 'What this means', 'slip-honest');
+    h += noteFieldsHtml();
     h += '<div class="slip-actions"><button type="button" id="slip-make" class="btn btn-primary">Make my ticket</button>' +
       '<button type="button" id="slip-clear" class="btn btn-secondary">Clear</button></div>' +
       '<p id="slip-msg" class="import-msg" role="status" aria-live="polite"></p>';
     return h;
+  }
+
+  // Two optional note boxes (Why I like it at this price / What could go wrong), each with an "N/200" counter.
+  function noteFieldsHtml() {
+    return '<div class="slip-notes" role="group" aria-labelledby="slip-notes-title"><p class="eyebrow" id="slip-notes-title">Practice journal</p>' +
+      '<p class="small" id="slip-notes-hint">Optional. Saved on the ticket so you can look back after the game. You can\'t change it later.</p>' +
+      NOTE_KEYS.map(function (k) {
+        var id = 'slip-note-' + k, v = draft[k];
+        return '<div class="field"><label for="' + id + '">' + esc(S.NOTE_LABELS[k]) + '</label>' +
+          '<textarea id="' + id + '" class="slip-note" data-note="' + k + '" rows="2" maxlength="' + S.NOTE_MAX + '" autocomplete="off" aria-describedby="slip-notes-hint ' + id + '-count">' +
+          esc(v) + '</textarea><p class="small num note-count" id="' + id + '-count">' + noteCountText(v) + '</p></div>';
+      }).join('') + '</div>';
+  }
+  // Counts the way cleanNote() does (string length, so an emoji counts as 2).
+  function noteCountText(v) { return v.length + '/' + S.NOTE_MAX; }
+  // One line only: line breaks (with the spaces/tabs around them) become one space.
+  var BREAKS = /[ \t]*(\r\n?|\n)+[ \t]*/g;
+  function oneLineNote(v) { return v.replace(BREAKS, ' '); }
+  // Never past NOTE_MAX (counted like cleanNote()), never half an emoji (surrogate pair).
+  function capNote(v) {
+    v = oneLineNote(v);
+    if (v.length <= S.NOTE_MAX) return v;
+    v = v.slice(0, S.NOTE_MAX);
+    return /[\uD800-\uDBFF]$/.test(v) ? v.slice(0, -1) : v;
+  }
+  function onNoteInput(el) {
+    var v = capNote(el.value);
+    if (v !== el.value) {
+      // Keep the cursor where it was, moved back by whatever was taken out before it.
+      var a = el.selectionStart, b = el.selectionEnd, raw = el.value;
+      el.value = v;
+      if (typeof a === 'number' && typeof b === 'number') {
+        var at = function (i) { return Math.min(oneLineNote(raw.slice(0, i)).length, v.length); };
+        try { el.setSelectionRange(at(a), at(b)); } catch (e) { /* not focused */ }
+      }
+    }
+    draft[el.getAttribute('data-note')] = v;
+    $('#' + el.id + '-count').textContent = noteCountText(v);
+  }
+
+  // "What I wrote": built only from noteLines() (cleaned, filled-in notes), each line escaped. '' when there's no note.
+  function notesHtml(t) {
+    var lines = S.noteLines(t);
+    if (!lines.length) return '';
+    return '<div class="tk-notes"><p class="tk-notes-title">' + esc(S.NOTE_HEADING) + '</p><ul>' + lines.map(function (line) {
+      var label = '';
+      NOTE_KEYS.forEach(function (k) { var p = S.NOTE_LABELS[k] + ': '; if (!label && line.indexOf(p) === 0) label = p; });
+      return '<li>' + (label ? '<span class="tk-note-label">' + esc(label) + '</span>' + esc(line.slice(label.length)) : esc(line)) + '</li>';
+    }).join('') + '</ul></div>';
   }
 
   // "DEN −4.5" with the team code as a team-color badge (same text). Labels without a team stay plain.
@@ -152,6 +209,7 @@
       return '<li><span class="tl-label">' + legLabel(l) + '</span>' + (l.game ? '<span class="small">' + esc(l.game) + '</span>' : '') +
         '<span class="tl-odds">' + plainOdds(l.odds) + '</span></li>';
     }).join('') + '</ol>';
+    h += notesHtml(t);
     h += '<dl class="ticket-sum">' +
       (t.type === 'parlay' ? '<div><dt>Combined odds</dt><dd class="num">' + BL.parlay.formatAmerican(t.american) + '</dd></div>' : '') +
       '<div><dt>Stake</dt><dd class="num">' + esc(S.stakeText(t)) + '</dd></div>' +
@@ -171,7 +229,7 @@
   }
 
   function makeTicket() {
-    var r = S.makeTicket(store.legs, mode(), store.stake, new Date(), null, tickets.map(function (t) { return t.no; }));
+    var r = S.makeTicket(store.legs, mode(), store.stake, new Date(), null, tickets.map(function (t) { return t.no; }), { why: draft.why, risk: draft.risk });
     if (!r.ok) { var m = $('#slip-msg'); m.className = 'import-msg error'; m.textContent = r.error; return; }
     BL.ui.openSheet({ type: 'ticket', ticket: r.ticket, saved: false });
   }
@@ -181,6 +239,7 @@
     tickets.push(view.ticket);
     persist();
     view.saved = true;
+    draft = { why: '', risk: '' }; // the notes now live on a saved ticket; the boxes start empty next time
     var b = $('#tk-save'); b.disabled = true; b.textContent = 'Saved to My Practice Bets';
     $('#tk-msg').textContent = stored ? 'Saved. Find it in the ≡ menu → My Practice Bets.' : 'Saved for this visit (this browser won\'t let the app keep it after you close the page). Find it in the ≡ menu → My Practice Bets.';
     renderTickets();
@@ -348,6 +407,7 @@
       } else if (r === 'pending') li += '<p class="small muted">Grades itself when the final score is in.</p>';
       return li + '</li>';
     }).join('') + '</ol>';
+    h += notesHtml(t);
     h += '<dl class="tk-sum"><div><dt>Stake</dt><dd class="num">' + esc(S.stakeText(t)) + '</dd></div>' +
       (g.returned === null
         ? '<div><dt>Pays if it wins</dt><dd class="num">' + money(t.payout) + '</dd></div>'
@@ -367,12 +427,30 @@
     var box = $('#tickets-body');
     if (!box) return;
     regrade();
-    var h = tallyHtml(S.tally(tickets, finalFor, new Date()));
+    var practice = S.practiceOnly(tickets); // Our Slip's weekly records are real bets, not pretend money: they stay off this screen
+    var h = tallyHtml(S.tally(practice, finalFor, new Date()));
     if (!stored) h += '<p class="small">This browser won\'t let the app save, so tickets last until you close this page.</p>';
-    if (!tickets.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My Practice Bets".</p>';
-    h += S.newestFirst(tickets).map(ticketItemHtml).join('');
+    if (!practice.length) h += '<p class="empty">No tickets yet. Tap + next to any line on Learn → Games, open your slip, then "Make my ticket" and "Save to My Practice Bets".</p>';
+    h += S.newestFirst(practice).map(ticketItemHtml).join('');
     box.innerHTML = h;
   }
+  // Shared with Our Slip (our-slip.js) so both screens use one list and one save (no double writes).
+  BL.slipTickets = {
+    list: function () { return tickets; },
+    add: function (t) { tickets.push(t); persist(); renderTickets(); },
+    remove: function (no) { tickets = tickets.filter(function (x) { return x.no !== no; }); persist(); renderTickets(); },
+    // Taps Won / Lost / Push on a typed leg; tapping the same one again sets it back to pending.
+    setResult: function (no, i, res) {
+      var tk = findTicket(no), leg = tk && tk.legs[i];
+      if (!leg) return;
+      leg.result = leg.result === res ? 'pending' : res;
+      persist(); renderTickets();
+    },
+    onChange: function (fn) { listeners.push(fn); },
+    saved: function () { return stored; },
+    finalFor: finalFor
+  };
+
   function focusIn(sel) { var el = $(sel); if (el) el.focus(); }
 
   // ---- Events ----
@@ -390,7 +468,7 @@
     }
     if (t.matches('.mode-btn')) { store.setMode(t.getAttribute('data-mode')); return focusIn('.mode-btn[data-mode="' + store.mode + '"]'); }
     if (t.id === 'slip-make') return makeTicket();
-    if (t.id === 'slip-clear') { store.clear(); toast('Slip cleared.'); return $('#sheet').focus(); }
+    if (t.id === 'slip-clear') { draft = { why: '', risk: '' }; store.clear(); toast('Slip cleared.'); return $('#sheet').focus(); }
     if (t.id === 'tk-save' && view && view.ticket) return saveTicket(view);
     if (t.id === 'tk-image' && view && view.ticket) return saveImage(view.ticket);
     if (t.id === 'tk-copy' && view && view.ticket) return copyText(S.ticketText(view.ticket), $('#tk-msg'));
@@ -420,15 +498,18 @@
     BL.ui.registerSheet('ticket', { html: ticketSheetHtml });
     store.onChange(function () {
       updatePill(); syncAddButtons();
+      if (store.legs.length === 0) draft = { why: '', risk: '' }; // an empty slip starts a new journal entry
       var v = BL.ui.currentView();
       if (v && v.type === 'slip') BL.ui.renderSheet();
     });
     document.addEventListener('click', onClick);
     document.addEventListener('input', function (e) {
+      if (e.target.matches && e.target.matches('.slip-note')) { if (!e.isComposing) onNoteInput(e.target); return; }
       if (e.target.id !== 'slip-stake') return;
       store.setStake(e.target.value);
       $('#slip-out').innerHTML = slipOutHtml();
     });
+    document.addEventListener('compositionend', function (e) { if (e.target.matches && e.target.matches('.slip-note')) onNoteInput(e.target); });
     document.addEventListener('bl-finals', renderTickets);
     $('#tickets-title').setAttribute('tabindex', '-1');
     updatePill();

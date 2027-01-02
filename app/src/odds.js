@@ -47,8 +47,11 @@
     return (p * 100).toFixed(digits === undefined ? 1 : digits) + '%';
   }
 
+  // Money with thousands commas, e.g. $1,909.09. Same rounding as toFixed(2); plain regex so the browser language can't change it.
   function formatMoney(n) {
-    return '$' + n.toFixed(2);
+    // NaN, Infinity and 1e+21 have no '.': no comma can match, and no '.undefined' is added, so they keep their old text.
+    var parts = n.toFixed(2).split('.');
+    return '$' + parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (parts.length > 1 ? '.' + parts[1] : '');
   }
 
   var ODDS_ERROR = 'Odds need to look like −110 or +120: a minus or plus sign and a number of 100 or more.';

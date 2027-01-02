@@ -1,0 +1,13 @@
+{
+ "_note": "W2l banned-word edge cases shared by app/test/banned-edges.test.js and scripts/test_banned_in_edges.py (same rule in both languages). Fake text only.",
+ "real_names": ["Drew Lock"],
+ "allowed": ["Drew Lock's start", "Drew Lock’s first start", "Drew Lock, then Geno", "(Drew Lock)", "Drew Lock.",
+   "\"Drew Lock\"", "Drew Lock/Geno Smith", "Drew Lock-led offense", "", "Drew Lockett starts"],
+ "caught": ["Drew  Lock starts", "Drew\nLock starts", "Drew Lock starts", "Drew Lock lock", "Drew Lock locks it",
+   "Drew Lock Lock", "Lock Drew Lock", "Drew Lock guarantee", "Drew Lock guaranteed", "Drew Lock free money",
+   "free money Drew Lock", "DREW LOCK", "Drew lock", "drew lock", "guaranteed", "Guarantee", "FREE MONEY", "lock.",
+   "lock's", "(lock)", "Bob Lock starts"],
+ "special_names": ["A.J. Lock", "D'Onta Lock", "Lock (Jr.)", "J+Lock", "$Lock$"],
+ "special_allowed": ["A.J. Lock starts", "D'Onta Lock starts", "Lock (Jr.) starts", "J+Lock starts", "$Lock$ starts"],
+ "special_caught": ["AxJx Lock starts", "D Onta Lock starts", "Lock Jr starts", "JJLock lock", "A.J. Lock is a lock"]
+}

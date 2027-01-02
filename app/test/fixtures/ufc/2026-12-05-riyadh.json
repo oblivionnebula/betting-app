@@ -1,0 +1,35 @@
+{
+  "schema": "ufc-card-v1",
+  "event": "UFC Fight Night: Adesanya vs. Kopylov (UFC Saudi Arabia)",
+  "date": "2026-12-05",
+  "location": "ANB Arena, Riyadh, Saudi Arabia",
+  "status": "final",
+  "notes": "Roman Kopylov replaced Shara Magomedov (withdrew, illness) on about three days' notice.",
+  "odds": {
+    "type": "pre-fight snapshot, not closing",
+    "sportsbook": "not named by source",
+    "source": "https://www.mmaindex.com/events/ufc-fight-night-adesanya-vs-magomedov-2026-12-05",
+    "captured": "2026-12-05",
+    "captured_note": "Source page shows no capture time; read by Claude on 2026-12-05."
+  },
+  "results_sources": [
+    "https://www.sherdog.com/news/news/UFC-Saudi-Arabia-Adesanya-vs-Kopylov-playbyplay-results-round-scoring-203863",
+    "https://heavy.com/sports/ufc/roman-kopylov-upsets-former-champion-israel-adesanya/"
+  ],
+  "fights": [
+    {"order": 1, "card": "main", "weight": "Middleweight", "rounds": 5, "a": "Israel Adesanya", "a_odds": -172, "b": "Roman Kopylov", "b_odds": 145, "winner": "Roman Kopylov", "method": "Decision (unanimous)", "round": 5, "time": null},
+    {"order": 2, "card": "main", "weight": "Welterweight", "rounds": 5, "a": "Ian Machado Garry", "a_odds": -154, "b": "Yaroslav Amosov", "b_odds": 123, "winner": "Ian Machado Garry", "method": "TKO (punches)", "round": 4, "time": "3:48"},
+    {"order": 3, "card": "main", "weight": "Featherweight", "rounds": 3, "a": "Luke Riley", "a_odds": -125, "b": "Gabriel Santos", "b_odds": 105, "winner": "Luke Riley", "method": "Decision (unanimous)", "round": 3, "time": null},
+    {"order": 4, "card": "main", "weight": "Welterweight", "rounds": 3, "a": "Islam Dulatov", "a_odds": -162, "b": "Levan Chokheli", "b_odds": 135, "winner": "Levan Chokheli", "method": "Decision (split)", "round": 3, "time": null},
+    {"order": 5, "card": "main", "weight": "Lightweight", "rounds": 3, "a": "Akbar Abdullaev", "a_odds": -310, "b": "Mairon Santos", "b_odds": 250, "winner": "Mairon Santos", "method": "KO (head kick)", "round": 2, "time": "0:44"},
+    {"order": 6, "card": "main", "weight": "Light Heavyweight", "rounds": 3, "a": "Magomed Tuchalov", "a_odds": -185, "b": "Ion Cutelaba", "b_odds": 154, "winner": "Magomed Tuchalov", "method": "Decision (split)", "round": 3, "time": null},
+    {"order": 7, "card": "prelims", "weight": "Light Heavyweight", "rounds": 3, "a": "Uran Satybaldiev", "a_odds": -150, "b": "Ivan Gnizditskiy", "b_odds": 125, "winner": "Uran Satybaldiev", "method": "TKO (punches)", "round": 2, "time": "4:03"},
+    {"order": 8, "card": "prelims", "weight": "Bantamweight", "rounds": 3, "a": "Abdul Hussein", "a_odds": -200, "b": "Hecher Sosa", "b_odds": 170, "winner": "Abdul Hussein", "method": "Decision (unanimous)", "round": 3, "time": null},
+    {"order": 9, "card": "prelims", "weight": "Lightweight", "rounds": 3, "a": "Mateusz Rebecki", "a_odds": -141, "b": "Elves Brener", "b_odds": 119, "winner": "Elves Brener", "method": "TKO (punches)", "round": 2, "time": "4:01"},
+    {"order": 10, "card": "prelims", "weight": "Middleweight", "rounds": 3, "a": "Matthieu Letho Duclos", "a_odds": -123, "b": "Modestino Rodrigues", "b_odds": 101, "winner": "Matthieu Letho Duclos", "method": "Decision (unanimous)", "round": 3, "time": null},
+    {"order": 11, "card": "prelims", "weight": "Flyweight", "rounds": 3, "a": "Jafel Filho", "a_odds": -135, "b": "Bruno Silva", "b_odds": 114, "winner": "Jafel Filho", "method": "Submission (triangle choke)", "round": 1, "time": "3:23"},
+    {"order": 12, "card": "prelims", "weight": "Bantamweight", "rounds": 3, "a": "Pavel Andrusca", "a_odds": -130, "b": "Mahammadali Osmanli", "b_odds": 110, "winner": "Pavel Andrusca", "method": "Decision (split)", "round": 3, "time": null},
+    {"order": 13, "card": "prelims", "weight": "Middleweight", "rounds": 3, "a": "Marco Tulio", "a_odds": -192, "b": "JunYong Park", "b_odds": 160, "winner": "JunYong Park", "method": "Decision (split)", "round": 3, "time": null},
+    {"order": 14, "card": "prelims", "weight": "Middleweight", "rounds": 3, "a": "Anvarbek Daniyalbekov", "a_odds": -290, "b": "Robert Bryczek", "b_odds": 235, "winner": "Anvarbek Daniyalbekov", "method": "Decision (unanimous)", "round": 3, "time": null}
+  ]
+}

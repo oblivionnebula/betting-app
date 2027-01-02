@@ -1,0 +1,801 @@
+[
+ {
+  "id": "american-odds",
+  "title": "Reading American odds",
+  "minutes": 2,
+  "explain": [
+   "American [[odds|odds]] are the price of a bet. They tell you how much you risk and how much you can win.",
+   "[[minus-odds|Minus odds]], like −110, show how much you risk to win $100. −110 means risk $110 to win $100.",
+   "[[plus-odds|Plus odds]], like +120, show what a $100 bet wins. +120 means risk $100 to win $120.",
+   "If the bet wins, you get your [[stake|stake]] back plus the profit. If it loses, the stake is gone.",
+   "Every price has a [[break-even|break-even]] %: how often bets like it must win just to come out even."
+  ],
+  "example": {
+   "title": "Four made-up prices, all on a $100 basis",
+   "lines": [
+    "−110: risk $110 to win $100. Break-even 52.4%.",
+    "+120: risk $100 to win $120. Break-even 45.5%.",
+    "−200: risk $200 to win $100. Break-even 66.7%.",
+    "+250: risk $100 to win $250. Break-even 28.6%."
+   ]
+  },
+  "rule": "Minus = what you risk to win $100. Plus = what $100 wins.",
+  "video": {
+   "src": "videos/lesson-1.mp4",
+   "poster": "videos/lesson-1.jpg",
+   "seconds": 54
+  },
+  "quiz": [
+   {
+    "q": "Team A is −150. What does that mean on a $100 basis?",
+    "choices": [
+     "Risk $100 to win $150",
+     "Risk $150 to win $100",
+     "Risk $150 to win $150"
+    ],
+    "answer": 1,
+    "why": "Minus odds show what you risk to win $100."
+   },
+   {
+    "q": "You bet $100 on Team B at +200 and it wins. What is your profit?",
+    "choices": [
+     "$100",
+     "$300",
+     "$200"
+    ],
+    "answer": 2,
+    "why": "Plus odds show what $100 wins: $200 profit, and your $100 stake comes back too."
+   },
+   {
+    "q": "Which price has to win more often just to break even?",
+    "choices": [
+     "−200",
+     "+250",
+     "Both need the same"
+    ],
+    "answer": 0,
+    "why": "−200 breaks even at 66.7%; +250 needs only 28.6%."
+   }
+  ]
+ },
+ {
+  "id": "moneyline",
+  "title": "Moneyline, favorites and underdogs",
+  "minutes": 2,
+  "explain": [
+   "A [[moneyline|moneyline]] bet is the simplest bet there is: pick who wins the game. The score doesn't matter.",
+   "The team with [[minus-odds|minus odds]] is the favorite: the market thinks it wins more often, so it pays less.",
+   "The team with [[plus-odds|plus odds]] is the underdog: it wins less often, so it pays more.",
+   "Favorite doesn't mean safe or a better bet. Favorites can lose, and the price already charges you for being likely to win."
+  ],
+  "example": {
+   "title": "Team A −180 vs Team B +155 (made-up prices)",
+   "lines": [
+    "$100 on Team A (favorite) at −180: wins $55.56. Break-even 64.3%.",
+    "$100 on Team B (underdog) at +155: wins $155. Break-even 39.2%.",
+    "Team A has to win almost 2 games in 3 just for that bet to break even.",
+    "Add the two break-evens: 64.3% + 39.2% = 103.5%, not 100%. That extra is the book's cut (lesson 6)."
+   ]
+  },
+  "rule": "Favorite = more likely to win, not a better bet.",
+  "video": {
+   "src": "videos/lesson-2.mp4",
+   "poster": "videos/lesson-2.jpg",
+   "seconds": 54.2
+  },
+  "quiz": [
+   {
+    "q": "What has to happen for a moneyline bet to win?",
+    "choices": [
+     "Your team wins by more than a set number of points",
+     "Your team wins the game, by any score",
+     "Both teams score a lot of points"
+    ],
+    "answer": 1,
+    "why": "Moneyline = pick who wins; the score doesn't matter."
+   },
+   {
+    "q": "Team A is −180 and Team B is +155. Which team is the favorite?",
+    "choices": [
+     "Team B, because 155 is the bigger number",
+     "Neither: the odds don't say",
+     "Team A, the one with minus odds"
+    ],
+    "answer": 2,
+    "why": "Minus odds = favorite: the market thinks it wins more often, so it pays less."
+   },
+   {
+    "q": "Is the favorite always the better bet?",
+    "choices": [
+     "No: favorites can lose, and the price already charges you for being likely",
+     "Yes: it wins more often, so it's safe",
+     "Yes, as long as the odds have a minus sign"
+    ],
+    "answer": 0,
+    "why": "Favorite = more likely to win, not a better bet."
+   }
+  ]
+ },
+ {
+  "id": "spreads-totals",
+  "title": "Spreads and totals",
+  "minutes": 2,
+  "explain": [
+   "A [[spread|spread]] is a head start in points. The underdog gets points added; the favorite has points taken away.",
+   "Team B +3.5 means: add 3.5 to Team B's score. Team B can lose by 3 and the bet still wins.",
+   "A [[total|total]] (also called [[over-under|over/under]]) is about both teams' points added together, compared with a [[line|line]] like 44.5.",
+   "Lines ending in .5 can't tie. On a whole-number line, landing exactly on it is a [[push|push]]: you get your stake back."
+  ],
+  "example": {
+   "title": "Final score: Team A 24, Team B 21 (made-up game, every price −110)",
+   "lines": [
+    "Team B +3.5: 21 + 3.5 = 24.5, more than 24. Wins: $100 bet profits $90.91.",
+    "Team A −3.5: 24 − 3.5 = 20.5, less than 21. Loses: −$100.",
+    "Over 44.5: 24 + 21 = 45 points, more than 44.5. Wins: $100 bet profits $90.91.",
+    "Over 45 (whole number): exactly 45. Push: your $100 comes back."
+   ]
+  },
+  "rule": "Spread = who wins after the head start. Total = both scores added up.",
+  "video": {
+   "src": "videos/lesson-3.mp4",
+   "poster": "videos/lesson-3.jpg",
+   "seconds": 57.5
+  },
+  "quiz": [
+   {
+    "q": "Final score: Team A 20, Team B 17. You have Team B +3.5. What happens?",
+    "choices": [
+     "It loses, because Team B lost the game",
+     "It wins: 17 + 3.5 = 20.5, more than 20",
+     "It's a push"
+    ],
+    "answer": 1,
+    "why": "With +3.5, Team B can lose by 3 and the bet still wins."
+   },
+   {
+    "q": "The total is 41.5. The final score is 24 to 17. Which side wins?",
+    "choices": [
+     "Over, because 24 is a lot of points",
+     "Push",
+     "Under: 24 + 17 = 41, less than 41.5"
+    ],
+    "answer": 2,
+    "why": "A total adds both teams' points together and compares them with the line."
+   },
+   {
+    "q": "The total is 45 (a whole number) and the teams score exactly 45. What happens to $100 on the Over at −110?",
+    "choices": [
+     "Push: your $100 comes back",
+     "It wins $90.91",
+     "It loses $100"
+    ],
+    "answer": 0,
+    "why": "Landing exactly on a whole-number line is a push; lines ending in .5 can't tie."
+   }
+  ]
+ },
+ {
+  "id": "props",
+  "title": "Props",
+  "minutes": 2,
+  "explain": [
+   "A [[prop|prop]] is a bet on one detail inside a game instead of the final score.",
+   "Player props are the most common: a player's [[receiving-yards|receiving yards]], [[receptions|catches]], or whether they score a touchdown.",
+   "Most props have a line and you pick Over or Under. Some are yes-or-no, like [[anytime-td|anytime touchdown]].",
+   "A [[hit-rate|hit rate]] like \"4 of the last 5\" sounds strong, but it's a tiny sample. An injury or new role can change everything."
+  ],
+  "example": {
+   "title": "One made-up receiver, three made-up props",
+   "lines": [
+    "Receiving yards Over 62.5 at −115: $100 wins $86.96. Break-even 53.5%.",
+    "Receiving yards Under 62.5 at −105: $100 wins $95.24. Break-even 51.2%.",
+    "Anytime touchdown, Yes at +180: $100 wins $180. Break-even 35.7%.",
+    "He went over 62.5 in 4 of his last 5 games (80%). Promising, but 5 games proves very little."
+   ]
+  },
+  "rule": "A prop is a bet on one detail; a short streak is not proof.",
+  "video": {
+   "src": "videos/lesson-4.mp4",
+   "poster": "videos/lesson-4.jpg",
+   "seconds": 54.7
+  },
+  "quiz": [
+   {
+    "q": "What is a prop bet?",
+    "choices": [
+     "A bet on the final score",
+     "A bet that joins several games into one ticket",
+     "A bet on one detail inside a game, like a player's yards"
+    ],
+    "answer": 2,
+    "why": "A prop is about one detail, not who wins the game."
+   },
+   {
+    "q": "A made-up receiver's line is 62.5 receiving yards. He gets 63. Which side wins?",
+    "choices": [
+     "Under",
+     "Over",
+     "Push"
+    ],
+    "answer": 1,
+    "why": "63 is more than 62.5, so the Over wins."
+   },
+   {
+    "q": "He went over his line in 4 of his last 5 games. What does that tell you?",
+    "choices": [
+     "Very little: 5 games is a tiny sample",
+     "He will go over again next game",
+     "The Under has no chance"
+    ],
+    "answer": 0,
+    "why": "A short streak is not proof; an injury or new role can change everything."
+   }
+  ]
+ },
+ {
+  "id": "parlays",
+  "title": "Parlays",
+  "minutes": 2,
+  "explain": [
+   "A [[parlay|parlay]] joins several bets, called [[leg|legs]], into one ticket. Every leg must win, or the whole ticket loses.",
+   "The payout is big because winning every leg is hard. Each leg you add makes it harder still.",
+   "Every leg has the book's cut ([[juice|the vig]]) built in, and a parlay stacks those cuts. More legs = a bigger edge for the book.",
+   "Legs from the same game can be connected ([[correlation|correlation]]), so the simple math doesn't always apply."
+  ],
+  "example": {
+   "title": "Made-up legs at −110, $100 on each ticket. Say every leg is a true 50/50 coin flip.",
+   "lines": [
+    "1 leg: wins $90.91. Chance it wins: 50%. Average result: −$4.55 per $100.",
+    "2 legs: wins $264.46. Chance both win: 25%. Average: −$8.88 per $100.",
+    "4 legs: wins $1,228.33. Chance all win: 6.25%. Average: −$16.98 per $100.",
+    "The payout grows, but the book's edge grows faster: about 4.5% → 8.9% → 17%."
+   ]
+  },
+  "rule": "Every leg must win, and every leg adds to the book's edge.",
+  "video": {
+   "src": "videos/lesson-5.mp4",
+   "poster": "videos/lesson-5.jpg",
+   "seconds": 59.8
+  },
+  "quiz": [
+   {
+    "q": "You have a 3-leg parlay. Two legs win and one loses. What happens?",
+    "choices": [
+     "You get paid for the two winners",
+     "The whole ticket loses",
+     "It's a push and your stake comes back"
+    ],
+    "answer": 1,
+    "why": "Every leg must win, or the whole ticket loses."
+   },
+   {
+    "q": "A 2-leg parlay where each leg is a true 50/50. What is the chance both win?",
+    "choices": [
+     "50%, the same as one leg",
+     "75%",
+     "25%"
+    ],
+    "answer": 2,
+    "why": "Both must win: 50% × 50% = 25%."
+   },
+   {
+    "q": "What happens to the book's edge as you add legs?",
+    "choices": [
+     "It grows, because each leg's cut stacks on the others",
+     "It stays the same",
+     "It shrinks, because the payout gets bigger"
+    ],
+    "answer": 0,
+    "why": "In the example: about 4.5% for 1 leg, 8.9% for 2, and 17% for 4."
+   }
+  ]
+ },
+ {
+  "id": "implied-vig",
+  "title": "Implied probability and the vig",
+  "minutes": 2,
+  "explain": [
+   "Implied probability is the [[break-even|break-even]] % hidden inside a price: how often the bet must win to come out even.",
+   "Minus odds: |odds| ÷ (|odds| + 100). Plus odds: 100 ÷ (odds + 100).",
+   "Add up both sides and you get more than 100%. The extra is the [[juice|vig]]: the sportsbook's built-in cut.",
+   "The vig is why winning half your bets still loses money."
+  ],
+  "example": {
+   "title": "A made-up coin-flip game at −110 on both sides",
+   "lines": [
+    "Each side: 110 ÷ (110 + 100) = 52.4%. Together: 104.8%, so about 4.8% is the book's cut.",
+    "Win exactly 50 of 100 bets at $100 each: +$4,545.45 − $5,000 = down $454.55.",
+    "Lesson 2's prices (−180 / +155): 64.3% + 39.2% = 103.5%. Take out the cut and it's about 62.1% / 37.9%."
+   ]
+  },
+  "rule": "Both sides add up to more than 100%. The extra is the vig, and you pay it.",
+  "video": {
+   "src": "videos/lesson-6.mp4",
+   "poster": "videos/lesson-6.jpg",
+   "seconds": 58.3
+  },
+  "quiz": [
+   {
+    "q": "What is the implied probability (break-even %) of −150?",
+    "choices": [
+     "40%",
+     "66.7%",
+     "60%"
+    ],
+    "answer": 2,
+    "why": "Minus odds: 150 ÷ (150 + 100) = 60%."
+   },
+   {
+    "q": "Both sides of a made-up game are −110: 52.4% + 52.4% = 104.8%. What is the extra 4.8%?",
+    "choices": [
+     "Your edge over the sportsbook",
+     "The vig: the sportsbook's built-in cut",
+     "A rounding mistake"
+    ],
+    "answer": 1,
+    "why": "Both sides add up to more than 100%; the extra is the vig, and you pay it."
+   },
+   {
+    "q": "You win exactly 50 of 100 bets at −110, $100 each. Where do you end up?",
+    "choices": [
+     "Down $454.55",
+     "Even: $0",
+     "Up $45.45"
+    ],
+    "answer": 0,
+    "why": "Wins pay $90.91 but losses cost $100: $4,545.45 − $5,000 = −$454.55."
+   }
+  ]
+ },
+ {
+  "id": "bankroll",
+  "title": "Bankroll basics",
+  "minutes": 2,
+  "explain": [
+   "Your [[bankroll|bankroll]] is money set aside for betting that you can truly afford to lose. Rent and bills are never part of it.",
+   "A [[unit|unit]] is your standard bet size, a small slice of the bankroll, often 1–2%. Bet the same flat amount every time.",
+   "Losing streaks are normal, even for good bettors. Never chase losses by betting bigger to win it back.",
+   "Set a limit before you start. If betting stops being fun, stop and talk to someone: 1-800-GAMBLER is free and confidential."
+  ],
+  "example": {
+   "title": "Made-up $5,000 bankroll, 1 unit = 2% = $100",
+   "lines": [
+    "Flat bettor, 4 losses in a row: 4 × $100 = down $400 (4 units, 8% of the bankroll).",
+    "Chaser who doubles after every loss: $100 + $200 + $400 + $800 = down $1,500 (30%).",
+    "Same bad luck, almost 4× the damage, and the next \"make it back\" bet would be $1,600.",
+    "Your unit can be much smaller than $100. $100 just keeps the math easy."
+   ]
+  },
+  "rule": "Bet a flat, small amount you can afford to lose, and never chase.",
+  "video": {
+   "src": "videos/lesson-7.mp4",
+   "poster": "videos/lesson-7.jpg",
+   "seconds": 57.6
+  },
+  "quiz": [
+   {
+    "q": "Which money belongs in a bankroll?",
+    "choices": [
+     "Rent money, if you plan to win it back",
+     "Money you can truly afford to lose",
+     "This month's bill money"
+    ],
+    "answer": 1,
+    "why": "Rent and bills are never part of a bankroll."
+   },
+   {
+    "q": "Made-up $2,000 bankroll, and 1 unit = 2% of it. How much is one unit?",
+    "choices": [
+     "$40",
+     "$200",
+     "$20"
+    ],
+    "answer": 0,
+    "why": "2% of $2,000 = $40."
+   },
+   {
+    "q": "You lost 3 bets in a row at $100 each. What does this lesson say to do next?",
+    "choices": [
+     "Double the next bet to $200 to win it back",
+     "Raise your unit until you're even",
+     "Keep the same flat amount, or stop. Don't chase."
+    ],
+    "answer": 2,
+    "why": "Losing streaks are normal; chasing turns the same bad luck into much bigger damage."
+   }
+  ]
+ },
+ {
+  "id": "line-shopping",
+  "title": "Line shopping",
+  "minutes": 2,
+  "explain": [
+   "Different [[sportsbook|sportsbooks]] often offer the same bet at slightly different prices or [[line|lines]].",
+   "Line shopping means checking a few and taking the best one. Same bet, cheaper price.",
+   "A better price lowers your [[break-even|break-even]] %, so you need to win less often to come out ahead.",
+   "Half a point matters too. If Team B loses by exactly 3, Team B +3.5 wins, but Team B +3 only [[push|pushes]]."
+  ],
+  "example": {
+   "title": "The same made-up Over 44.5 at three made-up books",
+   "lines": [
+    "Book A −115: $100 wins $86.96. Break-even 53.5%.",
+    "Book B −110: $100 wins $90.91. Break-even 52.4%.",
+    "Book C −105: $100 wins $95.24. Break-even 51.2%.",
+    "Win 52 of 100 bets ($100 each): at Book A you're down $278.26; at Book C you're up $152.38."
+   ]
+  },
+  "rule": "Same bet, different price: the better price lowers the bar you need to clear.",
+  "video": {
+   "src": "videos/lesson-8.mp4",
+   "poster": "videos/lesson-8.jpg",
+   "seconds": 56.1
+  },
+  "quiz": [
+   {
+    "q": "The same bet is −115 at Book A and −105 at Book B. Which price is better for you?",
+    "choices": [
+     "Book B, −105",
+     "Book A, −115",
+     "It's the same bet, so it doesn't matter"
+    ],
+    "answer": 0,
+    "why": "On $100, −105 wins $95.24; −115 wins only $86.96."
+   },
+   {
+    "q": "What does a better price do to your break-even %?",
+    "choices": [
+     "Raises it",
+     "Nothing: break-even depends only on the teams",
+     "Lowers it, so you need to win less often"
+    ],
+    "answer": 2,
+    "why": "−115 needs 53.5% to break even; −105 needs only 51.2%."
+   },
+   {
+    "q": "Team B loses by exactly 3. How do Team B +3.5 and Team B +3 do?",
+    "choices": [
+     "Both win",
+     "+3.5 wins; +3 is a push",
+     "Both are a push"
+    ],
+    "answer": 1,
+    "why": "Half a point matters: +3 only ties a 3-point loss, +3.5 beats it."
+   }
+  ]
+ },
+ {
+  "id": "handicapping",
+  "title": "Handicapping basics",
+  "minutes": 2,
+  "explain": [
+   "Handicapping means making your own estimate of how likely something is, then comparing it with the price.",
+   "Write your estimate first, before you look at the odds, so the price doesn't sway you.",
+   "Turn the price into its [[break-even|break-even]] %. Only a clear gap between your estimate and that % is an [[edge|edge]].",
+   "Your estimate is a guess, like a weather [[projection|forecast]]. Say how unsure you are.",
+   "Note what would change your mind. One win or loss proves nothing."
+  ],
+  "example": {
+   "title": "Made-up game: Team B +155, and a made-up estimate",
+   "lines": [
+    "Your estimate, written first: Team B wins 42% of the time.",
+    "The price: +155 needs 39.2% to break even. Gap: 2.8 points.",
+    "At 42%, the average result is about +$7.10 per $100 bet.",
+    "Off by 3 points? At 39% it's −$0.55; at 45% it's +$14.75. A small gap can vanish fast."
+   ]
+  },
+  "rule": "Estimate first, compare with break-even second, and remember your estimate can be wrong.",
+  "video": {
+   "src": "videos/lesson-9.mp4",
+   "poster": "videos/lesson-9.jpg",
+   "seconds": 59.9
+  },
+  "quiz": [
+   {
+    "q": "When should you write down your own estimate?",
+    "choices": [
+     "After checking the odds",
+     "Before you look at the odds",
+     "After the game, to see if you were right"
+    ],
+    "answer": 1,
+    "why": "Writing it first keeps the price from swaying you."
+   },
+   {
+    "q": "Team A is +150 (made-up). What break-even % do you compare your estimate with?",
+    "choices": [
+     "60%",
+     "50%",
+     "40%"
+    ],
+    "answer": 2,
+    "why": "Plus odds: 100 ÷ (150 + 100) = 40%."
+   },
+   {
+    "q": "Your estimate said 42%, and the bet won. What does that prove?",
+    "choices": [
+     "Nothing: one win or loss proves nothing",
+     "Your estimate was right",
+     "You have a real edge"
+    ],
+    "answer": 0,
+    "why": "Your estimate is a guess, like a forecast; only many results tell you anything."
+   }
+  ]
+ },
+ {
+  "id": "expected-value",
+  "title": "Expected value",
+  "minutes": 3,
+  "explain": [
+   "[[ev|Expected value]] (EV) is a bet's average result if you made it again and again, based on your own win estimate.",
+   "Above the price's [[break-even|break-even]] % is +EV: expect to come out ahead over many bets. Below is −EV: expect to lose.",
+   "EV per bet = chance it wins × profit − chance it loses × [[stake|stake]].",
+   "A winning bet can be a bad decision, and a losing bet can be a good one: −EV bets win sometimes, +EV bets lose often.",
+   "That's why one result proves nothing. Only many bets show if your estimates are good, and any estimate can be wrong."
+  ],
+  "example": {
+   "title": "A made-up bet at −110, $100 stake, and a made-up estimate of 55%",
+   "lines": [
+    "−110 needs 52.4% to break even. The 55% guess is 2.6 points above it.",
+    "EV: 0.55 × $90.91 − 0.45 × $100 = $50.00 − $45.00 = about +$5.00 per bet.",
+    "Over 100 bets like it, that averages about +$500. Any single bet still either wins $90.91 or loses $100.",
+    "Off by 3 points? At 52% the EV is −$0.73; at 58% it's +$10.73."
+   ]
+  },
+  "rule": "Judge a bet by its price and your estimate, not by one result.",
+  "tool": "ev",
+  "video": null,
+  "quiz": [
+   {
+    "q": "A made-up bet at +100 ($100 wins $100). Your estimate: it wins 60% of the time. What is the EV per bet?",
+    "choices": [
+     "+$60",
+     "+$20",
+     "−$20"
+    ],
+    "answer": 1,
+    "why": "0.60 × $100 − 0.40 × $100 = $60 − $40 = +$20."
+   },
+   {
+    "q": "A bet at −110 needs 52.4% to break even. Your estimate is 50%. Is it +EV or −EV?",
+    "choices": [
+     "+EV, because 50% is a fair coin flip",
+     "It depends on whether it wins",
+     "−EV, because 50% is below 52.4%"
+    ],
+    "answer": 2,
+    "why": "Below break-even is −EV: over many bets like it, you'd expect to lose (about −$4.55 per $100)."
+   },
+   {
+    "q": "You made a +EV bet and it lost. What does that tell you?",
+    "choices": [
+     "Not much: +EV bets still lose often",
+     "It was a bad decision",
+     "Your estimate must have been wrong"
+    ],
+    "answer": 0,
+    "why": "One result proves nothing; only many bets show if your estimates are good."
+   }
+  ]
+ },
+ {
+  "id": "closing-line-value",
+  "title": "Closing line value (CLV)",
+  "minutes": 3,
+  "explain": [
+   "The closing line is the last price before kickoff. By then the market has the news, the injuries and the big bets.",
+   "[[clv|Closing line value]] (CLV) compares the price you got with the closing price. Better than the close = you beat the close.",
+   "Compare in %: your price's [[break-even|break-even]] vs the close's fair chance with the [[juice|vig]] taken out (lesson 6).",
+   "CLV is evidence you got a good price, not proof the bet wins. A bet that beat the close can still lose.",
+   "One bet proves nothing. Beating the close over hundreds of bets is the sharper sign, and even that doesn't promise wins."
+  ],
+  "example": {
+   "title": "Made-up game: you took Team A at −110 early in the week. It closed Team A −130 / Team B +110.",
+   "lines": [
+    "Your price, −110: break-even 110 ÷ 210 = 52.4%.",
+    "The close: −130 = 56.5% and +110 = 47.6%. Together 104.1%; with the vig out, Team A is about 54.3%.",
+    "Fair close 54.3% vs your 52.4%: you beat the close by about 1.9 points. If the close is right, about +$3.61 per $100.",
+    "Team A still lost. Good price, losing bet: both can be true."
+   ]
+  },
+  "rule": "CLV grades your price, not the result. Only many bets tell you anything.",
+  "video": null,
+  "quiz": [
+   {
+    "q": "What is the closing line?",
+    "choices": [
+     "The last price before the game starts",
+     "The first price the book posts",
+     "The final score"
+    ],
+    "answer": 0,
+    "why": "The close is the last price before kickoff, after the news and big bets are in."
+   },
+   {
+    "q": "Made-up: Team A's fair closing chance is 54.3%. Which of these prices would have beaten the close?",
+    "choices": [
+     "−140 (break-even 58.3%)",
+     "−110 (break-even 52.4%)",
+     "Both would have"
+    ],
+    "answer": 1,
+    "why": "−110 needs only 52.4%, below the 54.3% fair close; −140 needs 58.3%, above it."
+   },
+   {
+    "q": "You beat the close on one bet and it lost. What does that tell you?",
+    "choices": [
+     "The price was bad after all",
+     "CLV is useless",
+     "You still got a good price; one result proves little"
+    ],
+    "answer": 2,
+    "why": "CLV grades the price, not the result; only many bets show if you beat the close for real."
+   }
+  ]
+ },
+ {
+  "id": "regression-to-mean",
+  "title": "Regression to the mean",
+  "minutes": 2,
+  "explain": [
+   "Regression to the mean: a hot or cold stretch tends to drift back toward a player's or team's normal level.",
+   "Short stretches mix skill with luck ([[variance|variance]]). The fewer games, the bigger luck's share.",
+   "So a huge number from a few games usually comes back down, and a slump usually comes back up.",
+   "It's not \"due\": past games don't push the next one. The normal level just shows through as games pile up.",
+   "A hot streak can push the [[line|line]] up, so you may pay for a stretch that was partly luck. A 5-game [[hit-rate|hit rate]] proves little."
+  ],
+  "example": {
+   "title": "A made-up receiver (every number invented)",
+   "lines": [
+    "Last 40 games: 60 yards a game. That's his normal level (the mean).",
+    "Then 3 hot games: 95, 102, 88. Average 285 ÷ 3 = 95 yards. Tiny sample.",
+    "His line jumps to 78.5. Next 5 games: 58, 71, 49, 66, 61 = 305 ÷ 5 = 61 yards.",
+    "Back near 60, and 0 of 5 went over 78.5. Real drifts are messier; this one is made up."
+   ]
+  },
+  "rule": "Small samples swing. Over time, results drift back toward normal.",
+  "video": null,
+  "quiz": [
+   {
+    "q": "A made-up receiver averages 60 yards over 40 games, then 95 over his last 3. What is more likely next?",
+    "choices": [
+     "About 95 again: he's hot",
+     "Under 30: he's due for a bad game",
+     "Closer to 60 than to 95"
+    ],
+    "answer": 2,
+    "why": "3 games is a tiny sample; results tend to drift back toward the 40-game average."
+   },
+   {
+    "q": "Which record tells you more about a bettor?",
+    "choices": [
+     "8–2 over 10 bets",
+     "55–45 over 100 bets",
+     "They tell you the same"
+    ],
+    "answer": 1,
+    "why": "Bigger samples have less luck mixed in; 10 bets can swing a lot by chance."
+   },
+   {
+    "q": "A team lost 4 in a row. Does regression mean it is \"due\" to win?",
+    "choices": [
+     "No: past games don't push the next one",
+     "Yes: it has to even out next game",
+     "Yes, but only at home"
+    ],
+    "answer": 0,
+    "why": "Each game stands alone; the normal level only shows through over many games."
+   }
+  ]
+ },
+ {
+  "id": "line-movement",
+  "title": "How lines move (open → close)",
+  "minutes": 2,
+  "explain": [
+   "The [[opening-line|opening line]] is the first number a book posts. The [[closing-line|closing line]] is the last one before kickoff.",
+   "In between, lines move as news comes out (an injury, a QB change, weather) and as bets come in.",
+   "Two things can move: the [[line|line]] (the number, like −2.5 → −4.5) or the [[odds|price]] (like −110 → −130). Sometimes both.",
+   "Line move = a different bet: what has to happen changes. Price move = same bet, new cost: the [[break-even|break-even]] % changes.",
+   "Always read both. \"Team A −4.5\" without the price is only half the story."
+  ],
+  "example": {
+   "title": "Made-up game: Team A opens −2.5 −110 and closes −4.5 −110. Plus a made-up total.",
+   "lines": [
+    "Open: Team A −2.5 −110. Must win by 3+. Break-even 110 ÷ 210 = 52.4%.",
+    "Close: Team A −4.5 −110. Must win by 5+. Break-even still 52.4%: the line moved, the price didn't.",
+    "Team A wins by 3 or 4: −2.5 wins, −4.5 loses. By 5+: both win. By less than 3, or a Team A loss: both lose.",
+    "Price move: Over 49.5 at −110 → Over 49.5 at −130. Still needs 50+ points, but break-even goes 52.4% → 130 ÷ 230 = 56.5%, about 4.1 points more."
+   ]
+  },
+  "rule": "Check the number and the price. Either one can move.",
+  "video": null,
+  "quiz": [
+   {
+    "q": "Made-up: an Over moves from 49.5 −110 to 51.5 −110. What changed?",
+    "choices": [
+     "The price: break-even went up",
+     "The line: the Over now needs 52+ points, not 50+",
+     "Nothing: the price is the same"
+    ],
+    "answer": 1,
+    "why": "Same −110, so break-even stays 52.4%; the number moved, so the bet needs 52+ points now."
+   },
+   {
+    "q": "Made-up: an Over moves from 49.5 −110 to 49.5 −130. What is the new break-even?",
+    "choices": [
+     "56.5%",
+     "52.4%",
+     "50%"
+    ],
+    "answer": 0,
+    "why": "130 ÷ 230 = 56.5%. The line stayed at 49.5; only the price moved."
+   },
+   {
+    "q": "Made-up: you took Team A −2.5. It closed −4.5. Team A wins by 4. Your bet?",
+    "choices": [
+     "Loses, because it closed −4.5",
+     "Pushes",
+     "Wins: 4 is more than 2.5"
+    ],
+    "answer": 2,
+    "why": "Your bet keeps the line you took; the close only matters for people who bet later."
+   }
+  ]
+ },
+ {
+  "id": "reading-line-moves",
+  "title": "Reading a line move",
+  "minutes": 3,
+  "explain": [
+   "Why lines move: news, lots of money on one side, or big bets the book takes seriously. From the outside you usually can't tell which.",
+   "[[steam|Steam]] = a fast move at many books at once. [[reverse-line-movement|Reverse line movement]] = the line moves against the side most bets are on.",
+   "[[public-betting|Public %]] (share of bets on each side) shown online is often unverified: which books, bets or dollars, counted how?",
+   "Limits = the most a book lets you bet. Early limits are often lower, so the opening number can move on smaller bets.",
+   "A move tells you the price changed. It can't tell you who bet, why for sure, or who will win."
+  ],
+  "example": {
+   "title": "Same made-up game: Team A −2.5 −110 at the open, −4.5 −110 at the close",
+   "lines": [
+    "A made-up website says 70% of bets were on Team B.",
+    "Most bets on B, yet the line moved toward A: that's reverse line movement, if the 70% is even right.",
+    "You can conclude: Team A got 2 points more expensive. It must now win by 5+, not 3+, at the same 52.4% break-even. The market now expects Team A to win by more.",
+    "You can't conclude: why it moved, who bet it, whether the 70% is true, or that Team A will cover."
+   ]
+  },
+  "rule": "A line move tells you the price changed, not who is right.",
+  "video": null,
+  "quiz": [
+   {
+    "q": "Made-up: 70% of bets are on Team B, yet the line moves from Team A −2.5 to −4.5. What is this called?",
+    "choices": [
+     "Steam on Team B",
+     "A push",
+     "Reverse line movement"
+    ],
+    "answer": 2,
+    "why": "The line moved against the side most bets were on."
+   },
+   {
+    "q": "Team A moved from −2.5 to −4.5. What can you say for sure?",
+    "choices": [
+     "Team A will cover",
+     "Team A now has to win by 5+ to cover",
+     "Big bettors are on Team A"
+    ],
+    "answer": 1,
+    "why": "The move changes the bet; it doesn't tell you who bet it or who wins."
+   },
+   {
+    "q": "A website says \"80% of bets are on Team B.\" How much should you trust it?",
+    "choices": [
+     "With care: you often can't check who counted or how",
+     "Fully: it's a number",
+     "It means Team A will win"
+    ],
+    "answer": 0,
+    "why": "Public % numbers rarely show their source, so treat them as a rough hint at best."
+   }
+  ]
+ }
+]

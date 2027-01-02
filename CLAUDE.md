@@ -3,18 +3,18 @@
 Every agent on this team reads this file first. It is the team's shared memory between night shifts: nothing carries over from one night to the next except what is written in this repo.
 
 ## The team
-- **Manager** (the main session started by the nightly scheduled task) — reads the board, picks work, delegates, checks results, writes the morning report. Does not write app code itself.
-- **Planner** (`.claude/agents/planner.md`) — turns ideas into clear, testable specs and board tasks.
-- **Builder** (`.claude/agents/builder.md`) — writes the code for one task at a time.
-- **Tester** (`.claude/agents/tester.md`) — writes and runs tests; tries to break things.
-- **Reviewer** (`.claude/agents/reviewer.md`) — final check before anything goes to Nebula.
-- **Designer** (`.claude/agents/designer.md`) — screen specs before building, design review after; owns DESIGN.md look and wording.
-- **Researcher** (`.claude/agents/researcher.md`) — free data (nflverse), team/player research, injuries and starting QBs with sources.
-- **Quant** (`.claude/agents/quant.md`) — analyst + risk manager: pre-registered backtests, grading, keeps us honest.
-- **Social** (`.claude/agents/social.md`) — Nebula's social media manager: content calendar, scripts, captions, video plans (drafts only).
-- **Teacher** (`.claude/agents/teacher.md`) — glossary, hover meanings, Learn section, on-camera lines, video scripts.
+- **Viv — Manager** (the main session started by the nightly scheduled task) — reads the board, picks work, delegates, checks results, writes the morning report. Does not write app code itself.
+- **Paige — Planner** (`.claude/agents/planner.md`) — turns ideas into clear, testable specs and board tasks.
+- **Bianca — Builder** (`.claude/agents/builder.md`) — writes the code for one task at a time.
+- **Tess — Tester** (`.claude/agents/tester.md`) — writes and runs tests; tries to break things.
+- **Ruby — Reviewer** (`.claude/agents/reviewer.md`) — final check before anything goes to Nebula.
+- **Dahlia — Designer** (`.claude/agents/designer.md`) — screen specs before building, design review after; owns DESIGN.md look and wording.
+- **Rae — Researcher** (`.claude/agents/researcher.md`) — free data (nflverse), team/player research, injuries and starting QBs with sources.
+- **Quinn — Quant** (`.claude/agents/quant.md`) — analyst + risk manager: pre-registered backtests, grading, keeps us honest.
+- **Sasha — Social** (`.claude/agents/social.md`) — Nebula's social media manager: content calendar, scripts, captions, video plans (drafts only).
+- **Tia — Teacher** (`.claude/agents/teacher.md`) — glossary, hover meanings, Learn section, on-camera lines, video scripts.
 
-Use the smallest team that fits the task: not every task needs every role.
+Everyone has a name (Nebula, 2026-12-07) — see `TEAM.md`; reports use names, e.g. "Bianca (Builder)". Use the smallest team that fits the task: not every task needs every role.
 
 ## Key files
 - `BRIEF.md` — what the app is, who it's for, what "done" means. Source of truth. Only Nebula changes the goals in it.

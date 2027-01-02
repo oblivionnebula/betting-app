@@ -130,6 +130,21 @@ test('edge line hidden (Nebula, 2026-11-29); MODEL_PROVEN still false; no lock/g
   [P.COIN_FLIP_NOTE, P.chanceLine(P.noVigChance(-500, 400))].forEach((t) => assert.doesNotMatch(t, /lock|bet this|guarantee|sure thing/i));
 });
 
+test('W2l banned words: an exact real QB name is fine, the promise word is not', () => {
+  const { QB_NAMES } = require('./qb-names.js');
+  assert.ok(QB_NAMES.includes('Drew Lock'), 'Drew Lock is in the data');
+  assert.ok(!QB_NAMES.includes('Bob Lock'), 'Bob Lock is made up');
+  assert.equal(P.bannedIn('Drew Lock starts', QB_NAMES), null);
+  assert.equal(P.bannedIn("Drew Lock's first start; Drew Lock threw twice", QB_NAMES), null);
+  ['Lock it in', 'a lock', 'LOCKS of the week', 'Drew Lock is a lock', 'Bob Lock starts', 'Lock of the week',
+    'Drew Locks of the week', 'drew lock starts', 'Drew Lock, guaranteed'].forEach((t) => assert.ok(P.bannedIn(t, QB_NAMES), t));
+  assert.ok(P.bannedIn('Drew Lock starts', []), 'no names given: nothing is exempt');
+  assert.ok(P.bannedIn('Drew Lock starts', new Set(['Drew Lock'])) === null, 'a Set of names works too');
+  // A test's own stricter pattern keeps working, with only the exact name taken out.
+  assert.doesNotMatch(P.withoutNames('Drew Lock starts', QB_NAMES, /lock|bet this/i), /lock|bet this/i);
+  assert.match(P.withoutNames('Drew Lock: bet this lock', QB_NAMES, /lock|bet this/i), /lock|bet this/i);
+});
+
 test('glossary: Moneyline, Spread and Total point at the Games page; Edge has story, screen and rule', () => {
   const G = require('../src/glossary.js').TERMS;
   ['moneyline', 'spread', 'total'].forEach((k) => {

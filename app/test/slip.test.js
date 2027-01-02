@@ -263,3 +263,73 @@ test('storage: fts.tickets.v1, every read/write survives a broken or missing loc
   const older = Object.assign({}, t, { no: 'old', createdAt: '2026-01-01T00:00:00Z' });
   assert.deepEqual(slip.newestFirst([older, t]).map((x) => x.no), [t.no, 'old']);
 });
+
+// T40: practice journal notes ("Why I like it at this price" / "What could go wrong"), logic only.
+test('journal note: trimmed, blank -> null, nothing filled in -> no note field', () => {
+  const legs = [leg('spread', 'HOME'), leg('total', 'OVER')];
+  const d = new Date(2026, 11, 20, 10);
+  const one = slip.makeTicket(legs, 'parlay', '10', d, () => 0, null, { why: '  Their QB is back  ', risk: '   ' }).ticket;
+  assert.deepEqual(one.note, { why: 'Their QB is back', risk: null });
+  assert.deepEqual(slip.noteLines(one), ['Why I like it at this price: Their QB is back']);
+  const text = slip.ticketText(one);
+  assert.ok(text.includes('What I wrote:\nWhy I like it at this price: Their QB is back'), text);
+  assert.ok(!text.includes('What could go wrong'), 'no empty "What could go wrong" line');
+  assert.ok(text.indexOf('What I wrote') > text.indexOf('2. Over 37.5'), 'notes come under the legs');
+  // Both empty, missing, or junk: the ticket is exactly as before (no note field, same text).
+  const plain = slip.makeTicket(legs, 'parlay', '10', d, () => 0).ticket;
+  assert.equal('note' in plain, false);
+  [{ why: '', risk: '' }, { why: ' ', risk: '\n' }, {}, null, undefined, 'hi', 5, ['x']].forEach((n) => {
+    const t = slip.makeTicket(legs, 'parlay', '10', d, () => 0, null, n).ticket;
+    assert.deepEqual(t, plain, JSON.stringify(n));
+    assert.equal(slip.ticketText(t), slip.ticketText(plain));
+  });
+  assert.ok(!slip.ticketText(plain).includes('What I wrote'));
+  const both = slip.makeTicket(legs, 'singles', '10', d, () => 0, null, { why: 'Line moved our way', risk: 'Snow' }).ticket;
+  assert.deepEqual(slip.noteLines(both), ['Why I like it at this price: Line moved our way', 'What could go wrong: Snow']);
+  assert.equal(slip.isTicket(one), true); assert.equal(slip.isTicket(plain), true); assert.equal(slip.isTicket(both), true);
+});
+
+test('journal note: 200 characters max, wrong types dropped, text kept literally', () => {
+  assert.equal(slip.NOTE_MAX, 200);
+  const max = 'a'.repeat(200);
+  assert.deepEqual(slip.cleanNote({ why: max }), { why: max, risk: null });
+  assert.deepEqual(slip.cleanNote({ why: '  ' + max + '  ' }), { why: max, risk: null }, 'spaces around do not count');
+  assert.equal(slip.cleanNote({ why: max + 'b' }), null, '201 characters is too long');
+  assert.equal(slip.cleanNote({ why: 'ok', risk: max + 'b' }), null, 'a bad note is dropped as a whole');
+  assert.equal(slip.cleanNote({ why: 5 }), null);
+  assert.equal(slip.cleanNote({ why: 'ok', risk: {} }), null);
+  // HTML stays plain text in the logic (the screen escapes it in T41).
+  const t = slip.makeTicket([leg('spread', 'HOME')], 'singles', '10', new Date(), () => 0, null, { risk: '<b>hi</b>' }).ticket;
+  assert.equal(t.note.risk, '<b>hi</b>');
+  assert.ok(slip.ticketText(t).includes('What could go wrong: <b>hi</b>'));
+});
+
+test('journal note: saved and reloaded; old tickets without a note still load; bad notes dropped on load', () => {
+  const mem = {};
+  const ok = { getItem: (k) => (k in mem ? mem[k] : null), setItem: (k, v) => { mem[k] = v; } };
+  const legs = [leg('spread', 'HOME'), leg('total', 'OVER')];
+  const withNote = slip.makeTicket(legs, 'parlay', '10', new Date(2026, 11, 20), () => 0.1, null, { why: 'Their QB is back', risk: 'Wind' }).ticket;
+  const old = ticketOf(legs, 'parlay', 10); // saved before this change: no note field at all
+  assert.equal(slip.saveTickets(ok, [withNote, old]), true);
+  const back = slip.loadTickets(ok);
+  assert.equal(back.ok, true);
+  assert.deepEqual(back.tickets, [withNote, old]);
+  assert.equal('note' in back.tickets[1], false);
+  // A stored note that's broken (too long, wrong type) is dropped; the ticket still loads.
+  const bad = [
+    Object.assign({}, old, { no: 'b1', note: { why: 'x'.repeat(201), risk: null } }),
+    Object.assign({}, old, { no: 'b2', note: 'just text' }),
+    Object.assign({}, old, { no: 'b3', note: { why: 7 } }),
+    Object.assign({}, old, { no: 'b4', note: null }),
+  ];
+  mem['fts.tickets.v1'] = JSON.stringify(bad);
+  const loaded = slip.loadTickets(ok).tickets;
+  assert.deepEqual(loaded.map((t) => t.no), ['b1', 'b2', 'b3', 'b4']);
+  loaded.forEach((t) => { assert.equal('note' in t, false, t.no); assert.equal(slip.isTicket(t), true); });
+  // Storage blocked: the ticket (with its note) is still made; it just isn't kept.
+  const throws = { getItem: () => { throw new Error('SecurityError'); }, setItem: () => { throw new Error('QuotaExceeded'); } };
+  const r = slip.makeTicket(legs, 'parlay', '10', new Date(), () => 0, null, { why: 'Value' });
+  assert.equal(r.ok, true); assert.equal(r.ticket.note.why, 'Value');
+  assert.equal(slip.saveTickets(throws, [r.ticket]), false);
+  assert.deepEqual(slip.loadTickets(throws), { ok: false, tickets: [] });
+});

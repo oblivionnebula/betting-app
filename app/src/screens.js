@@ -1,4 +1,4 @@
-// Fills the Games, Results and Backtest tabs from window.BL_DATA, starts automatic weather,
+// Fills the Games, Results, Backtest, UFC and Our Slip tabs from window.BL_DATA, starts automatic weather,
 // and shows the 21+ check on first visit.
 (function () {
   'use strict';
@@ -17,8 +17,10 @@
       if (window.BL.picks) window.BL.picks.start(data, document); // Learn > Our Picks (opens first when there are picks)
       if (window.BL.news) window.BL.news.start(data, document); // NFL news written by Claude (published app only)
     }
-    if (window.BL.lessonView) window.BL.lessonView.start(document); // Learn > Start here (Betting 101), works without data
+    if (window.BL.lessonView) window.BL.learnNav = window.BL.lessonView.start(document); // Learn > Start here (Betting 101), works without data; kept so Glossary search can open a lesson (E13)
     if (window.BL.compare) window.BL.compare.start(document); // Calculators > Compare two prices (practice only)
+    if (window.BL.ufc) window.BL.ufc.start(window.BL_UFC || [], document); // UFC tab (market favorites, read-only)
+    try { if (window.BL.ourSlip) window.BL.ourSlip.start(document); } catch (e) { /* Our Slip must never break the app */ }
     // The Lab tab is just for Nebula: it appears only after opening the app with #lab at the end of the link.
     // (Hidden, not secret: this is a plain file, so don't put anything private in it.)
     function labOn() { $('tab-lab').hidden = false; }

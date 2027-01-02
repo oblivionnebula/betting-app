@@ -11,6 +11,9 @@ try { playwright = require('playwright'); } catch (e) { playwright = null; }
 const skip = playwright ? false : 'playwright not available';
 
 const { FILE_URL } = require('./fixture-app.js'); // frozen data, see fixture-app.js
+const FIXTURE_NOW = '2026-11-27T12:00:00Z'; // fixture data's day (Fri Nov 27), before DEN @ PIT kicks off (T28)
+const ALLOWED_HOSTS = ['api.open-meteo.com', 'site.api.espn.com']; // weather + public scoreboard (same list as slip-browser.test.js)
+const allBlocked = []; // every outside request from every test in this file, checked by the last test (T24)
 const DEMO_TEXT = fs.readFileSync(path.join(__dirname, '..', 'samples', 'demo-snapshot.json'), 'utf8');
 
 let browser;
@@ -24,8 +27,11 @@ async function openPage(opts) {
     const u = route.request().url();
     if (u.startsWith('file:')) return route.continue();
     blocked.push(u);
+    allBlocked.push(u);
     return route.abort();
   });
+  // T28: freeze the clock when asked, so "opens on Our Picks" keeps working after the fixture's week is over.
+  if (opts && opts.now) await context.clock.setFixedTime(new Date(opts.now));
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -439,9 +445,9 @@ test('Games, Results and Backtest tabs show real data (weather blocked offline i
 });
 
 test('Design v3: 4 tabs with icons and labels; segments switch Games/Props and Results/Backtest', { skip }, async () => {
-  const { page, context, errors } = await openPage({ stayHome: true });
-  const tabs = await page.$$eval('.tab:not([hidden])', (els) => els.map((e) => ({ t: e.textContent.trim(), svg: !!e.querySelector('svg'), h: e.getBoundingClientRect().height })));
-  assert.deepEqual(tabs.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress']);
+  const { page, context, errors } = await openPage({ stayHome: true, now: FIXTURE_NOW });
+  const tabs = await page.$$eval('.tab:not([hidden])', (els) => els.map((e) => ({ t: e.innerText.trim(), svg: !!e.querySelector('svg'), h: e.getBoundingClientRect().height })));
+  assert.deepEqual(tabs.map((x) => x.t), ['Learn', 'Calculators', 'Glossary', 'Progress', 'UFC', 'Our Slip']); // UFC added in U1, Our Slip in S1
   assert.ok(tabs.every((x) => x.svg && x.h >= 44));
   assert.ok(await page.locator('#screen-picks').isVisible(), 'opens on Learn > Our Picks when there are picks');
   assert.deepEqual(await page.$$eval('.seg-row[aria-label="Learn"] .seg:not([hidden])', (els) => els.map((e) => e.textContent)).then((x) => x.slice(0, 4)), ['Start here', 'Our Picks', 'Games', 'Props']);
@@ -584,7 +590,7 @@ test('Games: our picks are outlined with a why box and an honest test record', {
 });
 
 test('Lab tab is hidden until opened with #lab, then shows the goal and seasons', { skip }, async () => {
-  const { page, context, errors } = await openPage({ stayHome: true });
+  const { page, context, errors } = await openPage({ stayHome: true, now: FIXTURE_NOW });
   assert.ok(await page.locator('#tab-lab').isHidden());
   await page.evaluate(() => { window.location.hash = 'lab'; });
   await page.waitForTimeout(100);
@@ -597,4 +603,10 @@ test('Lab tab is hidden until opened with #lab, then shows the goal and seasons'
   assert.ok(await page.locator('#screen-picks').isVisible());
   assert.deepEqual(errors, []);
   await context.close();
+});
+
+// T24 (Tester 2026-12-03): keep this test last. It fails if any test above made the page contact a host not on the list.
+test('outside hosts: the page only ever tries the allowed hosts (all requests are blocked anyway)', { skip }, () => {
+  const hosts = [...new Set(allBlocked.map((u) => new URL(u).host))];
+  assert.ok(hosts.every((h) => ALLOWED_HOSTS.includes(h)), 'unexpected hosts: ' + hosts.join(', '));
 });

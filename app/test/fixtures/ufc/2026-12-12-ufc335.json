@@ -1,0 +1,28 @@
+{
+  "schema": "ufc-card-v1",
+  "event": "UFC 335: Oliveira vs. Lopes",
+  "date": "2026-12-12",
+  "location": "T-Mobile Arena, Las Vegas",
+  "status": "upcoming",
+  "start_times_note": "Main card 9:00pm ET / 6:00pm PT per source; confirm closer to fight night.",
+  "notes": "Card order and main-card/prelim split not confirmed by source. Pinas vs. Ewert has no prices yet.",
+  "odds": {
+    "type": "best price across several books (decimal, converted to American), not one sportsbook",
+    "sportsbook": "mixed (best available per fighter); NOT BetMGM",
+    "source": "https://diaryofaprogambler.com/events/ufc-335",
+    "captured": "2026-12-06",
+    "captured_note": "Source page shows no capture time; read by Claude on 2026-12-06 (00:32 UTC copy). Odds will move before fight night."
+  },
+  "fights": [
+    {"order": 1, "card": "main", "weight": "Lightweight", "rounds": 5, "a": "Charles Oliveira", "a_odds": -137, "b": "Diego Lopes", "b_odds": 130, "winner": null},
+    {"order": 2, "card": "main", "weight": "Heavyweight", "rounds": 5, "a": "Sergei Pavlovich", "a_odds": -189, "b": "Alex Pereira", "b_odds": 184, "winner": null},
+    {"order": 3, "card": null, "weight": "Flyweight", "rounds": 3, "a": "Brandon Moreno", "a_odds": -200, "b": "Charles Johnson", "b_odds": 180, "winner": null},
+    {"order": 4, "card": null, "weight": "Light Heavyweight", "rounds": 3, "a": "Damian Pinas", "a_odds": null, "b": "Chris Ewert", "b_odds": null, "winner": null},
+    {"order": 5, "card": null, "weight": "Bantamweight", "rounds": 3, "a": "Ethyn Ewing", "a_odds": -263, "b": "Kyler Phillips", "b_odds": 235, "winner": null},
+    {"order": 6, "card": null, "weight": "Lightweight", "rounds": 3, "a": "Chris Padilla", "a_odds": -222, "b": "Chase Hooper", "b_odds": 205, "winner": null},
+    {"order": 7, "card": null, "weight": "Bantamweight", "rounds": 3, "a": "Cody Haddon", "a_odds": -313, "b": "Chris Gutierrez", "b_odds": 275, "winner": null},
+    {"order": 8, "card": null, "weight": "Light Heavyweight", "rounds": 3, "a": "Quentin Pasley", "a_odds": -345, "b": "Junior Tafa", "b_odds": 295, "winner": null},
+    {"order": 9, "card": null, "weight": "Women's Bantamweight", "rounds": 3, "a": "Michelle Montague", "a_odds": -139, "b": "Jacqueline Cavalcanti", "b_odds": 122, "winner": null},
+    {"order": 10, "card": null, "weight": "Flyweight", "rounds": 3, "a": "Roque Conceicao", "a_odds": -233, "b": "Nilson Rojas", "b_odds": 205, "winner": null}
+  ]
+}
