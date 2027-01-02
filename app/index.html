@@ -1982,7 +1982,10 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
       short: 'A saved copy of prices and stats at one moment in time.',
       story: 'Like a photo of a store\'s price tags: true when taken, may be different now.',
       screen: 'The data bar shows which snapshot is loaded and when it was made.',
-      rule: 'Always check how old the snapshot is.' },
+      rule: 'Always check how old the snapshot is.',
+      technical: 'A snapshot is a saved file of games, prices and past stats. It doesn\'t update by itself. The data bar shows when it was made and where it came from. Each price inside has its own capture time and a type: current, opening, closing or historical. Opening, closing and historical prices always get a Pass.',
+      misconception: 'A snapshot isn\'t live. Prices and news can change after it was made, so a card can show a price that has since moved. Check the time on the data bar and each card\'s Captured time (Betting 101 lesson 13).',
+      related: ['capture-time', 'demo-data', 'opening-line', 'closing-line'] },
     'stake': { term: 'Stake', aliases: ['risk', 'wager', 'bet amount'],
       short: 'The money you put on a bet.',
       story: 'You hand the cashier $20 to play: $20 is your stake.',
@@ -2361,11 +2364,22 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
       technical: 'A game at a stadium that\'s neither team\'s home, like an international game. The schedule still lists one team as "home", but this app doesn\'t count it as home or away: records list them apart as "Neutral site", and Last 5 and Last meetings scores add "(neutral site)".',
       misconception: 'Neutral doesn\'t always mean equal. One team may have traveled farther or have more fans there. The sportsbook knows where the game is, so the line usually already includes it (Betting 101 lesson 20).',
       related: ['record', 'last-5', 'head-to-head', 'spread'] },
+    // T54f numbers (made-up times and lines; checked in test/t54f-snapshot-capture-line-words.test.js):
+    //   Capture time: 9:00 am -> 8:00 pm = 11 hours; 11 <= 12 -> still judged. 9:00 am -> 10:00 pm = 13 hours; 13 > 12 -> Pass,
+    //     reason "Price is 13 hours old (limit 12)" (freshness.priceStatus, STALE_AFTER_HOURS = 12; exactly 12 is still fresh
+    //     because the check is ageHours > 12).
+    //   Opening / closing: Team A −2.5 −110 -> −4.5 −110 (lesson 13's made-up game). Margin 3: 3 > 2.5 -> −2.5 wins
+    //     (3 < 4.5, so −4.5 would lose; not stated). Margin 1: 1 < 4.5 -> −4.5 loses.
+    //   RLM: 4.5 − 2.5 = 2 points (Team A −4.5 = Team B +4.5, up from +2.5). 70% is lesson 14's made-up website number.
+    //   No break-even % appears in this task.
     'capture-time': { term: 'Capture time', aliases: ['captured', 'timestamp'],
       short: 'When the price was copied from the sportsbook.',
       story: 'Like the date on a flyer: prices can change after it was printed.',
       screen: 'Prices older than 12 hours, or captured after kickoff, become a Pass.',
-      rule: 'Old price, no verdict.' },
+      rule: 'Old price, no verdict.',
+      technical: 'The time a price was copied, shown as "Captured" on each card. A price gets a verdict only if it was copied before kickoff, the game hasn\'t started, and it\'s no more than 12 hours old. Made-up: copied at 9:00 am, it\'s still judged at 8:00 pm (11 hours) but is a Pass at 10:00 pm (13 hours).',
+      misconception: 'Captured isn\'t when the snapshot was made. Each price has its own time, so an early one can be old even in a new snapshot. A recent capture time means the price was current then, not that it still is.',
+      related: ['snapshot', 'line', 'steam', 'clv'] },
     // ---- Added in spec E12 (lessons 13–14, line movement). Made-up examples only; no statistics. ----
     // "the open" / "public side" etc. are aliases; bare "open" and "public" are left out on purpose.
     'opening-line': { term: 'Opening line', aliases: ['opener', 'opening number', 'opening price', 'the open'],
@@ -2373,18 +2387,24 @@ window.BL_SLIPS = [{"schema":"team-parlay-v1","label":"Practice","week":13,"seas
       story: 'Like the first price tag on a new sneaker drop: it can go up or down once people start buying.',
       screen: 'The app doesn\'t track line moves. A pasted price marked "opening" is shown as old and gets a Pass. Lessons 13–14 use made-up moves.',
       rule: 'The open is a first guess, not the final word.',
+      technical: 'The first line and price a sportsbook posts for a game, often days before kickoff. Made-up: Team A opens −2.5 −110, then the line can move as news and bets come in. A price marked "opening" in a snapshot gets a Pass on Best Props: it\'s from the past, not a current price.',
+      misconception: 'Your bet keeps the line you took, even if the line moves later. Made-up: you take Team A −2.5 at the open, it closes −4.5, and Team A wins by 3: your bet still wins (Betting 101 lesson 13).',
       related: ['closing-line', 'line', 'steam'] },
     'closing-line': { term: 'Closing line', aliases: ['the close', 'closing number', 'closing price'],
       short: 'The last line and price before the game starts.',
       story: 'Like the last bid at an auction: everyone has seen the item and had their say.',
       screen: 'The Game lines card on Results uses closing lines. Lesson 11 (CLV) compares your price with the close, but the app doesn\'t record it for your bets.',
       rule: 'The close is the market\'s last word, not the final score.',
+      technical: 'The last line and price before kickoff, when the market has seen the week\'s news and bets. Made-up: Team A opens −2.5 −110 and closes −4.5 −110, so −4.5 −110 is the close. A price marked "closing" in a snapshot gets a Pass on Best Props: it\'s from the past, not a current price.',
+      misconception: 'The close is the market\'s last guess, not the result. Made-up: Team A closes −4.5 and wins by only 1, so Team A −4.5 loses. Beating the close is a sign of a good price, not proof a bet wins (Betting 101 lesson 11).',
       related: ['opening-line', 'clv', 'line'] },
     'reverse-line-movement': { term: 'Reverse line movement (RLM)', aliases: ['reverse line movement', 'reverse line move', 'reverse line moves', 'rlm'],
       short: 'When a line moves against the side most bets are on.',
       story: 'A shop gets lots of orders for red shirts but cuts the price of red shirts anyway. Something besides the number of orders made it change.',
       screen: 'The app has no betting-% data, so it can\'t spot this. Lesson 14 shows a made-up example.',
       rule: 'RLM says the line moved oddly, not who will win.',
+      technical: 'Reverse line movement is when most bets are on one side, but the line moves as if the other side were getting them. Made-up: a website says 70% of bets are on Team B, yet Team A goes from −2.5 to −4.5, so Team A costs 2 points more and Team B gets 2 more.',
+      misconception: 'RLM isn\'t proof that pros bet a side, or that the side will win. Public betting % online is often unverified, and lines also move on news like injuries (Betting 101 lesson 14).',
       related: ['steam', 'public-betting', 'opening-line'] },
     'public-betting': { term: 'Public betting %', aliases: ['public betting', 'public betting percentage', 'betting percentages', 'bet percentages', 'public money', 'public side'],
       short: 'The share of bets (or money) said to be on each side of a game.',
